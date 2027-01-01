@@ -36,8 +36,11 @@
 | [FastMCP 4.2.6](https://github.com/PrefectHQ/fastmcp/tree/f7d9a20a9b4ec554cf710f5280ed44d739e089c2) | [`f7d9a20a9b4e`](../../upstream/memory-atlas/fastmcp) | Команды агента из описания OpenAPI |
 | [HTTPX2 2.18.4](https://github.com/pydantic/httpx2/tree/f670ab0a5c6bf4a1485294497704d03d8cb6f8d6) | [`f670ab0a5c6b`](../../upstream/memory-atlas/httpx2) | Обращение адаптера к локальному клиенту |
 | [htmlparser2 10.1.0](https://github.com/fb55/htmlparser2/tree/57ace50bf6eb3bfab0468deafe10d0a8a2f233aa) | [`57ace50bf6eb`](../../upstream/memory-atlas/htmlparser2) | Извлечение ссылок и подписей из поисковой выдачи |
+| [Acorn 8.19.0](https://github.com/acornjs/acorn/tree/0e0ece7cc7202624d4aca531be4b515b0114b5d0) | [`0e0ece7cc720`](../../upstream/memory-atlas/acorn) | Разбор символов JavaScript и подготовленного TypeScript |
+| [Git for Windows 2.56.1.windows.2](https://github.com/git-for-windows/git/tree/730154c22e58a84361cf27e1c3a7fdfaee756f69) | [`730154c22e58`](../../upstream/memory-atlas/git) | История исходников, различия и сверка предложений |
+| [LibreOffice 26.2.4.2](https://github.com/LibreOffice/core/tree/0229ac93fcf0d7cbc6376066c6f35021cef002dc) | [`0229ac93fcf0`](../../upstream/memory-atlas/libreoffice) | Необязательная подготовка открытых печатных страниц на сервере |
 
-Готовые программы берут из выпусков поставщиков. Закреплены 32 ссылки на исходники. Для PC FileBridge используется точный коммит, сверяйте его вместо одного только номера версии. Отдельные [адреса дистрибутивов и SHA-256](settings/distributions.json) приведены для Windows x64. Для SQLite и модуля vec0 в конце файла указана проверка распакованных программ. Остальные сведения о подготовке приведены в [установке](README.md#setup).
+Готовые программы берут из выпусков поставщиков. Закреплены 35 ссылок на исходники. Для PC FileBridge используется точный коммит, сверяйте его вместо одного только номера версии. Отдельные [адреса дистрибутивов и SHA-256](settings/distributions.json) приведены для Windows x64. Для SQLite и модуля vec0 в конце файла указана проверка распакованных программ. Остальные сведения о подготовке приведены в [установке](README.md#setup).
 
 ### Локальный клиент и его зависимости
 
@@ -47,11 +50,11 @@
 
 Модель [Qwen3.5-2B в GGUF](https://huggingface.co/unsloth/Qwen3.5-2B-GGUF/tree/f6d5376be1edb4d416d56da11e5397a961aca8ae) поставляется отдельно. Используются `Qwen3.5-2B-Q5_K_M.gguf` и для изображений `mmproj-F16.gguf` той же ревизии. Команды llama.cpp работают локально через CLI без HTTP-сервера. [Веса исходной модели](https://huggingface.co/Qwen/Qwen3.5-2B) и условия их использования опубликованы поставщиком.
 
-Для проверки исходников из корня обычной Git-копии выполните команды ниже. Длинные пути существенны для отдельных примеров TiddlyWiki на Windows. Локальный параметр `-c` действует только в рамках вызова.
+Для проверки исходников из корня обычной Git-копии выполните команды ниже. Длинные пути существенны для отдельных примеров TiddlyWiki на Windows. Локальный параметр `-c` действует только в рамках вызова. Репозиторий LibreOffice велик. Для запуска на подготовленном устройстве достаточно установленных программ. Для проверки одного проекта укажите его подкаталог, как здесь для Acorn.
 
 ~~~powershell
-git -c core.longpaths=true submodule update --init --depth 1 -- upstream/memory-atlas
-git -c core.longpaths=true submodule status -- upstream/memory-atlas
+git -c core.longpaths=true submodule update --init --depth 1 -- upstream/memory-atlas/acorn
+git -c core.longpaths=true submodule status -- upstream/memory-atlas/acorn
 ~~~
 
 Проверить версию установленного двоичного файла нужно отдельно. Клиент Codex получает пакет плагина. Каталог с исходниками соседних подмодулей внутри кэша установки не требуется. Для локальной сборки HTML понадобится TiddlyWiki из полной Git-копии и установленный Node.js. Для приёма потребуются uvx, а при наблюдении ещё и Watchexec. Для снимков нужен исполняемый файл restic. Оболочка по умолчанию в проверенном окружении — Windows PowerShell.

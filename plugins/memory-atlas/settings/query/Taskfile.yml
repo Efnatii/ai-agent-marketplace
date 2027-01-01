@@ -94,7 +94,7 @@ tasks:
     cmds:
       - for: {var: LEVELS}
         task: level
-        vars: {DEPTH: '{{.ITEM}}'}
+        vars: {DEPTH: '{{.ITEM}}', SEED: '{{.SEED | default "41"}}'}
       - '{{.DB}} query.db < "{{.CONFIG}}/answer.sql"'
   level:
     internal: true
@@ -105,13 +105,14 @@ tasks:
       GROUPS:
         sh: '{{.DB}} -readonly "{{.WORK}}/query.db" "SELECT job FROM plan WHERE level={{.DEPTH}} ORDER BY job"'
       STAGE: '{{.DB}} -cmd "CREATE TEMP TABLE stage AS SELECT {{.DEPTH}} n;" query.db'
+      SAMPLE: '{{if regexMatch "^[0-9]{1,10}$" (.SEED | default "41" | toString)}}{{.SEED | default "41"}}{{else}}41{{end}}'
     cmds:
       - '{{.STAGE}} < "{{.CONFIG}}/prompt.sql"'
       - for: {var: GROUPS}
         cmd: >-
             "{{.BIN}}/llama/llama-completion.exe" -m "{{.MODEL_ROOT}}/{{.MODEL}}" --offline
             --no-display-prompt --no-escape --no-conversation --no-warmup --no-context-shift
-            -ngl 0 -c 8192 -t 5 -tb 6 --temp 0.1 --seed 41 -n 768
+            -ngl 0 -c 8192 -t 5 -tb 6 --temp 0.34 --seed {{.SAMPLE}} -n 768
             -f "prompt-{{.DEPTH}}-{{.ITEM}}.txt"
             > "result-{{.DEPTH}}-{{.ITEM}}.txt" 2> "model-{{.DEPTH}}-{{.ITEM}}.log"
       - '{{.STAGE}} < "{{.CONFIG}}/gather.sql"'
@@ -121,7 +122,7 @@ tasks:
       vars: [ID, NAME]
     vars:
       CODE: '{{if regexMatch "^[A-Za-z0-9][A-Za-z0-9_-]{0,62}$" (.ID | default "")}}{{.ID}}{{else}}_invalid{{end}}'
-      LABEL: '{{if regexMatch "^(данные|проект|набор|образец|правило|метка|связь|ветка|навык|источник)__[A-Za-zА-Яа-яЁё0-9-]{1,24}__[A-Za-zА-Яа-яЁё0-9-]{1,36}__[A-Za-zА-Яа-яЁё0-9+-]{1,36}[.][A-Za-zА-Яа-яЁё0-9]{1,16}$" (.NAME | default "")}}{{.NAME}}{{else}}_invalid{{end}}'
+      LABEL: '{{if regexMatch "^([0-9]{8}T[0-9]{12}Z__)?(данные|проект|набор|образец|правило|метка|связь|ветка|навык|источник)__[A-Za-zА-Яа-яЁё0-9-]{1,24}__[A-Za-zА-Яа-яЁё0-9-]{1,36}__[A-Za-zА-Яа-яЁё0-9+-]{1,36}[.][A-Za-zА-Яа-яЁё0-9]{1,16}$" (.NAME | default "")}}{{.NAME}}{{else}}_invalid{{end}}'
       WORK: '{{.BASE}}/Запросы/{{.CODE}}'
     dir: '{{.WORK}}'
     preconditions:
@@ -203,5 +204,5 @@ tasks:
     cmds:
       - >-
         powershell.exe -NoProfile -NonInteractive -Command
-        'robocopy.exe $env:ATLAS_READ_PATH $env:ATLAS_CATALOG *.md *.snapshot Карта.tsv Операции.json /E /XO /COPY:DT /DCOPY:T /XJ /R:1 /W:1 /NP /NFL /NDL /NJH /NJS /XD Черновики "На проверку";
+        'robocopy.exe $env:ATLAS_READ_PATH $env:ATLAS_CATALOG *.md *.snapshot *.page Карта.tsv Операции.json Версии.json /E /XO /COPY:DT /DCOPY:T /XJ /R:1 /W:1 /NP /NFL /NDL /NJH /NJS /XD Черновики "На проверку";
         if ($LASTEXITCODE -ge 8) {exit $LASTEXITCODE}; exit 0'

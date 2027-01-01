@@ -6,7 +6,11 @@
 <link rel="stylesheet" href="/assets/canvas.css">
 <link rel="stylesheet" href="/assets/screen.css">
 <link rel="stylesheet" href="/assets/work.css">
-<script defer src="/assets/board.js"></script>
+<link rel="stylesheet" href="/assets/controls.css">
+<link rel="stylesheet" href="/assets/readers.css">
+<link rel="stylesheet" href="/assets/writing.css">
+<script defer src="/assets/readers.js"></script>
+<script defer src="/assets/controls.js"></script><script defer src="/assets/board.js"></script>
 <script defer src="/assets/markdown.js"></script><script defer src="/assets/graph.js"></script>
 <script defer src="/assets/motion.js"></script><script defer src="/assets/canvas.js"></script>
 </head><body>
@@ -36,8 +40,10 @@
         </button>
         <div class="hostInfo" hidden>
           <button data-key="library"><i data-icon="layers"></i>Разделы памяти<i data-icon="forward"></i></button>
+          <button data-key="deliveries"><i data-icon="tray"></i>Передачи<i data-icon="forward"></i></button>
+          <button data-key="versions"><i data-icon="history"></i>История версий<i data-icon="forward"></i></button>
           <button data-key="device"><i data-icon="tune"></i>Контекст устройства<i data-icon="forward"></i></button>
-          <span>Ссылка на интерфейс хранилища ещё не задана.</span>
+          <button data-key="storage"><i data-icon="out"></i>Хранилище<i data-icon="forward"></i></button>
         </div>
       </header>
       <div class="results">
@@ -62,12 +68,14 @@
         </div>
         <article class="result" aria-live="polite">
           <div class="answer">
-            <div class="rubric"><span class="dot"></span><span class="rubricText"></span></div>
+            <div class="rubric"><span class="dot"></span><span class="rubricText"></span><span class="passNav" hidden></span></div>
             <h2></h2>
             <div class="prose"></div>
             <div class="actions">
               <button class="more" data-key="open"><i data-icon="document"></i><span>subAGENTS.md</span><i data-icon="out"></i></button>
               <button class="expand" data-key="proof" aria-label="Источники"><i data-icon="layers"></i></button>
+              <button class="expand" data-key="rows" aria-label="Строки таблиц" hidden><i data-icon="cellGrid"></i></button>
+              <button class="expand" data-key="passes" aria-label="Ещё ответ" hidden><i data-icon="repeat"></i></button>
               <button class="expand" data-key="map" aria-label="Граф проекта"><i data-icon="network"></i></button>
             </div>
           </div>
@@ -100,18 +108,19 @@
         <button class="edit" data-key="editor" title="Раскрыть редактор" aria-label="Раскрыть редактор"><i data-icon="enlarge"></i></button>
         <button class="search" data-key="search" aria-label="Выполнить запрос" title="Выполнить · Ctrl + Enter"><i data-icon="search"></i></button>
         <div class="panel" hidden>
-          <button data-add="file"><i data-icon="photo"></i>Файл или фото</button>
-          <button data-add="url"><i data-icon="link"></i>Ссылка</button>
-          <button data-add="query"><i data-icon="document"></i>Длинное задание</button>
-          <button data-add="scope"><i data-icon="file"></i>Область поиска</button>
-          <button data-add="date"><i data-icon="clock"></i>Срез по дате</button>
-          <button data-add="exact"><i data-icon="exact"></i>Строка или RegExp</button>
-          <button data-add="web"><i data-icon="world"></i>Интернет</button>
+          <button data-add="file" class="fast" aria-label="Файл или фото" data-hint="Файл или фото"><i data-icon="photo"></i></button>
+          <button data-add="url" class="fast" aria-label="Ссылка" data-hint="Ссылка"><i data-icon="link"></i></button>
+          <button data-add="query" class="fast" aria-label="Длинное задание из файла" data-hint="Длинное задание из файла"><i data-icon="document"></i></button>
+          <button data-add="web" class="fast" aria-label="Интернет" data-hint="Поиск в интернете"><i data-icon="world"></i></button>
+          <button data-add="tags" class="fast" aria-label="Метки" data-hint="Метки"><i data-icon="tag"></i></button>
+          <button data-add="access" class="fast" aria-label="Доступ" data-hint="Доступ"><i data-icon="lock"></i></button>
+          <button data-add="scope"><i data-icon="file"></i>Область</button>
+          <button data-add="date"><i data-icon="calendar"></i>Срез по дате</button>
+          <button data-add="exact"><i data-icon="exact"></i>Строка или .*</button>
           <button data-add="engine"><i data-icon="tune"></i>Сборка ответа</button>
           <button data-add="follow"><i data-icon="branch"></i>Продолжить ветку</button>
-          <button data-add="all"><i data-icon="network"></i>Вся память</button>
           <button data-add="target"><i data-icon="pencil"></i>Указать запись</button>
-          <button data-add="link"><i data-icon="network"></i>Связать с записью</button>
+          <button data-add="link"><i data-icon="network"></i>Связи</button>
           <button data-add="queue"><i data-icon="tray"></i>В очередь на разбор<i data-icon="forward"></i></button>
         </div>
       </div>

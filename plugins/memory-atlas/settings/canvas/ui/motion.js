@@ -12,7 +12,7 @@ function icon(k){
  return '<svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="'+icons[k]+'"/></svg>';
 }
 
-// Обложка — условное обозначение материала. Заголовок, строка и номер берутся из источника.
+// Первая опубликованная страница или обозначение формата, если её нет.
 const AtlasPrint = {
   compact(s){return String(s||'').replace(/\[\[([^\]\n]+?)\]\]/g,'$1').replace(/\s+/g,' ').trim();},
   cut(s,n){
@@ -40,6 +40,50 @@ const AtlasPrint = {
     if(split&&s.length>12){add('span',a.slice(0,split).join(' '));h.append(' ');add('em',a.slice(split).join(' '));}
     else add('span',s);
   },
+  images:new Map(),waiting:new Map(),loads:0,
+  picture(el,token){
+    if(!token||!this.firstPage||!/^\d{6}-\d{6}-[a-f0-9]{8}$/.test(token))return;
+    el.dataset.cover=token;
+    const show=url=>{
+      if(!url||el.dataset.cover!==token)return;
+      const image=new Image();
+      image.alt='';image.decoding='async';image.draggable=false;
+      image.onload=()=>{
+        if(el.dataset.cover!==token)return;
+        el.classList.add('withPaper');
+        el.querySelector('img')?.remove();el.append(image);
+      };
+      image.src=url;
+    };
+    if(this.images.has(token)){show(this.images.get(token));return;}
+    if(!this.waiting.has(token))this.waiting.set(token,[]);
+    this.waiting.get(token).push({el,show});
+    if(!this.scheduled)this.scheduled=requestAnimationFrame(()=>{this.scheduled=0;this.pump();});
+  },
+  pump(){
+    for(const [token,list] of this.waiting){
+      if(this.loads>=3)break;
+      if(list.loading)continue;
+      if(!list.some(x=>x.el.isConnected&&x.el.dataset.cover===token)){this.waiting.delete(token);continue;}
+      list.loading=true;this.loads++;
+      Promise.resolve().then(()=>this.firstPage(token)).then(url=>{
+        if(!url||!url.startsWith('data:image/png;base64,'))return;
+        // В кэше только уменьшенные копии, без байтов исходного документа.
+        const image=new Image();image.src=url;
+        return image.decode().then(()=>{
+          const scale=Math.min(1,432/Math.max(image.width,image.height));
+          const canvas=document.createElement('canvas');
+          canvas.width=Math.max(1,Math.round(image.width*scale));canvas.height=Math.max(1,Math.round(image.height*scale));
+          const ctx=canvas.getContext('2d');ctx.imageSmoothingQuality='high';
+          ctx.drawImage(image,0,0,canvas.width,canvas.height);
+          const thumb=canvas.toDataURL();
+          if(this.images.size>=42)this.images.delete(this.images.keys().next().value);
+          this.images.set(token,thumb);
+          for(const record of list)record.show(thumb);
+        });
+      }).catch(()=>{}).finally(()=>{this.loads--;this.waiting.delete(token);this.pump();});
+    }
+  },
   plate(el,x,i){
     const title=this.title(x.title||x.name||'Материал');
     const name=title.replace(/^Атлас\s*[·—]\s*/,'').split(/\s+[·/—]\s+/)[0];
@@ -49,6 +93,34 @@ const AtlasPrint = {
     el.className='mini '+['art','manual','past'][i%3];
     el.setAttribute('aria-hidden','true');el.replaceChildren();
     const add=(tag,cls,s='')=>{const t=document.createElement(tag);t.className=cls;t.textContent=s;el.append(t);return t;};
+    delete el.dataset.category;delete el.dataset.cover;
+    const format=String(x.ext||String(x.title||'').match(/\.([a-z0-9]{1,8})$/i)?.[1]||'').toUpperCase();
+    const category=x.role==='section';
+    const types={procedure:['Навыки','tune'],note:['Заметки','document'],receipt:['Редакции','history'],evidence:['Извлечения','layers'],collection:['Коллекции','catalog'],guide:['Руководства','file'],knowledge:['Знания','axis'],object:['Связи','network']};
+    const codes=['TS','JS','MJS','CJS','CSS','SQL','JSON','CS','CPP','PY','TOML','HTML','RS','YML'];
+    const family=/^(?:XLSX?|XLSM|CSV|TSV|ODS)$/.test(format)?'grid':
+      /^(?:DOCX?|ODT|RTF)$/.test(format)?'word':/^(?:JPE?G|PNG|HEIC|GIF|WEBP|SVG)$/.test(format)?'vector':
+      /^(?:PPTX?|ODP)$/.test(format)?'slide':codes.includes(format)?'code':format==='PDF'?'pdf':format?'file':x.role==='part'||x.role==='gap'?'part':x.role==='tag'?'tag':'';
+    if(category||family&&x.kind!=='guide'&&x.kind!=='receipt'){
+      const typed=category?'section':family;
+      el.className='mini typePlate '+typed;
+      const categoryData=Object.hasOwn(types,x.kind)?types[x.kind]:['Раздел','layers'];
+      const label=category?categoryData[0]:typed==='part'?String(x.index||i+1).padStart(2,'0'):typed==='tag'?'Метка':format;
+      const glyph=category?categoryData[1]:({grid:'cellGrid',word:'document',pdf:'leafPDF',vector:'bezier',code:'code',slide:'slides',part:'document',file:'file',tag:'tag'})[typed];
+      const art=add('span','plateArt');art.innerHTML=icon(glyph);
+      add('b','plateKind',label);
+      if(category)el.dataset.category=x.kind||'note';else delete el.dataset.category;
+      if(typed==='code'&&x.outline?.length){
+        const lines=add('span','plateOutline'),bar=document.createElement('b');
+        bar.textContent=String(x.title||x.object||format).slice(0,25);lines.append(bar);
+        for(const text of x.outline.slice(0,4)){
+          const code=document.createElement('code'),word=document.createElement('i');
+          word.textContent=text.split(' ')[0];code.append(word,text.slice(word.textContent.length));lines.append(code);
+        }
+      }
+      if(!category&&x.cover)this.picture(el,x.cover);
+      return;
+    }
     if(i%3===1){
       const f=add('span','folio',group),n=document.createElement('em');n.textContent=x.line||String(i+1).padStart(2,'0');f.append(n);
       add('b','',this.cut(name,27));
@@ -66,6 +138,12 @@ const AtlasPrint = {
   }
 };
 Object.assign(icons,{
+ repeat:'M4 10a8 8 0 0 1 14-3l2 2m0-5v5h-5M20 14a8 8 0 0 1-14 3l-2-2m0 5v-5h5',
+ dice:'M7 3h10q4 0 4 4v10q0 4-4 4H7q-4 0-4-4V7q0-4 4-4ZM7.6 7.6h.5v.5h-.5zM12 12h.5v.5H12ZM16 16h.5v.5H16Z',
+ cellGrid:'M3 4h18v16H3zM3 9h18M3 14.5h18M9 4v16M15 9v11',
+ leafPDF:'M5 4c0-1 .6-2 2-2h7l5 5v13c0 1-.7 2-2 2H7c-1.4 0-2-.7-2-2V4Zm9-2v6h5M8 16c5-1 6-7 3-7-2 0 3 8 5 6 1-2-5-3-8 1z',
+ bezier:'M3 17q8-25 18 0M3 6h18M10 4h4v4h-4zM1 16h4v4H1zM19 16h4v4h-4z',
+ slides:'M3 5h18v13H3zM3 9h18M7 12h6M7 15h4M16 12h2v3h-2z',
  alert:'M12 3 2 20h20L12 3Zm0 6v5m0 3v.1',
  download:'M4 16v4h16v-4M12 3v12m-5-5 5 5 5-5',
  forward:'M4 12h16M13 5l7 7-7 7',chevron:'m6 9 6 6 6-6',send:'M12 20V4m-7 7 7-7 7 7',
@@ -89,6 +167,12 @@ Object.assign(icons,{
  split:'M12 3v18M8 5H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3',
  shrink:'M4 10h6V4m4 0v6h6m0 4h-6v6m-4 0v-6H4',
  route:'M6 3a3 3 0 1 0 .1 0M18 15a3 3 0 1 0 .1 0M9 6h6a3 3 0 0 1 0 6H9a3 3 0 0 0 0 6h6',
+ block:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M6 6l12 12',
+ tag:'M3 3h7l11 11-7 7L3 10V3zm4 4a1 1 0 1 0 0 .1',
+ calendar:'M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2M3 10h18M8 3v4m8-4v4M7 14h2m4 0h3m-9 3h2',
+ pin:'M14 3l7 7-3 1-4 4-1 5-9-9 5-1 4-4zM8 16l-5 5',
+ upload:'M4 16v4h16v-4M12 16V4M7 9l5-5 5 5',
+ history:'M3 11a9 9 0 1 1 0 3M3 5v6h6M12 7v5l3 2',
  network:'M6 4a2 2 0 1 0 .1 0M18 5a2 2 0 1 0 .1 0M12 16a2 2 0 1 0 .1 0M8 7l8 .5m-9 1 4 8m6-7-4 7'
 });
 const modes=['sky','print','desk'];

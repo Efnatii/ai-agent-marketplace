@@ -20,8 +20,15 @@ async function execute(id){
     save(join(dir,'status.json'),state);
   }
   try{
+    if(opts.root){
+      const pass=await nextAnswer(dir,opts,job,set,state);
+      state.generated=pass.generated;
+      state.revision++;
+      set('ready',pass.notes.length?'Готово с замечаниями':'Готово',100,true);
+      return;
+    }
     set('prepare','Проверяю область и разбираю Markdown',5);
-    const md=utf(join(dir,'request.md')),patterns=opts.links.filter(t=>['exact:match','rx:match','atlas:all'].includes(t.to));
+    const md=utf(join(dir,'request.md')),patterns=opts.links.filter(t=>['exact:match','rx:match'].includes(t.to));
     const segments=[plain(md)];
     let serial=0;
     const files=new Map(opts.links.filter(t=>t.file).map(t=>[t.file,t]));
@@ -35,6 +42,8 @@ async function execute(id){
       assets.push(x);
     }
     const scope=inventory(opts.links,dir);
+    const all=opts.links.find(t=>t.to==='atlas:all');
+    if(all&&!patterns.length&&!segments.some(Boolean))patterns.push(all);
     const exact=patterns.length>0;
     const input=segments.filter(Boolean).join('\n\n').trim()||patterns.map(x=>x.value).join('\n')||scope.filters.join(' ');
     expect(input,'Добавьте текст вопроса или файл с данными.');
@@ -65,9 +74,12 @@ async function execute(id){
        !opts.links.some(x=>x.to==='atlas:extract')){
       set('summary','Локальная модель сопоставляет основания',78);
       try{
-        await task(dir,'summarize',[],{handle:job});
-        ai=modelDraft(dir,answer);
-        if(!ai.valid)notes.push('Черновик модели исключён из сводки. Сверьте полный отчёт по группам вопросов.');
+        const packet=read(join(dir,'result.json'));
+        prepareFacts(dir,packet);
+        await task(dir,'summarize',['SEED='+opts.seed],{handle:job});
+        state.generated=true;
+        ai=checkDraft(modelDraft(dir,answer),packet);
+        if(!ai.valid)notes.push(draftWarning(ai));
       }catch{notes.push('Модель не завершила ответ. Собрана проверяемая сводка из фрагментов.');}
     }
     if(job.cancelled)fail('Запрос остановлен. Уже найденные материалы остаются доступны.',409);
@@ -77,7 +89,13 @@ async function execute(id){
     const reason=e.public||'Локальный обработчик прервал запрос. Подробности сохранены в журнале этого запроса.';
     save(join(dir,'error.json'),{stage:state.stage,error:e.message,stack:String(e.stack).split('\n').slice(0,6),cli:e.cliError||null});
     set(job.cancelled?'stopped':'error',reason,state.progress,true);
-  }finally{A.jobs.delete(id);A.active.delete(id);}
+  }finally{
+    A.jobs.delete(id);A.active.delete(id);
+    if(job.next){
+      if(state.stage==='ready'&&!job.cancelled)A.pending.push({id:job.next});
+      else stopChain(job.next);
+    }
+  }
 }
 A.pending.push({id:msg.id});
 while(A.active.size<Math.max(1,Math.min(3,Number(A.prefs.parallel)||1))&&A.pending.length){

@@ -1,0 +1,267 @@
+/* Письмо на самом полотне. Размеры текста одинаковы до и после фокуса. */
+#atlas .sv .surface{--pencil:var(--spot);--rule:color-mix(in srgb,var(--body) 23%,transparent)}
+#atlas .sv .surface.changing{--pencil:var(--change)}
+#atlas .sv .surface .compose{--pad:9px;--tool:36px;--lead:56px;--tail:98px;--feet:17px;isolation:isolate}
+#atlas .sv .surface .compose:has(.binding:not([hidden])){--lead:96px}
+#atlas .sv .surface:not(.blank) .compose{
+  --height:58px;--gap:clamp(21px,5.1dvh,52px);width:min(700px,65cqw);min-height:var(--height);
+  padding:var(--feet) var(--tail) var(--feet) var(--lead);border:0
+}
+#atlas .sv .surface:not(.blank) .compose>textarea:not([hidden],[inert]){
+  position:relative;display:block;padding:0;width:100%;line-height:24px;letter-spacing:-.015em;font-size:16px;
+  min-height:24px;max-height:calc(24px * var(--rows,3));border:0;background:transparent;text-align:left;
+  caret-color:var(--pencil);scrollbar-width:thin
+}
+#atlas .sv .surface:not(.blank) .compose .leaving{
+  top:var(--feet);left:var(--lead);width:calc(100% - var(--lead) - var(--tail));padding:0;line-height:24px;height:auto
+}
+#atlas .sv .surface:not(.blank) .compose>button:not(.shift){
+  bottom:calc((var(--height) - var(--tool)) / 2);width:var(--tool);height:var(--tool);
+  display:grid;place-items:center;transition:color .25s,background-color .25s,transform .35s var(--ease),opacity .25s
+}
+#atlas .sv .surface:not(.blank) .compose .add{left:var(--pad)}
+#atlas .sv .surface:not(.blank) .compose .binding{left:calc(var(--pad) + var(--tool) + 2px)}
+#atlas .sv .surface:not(.blank) .compose .search{right:var(--pad)}
+#atlas .sv .surface:not(.blank) .compose .edit{right:calc(var(--pad) + var(--tool) + 4px)}
+#atlas .sv .surface .compose .edit{opacity:.72}
+#atlas .sv .surface .compose .edit:is(:hover,:focus-visible){opacity:1}
+#atlas .sv .surface:not(.blank) .compose .shift{left:calc(100% + 9px);top:calc(100% - var(--height)/2)}
+#atlas .sv .surface .compose .step{left:0;top:-39px}
+#atlas .sv .surface .compose::selection{background:var(--soft)}
+#atlas .sv .surface .compose>textarea:focus{outline:0;box-shadow:none}
+#atlas .sv .surface .compose>textarea::placeholder{transition:color .28s;opacity:1}
+#atlas .sv .surface .compose>textarea:focus::placeholder{color:color-mix(in srgb,var(--muted) 80%,transparent)}
+#atlas .sv .surface .compose:has(>textarea:focus) .add{color:var(--pencil)}
+#atlas .sv .surface .compose .panel{left:0}
+#atlas .sv .surface:not(.blank) .compose:has(.panel:not([hidden])){--rows:2}
+#atlas .sv .surface.blank .compose>textarea{caret-color:var(--pencil)}
+#atlas .sv .surface .compose .shift{color:var(--muted);opacity:.88}
+#atlas .sv .surface.blank .compose .shift{top:calc(100% - 31px)}
+#atlas .sv .surface .compose>textarea{scroll-padding-block:5px}
+#atlas .sv .surface .compose .add,#atlas .sv .surface .compose .edit{touch-action:manipulation}
+#atlas .sv .surface.blank .compose:not(.writing)>textarea{overflow-y:auto}
+@media (forced-colors:active){#atlas .sv .surface .compose>textarea:focus-visible{outline:1px solid Highlight}}
+#atlas .sv .surface .compose .shift:hover{opacity:1;color:var(--ink)}
+#atlas .sv .surface.changing .compose .shift{color:var(--change)}
+#atlas .sv .surface:not(.blank) .compose>textarea:not([hidden],[inert]){overscroll-behavior:contain}
+#atlas .sv .surface.blank .compose.writing>textarea:not([hidden],[inert]){scrollbar-width:thin}
+#atlas .sv .surface.blank .compose.writing>textarea:not([hidden],[inert])::placeholder{font:inherit}
+#atlas .sv .surface:not(.blank) .compose>textarea::placeholder{color:var(--muted)}
+/* Созвездие. Свет остаётся на нижней кромке. */
+#atlas .sky .surface:not(.blank) .compose,#atlas .sky .surface:not(.blank) .compose:has(>textarea:focus){
+  background:linear-gradient(102deg,rgba(33,42,66,.76),rgba(23,31,48,.87) 53%,rgba(30,38,59,.72));
+  border-radius:29px;border:0;box-shadow:0 19px 40px -15px #02051181,inset 0 1px 0 #c3ceff10;backdrop-filter:blur(22px) saturate(116%);
+}
+#atlas .sky .surface .compose:after{
+  content:'';position:absolute;inset:auto 5% 0;height:1px;pointer-events:none;z-index:1;
+  background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--pencil) 46%,transparent) 32%,var(--pencil) 51%,color-mix(in srgb,var(--pencil) 48%,transparent) 73%,transparent);
+  transform:scaleX(.62);opacity:.16;transition:opacity .32s,transform .62s var(--ease)
+}
+#atlas .sky .surface .compose:has(>textarea:focus):after{opacity:.6;transform:scaleX(1)}
+#atlas .sky .surface.blank .compose,#atlas .sky .surface.blank .compose:has(>textarea:focus){
+  --height:132px;
+  border:0;border-radius:0;width:min(690px,63cqw);backdrop-filter:none;background:transparent;box-shadow:none
+}
+#atlas .sky .surface.blank .compose::before{
+  content:'';position:absolute;inset:-58px -106px -45px;pointer-events:none;z-index:-1;
+  background:linear-gradient(106deg,#192547c7,#151e36cc 45%,#121e38c9);
+  backdrop-filter:blur(20px) saturate(128%);
+  mask-image:radial-gradient(ellipse farthest-side,#000 25%,#000e 48%,#0009 70%,transparent)
+}
+#atlas .sky .surface.blank .compose:after{
+  inset:auto -5% 0;height:1px;transform:scaleX(1);opacity:.42;
+  background:linear-gradient(90deg,transparent,var(--pencil) 10%,#b6d3fb59 88%,transparent);
+  transition:opacity .4s var(--ease),transform .55s var(--ease)
+}
+#atlas .sky .surface.blank .compose:has(>textarea:focus):after{opacity:.86;transform:scaleX(1.03)}
+#atlas .sky .surface.blank .compose>textarea{padding-inline:16px;letter-spacing:-.035em;font:400 clamp(23px,2.15cqw,32px)/1.25 'Segoe UI Variable Display','Segoe UI',sans-serif}
+#atlas .sky .surface.blank .compose>textarea::placeholder{color:#dce7fc;letter-spacing:-.035em}
+#atlas .sky .surface.blank .compose>textarea:focus::placeholder{color:#b8cbe8}
+#atlas .sky .surface.blank .compose.writing{padding-block:20px 62px}
+#atlas .sky .surface.blank .compose.writing>textarea:not([hidden],[inert]){font-size:20px;line-height:28px;letter-spacing:-.015em}
+#atlas .sky .surface.blank .compose>button:not(.shift){bottom:13px}
+#atlas .sky .surface.blank .compose .add{left:7px}
+#atlas .sky .surface:not(.changing) .compose .search{background:linear-gradient(150deg,#f0f6ff,#c2d6fc);box-shadow:0 1px 7px #09142d46}
+#atlas .sky .surface .compose .search:hover{box-shadow:0 0 20px -6px #aeceff7d}
+#atlas .sky .surface.changing .compose .search{background:linear-gradient(115deg,#c1f5ea,#90d9e3)}
+/* На полях. Последняя строка разворота. */
+#atlas .print .surface:not(.blank) .compose,#atlas .print .surface:not(.blank) .compose:has(>textarea:focus){
+  --pad:0px;--lead:47px;--tail:91px;--gap:clamp(26px,5dvh,46px);
+  border:none;border-radius:0;background:var(--bg);box-shadow:0 0 24px 17px var(--bg)
+}
+#atlas .print .surface:not(.blank) .compose:has(.binding:not([hidden])){--lead:84px}
+#atlas .print .surface.blank .compose,#atlas .print .surface.blank .compose:has(>textarea:focus){border:none;box-shadow:none}
+#atlas .print .surface .compose:after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,var(--pencil) 0 34px,var(--rule) 34px);pointer-events:none
+}
+#atlas .print .surface .compose:before{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:var(--pencil);pointer-events:none;
+  opacity:.45;transform:scaleX(0);transform-origin:left;transition:transform .55s var(--ease)
+}
+#atlas .print .surface .compose:has(>textarea:focus):before{transform:scaleX(1)}
+#atlas .print .surface:not(.blank) .compose>textarea:not([hidden],[inert]){font-family:var(--serif);font-size:21px;letter-spacing:-.014em}
+#atlas .print .surface:not(.blank) .compose>textarea::placeholder{font-style:italic;color:#766d60}
+#atlas .print .surface:not(.blank) .compose>.add{color:var(--pencil)}
+#atlas .print .surface:not(.blank):not(.changing) .compose>.search{background:none;color:var(--ink);box-shadow:none}
+#atlas .print .surface:not(.blank) .compose>.search svg{width:22px;height:22px;stroke-width:1.6}
+#atlas .print .surface:not(.blank) .compose>.search:hover{color:var(--pencil)}
+#atlas .print .surface:not(.blank) .compose .shift{left:calc(100% + 13px)}
+#atlas .print .surface.blank .compose.writing>textarea:not([hidden],[inert]){font:21px/24px var(--serif);padding-inline:1px}
+/* Рабочий стол. Черновик на листе. */
+#atlas .desk .surface:not(.blank) .compose,#atlas .desk .surface:not(.blank) .compose:has(>textarea:focus){
+  --height:62px;--feet:19px;--pad:13px;--lead:59px;--tail:102px;border-radius:12px;border:0;
+  background:#fff;box-shadow:0 1px 2px #1d35540c,0 9px 27px -13px #16304e30,0 0 0 1px #1b39500c
+}
+#atlas .desk .surface:not(.blank) .compose:has(.binding:not([hidden])){--lead:99px}
+#atlas .desk .surface:not(.blank) .compose .search{border-radius:10px;box-shadow:0 3px 8px -5px #205cdd99}
+#atlas .desk .surface:not(.blank) .compose .add{color:var(--pencil)}
+#atlas .desk .surface:not(.blank) .compose:after{
+  content:'';position:absolute;top:calc(100% - var(--height)/2);left:8px;width:2px;height:18px;
+  border-radius:3px;background:var(--pencil);opacity:0;transform:translateY(-50%) scaleY(.45);
+  pointer-events:none;transition:opacity .25s,transform .38s var(--ease)
+}
+#atlas .desk .surface:not(.blank) .compose:has(>textarea:focus):after{opacity:.72;transform:translateY(-50%) scaleY(1)}
+#atlas .desk .surface.blank .compose,#atlas .desk .surface.blank .compose:has(>textarea:focus){border:0;border-radius:13px;box-shadow:0 13px 28px -14px #27446822}
+#atlas .desk .surface.blank .compose .stock{background:linear-gradient(90deg,#fff 0 49px,#e9eef8 49px 50px,transparent 50px),repeating-linear-gradient(#fff 0 24px,#eaf0fa 24px 25px) 0 19px / 100% 25px #fff}
+#atlas .desk .surface.blank .compose>textarea{padding-inline:66px 22px;font-size:18px;line-height:25px;padding-top:18px}
+#atlas .desk .surface.blank .compose.writing{padding-block:18px 54px}
+#atlas .desk .surface.blank .compose.writing>textarea:not([hidden],[inert]){line-height:25px}
+#atlas .desk .surface.blank .compose .search{border-radius:10px}
+#atlas .desk .surface.blank .compose .add{left:7px;background:none;color:var(--pencil)}
+#atlas .desk .surface.blank .compose .binding{left:55px}
+#atlas .sv[data-nav=keys] .surface .compose:has(>textarea:focus):after{opacity:.88}
+@container (max-width:970px){
+  #atlas .sv .surface:not(.blank) .compose,#atlas .sv .surface.blank .compose{width:min(78cqw,700px)}
+}
+@container (max-width:740px){
+  #atlas .sv .surface:not(.blank) .compose,#atlas .sv .surface.blank .compose{width:calc(100cqw - 85px);left:calc(50% - 20px)}
+  #atlas .sv .surface:not(.blank) .compose,#atlas .sv .surface:not(.blank) .compose:has(>textarea:focus){
+    --height:54px;--feet:15px;--gap:18px;--pad:7px;--tool:33px;--lead:46px;--tail:82px
+  }
+  #atlas .sv .surface:not(.blank) .compose:has(.binding:not([hidden])){--lead:82px}
+  #atlas .sv .surface:not(.blank) .compose .shift{left:calc(100% + 3px)}
+  #atlas .sv .surface:not(.blank) .compose>textarea:not([hidden],[inert]){font-size:16px}
+  #atlas .print .surface:not(.blank) .compose>textarea:not([hidden],[inert]){font-size:18px}
+  #atlas .desk .surface.blank .compose>textarea{padding-inline:60px 15px;font-size:17px}
+  #atlas .sky .surface.blank .compose>textarea{font-size:22px;padding-inline:13px}
+  #atlas .sky .surface.blank .compose.writing>textarea:not([hidden],[inert]){font-size:18px;line-height:25px}
+  #atlas .sky .surface.blank .compose:before{inset:-42px -38px -38px}
+}
+@container (max-width:460px){
+  #atlas .sv .surface:not(.blank) .compose .edit{right:calc(var(--pad) + var(--tool))}
+  #atlas .sv .surface:not(.blank) .compose,#atlas .sv .surface:not(.blank) .compose:has(>textarea:focus){--tail:75px;--lead:46px}
+  #atlas .sv .surface:not(.blank) .compose:has(.binding:not([hidden])){--lead:79px}
+  #atlas .sv .surface:not(.blank) .compose.writing{--rows:3}
+  #atlas .sv .surface:not(.blank) .compose .shift{width:36px}
+}
+@media(max-height:580px){
+  #atlas .sv .surface:not(.blank) .compose,#atlas .sv .surface:not(.blank) .compose:has(>textarea:focus){--gap:10px;--rows:2}
+}
+/* Каждая строка редактируется там, где показано значение. */
+#atlas .sv .surface .paper .sheetBody{--rule:color-mix(in srgb,var(--body) 17%,transparent);--tint:color-mix(in srgb,var(--pencil) 50%,transparent)}
+#atlas .sv .surface .paper .sheetBody :is(.mmRename,.mmLine,.mmChips,.mmExactShare,.folioCellSearch,.projectFind):is(:focus-within,:not(:focus-within)),
+#atlas .sv .surface .paper .sheetBody .mm .mmLine.hasError,
+#atlas .sv .surface .paper .sheetBody .mm .mmLine:has(input:focus),
+#atlas .sv .surface .paper .sheetBody .mm .mmExactShare:has(textarea:focus),
+#atlas .sv .surface .paper .sheetBody .mm .mmChips:has(input:focus),
+#atlas .sv .surface .paper .sheetBody :is(.mmRename,.folioCellSearch,.projectFind):has(input:focus){
+  --field-bg:transparent;position:relative;border:0;border-radius:0;box-shadow:none;background:transparent;margin-block:0;
+  padding-inline:2px 3px;transition:none
+}
+#atlas .sv .surface .paper .sheetBody :is(.mmRename,.mmLine,.mmChips,.mmExactShare,.folioCellSearch,.projectFind):not(.hasError):after,
+#atlas .sv .surface .paper .sheetBody .mmLine.hasError:after{
+  content:'';position:absolute;inset:auto 0 0;height:1px;pointer-events:none;
+  background:linear-gradient(90deg,var(--tint),var(--tint)) 0 0/0% 1px no-repeat,var(--rule);transition:background-size .34s var(--ease)
+}
+#atlas .sv .surface .paper .sheetBody :is(.mmRename,.mmLine,.mmChips,.mmExactShare,.folioCellSearch,.projectFind):not(.hasError):focus-within:after{background-size:26px 1px,auto}
+#atlas .sv .surface .paper .sheetBody .mmLine.hasError:after{background:var(--amber)}
+#atlas .sv[data-nav=keys] .surface .paper .sheetBody :is(.mmRename,.mmLine,.mmChips,.mmExactShare,.folioCellSearch,.projectFind):not(.hasError):focus-within:after{background:var(--care);height:1.5px}
+#atlas .sv .surface .paper .sheetBody :is(.mmRename,.mmLine,.mmChips,.mmExactShare,.folioCellSearch,.projectFind) :is(input:not([type=checkbox]),textarea,select):is(:focus,:not(:focus)){
+  border:0;box-shadow:none;outline:0;background:transparent;caret-color:var(--pencil);border-radius:0
+}
+#atlas .sv .surface .paper .sheetBody :is(input,textarea,select)::placeholder{color:var(--muted);opacity:.91}
+#atlas .sv .surface .paper .sheetBody .mm .mmExactShare:has(textarea){padding-block:6px 12px;gap:13px}
+#atlas .sv .surface .paper .sheetBody .mm .mmExactShare textarea:is(:focus,:not(:focus)){
+  font:400 16px/1.54 'Segoe UI Variable','Segoe UI',sans-serif;letter-spacing:-.01em;resize:none;min-height:3.08em
+}
+#atlas .print .surface .paper .sheetBody .mm .mmExactShare textarea:is(:focus,:not(:focus)){font:400 19px/1.42 var(--serif)}
+#atlas .sv .surface .paper .sheetBody .mm.mmIntake .mmExactShare textarea:is(:focus,:not(:focus)){min-height:1.6em;max-height:20dvh}
+#atlas .sv .surface .paper .sheetBody .mmLine:first-child:not(.mmAddress) input:not([type=checkbox]){font-size:16px}
+#atlas .sv .surface .paper .sheetBody .mm .mmAddress input[type=url]{font-size:14px;font-variant-numeric:tabular-nums}
+#atlas .sv .surface .paper .sheetBody .mm .mmCaption input[type=text]{font-size:18px}
+#atlas .print .surface .paper .sheetBody .mm .mmCaption input[type=text]{font:21px/1.3 var(--serif)}
+#atlas .sv .paper.toolSheet .sheetBody .mmLink{gap:8px}
+#atlas .sv .paper.toolSheet .sheetBody .mmLink .mmEnd{padding-top:12px}
+#atlas .sv .surface .paper .sheetBody .mm .mmChips{padding-block:6px 10px}
+#atlas .sv .surface .paper .sheetBody .mm .mmChips .mmTag:not(:hover){background:var(--soft);box-shadow:none;border-color:transparent}
+#atlas .sv .surface .paper .sheetBody .mm .mmSuggestions .mmAddTag{background:transparent;box-shadow:none;border-color:transparent;color:var(--muted);padding-inline:2px 10px;border-radius:4px}
+#atlas .sv .surface .paper .sheetBody .mm .mmSuggestions .mmAddTag:hover{color:var(--pencil)}
+#atlas .sv .surface .paper .sheetBody .mm .mmClock input:not([type=checkbox]):is(:focus,:not(:focus)){border-radius:0;background:none;padding-inline:2px;box-shadow:none}
+#atlas .sv .surface .paper .sheetBody .mm .mmClock input:not([type=checkbox]):focus{color:var(--pencil)}
+#atlas .sv .surface .paper .sheetBody .mm .mmClock{border-top:none}
+#atlas .sv .surface .paper .sheetBody .mm .mmClock:focus-within>.mmIcon{color:var(--pencil)}
+#atlas .sv .surface .paper .sheetBody .folioCellSearch{height:41px}
+#atlas .sv .surface .paper .sheetBody .folioCellSearch input[type=search]{padding-left:1px}
+#atlas .sv .surface .paper .sheetBody .projectFind{margin-inline:9px;min-height:37px;width:calc(100% - 18px)}
+#atlas .sv .surface .paper .sheetBody .projectFind>svg{color:var(--muted)}
+#atlas .sv .surface .paper .sheetBody .projectFind:focus-within>svg{color:var(--pencil)}
+#atlas .sv .surface .paper .sheetBody .mmRename{margin-inline:10px;padding-inline:0;gap:9px;min-height:44px}
+#atlas .sv .surface .paper .sheetBody :is(input[type=search],input[type=text],input:not([type]),textarea,select):not(.mm *, .mmLine *, .mmRename *, .folioCellSearch *, .projectFind *, .editorBook *, .comparisonProof *, .draftBox *, .revision *, .passField *, .passPicker):is(:focus,:not(:focus)){
+  background:transparent;border:0;border-radius:0;box-shadow:inset 0 -1px var(--rule);padding-inline:1px;color:var(--ink);caret-color:var(--pencil);outline:0;
+}
+#atlas .sv .surface .paper .sheetBody :is(input[type=search],input[type=text],input:not([type]),textarea,select):not(.mm *, .mmLine *, .mmRename *, .folioCellSearch *, .projectFind *, .editorBook *, .comparisonProof *, .draftBox *, .revision *, .passField *, .passPicker):focus{
+  box-shadow:inset 0 -1px var(--tint)
+}
+#atlas .sv .surface .paper .sheetBody .revisionTitle:not([type=checkbox]):is(:focus,:not(:focus)){
+  border:none;background:none;box-shadow:none;border-radius:0;margin-inline:0;caret-color:var(--pencil)
+}
+#atlas .sv .surface .paper .sheetBody .revisionTitle:not([readonly]):hover{color:var(--pencil)}
+#atlas .sv .surface .paper.editorBook .sheetBody .draftBox{display:block;position:relative;border:0;border-radius:0;background:none;padding:0;margin:0}
+#atlas .sv .surface .paper.editorBook .sheetBody .draftBox textarea.big:is(:focus,:not(:focus)),#atlas .sv .surface .paper.editorBook .sheetBody .doc{
+  border:0;border-radius:0;background:none;box-shadow:none;padding:9px 4px 15px 1px;margin:0;font:400 17px/1.63 'Segoe UI Variable','Segoe UI',sans-serif;
+  letter-spacing:-.008em;outline:0;caret-color:var(--pencil)
+}
+#atlas .print .surface .paper.editorBook .sheetBody .draftBox textarea.big:is(:focus,:not(:focus)){font:400 20px/1.55 var(--serif)}
+#atlas .desk .surface .paper.editorBook .sheetBody .draftBox textarea.big:is(:focus,:not(:focus)){
+  background:repeating-linear-gradient(transparent 0 27px,#e8eef7 27px 28px) 0 9px / 100% 28px local;
+  line-height:28px;padding-top:9px
+}
+#atlas .sv .surface .paper.editorBook .sheetBody .row:last-child{border-top:1px solid var(--rule);padding-top:11px}
+#atlas .sv .surface .paper.editorBook .sheetBody .draftBox textarea.big:focus-visible{outline:0}
+#atlas .sv[data-nav=keys] .surface .paper .sheetBody :is(.draftBox,.mmClock):focus-within{box-shadow:inset 0 -1.5px 0 var(--care)}
+#atlas .sv .surface .paper .sheetBody .passFields{display:flex;flex-direction:row;gap:clamp(10px,2.1cqw,30px);align-items:center;width:100%}
+#atlas .sv .surface .paper .sheetBody .passFields .passField{display:grid;gap:4px;min-width:0;align-items:center}
+#atlas .sv .surface .paper .sheetBody .passFields .seedEdit{flex:0 1 142px}
+#atlas .sv .surface .paper .sheetBody .passFields .passEdit{flex:0 0 102px}
+#atlas .sv .surface .paper .sheetBody .passFields .passLabel{font:13px/1.2 'Segoe UI',sans-serif;color:var(--muted);cursor:text}
+#atlas .sv .surface .paper .sheetBody .passFields .passFieldInput:is(:focus-within,:not(:focus-within)){
+  display:flex;align-items:center;min-width:0;height:31px;background:none;border-radius:0;box-shadow:none;padding:0;margin:0;gap:3px
+}
+#atlas .sv .surface .paper .sheetBody .passFields .passFieldInput input:not([type=checkbox]):is(:focus,:not(:focus)){
+  display:block;text-align:left;padding:0;min-width:0;max-width:100%;width:100%;line-height:1.3;height:28px;
+  border:0;outline:0;border-radius:0;box-shadow:none;background:none;letter-spacing:-.04em;font:500 16px/1.45 var(--mono);color:var(--ink);
+  margin:0;font-variant-numeric:tabular-nums;appearance:textfield;caret-color:var(--pencil)
+}
+#atlas .sv .surface .paper .sheetBody .passFields .mmCounter input[type=number]:is(:focus,:not(:focus)){text-align:center;flex:1 0 25px}
+#atlas .sv .surface .paper .sheetBody .passFields .mmCounter input[type=number]::-webkit-inner-spin-button{appearance:none;margin:0}
+#atlas .sv .surface .paper .sheetBody .passFields .passFieldInput button{display:grid;place-items:center;flex-shrink:0;min-width:0;width:29px;height:29px;min-height:0;padding:0;border-radius:50%;color:var(--muted);box-shadow:none;background:none}
+#atlas .sv .surface .paper .sheetBody .passFields .passFieldInput .mmStep svg{width:15px;height:15px}
+#atlas .sv .surface .paper .sheetBody .passFields .passFieldInput button:enabled:hover{background:var(--soft);color:var(--pencil)}
+#atlas .sv .surface .paper .sheetBody .passFields .passFieldInput button:disabled{opacity:.35}
+#atlas .sv .surface .paper .sheetBody .passFields .passField:focus-within .passLabel{color:var(--pencil)}
+#atlas .sv[data-nav=keys] .surface .paper .sheetBody .passFields .passFieldInput:has(input:focus-visible){box-shadow:inset 0 -1.5px var(--care)}
+#atlas .sv .surface .paper .sheetBody .passFields .mmCounter{margin-inline-start:-6px}
+#atlas .sv .surface .paper .sheetBody .passToggles .mmWords .mmHelp:empty{display:none}
+#atlas .sv .surface .paper .sheetBody .passToggles button.mmSwitch{font-weight:400}
+#atlas .sv .surface .paper .sheetBody .passOptions{display:grid;gap:16px}
+#atlas .sv .surface .paper .sheetBody .mmPassOptions .passFields{justify-content:space-between;max-width:375px}
+#atlas .sv .surface .paper .sheetBody .mmPassOptions .passFields input[type=text]::placeholder{letter-spacing:-.03em;font-family:'Segoe UI',sans-serif}
+#atlas .sv .surface .paper .sheetBody .mmPassOptions .mmSwitch{border:0}
+@container(max-width:540px){
+ #atlas .sv .surface .paper .sheetBody .passFields .passEdit{flex:0 0 88px}
+ #atlas .sv .surface .paper .sheetBody .passFields{gap:7px}
+ #atlas .sv .surface .paper .sheetBody .passFields .passFieldInput input:not([type=checkbox]):is(:focus,:not(:focus)){font-size:14px}
+ #atlas .sv .surface .paper .sheetBody .passFields .passFieldInput button{width:26px;height:28px}
+ #atlas .sv .surface .paper .sheetBody .passFields .passFieldInput{gap:1px}
+ #atlas .sv .surface .paper .sheetBody .passFields .passFieldInput .mmCounter{margin-inline-start:-3px}
+}

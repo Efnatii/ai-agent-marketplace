@@ -33,7 +33,7 @@ codex plugin add my-e3@efnatii-ai-agent-marketplace
 
 ## Атлас памяти
 
-В [Атласе памяти](plugins/memory-atlas/README.md) клиент показывает [полотно каждого проекта](plugins/memory-atlas/CANVAS.md), открывает сноски сводки, принимает длинные задания и передаёт копии или пометки в одну папку. [Узел хранения](plugins/memory-atlas-server/README.md) самостоятельно разбирает поступления и ведёт снимки. Перед подключением [подготовьте окружение](plugins/memory-atlas/README.md#setup). Плагины устанавливают в разных профилях.
+В [Атласе памяти](plugins/memory-atlas/README.md) клиент показывает [полотно каждого проекта](plugins/memory-atlas/CANVAS.md), сравнивает несколько ответов на один вопрос, открывает сноски сводки, принимает длинные задания и передаёт копии или пометки в одну папку. [Узел хранения](plugins/memory-atlas-server/README.md) самостоятельно разбирает поступления, ведёт историю кода в Git, готовит страницы документов и сохраняет снимки. Перед подключением [подготовьте окружение](plugins/memory-atlas/README.md#setup). Плагины устанавливают в разных профилях.
 
 ```sh
 codex plugin add memory-atlas@efnatii-ai-agent-marketplace

@@ -1,0 +1,90 @@
+// У вопроса одна зафиксированная выборка. Каждый проход имеет собственные состояние,
+// адрес, параметры и ответ. Исходная папка никогда не открывается на запись.
+const generatorSeed=(seed,fallback=41)=>{
+  expect(seed==null||Number.isInteger(seed)&&seed>=0&&seed<=4294967294,'Seed должен быть целым числом от 0 до 4294967294.');
+  return seed??fallback;
+};
+function seriesSize(p){
+  generatorSeed(p.seed);
+  const count=p.passes??1;
+  expect(Number.isInteger(count)&&count>=1&&count<=32,'За одну отправку можно поставить в очередь от 1 до 32 проходов.');
+  expect(A.jobs.size+count<=32,'В очереди недостаточно свободных мест для серии. Дождитесь завершения текущих запросов.',429);
+  expect(p.usePrevious==null||typeof p.usePrevious==='boolean','Укажите, нужен ли предыдущий ответ.');
+  return count;
+}
+function questionDir(id){
+  const s=getJob(id),root=s.root||id;
+  if(root!==id){
+    const q=getJob(root);
+    expect((q.project||'personal')===(s.project||'personal')&&!q.root,'Не удалось проверить исходный вопрос.',409);
+  }
+  return safeDir(A.requests,root);
+}
+function answerSummary(s){
+  return {id:s.id,root:s.root||s.id,pass:s.pass||1,seed:s.seed??41,stage:s.stage,created:s.created,previous:s.previous||null,
+    usePrevious:!!s.usePrevious,model:!!s.model,generated:!!s.generated,done:!!s.done,nextPass:s.nextPass||null,project:s.project||'personal',
+    url:A.origin+'/#'+s.id};
+}
+function answerSeries(id){
+  const base=getJob(id),root=base.root||id;
+  const list=activities(base.project||'personal').filter(s=>s.type==='query'&&(s.root||s.id)===root).map(answerSummary);
+  list.sort((a,b)=>a.pass-b.pass||a.created.localeCompare(b.created));
+  return list;
+}
+function queuePasses(base,p,count,isNew=false){
+  const first=base.root||base.id,project=base.project||'personal';
+  const history=isNew?[answerSummary(base)]:answerSeries(base.id);
+  let number=history.reduce((m,x)=>Math.max(m,x.pass),0);
+  const seeds=new Set(history.map(x=>x.seed));
+  const projectName=getProject(project).title;
+  const chain=Array.from({length:count},()=>uid()),scheduled=[],batch=isNew?base.id:chain[0];
+  const model=!!A.prefs.assistant&&p.assistant!==false;
+  let previous=base.id;
+  for(const [i,id] of chain.entries()){
+    const dir=safeDir(A.requests,id,false),created=now();
+    const generate=()=>crypto.randomInt(0,4294967295);
+    let seed=generate();
+    if(p.seed!=null)seed=(p.seed+i+(isNew?1:0))%4294967295;
+    else while(seeds.has(seed))seed=generate();
+    seeds.add(seed);
+    const link={root:first,pass:++number,previous,usePrevious:p.usePrevious!==false,seed,model,batch,nextPass:chain[i+1]||null};
+    const status={id,created,project,parent:base.parent||null,title:base.title,...link,stage:'waiting',progress:0,revision:0,done:false,
+      note:i||isNew?'Ожидает предыдущий проход':'Готовлю новый ответ',url:A.origin+'/#'+id};
+    fs.mkdirSync(dir,{mode:0o700});
+    save(join(dir,'options.json'),{...link,project,projectTitle:projectName,created,assistant:model,links:[],files:[]});
+    save(join(dir,'status.json'),status);
+    scheduled.push(status);previous=id;
+  }
+  if(isNew&&count){
+    base.nextPass=chain[0];base.batch=batch;
+    save(join(safeDir(A.requests,base.id),'status.json'),base);
+    Object.assign(A.jobs.get(base.id),{batch,next:chain[0]});
+  }
+  for(const t of scheduled)A.jobs.set(t.id,{files:[],cancelled:false,batch,next:t.nextPass});
+  return scheduled;
+}
+function stopChain(start){
+  let id=start;
+  while(id&&A.jobs.has(id)){
+    const pending=A.jobs.get(id);
+    save(join(safeDir(A.requests,id),'status.json'),{...getJob(id),stage:'stopped',note:'Серия остановлена. Проход не выполнялся.',done:true});
+    A.jobs.delete(id);
+    id=pending.next;
+  }
+}
+function groupPasses(rows){
+  const groups=new Map();
+  for(const t of rows)if(t.type==='query'){
+    const root=t.root||t.id;
+    if(!groups.has(root))groups.set(root,[]);
+    groups.get(root).push(t);
+  }
+  for(const xs of groups.values())xs.sort((a,b)=>(a.pass||1)-(b.pass||1));
+  return groups;
+}
+function answerChanges(nowText,oldText){
+  const sentences=t=>[...new Intl.Segmenter('ru',{granularity:'sentence'}).segment(t||'')].map(x=>compact(x.segment)).filter(Boolean);
+  const old=sentences(oldText),fresh=sentences(nowText);
+  const known=new Set(old),actual=new Set(fresh);
+  return {same:compact(nowText)===compact(oldText),added:fresh.filter(t=>!known.has(t)),removed:old.filter(t=>!actual.has(t))};
+}

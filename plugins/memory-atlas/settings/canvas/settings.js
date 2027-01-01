@@ -45,6 +45,7 @@ const runtime = Object.freeze({
   uvx:join(os.homedir(), '.local', 'bin', 'uvx.exe'),
   loadHash:() => import('imghash'),
   TextDecoder, fetch, AbortSignal, html:require('htmlparser2'),
+  acorn:require('acorn'),stripTypes:require('node:module').stripTypeScriptTypes,
   markdown:require('markdown-it')({html:false,linkify:false}),
   node:process.execPath, env:process.env,
   jobs:new Map(), active:new Set(), pending:[], now:()=>performance.now()
@@ -69,7 +70,7 @@ module.exports = {
       'Permissions-Policy':'camera=(), microphone=(), geolocation=()'});
     const host = req.headers.host;
     if (!hosts.has(host) || (req.headers.origin && req.headers.origin !== 'http://'+host)) return res.sendStatus(403);
-    const noBody=req.headers['x-atlas-output']==='agent'&&(/^\/api\/(info|board|library|targets|history|projects)$/.test(req.path))&&
+    const noBody=req.headers['x-atlas-output']==='agent'&&(/^\/api\/(info|board|library|targets|history|projects|webmap|versions)$/.test(req.path))&&
       !req.headers['transfer-encoding']&&Number(req.headers['content-length']||0)===0;
     if (req.method === 'POST' && (req.headers['x-atlas-client'] !== '1' || (!noBody&&!req.is('application/json')) ||
         (req.headers['sec-fetch-site'] && req.headers['sec-fetch-site'] !== 'same-origin'))) return res.sendStatus(403);

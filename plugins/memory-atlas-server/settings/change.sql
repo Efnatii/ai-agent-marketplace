@@ -5,6 +5,7 @@
 PRAGMA foreign_keys=ON;
 BEGIN IMMEDIATE;
 CREATE TEMP TABLE checks(ok INT NOT NULL CHECK(ok=1));
+CREATE TABLE IF NOT EXISTS edit_tags(receipt INTEGER NOT NULL REFERENCES receipts(id),label TEXT NOT NULL,PRIMARY KEY(receipt,label)) WITHOUT ROWID;
 CREATE TEMP TABLE request AS
  SELECT e.*,CASE WHEN bytes>0 AND bytes<=min(coalesce(policy->>'$.changes.maxBytes',16777216),policy->>'$.maxExtractionBytes')
        THEN CAST(readfile(original) AS TEXT) END raw
@@ -15,7 +16,7 @@ CREATE TEMP TABLE data AS
 CREATE TEMP TABLE parsed AS SELECT *,
  coalesce(packet->>'$.op','') op,packet->>'$.base' base,coalesce(packet->>'$.title','') title,
  coalesce(packet->>'$.markdown','') body,packet->>'$.editable' writable,
- coalesce(packet->'$.links','[]') refs,coalesce(packet->'$.assets','[]') assets
+ coalesce(packet->'$.links','[]') refs,coalesce(packet->'$.assets','[]') assets,coalesce(packet->'$.tags','[]') labels
  FROM data;
 WITH checked AS (
  SELECT p.*,
@@ -29,6 +30,9 @@ WITH checked AS (
      OR instr(p.title,char(10)) OR instr(p.title,char(13)) OR instr(p.title,char(0)) OR
      json_type(p.packet,'$.markdown') IS NOT 'text' OR instr(p.body,char(0)) OR
      (p.op<>'delete' AND length(trim(p.body))=0) OR json_type(p.refs)<>'array' OR json_type(p.assets)<>'array' OR
+     json_type(p.labels)<>'array' OR json_array_length(p.labels)>32 OR
+     EXISTS(SELECT 1 FROM json_each(p.labels) WHERE type<>'text' OR length(trim(value)) NOT BETWEEN 1 AND 48 OR
+       instr(value,char(10)) OR instr(value,char(13)) OR instr(value,char(0)) OR instr(value,'[') OR instr(value,']')) OR
      EXISTS(SELECT 1 FROM json_each(p.refs) WHERE type<>'text' OR value NOT REGEXP '^[0-9]{6}-[0-9]{6}-[a-f0-9]{8}$')
      OR EXISTS(SELECT 1 FROM json_each(p.assets) WHERE type<>'text' OR value NOT REGEXP '^[0-9a-f]{64}$') THEN 'invalid'
    WHEN p.op='add' AND (h.id IS NOT NULL OR p.base IS NOT NULL OR
@@ -49,6 +53,9 @@ INSERT INTO changes(receipt,request,op,base,decision,title,body,writable,refs,as
  CASE WHEN op='add' THEN json_type(packet,'$.editable')='true' ELSE coalesce(marked,0) END IS TRUE,
  CASE WHEN verdict='accepted' THEN refs ELSE '[]' END,CASE WHEN verdict='accepted' THEN assets ELSE '[]' END
  FROM checked;
+INSERT OR IGNORE INTO edit_tags(receipt,label)
+ SELECT p.id,trim(t.value) FROM parsed p JOIN changes c ON c.receipt=p.id JOIN json_each(p.labels) t
+ WHERE c.decision='accepted' AND c.op<>'delete';
 UPDATE receipts SET status=CASE WHEN c.decision='accepted' THEN 'indexed' ELSE 'review' END,
  state=CASE WHEN c.decision<>'accepted' THEN 'запрос отклонён · '||c.decision
  WHEN c.op='delete' THEN 'снято с публикации' WHEN c.op='add' THEN 'добавлено' ELSE 'новая редакция' END,

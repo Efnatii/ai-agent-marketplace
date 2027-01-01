@@ -6,6 +6,88 @@ function plainHeading(body,name){
   const first=body.match(/^#\s+(.+?)\s*$/m)?.[1];
   return cap(tidy(first||name.split('/').pop().replace(/\.md$/i,'')),140);
 }
+const normalDashes=str=>str.normalize('NFC').replace(/[‐‑‒–—−]/g,'-').toLowerCase();
+function compoundIds(str){
+  const s=normalDashes(str);
+  const result=(s.match(/(?<![\p{L}\d-])[\p{L}\d]{1,28}(?:-[\p{L}\d]{1,28}){1,5}(?![\p{L}\d-])/gu)||[])
+    .filter(x=>/\d/u.test(x)&&/\p{L}/u.test(x)&&x.length>=4);
+  // Числовые коды остаются строками. Дату, стоимость и произвольный номер страницы не превращаем в артикул.
+  for(const m of s.matchAll(/(?:(?:артикул(?:а|у|ы)?|код(?:а|у)?|sku|арт\.)\s*[:№]?\s*[«"]?(\d{4,25})|(?<![.\p{L}\d-])(0\d{4,23}))(?![\p{L}\d-])/gu))result.push(m[1]||m[2]);
+  return [...new Set(result)];
+}
+function tableSite(question){
+  const m=String(question||'').match(/(?:^|[\s,(])(?:на\s+|со?\s+|по\s+)?склад(?:е|а|у)?(?:\s*[:№=]\s*|\s+)(?:[«“"]([^»”"]{1,90})[»”"]|([\p{L}0-9][\p{L}\d._-]{0,59}))/iu);
+  if(!m)return '';
+  const value=(m[1]||m[2]).replace(/[.?!]$/,'');
+  if(!m[1]&&(/^(?:для|по|в|на|из|за|и|когда|чего|поиск|сейчас|нужн\p{L}*|есть|остал\p{L}*|количеств\p{L}*|сколько|[0-9]{4,})$/iu.test(value)||compoundIds(value).length))return '';
+  return normalDashes(value.trim());
+}
+const monthNames=['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'];
+const monthOf=word=>monthNames.find(v=>v===word||/[аеяую]$/u.test(word)&&v.replace(/(?:й|ь)$/u,'')===word.slice(0,-1));
+function tableRequest(question){
+  const q=normalDashes(question||'');
+  const named=q.match(/(?:^|[,\s])(?:лист(?:е|а|у)?|вкладк[аеу]|sheet)(?:\s*[:=]\s*|\s+)(?:[«“"']([^»”"']{1,90})[»”"']|([\p{L}\d][\p{L}\d_-]{0,48}))/u);
+  const sheet=compact(named?.[1]||named?.[2]||'');
+  const months=[...new Set((q.match(/\p{L}+/gu)||[]).map(monthOf).filter(Boolean))];
+  return {site:tableSite(question),sheet,months};
+}
+const rowCells=s=>s.trim().replace(/^\||\|$/g,'').split(/(?<!\\)\|/).map(x=>compact(x).replace(/\\\|/g,'|'));
+function belongsTo(line,site){
+  if(!site)return true;
+  if(!/^\s*\|/.test(line))return normalDashes(line).split(/[,\s;«»"()]+/u).includes(site);
+  return rowCells(line).some(cell=>normalDashes(cell).replace(/^«|»$/g,'')===site);
+}
+function tableInfo(labels,values,question,legacy){
+  if(labels.length!==values.length||labels.length<2)return null;
+  const columns=labels.map((label,i)=>{
+    const formula=values[i]==='⟦формула без значения⟧';
+    const blank=!formula&&(!values[i]||legacy&&values[i]==='NaN');
+    const value=formula?'результат не сохранён':blank?'не указано':values[i];
+    const unit=label.match(/^(.+?)(?:,\s*|\s*\()([₽$€£%]|руб\.?|шт\.?|м[²³]?|кг)\)?$/iu);
+    return {label,value,formula,blank,name:unit?.[1]||label,display:value+(unit&&/^-?[\d\s.,]+$/.test(value)?' '+unit[2]:'')};
+  }).filter(x=>x.label);
+  const relevant=columns.filter(t=>!t.formula||/итого|надбавк|формул|сумм|стоимость всего/i.test(question));
+  const sentence=cap((relevant.length?relevant:columns).map(t=>t.name+' — '+t.display).join(', ')+'.',640);
+  return {columns,sentence};
+}
+// Сначала отбираем строки по одновременным условиям. Лист из одного раздела нельзя соединять с ценой из другого.
+function passages(body,token,question,select,emit){
+  const {site,sheet,months}=select,lines=body.split(/\r?\n/),structured=body.includes('|')&&/^\s*\|[\s:-]+\|/m.test(body);
+  const evidence=/type: evidence/.test(body.slice(0,200));
+  const monthly=structured&&months.length&&lines.some(s=>/^\s*##\s/u.test(s)&&(normalDashes(s).match(/\p{L}+/gu)||[]).some(monthOf));
+  let head='',labels=null,heading=0,first=0;
+  for(const [i,s] of lines.entries()){
+    const raw=s.trim();
+    if(!raw)continue;
+    if(/^#{1,6}\s/.test(raw)){
+      head=compact(raw.replace(/^#+\s*/u,''));labels=null;
+      if(structured&&evidence)continue;
+    }
+    if(structured&&/^\|[:\s-]+\|/.test(raw)){
+      labels=rowCells(lines[i-1]||'');heading=i;continue;
+    }
+    const row=structured&&labels&&/^\|/.test(raw);
+    if(!row)labels=null;
+    if(!token.test(normalDashes(raw)))continue;
+    if(sheet||monthly){
+      if(!row)continue;
+      const name=normalDashes(head);
+      if(sheet&&name!==sheet)continue;
+      if(monthly&&!(name.match(/\p{L}+/gu)||[]).some(word=>months.includes(monthOf(word))))continue;
+    }
+    if(row){
+      const fields=rowCells(raw);
+      const store=labels.findIndex(s=>/склад|площадка|пункт выдачи|warehouse/iu.test(s));
+      if(site&&(store<0?!belongsTo(raw,site):normalDashes(fields[store]||'').replace(/^«|»$/g,'')!==site))continue;
+      const info=tableInfo(labels,fields,question,evidence);
+      if(info&&info.columns.length){
+        emit({line:i+1,through:i+1,heading,sheet:head,excerpt:cap(compact(raw),900),text:info.sentence,columns:info.columns});
+      }
+    }else if(!belongsTo(raw,site))continue;
+    first||=i+1;
+  }
+  return first;
+}
 function pickLines(body,hint,anchor,question=''){
   const lines=body.split(/\r?\n/);
   const front=lines[0]?.trim()==='---'?Math.max(0,lines.indexOf('---',1)+1):0;
@@ -16,13 +98,16 @@ function pickLines(body,hint,anchor,question=''){
   }
   const exact=String(hint||'').replace(/[‹›]/g,'').split(/\s+\u2026\s+|\r?\n/).map(x=>x.trim()).filter(x=>x.length>16);
   const keys=[...tokens].slice(0,40).map(t=>[t,/\d/.test(t)?1:0,t.length>5?t.slice(0,5):t]);
+  const compounds=compoundIds(String(question||''));
+  const site=tableSite(question);
   const rows=[];
   let header='';
   const direct=at>=0;
   for(let i=front;i<lines.length;i++){
     const line=lines[i].trim();if(!line)continue;
+    if(/^\|/.test(line)&&(/^\|[:\s-]+\|/.test(line)||/^\s*\|[:\s-]+\|/.test(lines[i+1]||'')))continue;
     if(/^#{1,6}\s/.test(line)){header=line.replace(/^#+\s*/,'');continue;}
-    if(/^(?:---|permalink:|type:|status:|scope:|object_id:|version:|\x60{3}|~{3})/.test(line)||line.length<2)continue;
+    if(/^(?:---|permalink:|type:|status:|scope:|object_id:|version:|tags:|\x60{3}|~{3})/.test(line)||line.length<2)continue;
     const lower=line.toLowerCase();
     const marked=/\[\[/.test(line),bare=line.replace(/\[\[[^\]]+\]\]/g,'').trim();
     const action=/(?:[а-яё]{3,}(?:ите|йте|ьте)|следует|долж[не]|требуется|необходимо|нужно|запрещ|допуск|нельзя|обязан|только при|must |shall |required)/iu.test(bare);
@@ -32,16 +117,18 @@ function pickLines(body,hint,anchor,question=''){
     let rank=(bare.length>55?2:0)+(action?4:0)-(marked?7:0)-(navigation?20:0)-
       (/^(?:- (?:SHA-256|Оригинал|Предположение|Формат)|Автоматическое извлечение|\[поступление\])/.test(line)?6:0);
     for(const [word,numeric,stem] of keys){
-      if(lower.includes(word))rank+=numeric?75:4;
+      if(lower.includes(word))rank+=numeric?(word.length>3?31:4):4;
       else if(!numeric&&lower.includes(stem))rank+=2;
     }
+    if(compounds.length&&compounds.some(t=>compoundIds(line).includes(t)))rank+=belongsTo(line,site)?120:-120;
+    if(site&&belongsTo(line,site))rank+=28;
     if(!marked&&exact.some(k=>line.includes(k)||line.length>25&&k.includes(line)))rank+=3;
     rows.push({i,rank,action,verification,limit,navigation,header});
   }
   if(!direct)at=rows.reduce((best,row)=>!best||row.rank>best.rank?row:best,null)?.i??Math.min(front,lines.length-1);
   let end=at;
   let size=lines[at]?.length||0;
-  while(end+1<lines.length&&end-at<5&&size<370){
+  while(!/^\s*\|/.test(lines[at])&&end+1<lines.length&&end-at<5&&size<370){
     const next=lines[end+1].trim();
     if(!next||/^#|^\[\[|^См\. /.test(next)||size+next.length>850)break;
     end++;size+=next.length+1;
@@ -53,6 +140,17 @@ function pickLines(body,hint,anchor,question=''){
     if(target&&lower.indexOf(target[0])>620)exactText='… '+exactText.slice(Math.max(0,lower.indexOf(target[0])-260));
   }
   const result={line:at+1,through:end+1,excerpt:cap(compact(exactText),900),lines:lines.length};
+  result.focus=cap(compact(lines[at]||''),650);
+  // Сопоставляем только значения и подписи столбцов одной Markdown-таблицы.
+  if(/^\s*\|/.test(lines[at])&&!/^\s*\|[:\s-]+\|/.test(lines[at])){
+    const split=rowCells;
+    let sep=at-1;
+    while(sep>0&&/^\s*\|/.test(lines[sep])&&!/^\s*\|[:\s-]+\|/.test(lines[sep]))sep--;
+    if(sep>0&&/^\s*\|[:\s-]+\|/.test(lines[sep])&&/^\s*\|/.test(lines[sep-1])){
+      const detail=tableInfo(split(lines[sep-1]),split(lines[at]),question,/type: evidence/.test(body.slice(0,170)));
+      if(detail)Object.assign(result,detail,{heading:sep});
+    }
+  }
   if(!direct&&rows.length&&rows.length<400&&body.length<55000){
     const selected=[rows.find(r=>r.i===at)].filter(Boolean);
     const best=key=>rows.filter(r=>!r.navigation&&r[key]&&r.rank>=1&&!selected.includes(r)).sort((a,b)=>b.rank-a.rank||a.i-b.i)[0];
@@ -68,15 +166,28 @@ async function literalHits(dir,patterns){
   const found=new Map(),db=new A.DatabaseSync(join(dir,'query.db'));
   try{
     const names=new Map(db.prepare('SELECT rowid AS card,name FROM cards').all().map(row=>[row.name,row.card]));
+    db.exec('BEGIN; CREATE TABLE direct(card INTEGER PRIMARY KEY,start INTEGER,method TEXT); DELETE FROM hits; DELETE FROM identifiers;'+
+      'CREATE TABLE conditions(id INTEGER PRIMARY KEY, label TEXT, method TEXT);'+
+      'CREATE TABLE proofs(id INTEGER,card INTEGER,first INTEGER,last INTEGER,sample TEXT,PRIMARY KEY(id,card)) WITHOUT ROWID;');
+    const addProof=db.prepare('INSERT OR IGNORE INTO proofs VALUES(?,?,?,?,?)');
+    const addCondition=db.prepare('INSERT INTO conditions VALUES(?,?,?)');
+    const bodyFor=db.prepare('SELECT body FROM cards WHERE rowid=?');
+    const lines=s=>s.split('\n').length;
     for(const [i,p] of patterns.entries()){
       expect(p.value.length>0,'Пустая строка поиска.');
+      const via=p.to==='atlas:all'?'каталог':p.to.startsWith('exact:')?'точная строка':'регулярное выражение';
+      addCondition.run(i+1,p.value,via);
+      const note=(card,line,match)=>{
+        if(!found.has(card))found.set(card,{line,via});
+        addProof.run(i+1,card,line,line+lines(match)-1,cap(match,720));
+      };
       if(p.to==='atlas:all'){
-        for(const card of names.values())found.set(card,{line:0,match:'',via:'каталог'});
+        for(const card of names.values())note(card,0,'');
       }else if(p.to.startsWith('exact:')){
-        const rows=db.prepare('SELECT rowid AS card,body,instr(body,?) pos FROM cards WHERE instr(body,?)>0');
-        for(const row of rows.iterate(p.value,p.value)){
+        const rows=db.prepare('SELECT rowid AS card,body FROM cards WHERE instr(body,?)>0');
+        for(const row of rows.iterate(p.value)){
           const start=row.body.indexOf(p.value);
-          found.set(row.card,{line:row.body.slice(0,start).split('\n').length,match:p.value,via:'точная строка'});
+          note(row.card,lines(row.body.slice(0,start)),p.value);
         }
       }else{
         expect(!/[\r\n\x00]/.test(p.value),'В регулярном выражении используйте \\n для перевода строки.');
@@ -84,7 +195,7 @@ async function literalHits(dir,patterns){
         save(file,p.value+'\n');
         let response;
         try{
-          response=await run(join(A.bin,'rg.exe'),['--no-config','--no-ignore','--json','--multiline','--glob','*.md','--glob','*.snapshot','-f',file,'--',A.catalog],
+          response=await run(join(A.bin,'rg.exe'),['--no-config','--no-ignore','--json','--multiline','--max-count','1','--glob','*.md','--glob','*.snapshot','-f',file,'--',A.catalog],
             dir,{allow:[1],timeout:90000,buffer:134217728});
         }catch{fail('Проверьте синтаксис регулярного выражения ripgrep и размер выдачи.');}
         for(const line of response.stdout.split('\n')){
@@ -92,23 +203,22 @@ async function literalHits(dir,patterns){
           const item=JSON.parse(line);
           if(item.type!=='match'||!item.data.path.text)continue;
           const name=relative(A.catalog,item.data.path.text).split(path.sep).join('/'),card=names.get(name);
-          if(!card||found.has(card))continue;
+          if(!card)continue;
           const match=item.data.submatches?.[0]?.match?.text??'';
-          const body=db.prepare('SELECT body FROM cards WHERE rowid=?').get(card).body;
-          if(body.includes(match))found.set(card,{line:item.data.line_number,match,via:'регулярное выражение'});
+          const body=bodyFor.get(card).body;
+          if(body.includes(match))note(card,item.data.line_number,match);
         }
       }
     }
-    db.exec('BEGIN; CREATE TABLE direct(card INTEGER PRIMARY KEY,start INTEGER,method TEXT); DELETE FROM hits; DELETE FROM identifiers;');
     const add=db.prepare('INSERT INTO hits(id,card,score,evidence) VALUES(?,?,?,?)');
-    const insert=db.prepare('INSERT OR REPLACE INTO direct(card,start,method) VALUES(?,?,?)');
-    function record(card,info){
-      const body=db.prepare('SELECT body FROM cards WHERE rowid=?').get(card).body;
+    const insert=db.prepare('INSERT INTO direct(card,start,method) VALUES(?,?,?)');
+    const top=db.prepare('SELECT min(id) leader FROM unique_questions').get().leader;
+    for(const [card,info] of found){
+      const body=bodyFor.get(card).body;
       const evidence=pickLines(body,'',info.line);
       insert.run(card,info.line,info.via);
-      for(const row of db.prepare('SELECT id FROM unique_questions WHERE id=leader').all())add.run(row.id,card,-10,evidence.excerpt);
+      add.run(top,card,-10,evidence.excerpt);
     }
-    for(const [card,info] of found)record(card,info);
     db.exec('COMMIT;');
   }finally{db.close();}
   await rank(dir);
@@ -127,10 +237,44 @@ function boost(dir,opts,attachments){
     const update=db.prepare('UPDATE hits SET score=score*? WHERE card=?');
     const add=db.prepare('INSERT INTO hits(id,card,score,evidence) SELECT ?,?,?,? WHERE NOT EXISTS(SELECT 1 FROM hits WHERE id=? AND card=?)');
     db.exec('BEGIN;CREATE TABLE signals(card INTEGER,kind TEXT,weight REAL);');
+    db.exec('CREATE TABLE row_hits(id INTEGER,card INTEGER,line INTEGER,payload TEXT,PRIMARY KEY(id,card,line)) WITHOUT ROWID');
+    const keepRow=db.prepare('INSERT OR IGNORE INTO row_hits VALUES(?,?,?,?)');
     const signal=db.prepare('INSERT INTO signals VALUES(?,?,?)');
     const norm=s=>compact(s).toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
     const subjects=new Map(db.prepare('SELECT id,body FROM questions WHERE id IN (SELECT leader FROM unique_questions)').all().map(row=>[norm(row.body),row.id]));
     const priority=db.prepare('UPDATE hits SET score=score*? WHERE card=? AND id IN (SELECT id FROM unique_questions WHERE leader=?)');
+    // Составное обозначение проверяем по соседним токенам. Одна цифра или номер страницы его не заменяют.
+    const fragments=db.prepare('SELECT rowid card,body FROM cards WHERE cards MATCH ?');
+    const idInsert=db.prepare('INSERT INTO identifiers(id,term,present) SELECT id,?,? FROM unique_questions WHERE leader=?');
+    const removeId=db.prepare('DELETE FROM identifiers WHERE term=? AND id IN (SELECT id FROM unique_questions WHERE leader=?)');
+    const clearId=db.prepare('DELETE FROM anchored WHERE id IN (SELECT id FROM unique_questions WHERE leader=?)');
+    const mark=db.prepare('INSERT OR IGNORE INTO anchored(id,card) SELECT id,? FROM unique_questions WHERE leader=?');
+    const numberScore=db.prepare('UPDATE hits SET score=min(score,-120) WHERE card=? AND id=?');
+    for(const q of db.prepare('SELECT id,body FROM questions WHERE id IN (SELECT leader FROM unique_questions)').iterate()){
+      if(q.body.length>750||/https?:\/\//.test(q.body))continue;
+      const codes=compoundIds(q.body);
+      if(!codes.length||codes.length>10)continue;
+      clearId.run(q.id);
+      for(const label of codes){
+        const bits=label.split('-');
+        const select=tableRequest(q.body);
+        const token=new RegExp('(?<![\\p{L}\\d-])'+label+'(?![\\p{L}\\d-])','u');
+        const matches=fragments.all('"'+bits.join(' ')+'"');
+        let seen=0;
+        for(const row of matches){
+          const line=passages(row.body,token,q.body,select,r=>keepRow.run(q.id,row.card,r.line,JSON.stringify(r)));
+          if(!line)continue;
+          mark.run(row.card,q.id);
+          add.run(q.id,row.card,-120,pickLines(row.body,'',line).excerpt,q.id,row.card);
+          numberScore.run(row.card,q.id);
+          seen++;
+        }
+        const criteria=[label,select.site&&'склад '+select.site,select.sheet?'лист '+select.sheet:select.months.join(', ')].filter(Boolean);
+        removeId.run(label,q.id);
+        idInsert.run(!seen?criteria.join(' · '):label,seen?1:0,q.id);
+      }
+      touched=true;
+    }
     for(const row of db.prepare('SELECT rowid card,name,body FROM cards').iterate()){
       const name=norm(row.name.split('/').pop().replace(/\.md$/i,''));
       if(name&&subjects.has(name)){priority.run(12,row.card,subjects.get(name));touched=true;}
@@ -194,11 +338,14 @@ function collect(dir,scope,exact){
     function loadCard(card,role,hint,cosine,question=''){
       if(data.has(card))return data.get(card);
       const row=cardBodies.get(card);
-      const title=plainHeading(row.body,row.name),ref=row.name.match(/(\d{6}-\d{6}-[a-f0-9]+)(?:-\d+)?\.(?:md|snapshot)$/)?.[1]||row.body.match(/^version: (\d{6}-\d{6}-[a-f0-9]{8})$/m)?.[1];
+      const originalTitle=plainHeading(row.body,row.name),ref=scope.live.get(row.name)||row.name.match(/(\d{6}-\d{6}-[a-f0-9]+)(?:-\d+)?\.(?:md|snapshot)$/)?.[1]||row.body.match(/^version: (\d{6}-\d{6}-[a-f0-9]{8})$/m)?.[1];
       const version=scope.byVersion.get(ref);
       const kind=row.body.match(/^type:\s*(\S+)/m)?.[1]||'note';
+      const title=shortSourceName(version,kind,originalTitle);
       const x={card,name:row.name,title,kind,role,...pickLines(row.body,hint,positions.get(card)?.start||undefined,question),cosine,
         via:positions.get(card)?.method||flags.get(card)||(role==='related'?'связь':role==='possible'?'по смыслу':cosine?'текст и смысл':'по тексту'),
+        edition:version?.number,current:version?.current,endpoint:version?.endpoint,object:version?.object,area:version?.scope,ext:version?.ext,
+        cover:kind==='evidence'?version?.cover:undefined,
         when:version?.when,ref,original:version?.original,sha:version?.sha,parts:[],links:[]};
       const links=new Set();
       for(const m of row.body.matchAll(/\[\[([^\]|#\n]+)(?:[|#][^\]\n]*)?\]\]/gu)){
@@ -212,18 +359,31 @@ function collect(dir,scope,exact){
       }
       x.links=[...links];data.set(card,x);
       nodes.set('s'+card,{id:'s'+card,card,title,role,kind,name:row.name,ref:kind==='knowledge'?ref:null,
-        version:ref,when:version?.when,excerpt:cap(x.excerpt,166),line:x.line,through:x.through,
+        version:ref,ext:x.ext,object:x.object,edition:x.edition,area:x.area,when:version?.when,excerpt:cap(x.excerpt,166),line:x.line,through:x.through,
         hash:crypto.createHash('sha256').update(row.name).update('\0').update(row.body).digest('hex')});
       return x;
     }
     const top=db.prepare('SELECT * FROM ranked WHERE id IN (SELECT id FROM unique_questions WHERE id=leader) ORDER BY id,position');
+    const matched=!exact&&db.prepare('SELECT payload FROM row_hits WHERE id=? AND card=? ORDER BY line LIMIT 6');
+    if(!exact)summary.tableRows=db.prepare('SELECT count(*) n FROM row_hits t JOIN ranked r USING(id,card)').get().n;
     for(const hit of top.iterate()){
       const q=parts.get(hit.id),question=q?q.subject+' '+q.body:'';
       const reuse=data.has(hit.card);
       const x=loadCard(hit.card,'hit',hit.evidence,hit.similarity,question);
-      const chosen=reuse&&!exact?pickLines(cardBodies.get(hit.card).body,hit.evidence,undefined,question):x;
       if(!facts.has(hit.id))facts.set(hit.id,[]);
-      facts.get(hit.id).push({card:hit.card,line:chosen.line,through:chosen.through,excerpt:chosen.excerpt});
+      const matches=matched?matched.all(hit.id,hit.card):[];
+      if(matches.length){
+        const selected=matches.map(t=>({...JSON.parse(t.payload),card:hit.card}));
+        facts.get(hit.id).push(...selected);
+        if(!reuse){
+          const m=selected[0];
+          Object.assign(x,{line:m.line,through:m.through,excerpt:m.excerpt,focus:m.excerpt,sentence:m.text,heading:m.heading,columns:m.columns,sheet:m.sheet,guidance:[]});
+          Object.assign(nodes.get('s'+x.card),{line:m.line,through:m.line,excerpt:cap(m.excerpt,166)});
+        }
+      }else{
+        const chosen=reuse&&!exact?pickLines(cardBodies.get(hit.card).body,hit.evidence,undefined,question):x;
+        facts.get(hit.id).push({card:hit.card,line:chosen.line,through:chosen.through,excerpt:chosen.excerpt,text:chosen.sentence||chosen.focus});
+      }
       primary.add(x.card);
       if(!ranked.has(hit.id))ranked.set(hit.id,[]);
       ranked.get(hit.id).push(x.card);x.parts.push(hit.id);
@@ -259,6 +419,57 @@ function collect(dir,scope,exact){
         hits:ranked.get(row.id)||[],similar:suggestions.get(row.id)||[],facts:facts.get(row.id)||[]};
       questions.push(q);
     }
+    if(exact){
+      // Каждое точное условие имеет собственные доказательства и свой явный пробел.
+      const sets=db.prepare('SELECT * FROM conditions ORDER BY id').all();
+      const bounds=db.prepare('SELECT * FROM proofs WHERE id=? ORDER BY card');
+      const methods=new Set();
+      questions.length=0;for(const x of data.values())x.parts=[];
+      const typeOrder=x=>({evidence:0,knowledge:0,note:1,procedure:1,guide:2,receipt:3,collection:4,object:4})[x.kind]??2;
+      for(const row of sets){
+        methods.add(row.method);
+        const matches=bounds.all(row.id).filter(r=>data.has(r.card));
+        for(const p of matches)data.get(p.card).parts.push(row.id);
+        matches.sort((a,b)=>{
+          const x=data.get(a.card),y=data.get(b.card);
+          return typeOrder(x)-typeOrder(y)||Number(y.current)-Number(x.current)||String(y.when||'').localeCompare(String(x.when||''))||a.card-b.card;
+        });
+        const q={id:row.id,title:cap(row.label,260),head:row.method,a:1,b:1,missing:[],hits:matches.map(t=>t.card),similar:[],facts:[]};
+        for(const y of matches){
+          if(!y.first)continue;
+          const x=data.get(y.card),content=cardBodies.get(y.card).body;
+          const fact=y.first===x.line?x:pickLines(content,y.sample,y.first);
+          const ends=Math.max(y.first,y.last);
+          q.facts.push({card:y.card,line:y.first,through:ends,excerpt:ends>y.first?y.sample:fact.focus||fact.excerpt,
+            text:ends>y.first?y.sample:fact.sentence||fact.focus||fact.excerpt});
+        }
+        questions.push(q);
+      }
+      Object.assign(summary,{mode:[...methods].join(', ')||'точное условие',documents:positions.size,
+        segments:sets.length,matched:questions.filter(q=>q.hits.length).length,missed:questions.filter(q=>!q.hits.length).length,
+        distinct_texts:new Set(sets.map(r=>r.method+'\n'+r.label)).size,conditions:true});
+
+      const trace=[],matches=['# Точные совпадения',''],refs=['# Основания',''],segments=['# Проверенные условия',''];
+      for(const q of questions){
+        const byProof=new Map(q.facts.map(v=>[v.card,v]));
+        const label=q.head+' · '+q.title.replace(/[\[\]*_<>]/g,'');
+        segments.push(q.id+'. '+label+' — '+q.hits.length+'.');matches.push('## '+label,'');
+        const hits=q.hits.map(card=>{
+          const x=data.get(card),proof=byProof.get(card)||x;
+          const line='['+card+'] '+x.name+' · '+proof.line+'–'+proof.through;
+          matches.push('- '+line,'','    > '+compact(proof.excerpt),'');refs.push('- '+line);
+          return {id:card,source:x.name,lines:[proof.line,proof.through],fragment:proof.excerpt};
+        });
+        if(!hits.length)matches.push('Нет совпадений.','');
+        trace.push(JSON.stringify({part:q.id,heading:q.head,terms:q.title,hits}));
+      }
+      save(join(dir,'trace.jsonl'),trace.join('\n')+'\n');
+      save(join(dir,'matches.md'),matches.join('\n')+'\n');
+      save(join(dir,'Опоры.md'),refs.join('\n')+'\n');
+      save(join(dir,'Вопросы.md'),segments.join('\n')+'\n');
+      save(join(dir,'sources.md'),'## Что проверено\n\nУсловий с совпадениями — '+summary.matched+' из '+summary.segments+'. Материалов — '+summary.documents+'.\n');
+      save(join(dir,'coverage.json'),summary);
+    }
     nodes.set('query',{id:'query',role:'query',title:'Запрос'});
     const separate=questions.length>1&&questions.length<=64;
     for(const q of questions){
@@ -267,14 +478,15 @@ function collect(dir,scope,exact){
       for(const h of q.hits)link(id,'s'+h,'совпадение');
       for(const h of q.similar)link(id,'s'+h,'сходство');
     }
-    if(exact)for(const x of primary)link('query','s'+x,'совпадение');
-    if([...positions.values()].some(p=>p.method==='каталог')){
-      nodes.delete('query');
-      for(const [k,e] of edges)if(e.from==='query')edges.delete(k);
-    }
     const graph={nodes:[...nodes.values()],edges:[...edges.values()]};
-    save(join(dir,'graph.json'),graph);
-    if(exact){summary.mode=[...new Set([...positions.values()].map(v=>v.method))].join(', ')||'точное условие';summary.documents=positions.size;}
-    return {summary,graph,questions,sources:[...data.values()],scope:{filters:scope.filters,begin:scope.begin,end:scope.end,diff:scope.diff,all:scope.all}};
+    const sources=[...data.values()];
+    if((exact||questions.length>1)&&summary.mode!=='каталог'||scope.begin||scope.history){
+      const preferred=new Map();
+      for(const q of questions)if(q.hits.length&&!preferred.has(q.hits[0]))preferred.set(q.hits[0],preferred.size);
+      sources.sort((a,b)=>(preferred.get(a.card)??1e9)-(preferred.get(b.card)??1e9)||
+        (b.role==='hit')-(a.role==='hit')||(b.endpoint==='after')-(a.endpoint==='after')||
+        String(b.when||'').localeCompare(String(a.when||'')));
+    }
+    return {summary,graph,questions,sources,scope:{filters:scope.filters,begin:scope.begin,end:scope.end,diff:scope.diff,history:scope.history,all:scope.all}};
   }finally{db.close();}
 }

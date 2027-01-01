@@ -34,6 +34,7 @@ UPDATE receipts SET status=CASE
  WHEN kind='ветка' THEN 'предложение'
  WHEN kind='правило' THEN 'требует проверки полномочий'
  ELSE 'источник' END WHERE id=(SELECT n FROM job);
+
 -- Неизменные входные версии отделены от извлечённых текстов и от выводов модели.
 INSERT INTO checks SELECT writefile(library||'Вложения/Текст '||token||'.md',
  '---'||char(10)||'permalink: memory-atlas/evidence-'||token||char(10)||'type: evidence'||char(10)||
@@ -61,8 +62,9 @@ INSERT INTO checks SELECT writefile(library||'Разметка/Роли '||token
  WHEN 'xlsx' THEN 'Сопоставьте имена листов с workbook.xml и связями. Проверьте форматы, общие строки, формулы, скрытие, диапазоны печати и контрольные суммы в Excel.'
  WHEN 'pptx' THEN 'Сверьте порядок слайдов с presentation.xml, отношения с макетами, образцы, тему, группировку объектов и итоговый показ.'
  WHEN 'pdf' THEN 'Сверьте номера, габариты, слой текста и растровое представление каждой используемой страницы. Сохраните исходные координаты и отметьте расхождения.'
+ WHEN 'svg' THEN 'Проверьте viewBox, границы рисунка, названия групп, привязку заливок и обводку. При переносе сверьте фон, отступы, ссылки и масштаб на светлой и тёмной подложках.'
  ELSE 'Укажите смысловые части, зависимости, неизменные и заменяемые поля. Проверьте открытие изменённой копии в родном редакторе.' END||
  char(10)||char(10)||'Уточните для каждой части адрес, функцию, допустимую замену, зависимые элементы, контроль и основание разрешения.'||
  CASE WHEN length(summary)>0 THEN char(10)||char(10)||'Дополнительные подсказки [[Черновики/Разбор '||token||']].' ELSE '' END)>0
- FROM entries WHERE id=(SELECT n FROM job) AND status IN ('indexed','ai-error') AND (kind IN ('образец','навык') OR route='office');
+ FROM entries WHERE id=(SELECT n FROM job) AND status IN ('indexed','ai-error') AND (kind IN ('образец','навык') OR route IN ('office','pdf','image') OR ext='svg');
 COMMIT;

@@ -3,7 +3,6 @@
 #atlas .sv [hidden]{display:none!important}
 #atlas .sv button,#atlas .sv textarea{font:inherit;line-height:inherit;letter-spacing:inherit;text-align:inherit;padding:0;border:0;background:none;color:inherit;margin:0;box-shadow:none;border-radius:0}
 #atlas .sv button{display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:opacity .22s,color .22s,transform .33s var(--ease),background .25s,box-shadow .3s}
-#atlas .sv button:focus-visible,#atlas .sv textarea:focus-visible{outline:2px solid var(--spot);outline-offset:3px}
 #atlas .sv svg{display:block;flex-shrink:0}
 #atlas .sv :is(h2,h3,p,ol,li){color:inherit;margin:0;padding:0}
 #atlas .sv .surface{width:100%;height:clamp(534px,62cqw,635px);position:relative;overflow:hidden;border-radius:18px;background:var(--bg);isolation:isolate}
@@ -51,9 +50,6 @@
 #atlas .sv .compose{--gap:26px;--height:84px;position:absolute;left:50%;top:calc(100% - var(--gap));transform:translate(-50%,-100%);height:var(--height);min-width:0;width:min(624px,var(--width,64cqw));border-radius:var(--radius,23px);z-index:4;background:var(--field);border:1px solid var(--faint);transition:transform .75s var(--ease),top .75s var(--ease),height .5s var(--ease),box-shadow .32s,border-color .32s}
 #atlas .sv textarea{position:absolute;top:0;left:0;resize:none;width:100%;height:calc(100% - 39px);border-radius:inherit;padding:14px 19px 3px 19px;line-height:1.45;font-size:16px;scrollbar-width:thin;letter-spacing:-.012em;caret-color:var(--spot)}
 #atlas .sv textarea::placeholder{color:var(--hint);opacity:1}
-#atlas .sv .compose:focus-within textarea:focus-visible{outline:0}
-#atlas .sv .compose:focus-within{border-color:var(--spot);box-shadow:0 0 0 3px var(--soft),0 10px 24px var(--shade)}
-#atlas .sv .compose:has(textarea:focus){--height:115px}
 #atlas .sv .add,#atlas .sv .search{position:absolute;width:34px;height:34px;border-radius:50%;bottom:8px}
 #atlas .sv .add{left:10px;color:var(--body)}
 #atlas .sv .add:hover,#atlas .sv .add[aria-expanded=true]{background:var(--soft);color:var(--spot)}
@@ -130,7 +126,6 @@
 #atlas .sky h2{font-weight:500;letter-spacing:-.043em}
 #atlas .sky h2 em{color:#d8e3fc}
 #atlas .sky .compose{background:linear-gradient(145deg,#22293adc,#121827ed);backdrop-filter:blur(19px);border-color:#e0e9ff30;box-shadow:inset 0 1px 1px #f7faff12,0 21px 48px #02061750,0 1px 2px #03050e60}
-#atlas .sky .compose:focus-within{border-color:#98b8ff99;box-shadow:0 0 0 3px #97acff1a,0 14px 44px #05092150}
 #atlas .sky .search{box-shadow:0 0 22px #b5d3ff26}
 #atlas .sky .search:hover{box-shadow:0 0 26px #bad7ff60}
 #atlas .print{color-scheme:light;--bg:#f7f4ed;--ink:#26241f;--body:#433e33;--muted:#777166;--spot:#b64221;--faint:#31271a24;--soft:#c5644012;--field:#fffef9;--hint:#8b8374;--shade:#4a392515;--pop:#fffef9;--action:#26241f;--contrast:#fff}
@@ -172,7 +167,6 @@
 #atlas .print .object .name b{font-weight:500}
 #atlas .print .joint{position:absolute;right:-8%;top:50%;width:7px;height:7px;border-radius:50%;background:var(--spot)}
 #atlas .print .compose{--gap:27px;box-shadow:0 10px 24px #52422908,0 2px 4px #46321906}
-#atlas .print .compose:focus-within{box-shadow:0 0 0 3px var(--soft);border-color:#ad795a91}
 #atlas .print .paper h3{font:normal 27px/1.15 var(--serif);letter-spacing:-.04em}
 #atlas .desk{color-scheme:light;--bg:#edf0f5;--ink:#161c26;--body:#414c5d;--muted:#596477;--spot:#205cdd;--soft:#366be012;--faint:#3448671e;--shade:#2b466221;--pop:#fff;--field:#fff;--action:#235ee9;--contrast:#fff;--hint:#7c8799}
 #atlas .desk .surface:before{background:radial-gradient(circle,#9daec458 .85px,transparent 1px) center / 21px 21px,radial-gradient(ellipse at 24% 32%,#f9fbfe95,transparent 55%),linear-gradient(163deg,#e7edf5,#f2f4f8 76%);mask-image:linear-gradient(transparent,black 22%,black 78%,transparent)}
@@ -204,7 +198,6 @@
 #atlas .desk .object .vertex{right:-2px;top:33%;width:9px;height:9px;background:var(--spot);box-shadow:0 0 0 3px white}
 #atlas .desk .old .vertex{background:#818a96}
 #atlas .desk .compose{box-shadow:0 13px 28px -10px #26355729,0 2px 5px #2635570f;background:#fffffffa;border-color:#fff}
-#atlas .desk .compose:focus-within{border-color:#94adf4;box-shadow:0 0 0 4px #3869ea10,0 13px 26px -10px #26355720}
 #atlas .desk .search{box-shadow:0 3px 8px #1747bb30}
 #atlas .sv .prose button{margin:0;min-width:1.26em;font-size:.73em;vertical-align:super}
 #atlas .sv .prose b{white-space:nowrap}
@@ -214,11 +207,9 @@
 #atlas .sky .blank .compose{--height:120px;background:linear-gradient(120deg,#202c44d9,#151827ec 75%);box-shadow:0 2px 6px #0308164d,0 16px 70px #080f2b88,inset 0 1px 2px #cdd9ff23;backdrop-filter:blur(20px) saturate(140%)}
 #atlas .sky .blank .compose textarea{font-size:19px;letter-spacing:-.025em}
 #atlas .sky .blank .compose .search{background:linear-gradient(115deg,#c7e9ff,#c2bafc);box-shadow:inset 0 1px #ffffff90,0 0 24px #a5baff39}
-#atlas .sky .blank .compose:focus-within{border-color:#b6caf486}
 #atlas .sky .nucleus svg{filter:drop-shadow(0 0 11px #d4e5ff66)}
 #atlas .print .surface.blank .head{border-color:transparent}
 #atlas .print .surface.blank .compose{border-radius:0;background:transparent;box-shadow:none;border:0;border-bottom:1px solid #5f5a50;padding:0;--height:132px}
-#atlas .print .surface.blank .compose:focus-within{border-color:var(--spot)}
 #atlas .print .surface.blank .compose textarea{font:400 clamp(29px,4.2cqw,42px)/1.16 var(--serif);padding:11px 1px;letter-spacing:-.042em;border-radius:0;height:calc(100% - 49px)}
 #atlas .print .surface.blank .compose.writing textarea{font:400 18px/1.45 "Segoe UI",sans-serif;letter-spacing:-.01em}
 #atlas .print .surface.blank .compose textarea::placeholder{font-style:italic;letter-spacing:-.055em;color:#6b665b}
@@ -236,7 +227,6 @@
 #atlas .desk .surface.blank .compose textarea{padding:21px 23px;font-size:19px;letter-spacing:-.024em}
 #atlas .desk .compose .stock{display:none}
 #atlas .desk .surface.blank .stock{display:block;position:absolute;inset:-1px;z-index:-1;border-radius:inherit;box-shadow:0 1px 2px #2834480c,0 0 0 1px #1e3e6708;background:#fff;pointer-events:none}
-#atlas .desk .surface.blank .compose:focus-within .stock{box-shadow:0 0 0 1px #4180fb66,0 4px 12px #164a9f0b}
 #atlas .desk .surface.blank .compose:after{z-index:-3}
 #atlas .desk .surface.blank .compose:before{z-index:-2}
 @container atlas (max-width:825px){
@@ -269,7 +259,6 @@
  #atlas .sv .prose{font-size:15px;line-height:1.49;max-width:44ch}
  #atlas .sv .more{font-size:14px;margin-top:16px}
  #atlas .sv .compose{--gap:17px;width:91%;--height:84px}
- #atlas .sv .compose:has(textarea:focus){--height:104px}
  #atlas .sv .name b{font-size:12px}
  #atlas .sv .name span{font-size:11px}
  #atlas .sv .paper{padding:18px 20px}

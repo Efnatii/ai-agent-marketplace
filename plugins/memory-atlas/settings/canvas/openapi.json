@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Атлас · локальные проекты и запросы",
-    "version": "0.5.0"
+    "version": "0.6.0"
   },
   "paths": {
     "/api/info": {
@@ -11,6 +11,87 @@
         "summary": "Проверить клиент, доступное количество карточек, индексы и текущий проект.",
         "requestBody": {"required":true,"content":{"application/json":{"schema":{"type":"object","properties":{},"additionalProperties":false}}}},
         "responses": {"200":{"description":"Состояние клиента","content":{"application/json":{"schema":{"type":"object","additionalProperties":true}}}}}
+      }
+    },
+    "/api/versions": {
+      "post": {
+        "operationId": "atlas_versions",
+        "summary": "История объекта, чтение редакции, страницы PDF или печатного представления Office или сверка двух версий с указанием различий. Без token перечисляет открытые версии.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "token": {"type":"string","description":"Идентификатор редакции из реестра. Один token без key выбирает историю этого объекта."},
+                  "compare": {"type":"string","description":"Более ранняя версия этого же объекта. Сравнение от compare к token."},
+                  "key": {"type":"string","description":"Представление. Для сравнения без ключа выбирается лучшая общая структура.","enum":["structure","sheets","snapshot","text","report","roles"]},
+                  "page": {"type":"integer","description":"Номер страницы PDF или печатной страницы Office, начиная с 1. В MCP передаётся только текст."},
+                  "symbols": {"type":"boolean","description":"Разобрать имена и импорты опубликованного модуля JS или TS без его запуска."},
+                  "scope": {"type":"string","description":"Область из реестра."},
+                  "object": {"type":"string","description":"Объект."},
+                  "kind": {"type":"string","description":"Тип материала."},
+                  "find": {"type":"string","description":"Фрагмент названия, времени или метки."},
+                  "offset": {"type":"integer","description":"Значение next из предыдущего ответа."},
+                  "limit": {"type":"integer","description":"Число редакций в выдаче."}
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {"200":{"description":"Локальный результат","content":{"application/json":{"schema":{"type":"object","additionalProperties":true}}}}}
+      }
+    },
+    "/api/webmap": {
+      "post": {
+        "operationId": "atlas_webmap",
+        "summary": "Проверить карту ссылок. С явным поручением добавить или снять свой локальный запрет. Общие правила неизменны.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "find": {"type":"string","description":"Часть адреса."},
+                  "rule": {"type":"string","description":"Показать правило.","enum":["block","skip","revisit"]},
+                  "offset": {"type":"integer","description":"Следующая позиция из next."},
+                  "limit": {"type":"integer","description":"Число адресов."},
+                  "action": {"type":"string","description":"Без действия — только чтение.","enum":["block","remove"]},
+                  "url": {"type":"string","description":"Точный адрес http или https для изменения правила."},
+                  "confirm": {"type":"boolean","description":"true только при явном поручении изменить личные правила."}
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {"200":{"description":"Локальный результат","content":{"application/json":{"schema":{"type":"object","additionalProperties":true}}}}}
+      }
+    },
+    "/api/preview": {
+      "post": {
+        "operationId": "atlas_preview",
+        "summary": "Проверить точную строку или синтаксис регулярного выражения на первых описаниях материалов. Для полного поиска используйте atlas_ask.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "expression": {"type":"string","description":"Строка для проверки, менее 3000 символов."},
+                  "regex": {"type":"boolean","description":"Использовать регулярное выражение ripgrep."}
+                },
+                "required": ["expression"],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {"200":{"description":"Локальный результат","content":{"application/json":{"schema":{"type":"object","additionalProperties":true}}}}}
       }
     },
     "/api/board": {
@@ -117,6 +198,10 @@
                     "type": "string",
                     "description": "Идентификатор проекта. Без него используется открытое полотно."
                   },
+                  "passOf": {"type":"string","description":"Ответ, для которого нужен новый проход по той же выборке. Не указывайте markdown, input, parent или external."},
+                  "usePrevious": {"type":"boolean","description":"Передать предыдущий ответ для проверки локальной моделью. По умолчанию да. При false все проходы независимы."},
+                  "seed": {"type":"integer","minimum":0,"maximum":4294967294,"description":"Seed первого нового прохода. Следующие последовательно увеличивают его. Без seed повторные проходы используют случайное значение."},
+                  "passes": {"type":"integer","minimum":1,"maximum":32,"description":"Количество новых ответов в серии, включая первый. При passOf старый ответ сохраняется отдельно."},
                   "parent": {
                     "type": "string",
                     "description": "Только для явного продолжения запроса или правки этого же проекта."
@@ -190,6 +275,7 @@
                     "type": "string",
                     "description": "Идентификатор из ответа клиента."
                   },
+                  "series": {"type":"boolean","description":"Показать все проходы вопроса с номерами, связями и параметрами."},
                   "revision": {
                     "type": "integer",
                     "description": "Последняя известная ревизия. Если пропустить, вернётся сводка.",
@@ -336,6 +422,7 @@
                     "type": "string",
                     "description": "Идентификатор из ответа клиента."
                   },
+                  "rows": {"type":"boolean","description":"Вернуть подтверждённые строки таблиц с адресами. При card=0 по всем найденным источникам."},
                   "card": {
                     "type": "integer",
                     "description": "Номер источника в этом запросе.",
@@ -659,6 +746,9 @@
               "schema": {
                 "type": "object",
                 "properties": {
+                  "project": {"type":"string","description":"Проект, в истории которого будет сохранена передача."},
+                  "parent": {"type":"string","description":"Продолжение выбранной ветки этого проекта."},
+                  "title": {"type":"string","description":"Заголовок в истории. Для закрытых пакетов он не сохраняется."},
                   "confirm": {
                     "type": "boolean",
                     "description": "Только после явного поручения пользователя передать данные."
@@ -836,6 +926,7 @@
                     "type": "boolean",
                     "description": "Пометить новую запись как доступную для правок."
                   },
+                  "tags": {"type":"array","description":"До 32 меток по 48 символов. Без параметра сохраняются прежние метки.","items":{"type":"string"}},
                   "links": {
                     "type": "array",
                     "description": "Коды версий подтверждённых связей.",
@@ -904,6 +995,8 @@
               "schema": {
                 "type": "object",
                 "properties": {
+                  "reconcile":{"type":"boolean","description":"При конфликте своей правки получить три текста и результат сопоставления. Запись не меняется. Страница до 3200 символов в каждом тексте."},
+                  "offset":{"type":"integer","minimum":0,"description":"Продолжение сверки из comparison.next."},
                   "id": {
                     "type": "string",
                     "description": "Идентификатор из ответа клиента."

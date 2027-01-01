@@ -103,10 +103,27 @@ async function planSections(text,dir){
     if(list)flush();
     const sentences=!fence&&line.length<40000?splitter.segment(line):[{segment:line}];
     for(const {segment} of sentences){
-      if(acc.length+segment.length>1180)flush();
-      if(!acc)first=i+1;
-      acc+=segment;last=i+1;
-      if(!fence&&/[?？]\s*$/.test(segment))flush();
+      const free=segment.replace(/[«“"][^»”"]{1,80}[»”"]/gu,m=>/[,;?]|(?:^|\s)(?:и|или|а)\s/iu.test(m)?m:'');
+      const simple=!fence&&segment.length<8000&&!/[\x60«»"<>|]|\]\(/.test(free);
+      const clauses=simple?segment.split(/(?:\s+(?:и|а|или|and|also)\s+|[,;]\s*(?:(?:и|а|and)\s+)?)(?=(?:сколько|како[ейвмгую]\p{L}*|каки[ехм]\p{L}*|какая|какую|когда|где|почему|для чего|что|как|нужн[оаы] ли|есть ли|можно ли|what|when|where|why|which|how)\s)/iu):[segment];
+      const commonProduct=clauses.length>1&&clauses.every(c=>/цен|скольк|наличи|стои[тм]|стоимост|склад|остаток|количество|доступн|запас/iu.test(c))&&compoundIds(segment).length===1;
+      const separate=!commonProduct&&clauses.length>1&&clauses.every(s=>s.trim().length>5)&&/(?:\?|？|^(?:как|сколько|где|почему|что|how|what|when|which|where))/iu.test(segment);
+      const units=separate?clauses:[segment];
+      const targeted=units.flatMap(c=>{
+        if(!simple||c.length>650||!/(?:сколько|остат|артикул|цен[ауые]|наличи|склад|прайс|стоит)/iu.test(c))return [c];
+        const ids=compoundIds(c);
+        if(ids.length<2||ids.length>24||(c.match(/склад/giu)||[]).length>1)return [c];
+        // Список артикулов с общим условием. У каждого совпадения будет своя строка-источник.
+        const keep=ids.map(id=>new RegExp('(?<![\\p{L}\\d-])'+id.split('-').join('[-‐‑‒–—−]')+'(?![\\p{L}\\d-])','giu'));
+        return ids.map((id,index)=>keep.reduce((t,pattern,i)=>index===i?t:t.replace(pattern,''),c)
+          .replace(/(?:[,;]\s*)+(?=[?.!,;]|$)|(?:\s+и\s*)+(?=[?.!]|$)/giu,'').replace(/\s+([,;?.!])/g,'$1').replace(/([,;])\s*([,;])/g,'$1').replace(/\s+/g,' ').trim());
+      });
+      for(const [index,part] of targeted.entries()){
+        if(index||acc.length+part.length>1180)flush();
+        if(!acc)first=i+1;
+        acc+=part;last=i+1;
+        if(!fence&&/[?？]\s*$/.test(part))flush();
+      }
     }
     if(list)flush();else if(acc)acc+='\n';
   }
@@ -122,13 +139,19 @@ function dateKey(value){
   expect(match&&Number.isFinite(Date.parse(s))&&new Date(match[1]).toISOString().slice(0,10)===match[1],'Укажите дату ГГГГ-ММ-ДД или момент в ISO 8601 с часовым поясом.');
   return s;
 }
+// Срезы сохраняют микросекунды оператора, в том числе две версии в одной миллисекунде.
+function cutTime(s){
+  if(s.length===10)s+='T23:59:59.999999Z';
+  const unit=(s.match(/\.(\d{1,6})/)?.[1]||'').padEnd(6,'0');
+  return BigInt(Date.parse(s))*1000n+BigInt(unit.slice(3));
+}
 function inventory(links,dir){
   const filters=links.filter(x=>x.to==='atlas:scope').map(x=>x.value.trim().toLowerCase());
-  const until=links.find(x=>x.to==='atlas:date')?.value;
-  const from=links.find(x=>x.to==='atlas:from')?.value;
+  const until=links.findLast(x=>x.to==='atlas:date')?.value;
+  const from=links.findLast(x=>x.to==='atlas:from')?.value;
   const end=until?dateKey(until):null,begin=from?dateKey(from):null;
-  const at=s=>Date.parse(s.length===10?s+'T23:59:59.999Z':s);
-  if(begin)expect(end&&at(begin)<=at(end),'Для сравнения нужны две даты по порядку.');
+  const history=links.some(x=>x.to==='atlas:editions');
+  if(begin)expect(end&&cutTime(begin)<=cutTime(end),'Для сравнения нужны две даты по порядку.');
   expect(exists(A.catalog),'Не найден опубликованный каталог клиента.',503);
   const names=[],byVersion=new Map(),sets=new Map(),live=new Map();
   const eventsFile=join(A.catalog,'Операции.json');
@@ -138,48 +161,59 @@ function inventory(links,dir){
     receipts.set(row.token,row);
     if(row.current&&row.path)live.set(row.path,row.token);
   }
+  const meta=new Map(publicVersions().map((v,i)=>[v.token,{...v,index:i}]));
   function walk(dir1){
     for(const file of fs.readdirSync(dir1,{withFileTypes:true})){
-      if(/^(?:[.~]|Черновики$|На проверку$)/.test(file.name))continue;
+      if(/^(?:[.~]|Черновики$|Просмотр$|Структуры$|На проверку$)/.test(file.name)||file.isSymbolicLink())continue;
       const abs=join(dir1,file.name);
       if(file.isDirectory())walk(abs);
-      if(!file.isFile()||(!file.name.toLowerCase().endsWith('.md')&&!(end&&file.name.endsWith('.snapshot'))))continue;
+      if(!file.isFile()||(!file.name.toLowerCase().endsWith('.md')&&!((end||history)&&file.name.endsWith('.snapshot'))))continue;
       const name=relative(A.catalog,abs).split(path.sep).join('/');
-      if(name.startsWith('Знания/')&&(end||!live.has(name)))continue;
+      if(name.startsWith('Знания/')&&(end||history||!live.has(name)))continue;
       names.push(name);
       const ref=name.match(/^Реестр\/Версия ([^.]+)\.md$/);
       if(!ref)continue;
-      const body=utf(abs);
-      const title=body.match(/^# (.+)$/m)?.[1]||'', [scope,object,tag]=title.split(' · ');
+      const row=meta.get(ref[1]),body=row?'':utf(abs);
+      const title=row?[row.scope,row.object,row.tag].join(' · '):body.match(/^# (.+)$/m)?.[1]||'';
+      const [scope,object,tag]=title.split(' · ');
       const m=/\[поступление\]\s+(\d{4}-\d\d-\d\d) (\d\d:\d\d:\d\d) UTC · ([^·\n]+)/.exec(body);
-      if(!m)continue;
-      const when=receipts.get(ref[1])?.received||body.match(/^- UTC (\S+)$/m)?.[1]||m[1]+'T'+m[2]+'Z';
-      const x={name,ref:ref[1],title,scope,object,tag,when,kind:m[3].trim(),
-        sha:body.match(/SHA-256 ([0-9a-f]{64})/)?.[1],original:body.match(/^- Оригинал (.+)$/m)?.[1]};
+      if(!row&&!m)continue;
+      const when=row?.received||receipts.get(ref[1])?.received||body.match(/^- UTC (\S+)$/m)?.[1]||m[1]+'T'+m[2]+'Z';
+      const x={name,ref:ref[1],title,scope,object,tag,when,kind:row?.kind||m[3].trim(),
+        ext:row?.ext||body.match(/\[обработка\].+? · (\w+) · разделов/)?.[1]||'',
+        sha:row?.sha||body.match(/SHA-256 ([0-9a-f]{64})/)?.[1],original:row?.original||body.match(/^- Оригинал (.+)$/m)?.[1],
+        state:row?.state,ordinal:row?.index,cover:row?.images?.includes(1)?ref[1]:undefined};
       byVersion.set(ref[1],x);
-      const k=scope+' · '+object;if(!sets.has(k))sets.set(k,[]);sets.get(k).push(x);
+      const k=[scope,object,x.kind,x.ext].filter(Boolean).join(' · ');
+      if(!sets.has(k))sets.set(k,[]);sets.get(k).push(x);
     }
   }
   walk(A.catalog);
   const selected=new Set(),diff=[];
   for(const [key,all] of sets){
-    all.sort((a,b)=>Date.parse(a.when)-Date.parse(b.when)||a.when.localeCompare(b.when)||String(a.original).localeCompare(String(b.original))||a.ref.localeCompare(b.ref));
-    if(!end)continue;
-    const latest=day=>all.filter(t=>Date.parse(t.when)<=at(day)).at(-1);
+    all.sort((a,b)=>a.ordinal!=null&&b.ordinal!=null?b.ordinal-a.ordinal:
+      Number(cutTime(a.when)-cutTime(b.when))||String(a.original).localeCompare(String(b.original))||a.ref.localeCompare(b.ref));
+    all.forEach((v,i)=>{v.number=i+1;v.current=i===all.length-1;});
+    const latest=day=>!day?all.at(-1):all.findLast(t=>cutTime(t.when)<=cutTime(day));
     const b=latest(end),a=begin&&latest(begin);
-    if(b)selected.add(b.ref);if(a)selected.add(a.ref);
+    if(b){selected.add(b.ref);b.endpoint='after';}
+    if(a){selected.add(a.ref);if(a!==b)a.endpoint='before';}
+    if(history)for(const v of all){
+      if(end&&cutTime(v.when)>cutTime(end)||begin&&cutTime(v.when)<cutTime(begin))continue;
+      selected.add(v.ref);
+    }
     if(begin&&b)diff.push({key,before:a?.ref||null,after:b.ref,change:receipts.get(b.ref)?.op==='delete'&&a?.ref!==b.ref?'снято с публикации':!a?'появился':a.sha===b.sha?'без изменения':'изменён'});
   }
   const paths=names.filter(name=>{
     const ref=live.get(name)||name.match(/(\d{6}-\d{6}-[a-f0-9]+)(?:-\d+)?\.(?:md|snapshot)$/)?.[1];
     if(name.endsWith('.snapshot')&&receipts.get(ref)?.op==='delete')return false;
     const x=byVersion.get(ref);
-    if(end&&(!x||!selected.has(x.ref)))return false;
-    if(filters.length&&!filters.some(f=>(x?[x.scope,x.object,x.kind,x.tag]:[name.split('/')[0],name.replace(/\.md$/i,'')])
+    if(end&&!x||x&&!selected.has(x.ref))return false;
+    if(filters.length&&!filters.some(f=>(x?[x.scope,x.object,x.kind,x.ext,x.tag,...(receipts.get(ref)?.tags||[]),...String(x.tag||'').split('+')]:[name.split('/')[0],name.replace(/\.md$/i,'')])
       .some(v=>v?.toLowerCase()===f)))return false;
     return true;
   });
-  const result={paths,filters,begin,end,all:names.length,diff:diff.filter(d=>paths.some(p=>p.includes(d.after)))};
+  const result={paths,filters,begin,end,history,all:names.length,diff:diff.filter(d=>paths.some(p=>p.includes(d.after)))};
   save(join(dir,'scope.json'),result);
-  return {...result,byVersion};
+  return {...result,byVersion,live};
 }

@@ -1,0 +1,108 @@
+// Переносим в частную рабочую БД только входные блоки суммаризации.
+// Исходный поисковый индекс, загруженные файлы и журнал URL не дублируются.
+function passPlan(root,dir,packet){
+  const original=readyDB(root),work=new A.DatabaseSync(join(dir,'query.db'));
+  try{
+    work.exec('BEGIN; CREATE TABLE checks(ok INT CHECK(ok=1)); CREATE TABLE warnings(level INTEGER,ordinal INTEGER,PRIMARY KEY(level,ordinal));'+
+      'CREATE TABLE plan(level INTEGER,job INTEGER,PRIMARY KEY(level,job));'+
+      'CREATE TABLE blocks(level INTEGER,ordinal INTEGER,body TEXT NOT NULL,PRIMARY KEY(level,ordinal));'+
+      'CREATE TABLE coverage(matched INTEGER); CREATE TABLE unique_questions(leader INTEGER);');
+    work.prepare('INSERT INTO coverage VALUES(?)').run(packet.summary.matched);
+    const jobs=work.prepare('INSERT INTO plan VALUES(?,?)'),blocks=work.prepare('INSERT INTO blocks VALUES(0,?,?)');
+    for(const x of original.prepare('SELECT level,job FROM plan ORDER BY level,job').iterate())jobs.run(x.level,x.job);
+    for(const x of original.prepare('SELECT ordinal,body FROM blocks WHERE level=0 ORDER BY ordinal').iterate())blocks.run(x.ordinal,x.body);
+    const unique=work.prepare('INSERT INTO unique_questions VALUES(?)');
+    for(const x of original.prepare('SELECT DISTINCT leader FROM unique_questions LIMIT 17').iterate())unique.run(x.leader);
+    // У точного поиска нет плана сводки в некоторых ранних версиях.
+    if(!work.prepare('SELECT 1 FROM plan LIMIT 1').get()){
+      let count=0;
+      const question=cap(utf(join(root,'input.md')),720);
+      for(const x of packet.sources.filter(s=>s.role==='hit')){
+        blocks.run(++count,question+'\n['+x.card+'] '+x.title+'\n'+cap(x.excerpt,900));
+      }
+      for(let depth=1;count>0;depth++){
+        count=Math.ceil(count/3);
+        for(let j=1;j<=count;j++)jobs.run(depth,j);
+        if(count===1)break;
+      }
+    }
+    work.exec('COMMIT');
+    return work.prepare('SELECT count(*) n FROM plan').get().n;
+  }finally{original.close();work.close();}
+}
+async function nextAnswer(dir,opts,job,set,state){
+  const root=questionDir(state.id),prev=safeDir(A.requests,opts.previous);
+  const previous=getJob(opts.previous);
+  expect(previous.stage==='ready'&&(previous.root||previous.id)===opts.root&&(previous.project||'personal')===state.project,
+    'Предыдущий ответ не завершён или не относится к этому вопросу.',409);
+  set('prepare','Сверяю сохранённые основания',12);
+  const packet=projectAnswer(root,read(join(root,'result.json')));
+  const base=opts.usePrevious?projectAnswer(prev,read(join(prev,'result.json'))):null;
+  const notes=(packet.notes||[]).filter(t=>!/^(?:Модель не завершила|Черновик модели исключён|Не прошла сверка черновика|Не все ссылки черновика)/u.test(t));
+  const oldDraft=base?.ai?.valid?base.ai.text:'';
+  const earlier=base?compact(base.lead):'';
+  const previousText=oldDraft||earlier;
+  const attested=base?.leadParts?.map(p=>'['+p.card+'] '+p.text).join(' ')||earlier;
+  const proof=base?cap(attested,880)+(oldDraft?'\nПредыдущий черновик для проверки: '+cap(oldDraft,840):''):'';
+  if(proof)save(join(dir,'previous.txt'),proof);
+  const lineage={root:opts.root,pass:opts.pass,previous:opts.previous,previousPass:previous.pass||1,seed:opts.seed,
+    usePrevious:!!opts.usePrevious,generated:false,modelRequested:!!opts.assistant,grounded:0,contextLength:proof.length};
+  // Проверка опор идёт и при выключенной модели. При расхождении текста повторный ответ не публикуется.
+  const db=readyDB(root);
+  try{
+    const query=db.prepare('SELECT name,body FROM cards WHERE rowid=?');
+    for(const p of packet.leadParts||[]){
+      const row=query.get(p.card),src=packet.sources.find(x=>x.card===p.card);
+      expect(row&&src?.name===row.name&&p.line>0&&p.line<=row.body.split('\n').length,'Связь с одной из зафиксированных строк нарушена. Откройте исходный запрос.',409);
+      const lines=compact(row.body.split(/\r?\n/).slice(p.line-1,p.through||p.line).join(' '));
+      const phrase=compact(p.fragment||((p.line===src.line)&&src.excerpt)).replace(/^…\s*|\s*…$/gu,'');
+      if(phrase){
+        expect(lines.includes(phrase),'Дословный фрагмент отличается от зафиксированных строк. Проверьте исходный запрос.',409);
+        lineage.verified=(lineage.verified||0)+1;
+      }
+      lineage.grounded++;
+    }
+  }finally{db.close();}
+  let ai=null;
+  const key=join(dir,'result.json');
+  if(opts.assistant&&packet.summary.matched&&packet.summary.mode!=='каталог'){
+    set('summary',proof?'Модель сверяет предыдущий ответ с источниками':'Модель готовит независимый ответ',42);
+    try{
+      const plan=passPlan(root,dir,packet);
+      if(plan){
+        for(const f of ['sources.md','matches.md','Опоры.md']){
+          if(exists(join(root,f)))fs.copyFileSync(join(root,f),join(dir,f),fs.constants.COPYFILE_EXCL);
+          else save(join(dir,f),'');
+        }
+        prepareFacts(dir,packet);
+        await task(dir,'summarize',['SEED='+opts.seed],{handle:job});
+        ai=checkDraft(modelDraft(dir,packet),packet);
+        lineage.generated=true;
+        if(!ai.valid)notes.push(draftWarning(ai));
+      }
+    }catch(e){
+      save(join(dir,'model-error.json'),{error:e.message,code:e.cliCode||'',cli:e.cliError||''});
+      notes.push('Модель не завершила проход. Сверены строки исходного ответа.');
+    }
+  }
+  set('verify','Сравниваю основания и ответы',91);
+  const current=ai?.valid?ai.text:packet.lead;
+  if(base)lineage.changes=answerChanges(current,previousText);
+  lineage.contextSource=base?(oldDraft?'draft':'evidence'):null;
+  const raw=packet.graph||read(join(root,'graph.json'));
+  const graph=raw.schema===2?raw:answerGraph(raw,packet);
+  const answer=graph.nodes.find(x=>x.role==='answer');
+  if(answer){answer.title='Ответ '+opts.pass;answer.excerpt=cap(compact(packet.lead),400);answer.seed=opts.seed;answer.pass=opts.pass;}
+  const files=packet.files.filter(k=>!['details','summary'].includes(k));
+  if(exists(join(dir,'Ответ.md')))files.push('summary','details');
+  const result={...packet,ai,notes,iteration:lineage,files,graph:graph.nodes.length<=220?graph:null};
+  const memo=utf(join(root,'subAGENTS.md')).replace(/\[Открыть зафиксированный запрос[^\n]*$/mu,()=> '[Открыть этот проход]('+A.origin+'/#'+state.id+')');
+  const head=['## Проход '+opts.pass,'','[Исходный запрос]('+A.origin+'/#'+opts.root+') · '+(lineage.generated?'Seed '+opts.seed:'Проверка без генерации')+'.',
+    proof?'Учтён [ответ '+lineage.previousPass+']('+A.origin+'/#'+opts.previous+').':'Самостоятельная проверка тех же оснований.',
+    'Сверено адресов в исходном запросе — '+lineage.grounded+'.',''];
+  if(base&&lineage.changes.same)head.push('Формулировка совпадает с предыдущим ответом.','');
+  save(join(dir,'subAGENTS.md'),memo.replace(/\n/,()=>'\n\n'+head.join('\n')));
+  save(join(dir,'graph.json'),graph);
+  save(key,result);
+  return {notes,generated:lineage.generated};
+}

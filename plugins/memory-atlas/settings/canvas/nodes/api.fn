@@ -6,12 +6,19 @@ try{
   let out;
   if(verb==='info'){
     const url=String(A.prefs.memoryUrl||'');
-    out={version:'0.5.0',...published(),mode:A.prefs.mode,web:A.prefs.web,projects:projects({}),
+    out={version:'0.6.0',...published(),mode:A.prefs.mode,web:A.prefs.web,projects:projects({}),
       semantic:!!A.prefs.semantic,assistant:!!A.prefs.assistant,retention:A.prefs.autoCleanHours,
+      strictProvider:!!A.env.BRAVE_API_KEY,
       memoryUrl:/^https?:\/\/[^\/\s@]+(?:\/\S*)?$/i.test(url)?url:null,canSeal:exists(join(A.client,'recipient.txt')),
       inbox:exists(A.inbox),running:A.active.size,waiting:A.pending.length};
   }else if(verb==='projects'){
     out=projects(p);
+  }else if(verb==='webmap'){
+    out=urlLedger(p);
+  }else if(verb==='versions'){
+    out=await versionList(p,msg.req.headers['x-atlas-output']==='agent');
+  }else if(verb==='preview'){
+    out=await previewMatch(p);
   }else if(verb==='board'){
     out=getBoard(p);
   }else if(verb==='library'){
@@ -26,7 +33,20 @@ try{
   }else if(verb==='change'){
     out=p.op?await change(p):await sketch(p);
   }else if(verb==='receipt'){
-    out=issue(p.id,manifest());
+    const events=manifest();
+    out=issue(p.id,events);
+    if(p.reconcile===true){
+      const comparison=await reconcileChange(out,events);
+      if(msg.req.headers['x-atlas-output']==='agent'){
+        const offset=integer(p.offset),counts=[];
+        for(const [object,key] of [[comparison,'before'],[comparison,'proposed'],[comparison,'merged'],[comparison.current,'markdown']]){
+          if(typeof object[key]!=='string')continue;
+          const units=Array.from(object[key]);counts.push(units.length);object[key]=units.slice(offset,offset+3200).join('');
+        }
+        comparison.offset=offset;comparison.next=counts.some(n=>n>offset+3200)?offset+3200:null;
+      }
+      out.comparison=comparison;
+    }
   }else if(verb==='begin'){
     const name=String(p.name||'').normalize('NFC');
     expect(name.length>0&&name.length<=255&&!/[\\/:*?"<>|\x00-\x1f]/.test(name)&&!/[. ]$/.test(name),'Укажите только имя с расширением.');
@@ -62,7 +82,16 @@ try{
     expect(![...A.jobs.values()].some(t=>t.files?.includes(f.id)),'Файл используется в запросе.',409);
     for(const k of ['data','meta.json'])fs.unlinkSync(join(f.dir,k));
     fs.rmdirSync(f.dir);out={removed:f.id};
+  }else if(verb==='ask'&&p.passOf!=null){
+    const count=seriesSize(p),base=getJob(p.passOf);
+    expect(base.stage==='ready'&&base.done,'Для повторного прохода выберите завершённый ответ.',409);
+    expect(!p.input&&!p.markdown&&!p.parent&&!p.external&&(!p.project||p.project===(base.project||'personal')),
+      'Повторный проход использует тот же вопрос и те же источники. Для другого вопроса создайте продолжение.');
+    const scheduled=queuePasses(base,p,count);
+    out={...scheduled[0],scheduled:scheduled.map(answerSummary)};
+    msg.statusCode=202;nextJob={id:out.id};
   }else if(verb==='ask'){
+    const count=seriesSize(p);
     const inline=typeof p.markdown==='string'?p.markdown.trim():'';
     let md=inline;
     expect(md||good(p.input),'Напишите запрос или укажите загруженный Markdown.');
@@ -85,26 +114,31 @@ try{
       expect(p.external===true,'Подтвердите отправку только выделенного текста в интернет.',403);
       expect(l.value.length<=1800,'Для веб-провайдера разбейте выделение на небольшие вопросы.');
     }
-    expect(A.jobs.size<32,'Локальные обработчики заняты. Повторите после завершения одного запроса.',429);
     const id=uid(),dir=safeDir(A.requests,id,false),created=now();
     fs.mkdirSync(dir,{mode:0o700});
     save(join(dir,'request.md'),md);
     const opts={parent:p.parent||null,project:project.id,projectScope:project.scope,projectTitle:project.title,input:p.input||null,files,links,created,
-      semantic:!!A.prefs.semantic&&p.semantic!==false,assistant:!!A.prefs.assistant&&p.assistant!==false};
+      seed:generatorSeed(p.seed),semantic:!!A.prefs.semantic&&p.semantic!==false,assistant:!!A.prefs.assistant&&p.assistant!==false};
     save(join(dir,'options.json'),opts);
     out={id,created,project:project.id,parent:opts.parent,title:cap(tidy(md.slice(0,512).replace(/!?\[([^\]]*)\]\([^\n)]*\)/g,'$1').split('\n')[0].replace(/^#*\s*/,''))||'Запрос из файла',108),
-      stage:'waiting',note:'В очереди на этом устройстве',progress:2,revision:0,done:false,url:A.origin+'/#'+id};
+      pass:1,seed:opts.seed,model:opts.assistant,stage:'waiting',note:'В очереди на этом устройстве',progress:2,revision:0,done:false,url:A.origin+'/#'+id};
     save(join(dir,'status.json'),out);
     A.jobs.set(id,{files:[...files,opts.input].filter(Boolean),cancelled:false});
+    if(count>1){
+      const tail=queuePasses(out,p,count-1,true);
+      out={...out,scheduled:[out,...tail].map(answerSummary)};
+    }
     nextJob={id};msg.statusCode=202;
   }else if(verb==='status'){
     out=getJob(p.id);
+    if(p.series)out.series=answerSeries(p.id);
     const dir=safeDir(A.requests,p.id);
-    if(p.revision!==out.revision&&exists(join(dir,'result.json')))out.result=read(join(dir,'result.json'));
+    if(p.revision!==out.revision&&exists(join(dir,'result.json')))out.result=projectAnswer(dir,read(join(dir,'result.json')));
     if(!out.done)out.position=A.pending.findIndex(t=>t.id===p.id)+1;
     if((p.compact||msg.req.headers['x-atlas-output']==='agent')&&out.result){
       const r=out.result;
       out.result={lead:r.lead,coverage:r.summary,gaps:r.gaps,notes:r.notes,files:r.files,
+        ...(r.iteration?{iteration:r.iteration}:{}),...(r.ai?.valid?{draft:r.ai.text,draftCitations:r.ai.evidence?.slice(0,24).map((u,i)=>({paragraph:i+1,refs:u.refs}))}:{}),
         sources:r.sources.slice(0,8).map(x=>({card:x.card,name:x.name,line:x.line,through:x.through,role:x.role})),
         filesHint:'Для сводки используйте material, key=answer. Продолжайте с байта next до null.'};
     }
@@ -112,16 +146,24 @@ try{
     const job=A.jobs.get(p.id);
     expect(job,'Запрос уже завершён.',409);
     job.cancelled=true;
+    if(job.batch)for(const item of A.jobs.values())if(item.batch===job.batch)item.cancelled=true;
     out={id:p.id,stopping:true};
   }else if(verb==='history'){
     const events=manifest();
-    const rows=activities(getProject(p.project).id).filter(x=>!p.parent||x.parent===p.parent)
-      .map(x=>x.type==='query'?x:{...x,...issue(x.id,events)});
-    rows.sort((a,b)=>b.created.localeCompare(a.created));
+    const all=activities(getProject(p.project).id),groups=groupPasses(all);
+    const rows=all.filter(x=>!x.root&&(!p.parent||x.parent===p.parent))
+      .map(x=>{
+        if(x.type!=='query')return {...x,...issue(x.id,events)};
+        const batch=groups.get(x.id);
+        return {...x,passCount:batch.length,latest:batch.at(-1).id,updated:batch.at(-1).created};
+      });
+    rows.sort((a,b)=>(b.updated||b.created).localeCompare(a.updated||a.created));
     const offset=integer(p.offset),end=offset+Math.min(100,integer(p.limit,40)||40);
     out={items:rows.slice(offset,end),total:rows.length,next:end<rows.length?end:null};
+  }else if(verb==='source'&&p.rows===true){
+    out=rowEvidence(questionDir(p.id),{card:p.card,offset:p.offset,limit:msg.req.headers['x-atlas-output']==='agent'?Math.min(integer(p.limit,6),6):p.limit});
   }else if(verb==='source'){
-    const dir=safeDir(A.requests,p.id),db=readyDB(dir);
+    const dir=questionDir(p.id),db=readyDB(dir);
     try{
       const card=integer(p.card),offset=integer(p.offset);
       const row=db.prepare('SELECT rowid card,name,body FROM cards WHERE rowid=?').get(card);
@@ -132,7 +174,7 @@ try{
     const names={answer:'subAGENTS.md',summary:'Ответ.md',basis:'Опоры.md',parts:'Вопросы.md',trace:'trace.jsonl',request:'request.md',
       input:'input.md',details:'Подробности.md',sources:'sources.md',graph:'graph.json',matches:'matches.md',web:'web.json'};
     expect(Object.hasOwn(names,p.key),'Неизвестный материал.');
-    const dir=safeDir(A.requests,p.id);
+    const dir=['input','request','trace','matches','web','sources','parts','basis'].includes(p.key)?questionDir(p.id):safeDir(A.requests,p.id);
     const agent=msg.req.headers['x-atlas-output']==='agent';
     out={name:names[p.key],...readPage(join(dir,names[p.key]),integer(p.offset),Math.min(agent?32000:800000,Math.max(1024,integer(p.limit,agent?16000:64000))))};
   }else if(verb==='queue'){
@@ -142,6 +184,8 @@ try{
     const f=p.file?getUpload(p.file):null;
     const ext=f?extname(f.name).slice(1).toLowerCase()||'bin':'md';
     const id=uid(),sealed=p.sealed===true;
+    const project=getProject(p.project),created=now();
+    if(p.parent)expect(good(p.parent)&&activities(project.id).some(t=>t.id===p.parent),'Укажите исходную запись проекта.');
     let label='закрыто__'+id+'.age';
     if(!sealed){
       expect(kinds.test(p.kind)&&validTag(p.scope,24)&&validTag(p.object,36)&&validTag(p.tag,36)&&
@@ -150,15 +194,29 @@ try{
       expect(p.kind!=='ветка'||ext!=='atlas','Передайте изменение через предварительный просмотр.');
       label=[p.kind,p.scope,p.object,p.tag].join('__')+'.'+ext;
     }else expect(exists(join(A.client,'recipient.txt')),'Получатель шифрования не настроен.',409);
-    expect(!exists(join(A.inbox,label)),'Передача с такой меткой уже ожидает обработки.',409);
+    // До первого обновления проекции старого сервера сохраняется исходный формат очереди.
+    const versionsFile=join(A.catalog,'Версии.json');
+    let stamp='';
+    if(!sealed&&exists(versionsFile)&&read(versionsFile).intake==='utc-us'){
+      const micros=Math.max(Date.now()*1000+parseInt(id.slice(-4),16)%1000,(context.get('intakeMicros')||0)+1);
+      context.set('intakeMicros',micros);
+      stamp=new Date(Math.floor(micros/1000)).toISOString().replace(/[-:.Z]/g,'')+String(micros%1000).padStart(3,'0')+'Z';
+    }
+    const transport=stamp?stamp+'__'+label:label;
+    expect(!exists(join(A.inbox,transport)),stamp?'Пакет с таким временем уже передан. Повторите передачу.':'Эта версия очереди принимает по одной редакции с одинаковыми метками. Дождитесь разбора первой.',409);
     const dir=safeDir(A.requests,id,false);
     fs.mkdirSync(dir,{mode:0o700});
     try{
       const dest=join(dir,'payload');
       if(f)fs.copyFileSync(f.file,dest,fs.constants.COPYFILE_EXCL);else fs.writeFileSync(dest,p.note,{flag:'wx',mode:0o600});
-      await task(dir,sealed?'seal':'send',sealed?[]:['NAME='+label]);
-      out={id,received:now(),label,sealed,state:'queued'};
+      await task(dir,sealed?'seal':'send',sealed?[]:['NAME='+transport]);
+      out={id,received:now(),label,...(stamp?{stamp}:{}),sealed,state:'queued',url:A.origin+'/#edit-'+id};
       save(join(dir,'receipt.json'),out);
+      const event={...out,op:'submit',created,project:project.id,editable:false,parent:p.parent||null,
+        title:sealed?'Закрытый пакет':cap(tidy(p.title||f?.name||p.object),160)};
+      if(!sealed)Object.assign(event,{scope:p.scope,object:p.object,tags:p.tag.split('+'),kind:p.kind,
+        sha:f?.sha256||crypto.createHash('sha256').update(p.note).digest('hex')});
+      save(join(changesDir,id+'.json'),event);
     }catch{fail('Не удалось передать в очередь. Проверьте получателя, метку и доступ к папке.',409);}
     finally{if(exists(join(dir,'payload')))fs.unlinkSync(join(dir,'payload'));}
   }else fail('Такой операции нет.',404);

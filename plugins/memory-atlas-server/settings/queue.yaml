@@ -15,6 +15,22 @@ rules:
           cmd: 'attrib +R "{path}"'
           run_in_simulation: false
           ignore_errors: false
+  # Время действия задаёт порядок поступивших одновременно редакций.
+  # Организатор не гарантирует порядок обхода файлов. Восстановление из имён сохраняет хронологию.
+  - name: "Версии из клиентской очереди"
+    locations: "."
+    subfolders: false
+    filters:
+      - regex: '^(?!.*\.(?i:age|tmp|part|crdownload)$)(?P<stamp>20[0-9]{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12][0-9]|3[01])T(?:[01][0-9]|2[0-3])[0-5][0-9][0-5][0-9][0-9]{6}Z)__(?P<kind>данные|проект|набор|образец|правило|метка|связь|ветка|навык|источник)__(?P<family>[A-Za-zА-Яа-яЁё0-9-]{1,24})__(?P<item>[A-Za-zА-Яа-яЁё0-9-]{1,36})__(?P<tag>[A-Za-zА-Яа-яЁё0-9+-]{1,36})\.(?P<ext>[A-Za-zА-Яа-яЁё0-9]{1,16})$'
+      - hash: sha256
+    actions:
+      - move:
+          dest: '{env.ATLAS_DESTINATION}/Файлы/Версии/{regex.stamp}__{hash}__{regex.kind}__{regex.family}__{regex.item}__{regex.tag}.{regex.ext | lower}'
+          on_conflict: skip
+      - shell:
+          cmd: 'attrib +R "{path}"'
+          run_in_simulation: false
+          ignore_errors: false
   - name: "Именованные поступления и пометки"
     locations: "."
     subfolders: false
@@ -33,7 +49,7 @@ rules:
     locations: "."
     subfolders: false
     filters:
-      - regex: '^(?![.~])(?!.*\.(?i:age|tmp|part|crdownload)$)(?!(?P<kind>данные|проект|набор|образец|правило|метка|связь|ветка|навык|источник)__(?P<family>[A-Za-zА-Яа-яЁё0-9-]{1,24})__(?P<item>[A-Za-zА-Яа-яЁё0-9-]{1,36})__(?P<tag>[A-Za-zА-Яа-яЁё0-9+-]{1,36})\.(?P<ext>[A-Za-zА-Яа-яЁё0-9]{1,16})$)[^\\/]+$'
+      - regex: '^(?![.~])(?!.*\.(?i:age|tmp|part|crdownload)$)(?!(?:(?P<stamp>20[0-9]{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12][0-9]|3[01])T(?:[01][0-9]|2[0-3])[0-5][0-9][0-5][0-9][0-9]{6}Z)__)?(?P<kind>данные|проект|набор|образец|правило|метка|связь|ветка|навык|источник)__(?P<family>[A-Za-zА-Яа-яЁё0-9-]{1,24})__(?P<item>[A-Za-zА-Яа-яЁё0-9-]{1,36})__(?P<tag>[A-Za-zА-Яа-яЁё0-9+-]{1,36})\.(?P<ext>[A-Za-zА-Яа-яЁё0-9]{1,16})$)[^\\/]+$'
     actions:
       - move:
           dest: '{env.ATLAS_DESTINATION}/Файлы/На проверку/'

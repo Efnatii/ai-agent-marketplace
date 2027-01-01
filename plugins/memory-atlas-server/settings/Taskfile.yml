@@ -17,6 +17,7 @@ vars:
   DB: '"{{.BIN}}/sqlite3.exe" -batch -bail -init NUL'
   READ: '{{.DB}} -readonly "{{.LEDGER}}"'
   MODEL: Qwen3.5-2B-Q5_K_M.gguf
+  GIT: 'git.exe --git-dir="{{.STORE}}/Снимки/Код.git" -c core.hooksPath=NUL -c core.logAllRefUpdates=true -c gc.auto=0'
 env:
   ATLAS_DESTINATION: '{{.STORE}}'
   PYTHONUTF8: '1'
@@ -79,6 +80,9 @@ tasks:
       - task: drain
       - task: retry-ai
       - task: graph
+      - task: editions
+      - task: office-proof
+      - task: versions
       - task: publish
       - task: snapshots
       - task: refresh
@@ -86,7 +90,7 @@ tasks:
   folders:
     internal: true
     cmds:
-      - for: [Файлы/Версии, Библиотека/Вложения, Библиотека/Реестр, Библиотека/Связи, Библиотека/Наборы, Библиотека/Разметка, Библиотека/Черновики, Библиотека/Знания, Библиотека/История]
+      - for: [Файлы/Версии, Библиотека/Вложения, Библиотека/Реестр, Библиотека/Связи, Библиотека/Наборы, Библиотека/Разметка, Библиотека/Черновики, Библиотека/Знания, Библиотека/История, Библиотека/Структуры, Библиотека/Просмотр]
         task: folder
         vars: {SUB: '{{.ITEM}}'}
   folder:
@@ -216,12 +220,28 @@ tasks:
     vars:
       WORK: '{{.STATE}}/work/{{.N}}'
       ALLOW:
-        sh: '{{.READ}} "SELECT ext FROM receipts WHERE id={{.N}} AND route=''office''"'
+        sh: '{{.READ}} "SELECT ext FROM receipts WHERE id={{.N}} AND route=''office'' AND ext<>''xlsx''"'
+      BOOK:
+        sh: '{{.READ}} "SELECT ext FROM receipts WHERE id={{.N}} AND route=''office'' AND ext=''xlsx''"'
     cmds:
+      - for: {var: BOOK}
+        task: sheet-source
+        vars: {N: '{{.N}}'}
       - for: {var: ALLOW}
         cmd: >-
           {{.UV}} --with "markitdown[docx,pptx,pdf,xlsx,xls]==0.1.10" --from organize-tool==3.4.0
           markitdown "source.{{.ITEM}}" -o body.md
+  sheet-source:
+    internal: true
+    dir: '{{.STATE}}/work/{{.N}}'
+    cmds:
+      - >-
+        powershell.exe -NoLogo -NoProfile -NonInteractive -Command
+        "\$ErrorActionPreference='Stop'; \$x=New-Object System.Xml.Xsl.XslCompiledTransform;
+        \$x.Load('{{.CONFIG | replace "'" "''"}}/editions.xsl',[Xml.Xsl.XsltSettings]::Default,\$null);
+        \$x.Transform('layout.xml','revision.txt')"
+      - '{{.DB}} ":memory:" < "{{.CONFIG}}/table.sql"'
+      - '{{.DB}} ":memory:" "SELECT writefile(''body.md'',readfile(''cells.md''))"'
   extract-pdf:
     internal: true
     dir: '{{.STATE}}/work/{{.N}}'
@@ -233,6 +253,148 @@ tasks:
         PATH="{{.BIN}}/tesseract;$PATH" {{.UV}} --with pypdfium2==5.16.1 --from ocrmypdf==17.16.1 ocrmypdf
         --rasterizer pypdfium --output-type none --mode skip --jobs 2 --quiet -l rus+eng
         --sidecar ocr.txt source.pdf -
+  editions:
+    desc: Достроить недостающие представления принятых файлов, не меняя оригиналы
+    dir: '{{.STATE}}'
+    vars:
+      NEEDS_VIEW: >-
+        status IN ('indexed','ai-error') AND route IN ('text','pdf','office')
+        AND (coalesce(detected->>'$.edition',0)<CASE WHEN ext='xlsx' THEN 3 WHEN ext='pptx' THEN 2 ELSE 1 END
+        OR (route='pdf' AND coalesce(detected->>'$.missingPages',0)>0) OR detected->>'$.editionPending'=1)
+      JOBS:
+        sh: '{{.READ}} "SELECT id FROM entries WHERE {{.NEEDS_VIEW}} ORDER BY received,id"'
+    cmds:
+      - >-
+        {{.DB}} "{{.LEDGER}}" "UPDATE receipts SET detected=json_set(coalesce(detected,'{}'),'$.editionPending',1)
+        WHERE {{.NEEDS_VIEW}};"
+      - for: {var: JOBS}
+        task: one-edition
+        vars: {N: '{{.ITEM}}'}
+        ignore_error: true
+  one-edition:
+    internal: true
+    dir: '{{.WORK}}'
+    vars:
+      WORK: '{{.STATE}}/work/{{.N}}'
+      ROUTE:
+        sh: '{{.READ}} "SELECT route FROM entries WHERE id={{.N}}"'
+    preconditions:
+      - sh: >-
+          {{.READ}} "CREATE TEMP TABLE checks(ok INT NOT NULL CHECK(ok=1));
+          INSERT INTO checks SELECT readfile(original)=readfile('source.'||ext) FROM entries WHERE id={{.N}};"
+        msg: Исходный файл расходится с рабочей копией. Проверьте целостность хранилища и восстановите версию.
+    cmds:
+      - task: 'edition-{{.ROUTE}}'
+        vars: {N: '{{.N}}'}
+      - >-
+        {{.DB}} -cmd "CREATE TEMP TABLE job AS SELECT {{.N}} n;"
+        "{{.LEDGER}}" < "{{.CONFIG}}/editions.sql"
+  edition-text:
+    internal: true
+    cmds: ['true']
+  edition-office:
+    internal: true
+    dir: '{{.STATE}}/work/{{.N}}'
+    cmds:
+      - '{{.DB}} -cmd "CREATE TEMP TABLE job AS SELECT {{.N}} n;" "{{.LEDGER}}" < "{{.CONFIG}}/inspect.sql"'
+      - >-
+        powershell.exe -NoLogo -NoProfile -NonInteractive -Command
+        "\$ErrorActionPreference='Stop'; \$x=New-Object System.Xml.Xsl.XslCompiledTransform;
+        \$x.Load('{{.CONFIG | replace "'" "''"}}/editions.xsl',[Xml.Xsl.XsltSettings]::Default,\$null);
+        \$x.Transform('layout.xml','revision.txt')"
+      - task: table-proof
+        vars: {N: '{{.N}}'}
+  table-proof:
+    internal: true
+    dir: '{{.WORK}}'
+    vars:
+      WORK: '{{.STATE}}/work/{{.N}}'
+      BOOK:
+        sh: '{{.READ}} "SELECT ext FROM receipts WHERE id={{.N}} AND route=''office'' AND ext=''xlsx''"'
+    cmds:
+      - for: {var: BOOK}
+        cmd: '{{.DB}} ":memory:" < "{{.CONFIG}}/table.sql"'
+  edition-pdf:
+    internal: true
+    dir: '{{.STATE}}/work/{{.N}}'
+    cmds:
+      - >-
+        {{.UV}} --with pypdfium2==5.16.1 --from ocrmypdf==17.16.1 pypdfium2
+        extract-text source.pdf > revision.txt
+      - >-
+        {{.UV}} --with pypdfium2==5.16.1 --from ocrmypdf==17.16.1 pypdfium2
+        pdfinfo source.pdf > pdfinfo.txt
+      - '{{.READ}} < "{{.CONFIG}}/pages.sql" > preview-pages.txt'
+      - task: read-pages
+        vars: {N: '{{.N}}'}
+  read-pages:
+    internal: true
+    dir: '{{.WORK}}'
+    vars:
+      WORK: '{{.STATE}}/work/{{.N}}'
+      PAGES:
+        sh: 'cat "{{.WORK}}/preview-pages.txt"'
+    cmds:
+      - for: {var: PAGES}
+        cmd: >-
+          {{.UV}} --with pypdfium2==5.16.1 --from ocrmypdf==17.16.1 pypdfium2
+          render source.pdf --output . --pages "{{.ITEM}}" --format png --prefix atlaspage
+          --scale 1.65 --processes 1 --no-draw-forms --no-draw-annots
+  office-proof:
+    desc: Построить страницы проверенных документов в отдельном профиле LibreOffice
+    dir: '{{.STATE}}'
+    vars:
+      JOBS:
+        sh: >-
+          {{.READ}} "SELECT id FROM entries WHERE route='office' AND status IN ('indexed','ai-error')
+          AND ext IN ('pptx','docx','xlsx') AND ext IN (SELECT value FROM json_each(policy,'$.versions.renderOffice'))
+          AND coalesce(detected->>'$.edition',0)>0 AND coalesce(detected->>'$.editionPending',0)=0
+          AND coalesce(detected->>'$.staticFormulas',0)=0
+          AND coalesce(detected->>'$.renderer','')='' ORDER BY received,id"
+    cmds:
+      - for: {var: JOBS}
+        task: proof-one
+        vars: {N: '{{.ITEM}}'}
+        ignore_error: true
+  proof-one:
+    internal: true
+    dir: '{{.WORK}}'
+    vars:
+      WORK: '{{.STATE}}/work/{{.N}}'
+      EXT:
+        sh: '{{.READ}} "SELECT ext FROM entries WHERE id={{.N}} AND route=''office''"'
+      OFFICE: '{{.ATLAS_SOFFICE | default "C:/Program Files/LibreOffice/program/soffice.com" | replace "\\" "/"}}'
+      UIDIR:
+        sh: >-
+          powershell.exe -NoLogo -NoProfile -NonInteractive -Command
+          "([Uri]::new([IO.Path]::GetFullPath('print-profile'))).AbsoluteUri"
+    cmds:
+      - >-
+        {{.DB}} "{{.LEDGER}}" "UPDATE receipts SET detected=json_set(detected,'$.renderPending',1)
+        WHERE id={{.N}}"
+      - >-
+        test -f "{{.OFFICE}}" &&
+        {{.READ}} -cmd "CREATE TEMP TABLE job AS SELECT {{.N}} n;" < "{{.CONFIG}}/office-check.sql"
+      - 'mkdir -p print-profile/user'
+      - >-
+        {{.DB}} :memory: "CREATE TEMP TABLE checks(ok INT NOT NULL CHECK(ok=1));
+        INSERT INTO checks SELECT writefile('print-profile/user/registrymodifications.xcu',readfile('{{.CONFIG | replace "'" "''"}}/proof.xcu'))>0;
+        INSERT INTO checks SELECT writefile('source.pdf','')=0;"
+      - >-
+        "{{.OFFICE}}" "-env:UserInstallation={{.UIDIR}}" --headless --nologo --norestore --nodefault --nofirststartwizard
+        --convert-to pdf --outdir . "source.{{.EXT}}"
+      - 'test -s source.pdf'
+      - >-
+        {{.UV}} --with pypdfium2==5.16.1 --from ocrmypdf==17.16.1 pypdfium2
+        extract-text source.pdf > proof.txt
+      - >-
+        {{.UV}} --with pypdfium2==5.16.1 --from ocrmypdf==17.16.1 pypdfium2
+        pdfinfo source.pdf > pdfinfo.txt
+      - '{{.READ}} < "{{.CONFIG}}/pages.sql" > preview-pages.txt'
+      - task: read-pages
+        vars: {N: '{{.N}}'}
+      - >-
+        {{.DB}} -cmd "CREATE TEMP TABLE job AS SELECT {{.N}} n;" "{{.LEDGER}}" < "{{.CONFIG}}/office-pages.sql"
   extract-image:
     internal: true
     dir: '{{.WORK}}'
@@ -331,6 +493,62 @@ tasks:
       - >-
         {{.DB}} -cmd ".load '{{.BIN}}/vec0.dll'"
         "{{.LEDGER}}" < "{{.CONFIG}}/neighbors.sql"
+  versions:
+    desc: Добавить поступившие исходники в локальную историю Git и сверить список коммитов
+    dir: '{{.STATE}}'
+    vars:
+      ON:
+        sh: >-
+          {{.READ}} "SELECT 1 WHERE EXISTS(SELECT 1 FROM source_versions)"
+    cmds:
+      - for: {var: ON}
+        task: version-code
+  version-code:
+    internal: true
+    dir: '{{.STATE}}'
+    env:
+      GIT_CONFIG_GLOBAL: NUL
+      GIT_CONFIG_NOSYSTEM: '1'
+      GIT_ATTR_NOSYSTEM: '1'
+    cmds:
+      - >-
+        git.exe -c core.hooksPath=NUL init --bare --template= --quiet --initial-branch=atlas "{{.STORE}}/Снимки/Код.git"
+      - task: code-log
+      - task: code-batch
+      - task: code-log
+      - >-
+        {{.READ}} "CREATE TEMP TABLE checks(ok INT NOT NULL CHECK(ok=1));
+        INSERT INTO checks SELECT NOT EXISTS(SELECT 1 FROM source_versions s LEFT JOIN git_versions g USING(token) WHERE g.oid IS NULL);
+        SELECT count(*)||' commits' FROM git_versions;"
+  code-log:
+    internal: true
+    dir: '{{.STATE}}'
+    cmds:
+      - >-
+        {{.GIT}} log --all --no-show-signature --format="%H %s" > atlas-git.log
+      - '{{.DB}} "{{.LEDGER}}" < "{{.CONFIG}}/git-log.sql"'
+  code-batch:
+    internal: true
+    dir: '{{.STATE}}'
+    vars:
+      IDS:
+        sh: >-
+          {{.READ}} "SELECT s.id FROM source_versions s LEFT JOIN git_versions g USING(token)
+          WHERE g.oid IS NULL ORDER BY s.received,s.id"
+    cmds:
+      - for: {var: IDS}
+        task: code-commit
+        vars: {N: '{{.ITEM}}'}
+  code-commit:
+    internal: true
+    dir: '{{.STATE}}'
+    cmds:
+      - >-
+        {{.GIT}} log --all -1 --format=%H > atlas-head.txt
+      - >-
+        {{.READ}} -cmd "CREATE TEMP TABLE job AS SELECT {{.N}} n;" < "{{.CONFIG}}/git-commit.sql"
+      - '{{.GIT}} fast-import --quiet --done < atlas.fi'
+      - '{{.DB}} :memory: "SELECT writefile(''atlas.fi'','''');"'
   publish:
     desc: Обновить карточки объектов, историю, связи и список необработанных записей
     dir: '{{.STATE}}'
@@ -342,7 +560,8 @@ tasks:
     cmds:
       - >-
         {{.READ}} -header -column "SELECT count(*) files,status,route,sum(reviewed) ai_sections
-        FROM receipts GROUP BY status,route ORDER BY status,route"
+        FROM receipts GROUP BY status,route ORDER BY status,route;
+        SELECT token,ext,'Проверить сборку представления' issue FROM entries WHERE detected->>'$.editionPending'=1"
   snapshots:
     internal: true
     vars:
@@ -355,6 +574,9 @@ tasks:
   backup:
     desc: Сохранить библиотеку и все переданные версии в два локальных репозитория
     dir: '{{.STORE}}'
+    vars:
+      REPO:
+        sh: 'test ! -f "{{.STORE}}/Снимки/Код.git/HEAD" || echo Снимки/Код.git'
     preconditions:
       - sh: >-
           test -s "{{.KEY}}" && test -f "{{.STORE}}/Снимки/Открытые/config" && test -f "{{.MIRROR}}/config"
@@ -362,10 +584,10 @@ tasks:
     cmds:
       - >-
         "{{.BIN}}/restic.exe" --no-cache -r "{{.STORE}}/Снимки/Открытые" --password-file "{{.KEY}}"
-        backup --skip-if-unchanged --tag library Библиотека Файлы
+        backup --skip-if-unchanged --tag library Библиотека Файлы {{.REPO}}
       - >-
         "{{.BIN}}/restic.exe" --no-cache -r "{{.MIRROR}}" --password-file "{{.KEY}}"
-        backup --skip-if-unchanged --tag library Библиотека Файлы
+        backup --skip-if-unchanged --tag library Библиотека Файлы {{.REPO}}
   refresh:
     internal: true
     dir: '{{.STATE}}'
@@ -394,6 +616,63 @@ tasks:
         "{{.BIN}}/siegfried/sf.exe" -home "{{.BIN}}/siegfried" -json -hash sha256 -utc -nr
         -- "{{.STORE}}/Файлы/Версии" > inspection.json
       - '{{.READ}} < "{{.CONFIG}}/integrity.sql"'
+  recover:
+    desc: Выгрузить подтверждённый оригинал по TOKEN в новую папку оператора и независимо проверить SHA-256
+    dir: '{{.STATE}}'
+    requires: {vars: [TOKEN]}
+    vars:
+      REF: '{{if regexMatch "^[0-9]{6}-[0-9]{6}-[a-f0-9]{8}$" .TOKEN}}{{.TOKEN}}{{end}}'
+      NONCE:
+        sh: '{{.DB}} :memory: "SELECT lower(hex(randomblob(5)))"'
+    preconditions:
+      - sh: >-
+          test -n "{{.REF}}" && {{.READ}} "CREATE TEMP TABLE checks(ok INT NOT NULL CHECK(ok=1));
+          INSERT INTO checks SELECT count(*)=1 FROM entries WHERE token='{{.REF}}'
+          AND status IN ('indexed','review','ai-error') AND (route<>'change' OR status='indexed');"
+        msg: Нужна одна известная редакция. Необработанные, отклонённые и закрытые пакеты не выдаются.
+    cmds:
+      - task: recover-one
+        vars: {REF: '{{.REF}}', DEST: '{{.STATE}}/Восстановлено/{{.REF}}-{{.NONCE}}', ARCHIVE_ONLY: '{{if eq (default "" .FROM) "archive"}}1{{else}}0{{end}}'}
+  recover-one:
+    internal: true
+    dir: '{{.DEST}}'
+    env:
+      GIT_CONFIG_GLOBAL: NUL
+      GIT_CONFIG_NOSYSTEM: '1'
+      GIT_ATTR_NOSYSTEM: '1'
+    vars:
+      NAME:
+        sh: >-
+          {{.READ}} "SELECT 'Версия_'||item||'.'||ext FROM entries WHERE token='{{.REF}}'"
+      FILE:
+        sh: >-
+          {{.READ}} "SELECT file FROM entries WHERE token='{{.REF}}'"
+      BLOB:
+        sh: >-
+          {{.READ}} "SELECT g.oid||':'||s.location FROM git_versions g JOIN source_versions s USING(token)
+          WHERE g.token='{{.REF}}' AND g.location=s.location AND g.oid REGEXP '^[0-9a-f]{40,64}$' AND {{.ARCHIVE_ONLY}}=0"
+    preconditions:
+      - sh: 'test ! -e payload.part && test ! -e result.json && test ! -e "{{.NAME}}"'
+        msg: Папка занята. Существующие файлы не перезаписываются.
+    cmds:
+      - >-
+        {{if .BLOB}}{{.GIT}} cat-file blob "{{.BLOB}}"{{else}}cat "{{.STORE}}/Файлы/Версии/{{.FILE}}"{{end}} > payload.part
+      - >-
+        "{{.BIN}}/siegfried/sf.exe" -home "{{.BIN}}/siegfried" -json -hash sha256 -utc -nr
+        -- payload.part > probe.json
+      - >-
+        {{.READ}} "CREATE TEMP TABLE checks(ok INT NOT NULL CHECK(ok=1));
+        CREATE TEMP TABLE restored AS SELECT token,sha256,bytes,received,
+        json_extract(CAST(readfile('probe.json') AS TEXT),'$.files[0]') f FROM entries WHERE token='{{.REF}}';
+        INSERT INTO checks SELECT count(*)=1 FROM restored;
+        INSERT INTO checks SELECT lower(f->>'$.sha256')=sha256 AND CAST(f->>'$.filesize' AS INTEGER)=bytes FROM restored;
+        SELECT json_object('token',token,'received',received,'file','{{.NAME}}','bytes',bytes,'sha256',sha256,
+        'method','{{if .BLOB}}git{{else}}archive{{end}}','verified',json('true')) FROM restored;" > result.json
+      - >-
+        powershell.exe -NoLogo -NoProfile -NonInteractive -Command
+        "\$ErrorActionPreference='Stop'; [IO.File]::Move('payload.part','{{.NAME}}')"
+      - 'echo "{{.DEST}}/{{.NAME}}"'
+      - 'cat result.json'
   capture:
     desc: Сохранить по настроенному списку личный срез проекта или общей коллекции
     requires:

@@ -50,9 +50,151 @@ function manifest(){
     return m.events.filter(x=>good(x.id)&&validTag(x.scope,24)&&validTag(x.object,36)&&/^\d{6}-\d{6}-[a-f0-9]{8}$/.test(x.token));
   }catch{fail('Обновляется публикация. Повторите чтение через несколько секунд.',503);}
 }
+// Сравнение работает только c двумя опубликованными представлениями одного объекта.
+function revisionFile(token,key){
+  const files={text:'Вложения/Текст '+token+'.md',report:'Реестр/Версия '+token+'.md',roles:'Разметка/Роли '+token+'.md',
+    snapshot:'История/'+token+'.snapshot',sheets:'Структуры/'+token+'-листы.snapshot',structure:'Структуры/'+token+'.snapshot'};
+  expect(Object.hasOwn(files,key),'Неизвестный материал версии.');
+  return join(A.catalog,files[key]);
+}
+// Сведения об именованных объявлениях и локальных связях. Программа не запускается.
+function sourceOutline(row,known){
+  expect(row&&row.git&&['ts','js','mjs','cjs'].includes(row.ext),'Для этого языка доступны текст и сравнение.');
+  const file=revisionFile(row.token,'structure');
+  expect(exists(file)&&fs.lstatSync(file).isFile(),'Не найдено представление исходника.',404);
+  if(fs.statSync(file).size>3145728)return {items:[],note:'Большой модуль. Доступен построчный просмотр.'};
+  const source=utf(file);
+  let ast;
+  try{
+    const code=row.ext==='ts'?A.stripTypes(source,{mode:'strip'}):source;
+    ast=A.acorn.parse(code,{ecmaVersion:'latest',sourceType:row.ext==='cjs'?'script':'module',locations:true,allowHashBang:true});
+  }catch{return {items:[],note:'Синтаксис модуля не разобран полностью. Показан текст.'};}
+  const items=[];
+  function append(type,node,name,target=''){
+    if(typeof name!=='string'||!name||items.length>=1200)return;
+    const mark={type,name:cap(name,160),line:node.loc.start.line,through:node.loc.end.line};
+    if(target&&typeof target==='string'){
+      mark.module=cap(target,200);
+      if(/^\.\/[-а-яёa-z0-9]+(?:\.[a-z]+)?$/i.test(target)){
+        const [stem,ext]=target.slice(2).split('.');
+        const group=known.filter(a=>a.scope===row.scope&&a.kind===row.kind&&a.object===stem&&a.git&&
+          (!ext||ext===a.ext||ext==='js'&&a.ext==='ts'));
+        const paired=group.filter(y=>y.tag===row.tag);
+        const other=paired.length===1?paired[0]:group.filter(y=>y.received<=row.received)
+          .sort((a,b)=>b.received.localeCompare(a.received))[0];
+        if(other&&other.token!==row.token)Object.assign(mark,{token:other.token,match:paired.length===1?'edition':'time'});
+      }
+    }
+    items.push(mark);
+  }
+  for(const entry of ast.body){
+    const exported=entry.type.startsWith('Export');
+    const decl=entry.declaration||entry,ref=entry.source?.value;
+    if(entry.type==='ImportDeclaration'){
+      append('import',entry,entry.specifiers.map(v=>v.local?.name).filter(Boolean).join(', ')||ref,ref);
+    }else if(entry.specifiers?.length){
+      for(const s of entry.specifiers)append('export',entry,s.exported?.name||s.local?.name||s.exported?.value,ref);
+    }else if(decl.type==='VariableDeclaration'){
+      for(const v of decl.declarations){
+        const call=v.init?.type==='CallExpression'&&v.init.callee?.name==='require'&&v.init.arguments[0]?.value;
+        append(exported?'export':call?'import':'binding',v,v.id?.name||call,call);
+      }
+    }else if(decl.id?.name)append(exported?'export':decl.type==='ClassDeclaration'?'class':'function',decl,decl.id.name);
+    else if(exported)append('export',entry,entry.type==='ExportAllDeclaration'?'*':'default',ref);
+    else if(entry.type==='ExpressionStatement'&&entry.expression?.type==='AssignmentExpression'){
+      const lhs=entry.expression.left;
+      if(lhs?.type==='MemberExpression'&&['exports','module'].includes(lhs.object?.name))append('export',entry,lhs.property?.name||'exports');
+    }
+  }
+  return {token:row.token,parser:'Acorn',items,note:items.length>=1200?'Показаны первые 1 200 обозначений.':''};
+}
+async function versionList(p,agent=false){
+  const token=p.token,known=publicVersions();
+  if(p.symbols===true)return sourceOutline(known.find(x=>x.token===token),known);
+  if(p.page!=null){
+    const row=known.find(t=>t.token===token);
+    expect(row?.pages>0&&(row.ext==='pdf'||row.renderer==='LibreOffice'),'Для этой версии не подготовлены страницы.',404);
+    const page=integer(p.page);expect(page>=1&&page<=row.pages,'Нет такой страницы.');
+    const file=join(A.catalog,'Просмотр',token+'-'+page+'.page');
+    const doc=revisionFile(token,row.ext==='pdf'?'structure':'sheets');
+    const raw=exists(doc)?utf(doc):'',label='# Страница ';
+    const start=raw.indexOf(label+page+'\n'),next=raw.indexOf('\n'+label+(page+1)+'\n',start+1);
+    const txt=start>=0?raw.slice(start+(label+page+'\n').length,next<0?undefined:next).trim():'';
+    const result={page,pages:row.pages,token,text:cap(txt,agent?12000:96000),image:null};
+    if(!agent&&row.images?.includes(page)&&exists(file)){
+      const stat=fs.lstatSync(file);
+      if(stat.isFile()&&stat.size<=25000000){
+        const b=fs.readFileSync(file);
+        if(b.subarray(0,8).toString('hex')==='89504e470d0a1a0a')result.image='data:image/png;base64,'+b.toString('base64');
+      }
+    }
+    return result;
+  }
+  if(p.compare){
+    const row=known.find(t=>t.token===token),prior=known.find(t=>t.token===p.compare);
+    expect(row&&prior&&prior.scope===row.scope&&prior.object===row.object&&prior.kind===row.kind&&prior.ext===row.ext,'Для сравнения выберите две версии одного объекта.');
+    const keys=p.key?[p.key]:['structure','snapshot','text','report'];
+    const key=keys.find(k=>[prior,row].every(r=>exists(revisionFile(r.token,k))));
+    expect(key,'Пока нет общего представления двух редакций.',404);
+    const start=integer(p.offset),size=agent?11000:88000;
+    let result;
+    try{
+      result=await run('git.exe',['--no-pager','-c','core.autocrlf=false','-c','core.quotePath=false',
+        'diff','--no-index','--no-ext-diff','--no-textconv','--no-color','--histogram','--unified=2','--text','--',
+        revisionFile(prior.token,key),revisionFile(token,key)],A.userDir,{allow:[1],timeout:22000,buffer:50331648});
+    }catch{fail('Сравнение недоступно. Проверьте Git для Windows или откройте редакции по отдельности.',503);}
+    const raw=result.stdout.replace(/\r\n/g,'\n'),i=raw.indexOf('\n@@ ');
+    const patch=i>=0?raw.slice(i+1):'';
+    expect(!result.code||i>=0,'Не удалось разметить отличия.',503);
+    expect(start<=patch.length,'Смещение выходит за конец сравнения.');
+    const end=Math.min(patch.length,start+size);
+    const cut=end===patch.length?end:patch.lastIndexOf('\n',end)>start?patch.lastIndexOf('\n',end)+1:
+      /[\ud800-\udbff]/.test(patch[end-1])?end-1:end;
+    return {token,compare:p.compare,key,same:row.sha===prior.sha,changed:!!result.code,added:(patch.match(/^\+/gm)||[]).length,
+      removed:(patch.match(/^-/gm)||[]).length,offset:start,next:cut<patch.length?cut:null,text:patch.slice(start,cut)};
+  }
+  if(p.key){
+    const row=known.find(t=>t.token===token);expect(row,'Версия не опубликована.',404);
+    return {token,key:p.key,...readPage(revisionFile(token,p.key),integer(p.offset),agent?12000:92000)};
+  }
+  const query=compact(p.find).toLowerCase();
+  const here=token&&known.find(t=>t.token===token);
+  const scope=here?.scope||p.scope,item=here?.object||p.object;
+  const type=here?.kind||p.kind;
+  if(token&&!here)fail('Версия ещё не найдена в опубликованном каталоге.',404);
+  const from=integer(p.offset),size=Math.min(agent?24:100,integer(p.limit,agent?12:48)||48);
+  const target=known.filter(a=>(!scope||scope===a.scope)&&(!item||item===a.object)&&(!type||type===a.kind)&&(!here||here.ext===a.ext)
+    &&(!query||[a.title,a.scope,a.object,a.git,a.tag,a.ext,a.token,a.kind,a.received,a.format].join(' ').toLowerCase().includes(query)));
+  const items=target.slice(from,from+size).map(x=>{
+    const v=x.token,keys=['report'];
+    for(const [k,name] of [['text','Вложения/Текст '+v+'.md'],['roles','Разметка/Роли '+v+'.md'],
+      ['snapshot','История/'+v+'.snapshot'],['sheets','Структуры/'+v+'-листы.snapshot'],['structure','Структуры/'+v+'.snapshot']]){
+      if(exists(join(A.catalog,name)))keys.push(k);
+    }
+    return {...x,keys};
+  });
+  return {items,total:target.length,offset:from,next:from+size<target.length?from+size:null};
+}
+function intakeIssue(c,events){
+  if(c.sealed)return {...c,stage:'sealed',done:true,publication:null};
+  if(!events.intakes){
+    const map=events.intakes=new Map();
+    for(const v of publicVersions()){
+      const k=v.sha+'|'+v.label;
+      if(!map.has(k))map.set(k,[]);
+      map.get(k).push(v);
+    }
+  }
+  const hit=events.intakes.get(c.sha+'|'+c.label)?.findLast(v=>c.stamp?v.original?.startsWith(c.stamp+'__'):Date.parse(v.received)>=Date.parse(c.created)-1000);
+  const stage=!hit?'waiting':hit.state==='review'?'review':'accepted';
+  const publication=hit?{...hit,title:c.title,decision:stage,editable:false,base:hit.prior||null,
+    edges:(hit.edges||[]).map(e=>({...e,title:e.key.replace(/ · [a-f0-9]{8}$/,'')}))}:null;
+  return {...c,stage,publication,done:!!publication};
+}
 function issue(id,events){
   expect(good(id)&&exists(join(changesDir,id+'.json')),'Заявка на этом устройстве не найдена.',404);
   const c=read(join(changesDir,id+'.json'));
+  if(c.op==='submit')return intakeIssue(c,events);
   const r=events.find(t=>t.id===id&&t.decision!=='duplicate'&&t.scope===c.scope&&t.object===c.object);
   let publication=null;
   if(r){
@@ -60,7 +202,7 @@ function issue(id,events){
     const edges=(r.edges||[]).filter(e=>!/^общий тег [0-9a-f]{32}$/i.test(e.reason)).map(e=>{
       const short=e.key.replace(/ · [a-f0-9]{8}$/,'');
       const code=short.match(/ · файл-([a-f0-9]{18})$/)?.[1];
-      const other=events.find(t=>t.current&&t.scope+' · '+t.object===short);
+      const other=e.token?events.find(t=>t.token===e.token):events.find(t=>t.current&&t.scope+' · '+t.object===short);
       return {...e,title:other?.title||labels.get(code)||(code?'Вложение · '+code.slice(0,6):short)};
     });
     publication={...r,edges};
@@ -71,14 +213,17 @@ function targets(){
   const result=[],dir=join(A.catalog,'Реестр');
   const current=manifest().filter(c=>c.current);
   const entries=new Set(current.map(c=>c.scope+'/'+c.object));
-  for(const c of current)if(c.op!=='delete')result.push({token:c.token,title:c.title,scope:c.scope,object:c.object,editable:!!c.editable,managed:true});
+  const editions=new Map(publicVersions().map(v=>[v.token,v]));
+  for(const c of current)if(c.op!=='delete')result.push({token:c.token,tags:c.tags||[],title:c.title,scope:c.scope,object:c.object,editable:!!c.editable,managed:true});
   if(exists(dir))for(const f of fs.readdirSync(dir,{withFileTypes:true})){
     const ref=f.name.match(/^Версия (\d{6}-\d{6}-[a-f0-9]{8})\.md$/);
     if(!ref||!f.isFile())continue;
+    const edition=editions.get(ref[1]);
+    if(edition&&!edition.current)continue;
     const title=utf(join(dir,f.name)).match(/^# (.+)$/m)?.[1];
     if(!title)continue;
     const [scope,object]=title.split(' · ');
-    if(!entries.has(scope+'/'+object)&&validTag(scope,24)&&validTag(object,36))result.push({token:ref[1],title,scope,object,editable:false,managed:false});
+    if(!entries.has(scope+'/'+object)&&validTag(scope,24)&&validTag(object,36))result.push({token:ref[1],title:shortSourceName(edition,'evidence',title),ext:edition?.ext,when:edition?.received,tags:edition?.tag?.split('+')||[],scope,object,editable:false,managed:false});
   }
   return result;
 }
@@ -86,11 +231,47 @@ function branchText(t){
   expect(t.managed,'У этой версии нет активного текста для правки.');
   const file=join(A.catalog,'Знания',t.scope+' · '+t.object+'.md');
   expect(exists(file)&&fs.lstatSync(file).isFile(),'Дождитесь обновления каталога.',409);
-  const doc=utf(file).replace(/\r\n/g,'\n');
-  expect(doc.includes('version: '+t.token+'\n'),'Базовая версия уже изменилась. Выберите запись заново.',409);
+  return noteContent(utf(file),t.token);
+}
+function noteContent(body,token){
+  const doc=body.replace(/\r\n/g,'\n');
+  expect(doc.includes('version: '+token+'\n'),'Базовая версия уже изменилась. Выберите запись заново.',409);
   const start=doc.indexOf('\n\n',doc.indexOf('\n# '));
   const end=doc.lastIndexOf('\n\n[[Реестр/Версия ');
   return start>=0&&end>start?doc.slice(start+2,end):'';
+}
+// Сверка выполняется только по собственной отклонённой правке в локальном профиле.
+async function reconcileChange(r,events){
+  expect(r.stage==='conflict'&&r.op==='edit'&&good(r.id),'Сверка доступна для отклонённой правки.');
+  const proposal=join(changesDir,r.id+'.proposal');
+  const current=events.find(t=>t.current&&t.op!=='delete'&&t.scope===r.scope&&t.object===r.object);
+  const old=events.find(t=>t.token===r.base&&t.decision==='accepted'&&t.scope===r.scope&&t.object===r.object);
+  expect(current&&old,'Теперь эта запись недоступна. Можно сохранить отдельную заметку.',409);
+  expect(exists(proposal)&&fs.lstatSync(proposal).isFile(),'Черновик этой правки не сохранён на устройстве.',404);
+  const before=revisionFile(old.token,'snapshot');
+  expect(exists(before)&&fs.lstatSync(before).isFile(),'Не удалось прочитать исходную редакцию.',409);
+  const original=noteContent(utf(before),old.token);
+  const incoming=utf(proposal),active=branchText({...current,managed:true});
+  const now={token:current.token,title:current.title,received:current.received,editable:!!current.editable,
+    markdown:active,tags:current.tags||[],links:current.refs||[]};
+  const plan={base:r.base,current:now,before:original,proposed:incoming,merged:null,method:'manual'};
+  if(!original||Math.max(active.length,incoming.length,original.length)>4000000)return plan;
+  if(incoming===active||incoming===original)return {...plan,method:'same',merged:active};
+  if(original===active)return {...plan,method:'simple',merged:incoming};
+  const work=safeDir(A.requests,uid(),false);
+  fs.mkdirSync(work,{mode:0o700});
+  const files=['active','base','incoming'];
+  try{
+    [active,original,incoming].forEach((value,i)=>fs.writeFileSync(join(work,files[i]),value,{flag:'wx',mode:0o600}));
+    const result=await run('git.exe',['--no-pager','merge-file','-p','--diff3','--',...files],work,
+      {allow:[1],timeout:12000,buffer:16777216});
+    if(!result.code&&result.stdout.trim())return {...plan,method:'git',merged:result.stdout};
+  }catch{/* При пересечении фрагментов доступны все три текста, без автоматической замены. */}
+  finally{
+    for(const f of files){try{fs.unlinkSync(join(work,f));}catch{}}
+    try{fs.rmdirSync(work);}catch{}
+  }
+  return plan;
 }
 async function postCopy(label,value,isFile=false){
   const job=uid(),work=safeDir(A.requests,job,false),dest=join(work,'payload');
@@ -122,16 +303,23 @@ async function change(p){
   expect(links.every(t=>known.has(t)||retained.includes(t)),'Связанная версия не найдена в публикации.');
   const uploads=op==='delete'?[]:[...new Set(parseLink(markdown).map(t=>t.file).filter(Boolean))].map(id=>getUpload(id));
   const assets=[...new Set([...uploads.map(f=>f.sha256),...(prior?.assets||[]).filter(s=>markdown.includes('sha256:'+s))])];
+  const tags=[...new Set((Array.isArray(p.tags)?p.tags:prior?.tags||[]).map(t=>compact(t).normalize('NFC')).filter(Boolean))];
+  expect(tags.length<=32&&tags.every(t=>/^[\p{L}\p{N}][\p{L}\p{N} ._-]{0,47}$/u.test(t)),'Метка должна начинаться с буквы или цифры. До 48 знаков на метку, до 32 меток.');
   const label='ветка__'+scope+'__'+object+'__'+id+'.atlas';
   const fresh=uploads.map(f=>({sha:f.sha256,name:f.name}));
   const kept=prior&&exists(join(changesDir,prior.id+'.json'))?read(join(changesDir,prior.id+'.json')).files||[]:[];
   const files=[...new Map([...kept,...fresh].filter(f=>assets.includes(f.sha)).map(f=>[f.sha,f])).values()];
-  const event={id,project:project.id,op,base:old?.token||null,scope,object,title,created:now(),parent,links,assets,files,
+  const event={id,project:project.id,op,base:old?.token||null,scope,object,title,created:now(),parent,tags,links,assets,files,
     editable:old?old.editable:p.editable===true,url:A.origin+'/#edit-'+id};
-  if(!p.confirm)return {...event,preview:true,protected:!!old&&!old.editable,previous:old?.managed?branchText(old):null,attachments:uploads.map(f=>f.name)};
+  if(!p.confirm)return {...event,markdown,preview:true,protected:!!old&&!old.editable,previous:old?.managed?branchText(old):null,attachments:uploads.map(f=>f.name)};
   expect(p.confirm===true,'Подтвердите изменение.');
   if(op==='delete')expect(p.confirmToken===old.token,'Для снятия с публикации подтвердите точную версию.');
   expect(exists(A.inbox)&&fs.lstatSync(A.inbox).isDirectory(),'Очередь недоступна.',503);
+  if(op==='edit'&&old?.managed){
+    // У черновика нет прав на публикацию. Используется только при повторной сверке.
+    save(join(changesDir,id+'.proposal'),markdown);
+    event.canCompare=true;
+  }
   const sent=[];
   try{
     for(const f of uploads){
@@ -141,7 +329,7 @@ async function change(p){
       if(!sent.includes(name)){await postCopy(name,f.file,true);sent.push(name);}
       markdown=markdown.replaceAll('atlas:file/'+f.id,'sha256:'+f.sha256).replaceAll('atlas:query/'+f.id,'sha256:'+f.sha256);
     }
-    const packet=JSON.stringify({v:1,id,op,scope,object,title,base:event.base,markdown,editable:event.editable,links,assets});
+    const packet=JSON.stringify({v:1,id,op,scope,object,title,base:event.base,markdown,editable:event.editable,tags,links,assets});
     await postCopy(label,packet);
     save(join(changesDir,id+'.json'),event);
   }catch{fail('Сбой передачи. В очередь передано вложений — '+sent.length+'. Сверьте историю перед повтором.',409);}
@@ -149,7 +337,8 @@ async function change(p){
 }
 function getBoard(p){
   const project=getProject(p.project);
-  const history=activities(project.id);
+  const all=activities(project.id),groups=groupPasses(all),history=all.filter(t=>!t.root);
+  const requests=new Map(all.filter(t=>t.type==='query').map(t=>[t.id,t]));
   const events=manifest(),nodes=new Map(),edges=new Map();
   const add=(a,b,k)=>{
     if(a&&b&&a!==b)edges.set(a+'|'+b+'|'+k,{from:a,to:b,kind:k});
@@ -158,51 +347,143 @@ function getBoard(p){
   const subset=history.slice(start,start+pageSize);
   const branchIds=new Map();
   for(const c of events)if(c.current)branchIds.set(c.scope+' · '+c.object,c);
+  const submitted=new Map(),predecessor=new Map();
+  for(const t of history)if(t.op==='submit'){
+    const receipt=intakeIssue(t,events);submitted.set(t.id,receipt);
+    const c=receipt.publication;if(!c)continue;
+    predecessor.set(c.token,t);
+    if(c.current)branchIds.set(c.scope+' · '+c.object,c);
+  }
+  const byVersion=new Map(publicVersions().map(v=>[v.token,v]));
+  for(const c of events)byVersion.set(c.token,{...byVersion.get(c.token),...c});
+  for(const r of submitted.values())if(r.publication)byVersion.set(r.publication.token,r.publication);
   const shortHash=s=>crypto.createHash('sha256').update(s).digest('hex').slice(0,22);
-  for(const t of subset){
-    const query=t.type==='query',id='a'+t.id;
-    const x=query?t:issue(t.id,events);
-    const title=t.title;
-    nodes.set(id,{id,activity:t.id,role:t.type,op:t.op,title,created:t.created,stage:x.stage,parent:t.parent,done:x.done,
-      token:x.stage==='accepted'&&x.publication.current&&t.op!=='delete'?x.publication.token:null,
+  const gitSources=[...submitted.values()].map(t=>t.publication).filter(v=>v?.git);
+  const onCanvas=new Set([...predecessor.keys(),...events.filter(c=>history.some(t=>t.id===c.id)).map(c=>c.token)]);
+  const knownGit=new Set(gitSources.map(t=>t.token));
+  const isID=t=>/^([a-f0-9]{32}|\d{4}-\d{2}-\d{2})$/i.test(t);
+  for(const t of subset.flatMap(x=>groups.get(x.id)||[x])){
+    const query=t.type==='query',id='a'+t.id,root=t.root||t.id,anchor='a'+root;
+    const series=groups.get(root)||[],passCount=series.length;
+    const x=query?t:submitted.get(t.id)||issue(t.id,events);
+    const marker=x.op==='submit'?(x.tags||[]).filter(s=>!isID(s)).at(-1):'';
+    const title=marker?t.title+' · '+marker:t.title;
+    if(!t.root)nodes.set(id,{id,passCount,lastAnswer:series.at(-1)?.id,activity:t.id,role:t.type,op:t.op,title,created:t.created,stage:x.stage,parent:t.parent,done:x.done,
+      token:x.stage==='accepted'&&x.publication?.current&&t.op!=='delete'?x.publication.token:null,
       excerpt:query?x.lead||'':x.publication?.title||'',when:x.publication?.received||t.created});
-    if(t.parent)add('a'+t.parent,id,'продолжение');
+    if(!t.root&&t.parent)add('a'+t.parent+(requests.get(t.parent)?.root||requests.has(t.parent)&&groups.get(t.parent)?.length>1?'-answer':''),id,'продолжение');
     if(query){
       const file=join(A.requests,t.id,'graph.json');
-      if(!exists(file))continue;
-      const g=read(file),aliases=new Map([['query',id]]);
+      const lineage={root,pass:t.pass||1,seed:t.seed??41,passCount,stage:t.stage,done:t.done,previous:t.previous,usePrevious:t.usePrevious,generated:t.generated};
+      if(t.usePrevious&&t.previous)add('a'+t.previous+'-answer',id+'-answer','уточнение');
+      if(!exists(file)){
+        if(passCount>1){
+          nodes.set(id+'-answer',{...lineage,id:id+'-answer',role:'answer',request:t.id,title:'Ответ '+lineage.pass,excerpt:t.note});
+          add(anchor,id+'-answer','ответ');
+        }
+        continue;
+      }
+      const raw=read(file),packet=join(A.requests,t.id,'result.json');
+      const g=raw.schema===2?raw:answerGraph(raw,exists(packet)?read(packet):{}),aliases=new Map([['query',anchor]]);
+      const cardNodes=new Map(g.nodes.map(s=>[s.id,s])),samples=new Map();
+      for(const edge of g.edges)if(!samples.has(edge.from)&&cardNodes.get(edge.from)?.role==='part'&&cardNodes.get(edge.to)?.role==='hit'){
+        samples.set(edge.from,cardNodes.get(edge.to));
+      }
       for(const s of g.nodes){
+        if(samples.has(s.id)){
+          const src=samples.get(s.id);
+          const material=byVersion.get(src.version);
+          s.sample={name:src.title,card:src.card,ext:material?.ext||src.ext,cover:material?.images?.includes(1)?material.token:null};
+        }
         if(s.id==='query')continue;
-        const key=s.card?'s'+shortHash(s.ref||s.hash||s.name+'|'+(s.version||s.excerpt||t.id)):id+'-'+s.id;
+        const canonical=s.ref||s.hash||(s.name?s.name+'|'+(s.version||''):t.id+'|'+s.id);
+        const key=s.card?'s'+shortHash(canonical):(s.role==='answer'?id:anchor)+'-'+s.id;
+        if(s.role==='answer'){
+          Object.assign(s,lineage);
+          if(passCount>1){
+            s.title='Ответ '+lineage.pass;
+            if(t.generated&&exists(packet)){
+              const previous=read(packet),draft=checkDraft(previous.ai,previous);
+              const clean=draft?.valid?draft.text.replace(/^\s*\[\d+\]\s*[^\n\[\]]{1,90}\.[a-z0-9]{1,12}\s+·\s+[^\n\[\]]{1,52}?(?:\n| — )/gimu,' ').replace(/\[\d+\]/gu,''):previous.lead;
+              s.excerpt=cap(compact(clean),400);
+              s.draft=!!draft?.valid;
+            }
+          }
+        }
         aliases.set(s.id,key);
         const old=nodes.get(key);
         const uses=[...new Set([...(old?.uses||[]),t.id])];
         const positions=old?.positions||{};
         if(s.card)positions[t.id]={card:s.card,line:s.line,through:s.through};
-        if(!old||s.role==='hit'||!old.request)nodes.set(key,{...old,...s,id:key,request:t.id,uses,positions});
+        if(!old||!t.root&&(s.role==='hit'||!old.request))nodes.set(key,{...old,...s,id:key,request:t.id,uses,positions});
         else Object.assign(old,{uses,positions});
+        if(s.card&&s.version&&onCanvas.has(s.version))add(key,'s'+shortHash(s.version),'из версии');
       }
-      for(const e of g.edges)add(aliases.get(e.from),aliases.get(e.to),e.kind);
+      const joint=passCount>1&&passCount*g.edges.filter(e=>e.from==='answer').length>8;
+      if(joint){
+        const fork=anchor+'-basis';
+        if(!nodes.has(fork))nodes.set(fork,{id:fork,role:'section',title:'Общие источники',request:root,root,basis:true,
+          excerpt:'Все проходы относятся к одной выборке. Открыть материалы исходного запроса.'});
+        add(id+'-answer',fork,'основания');
+        aliases.set('basis',fork);
+      }
+      for(const e of g.edges)add(aliases.get(joint&&e.from==='answer'?'basis':e.from),aliases.get(e.to),e.kind);
     }else{
       const r=x.publication;
       if(r?.base){
-        const prev=events.find(v=>v.token===r.base&&v.decision==='accepted');
-        if(prev&&history.some(h=>h.id===prev.id))add('a'+prev.id,id,r.decision==='accepted'?'редакция':'предложение');
+        const prev=events.find(v=>v.token===r.base&&v.decision==='accepted')||predecessor.get(r.base);
+        if(prev&&history.some(h=>h.id===prev.id))add('a'+prev.id,id,t.op==='submit'||r.decision==='accepted'?'редакция':'предложение');
       }
-      if(!r||r.decision!=='accepted')continue;
+      if(!r||!['accepted','review'].includes(r.decision))continue;
       const key='s'+shortHash(r.token);
       const prior=nodes.get(key);
-      nodes.set(key,{id:key,role:t.op==='delete'?'archived':'knowledge',title:t.title,token:r.token,change:t.id,
+      nodes.set(key,{id:key,role:t.op==='delete'?'archived':t.op==='submit'?'edition':'knowledge',title:t.title,token:r.token,change:t.id,
+        ext:r.ext,object:r.object,stage:r.decision,
+        relation:t.op==='submit'?[r.method,r.tag].filter(Boolean).join(' · '):'',
+        git:r.git?.slice(0,10),pages:r.pages||undefined,
         when:r.received,...(prior?.request?prior:{}),current:!!r.current});
-      add(id,key,t.op==='delete'?'снято с публикации':r.current?'опубликовано':'предыдущая версия');
+      add(id,key,t.op==='delete'?'снято с публикации':r.decision==='review'?'на проверке':r.current?'опубликовано':'предыдущая версия');
+      if(r.git&&['ts','js','mjs','cjs'].includes(r.ext)&&exists(revisionFile(r.token,'structure'))){
+        try{
+          const source=sourceOutline(r,gitSources);
+          const list=source.items.slice(0,5).map(x=>x.type+' '+x.name+(x.module?'  ←  '+x.module:''));
+          if(list.length){
+            nodes.get(key).outline=list;
+            nodes.get(id).excerpt=list.slice(0,2).join('  ·  ');
+          }
+          for(const item of source.items)if(item.token&&knownGit.has(item.token))add(key,'s'+shortHash(item.token),'импорт · '+item.name);
+        }catch{/* Текст и история доступны, даже если язык не разбирается. */}
+      }
+      const tag=(label,kind)=>{
+        if(!label||isID(label))return;
+        const id='l'+shortHash(r.scope+'|'+label);
+        if(!nodes.has(id))nodes.set(id,{id,role:'tag',title:label,scope:r.scope,relation:'Метка в разделе «'+r.scope+'»'});
+        add(key,id,kind);
+      };
+      if(t.op==='submit')for(const s of r.tag.split('+'))tag(s,'метка');
+      else for(const s of r.tags||[])tag(s,'метка');
       for(const e of r.edges||[]){
+        // Отдельный узел метки заменяет полный граф совпадений всех пар.
+        if(/^общий тег |^общая метка · /.test(e.reason))continue;
         const short=e.key.replace(/ · [a-f0-9]{8}$/,'');
-        const branch=branchIds.get(short);
-        const name='Связи/'+e.key+'.md',other='s'+shortHash(branch?.token||name);
-        if(!nodes.has(other))nodes.set(other,{id:other,title:e.title||branch?.title||short,role:'related',token:branch?.token,name,relation:e.reason});
-        add(key,other,e.reason);
+        const branch=e.token?byVersion.get(e.token):branchIds.get(short);
+        const name='Связи/'+e.key+'.md',other='s'+shortHash(e.token||branch?.token||name);
+        // Старый каталог содержал только ключ объекта. Не приписываем всем версиям одну ссылку.
+        if(!e.token&&e.reason==='ссылка из текущей редакции'&&
+           !(r.refs?.includes(branch?.token)||branch?.refs?.includes(r.token)))continue;
+        if(!nodes.has(other))nodes.set(other,{id:other,title:branch?.title||e.title||short,
+          role:branch?.ext&&branch.ext!=='atlas'?'edition':'related',token:e.token||branch?.token,
+          ext:branch?.ext,object:branch?.object,
+          current:branch?!!branch.current:undefined,name,relation:e.reason,when:branch?.received});
+        if(e.incoming)add(other,key,e.reason);else add(key,other,e.reason);
       }
     }
+  }
+  for(const n of nodes.values()){
+    const published=byVersion.get(n.version||n.token);
+    if(!published)continue;
+    n.ext=n.ext||published.ext;
+    if((n.role==='edition'||n.kind==='evidence')&&published.images?.includes(1))n.cover=published.token;
   }
   return {project,total:history.length,offset:start,next:start+subset.length<history.length?start+subset.length:null,nodes:[...nodes.values()],edges:[...edges.values()]};
 }
@@ -247,8 +528,46 @@ function libraryPage(p,agent=false){
       return {...sourceLines(row,card,offset,limit,integer(p.chars),agent),links:entries.map(x=>x.card)};
     }
     const limit=Math.min(integer(p.limit,agent?12:180)||(agent?12:180),agent?24:250),after=integer(p.after);
-    const rows=db.prepare(cols+"substr(n.markdown_content,1,3072) sample"+base+" AND e.id>? ORDER BY e.id LIMIT ?").all(after,limit+1);
-    const more=rows.length>limit;if(more)rows.pop();
-    return {items:rows.map(format),next:more?rows.at(-1).card:null};
+    const versions=new Map(publicVersions().map(x=>[x.token,x]));
+    const statement=db.prepare(cols+"substr(n.markdown_content,1,3072) sample"+base+" AND e.id>? ORDER BY e.id LIMIT ?");
+    const items=[];let cursor=after;
+    while(items.length<=limit){
+      const size=Math.max(64,limit+1);
+      const rows=statement.all(cursor,size);
+      for(const row of rows){
+        const x=format(row),v=x.ref&&versions.get(x.ref);
+        if(v&&!v.current)continue;
+        if(v)Object.assign(x,{title:shortSourceName(v,x.kind,x.title),object:v.object,area:v.scope,ext:v.ext,when:v.received});
+        items.push(x);if(items.length>limit)break;
+      }
+      if(rows.length<size)break;cursor=rows.at(-1).card;
+    }
+    const more=items.length>limit;if(more)items.pop();
+    return {items,next:more?items.at(-1).card:null};
   }finally{db.close();}
+}
+// Быстрый образец по открытым карточкам. Окончательный поиск идёт по полному выбранному срезу.
+async function previewMatch(p){
+  expect(typeof p.expression==='string'&&p.expression&&p.expression.length<3000&&!/[\r\n\x00]/.test(p.expression),'Введите короткое однострочное условие для примера.');
+  const sample=libraryPage({limit:140}).items;
+  const lines=sample.map(x=>compact(x.title+' — '+x.excerpt));
+  const args=['--no-config','--json','--max-count','4','--max-columns','2000','--max-columns-preview',...(p.regex?[]:['-F']),'-e',p.expression,'-'];
+  let out;
+  try{
+    out=await run(join(A.bin,'rg.exe'),args,A.userDir,{stdin:lines.join('\n')+'\n',allow:[1],timeout:3500,buffer:3000000});
+  }catch(e){
+    return {checked:sample.length,items:[],error:e.cliCode===2?'ripgrep не принимает выражение. '+String(e.cliError||'').trim().split('\n').at(-1).slice(0,125):'Образец недоступен. Полный поиск можно выполнить отдельно.',syntax:e.cliCode===2};
+  }
+  const items=[];
+  for(const s of out.stdout.split('\n')){
+    if(!s.trim())continue;const m=JSON.parse(s);if(m.type!=='match')continue;
+    const i=m.data.line_number-1,x=sample[i],hit=m.data.submatches[0];
+    if(!x||!hit)continue;
+    const bytes=Buffer.from(lines[i]);
+    items.push({name:x.name,title:x.title,card:x.card,revision:x.revision,
+      before:bytes.subarray(0,hit.start).toString('utf8').slice(-68),
+      match:bytes.subarray(hit.start,hit.end).toString('utf8').slice(0,140),
+      after:bytes.subarray(hit.end).toString('utf8').slice(0,90)});
+  }
+  return {checked:sample.length,items};
 }

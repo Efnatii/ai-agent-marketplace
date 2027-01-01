@@ -35,7 +35,6 @@
 #atlas .sv .shift[aria-pressed=true] svg{transform:rotate(180deg)}
 #atlas .sv .compose .shift[aria-pressed=true]{color:var(--change)}
 #atlas .sv .surface.changing .compose{border-color:color-mix(in srgb,var(--change),transparent 65%)}
-#atlas .sv .surface.changing .compose:focus-within{box-shadow:0 16px 46px var(--shade),inset 0 1px 1px var(--soft);border-color:color-mix(in srgb,var(--change),transparent 44%)}
 #atlas .sv .surface.changing .search{background:var(--change);color:#fff;box-shadow:0 0 20px color-mix(in srgb,var(--change) 14%,transparent)}
 #atlas .sky .surface.changing .search{background:linear-gradient(115deg,#c1f5ea,#90d9e3);color:var(--contrast)}
 #atlas .sv .surface.changing .search svg{stroke-width:2}
@@ -513,7 +512,6 @@
 #atlas .sv .paper:not(.spread) .sheetBody{padding:19px 27px 27px}
 #atlas .sv .paper:not(.spread) .sheetBody>label+label{margin-top:19px}
 #atlas .sv .paper:not(.spread) .sheetBody input:not([type=checkbox]),#atlas .sv .paper:not(.spread) .sheetBody select,#atlas .sv .paper:not(.spread) .sheetBody textarea{min-width:0;background:var(--soft);color:var(--ink);border:1px solid transparent;border-radius:11px;font-size:16px;padding:11px 13px;margin:6px 0 0}
-#atlas .sv .paper:not(.spread) .sheetBody :is(input:not([type=checkbox]),select,textarea):focus{outline:2px solid var(--spot);outline-offset:1px}
 #atlas .sv .paper .sheetBody option{background:var(--pop);color:var(--ink)}
 #atlas .sv .paper:not(.spread) .sheetBody label:has(input[type=checkbox]){display:flex;gap:5px;align-items:center;color:var(--body);font-size:15px}
 #atlas .sv .paper .sheetBody input[type=checkbox]{width:17px;height:17px}
@@ -639,4 +637,121 @@
  #atlas .sv .atlasMap .inspector .peerLinks{display:none}
  #atlas .sv .atlasMap .inspector{padding:10px 15px}
  #atlas .sv .atlasMap .inspector h3{font-size:18px;-webkit-line-clamp:1}
+}
+
+/* Keep full lines of Markdown above the actions, even after the composer loses focus. */
+@supports (field-sizing: content){
+ #atlas .sv .surface:not(.blank) .compose,#atlas .sv .surface.blank .compose.writing{
+   height:auto;min-height:var(--height);padding-block:13px 47px;--rows:3
+ }
+ #atlas .sv .surface.blank .compose.writing{padding-block:16px 56px}
+ #atlas .sv .surface:not(.blank) .compose>textarea:not([hidden],[inert]),
+ #atlas .sv .surface.blank .compose.writing>textarea:not([hidden],[inert]){
+   display:block;position:relative;field-sizing:content;height:auto;min-height:1lh;max-height:calc(var(--rows) * 1lh);
+   line-height:22px;border-radius:0;padding-block:0;scrollbar-color:var(--faint) transparent;overscroll-behavior:contain
+ }
+ #atlas .sv .surface.blank .compose.writing>textarea:not([hidden],[inert]){line-height:24px}
+ #atlas .sv .surface.blank .compose.writing:has(.panel:not([hidden])){--rows:2}
+ @media (max-height:714px){
+   #atlas .sv .surface:not(.blank) .compose{--rows:2;padding-block:10px 46px}
+   #atlas .sv .surface.blank .compose.writing{--rows:2}
+ }
+ @media (max-height:540px){
+   #atlas .sv .surface:not(.blank) .compose{padding-block:7px 43px}
+ }
+}
+/* Четыре расстояния чтения. Бумага и стопки отражают одни и те же реальные связи. */
+#atlas .sv .captions .caption[data-role=answer]{color:#e2d4ff;font-size:13px;font-weight:550;letter-spacing:.015em}
+#atlas .sv .captions .caption[data-role=section]{color:#c3d6fd;letter-spacing:.012em}
+#atlas .sv .captions .edition .editionExtract{display:none}
+#atlas .sv .captions .edition[data-role=answer] .editionName{height:100%;padding:0;gap:8px;justify-content:center;position:relative}
+#atlas .sv .edition[data-role=answer] .answerNo{width:100%;display:flex;align-items:center;justify-content:space-between;color:var(--pin);gap:8px;font-size:12px;line-height:1;font-weight:500;letter-spacing:.012em}
+#atlas .sv .paperCount{display:inline-flex;align-items:center;gap:5px;font:500 12px/1 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums;letter-spacing:0}
+#atlas .sv .paperCount svg{width:14px;height:14px}
+#atlas .sv .captions .edition[data-role=answer] .editionName strong{display:-webkit-box;white-space:normal;overflow-wrap:anywhere;-webkit-line-clamp:3;font-size:15px;line-height:1.28;letter-spacing:-.014em;font-weight:430}
+#atlas .sv .captions .edition[data-role=answer].compact .editionName strong{-webkit-line-clamp:2;font-size:clamp(16px,calc(15px * var(--unit)),23px);font-weight:490;line-height:1.17}
+#atlas .sv .captions .edition[data-role=answer].compact .answerNo{font-size:min(19px,calc(12px * var(--unit)))}
+#atlas .sv .captions .edition[data-role=answer].tiny .answerNo{font-size:20px}
+#atlas .sv .captions .edition[data-role=answer].tiny .editionName strong{-webkit-line-clamp:1}
+#atlas .sv .captions .edition[data-role=answer].tiny .paperCount{font-size:18px}
+#atlas .sv .editionFoot{display:flex;align-items:center;gap:9px;color:var(--pin);font-size:11.5px;line-height:1.18}
+#atlas .sv .edition.compact .editionFoot{display:none}
+#atlas .print .captions .edition[data-role=answer]{padding:6px 6px 6px 25px}
+#atlas .print .edition[data-role=answer] .answerNo{font:12px/1.1 Consolas,monospace;text-transform:uppercase;letter-spacing:.065em}
+#atlas .print .captions .edition[data-role=answer] .editionName strong{font-family:var(--serif);font-size:17px;line-height:1.09;letter-spacing:-.012em}
+#atlas .print .captions .edition.hub .editionName strong{-webkit-line-clamp:3;padding:0 0 2px}
+#atlas .print .captions .edition.hub.compact .editionName strong{-webkit-line-clamp:2}
+#atlas .print .captions .edition[data-detail="3"].hub .editionName small{display:block;color:var(--muted)}
+#atlas .print .captions .edition[data-detail="3"][data-role=answer] .editionName strong{font-size:17px;line-height:1.15;-webkit-line-clamp:4}
+#atlas .print .captions .edition[data-detail="3"][data-role=answer] .editionFoot{display:none}
+#atlas .print .editionFoot{font-family:Consolas,monospace}
+#atlas .desk .captions .edition.leaf[data-role=answer]{display:flex;flex-direction:column;justify-content:center;border-radius:8px;padding:12px 19px;background:#fff;gap:0;box-shadow:0 1px 5px #1a304118,0 9px 24px #13274e12}
+#atlas .desk .captions .edition[data-role=answer] .deckSheet{position:absolute;inset:0;z-index:-1;background:linear-gradient(124deg,#fff,#fbfcff);box-shadow:0 1px 4px #0f24451c,0 0 0 1px #1338730b;border-radius:8px;pointer-events:none;transition:rotate .36s var(--ease,ease),translate .34s;rotate:-3.7deg;translate:-2px 3px}
+#atlas .desk .captions .edition[data-role=answer] .deckSheet.reverse{rotate:1deg;translate:0 0}
+#atlas .desk .captions .edition[data-role=answer].compact .deckSheet{rotate:-6.5deg;translate:-4px 3px}
+#atlas .desk .captions .edition[data-role=answer].compact .deckSheet.reverse{rotate:2.5deg;translate:1px -2px}
+#atlas .desk .captions .edition[data-role=answer]:is(:hover,.peek) .deckSheet{rotate:-10deg;translate:-8px 2px}
+#atlas .desk .captions .edition[data-role=answer]:is(:hover,.peek) .deckSheet.reverse{rotate:0deg;translate:0 -1px}
+#atlas .desk .captions .edition[data-role=answer][data-detail="3"] .deckSheet{rotate:0;translate:0 0}
+#atlas .desk .captions .edition[data-role=answer][data-detail="3"] .editionName strong{-webkit-line-clamp:4;font-size:15px;line-height:1.23}
+#atlas .desk .captions .edition[data-role=answer][data-detail="3"] .editionFoot{display:none}
+#atlas .desk .captions .edition .editionFoot{max-width:100%;min-width:0;display:flex;gap:7px;overflow:hidden;padding-bottom:1px}
+#atlas .desk .captions .edition.compact .editionFoot{display:none}
+#atlas .desk .captions .edition .editionFoot span{display:none}
+#atlas .desk .captions .edition .editionFoot span:first-child{display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#atlas .desk .captions .edition[data-detail="0"].hub{border-radius:8px 12px 12px 12px}
+#atlas .desk .captions .edition[data-detail="0"].hub:before{content:"";position:absolute;top:-11px;left:1px;width:40%;height:13px;background:#fff;border-radius:7px 12px 0 0;clip-path:polygon(0 0,87% 0,100% 100%,0 100%)}
+#atlas .sv .captions .edition.interleaf{padding:9px 14px;display:flex;align-items:center;justify-content:flex-start;gap:9px;flex-direction:row;cursor:pointer}
+#atlas .sv .captions .edition.interleaf:before{content:attr(data-note);font:13px/1.2 consolas,monospace;color:var(--pin)}
+#atlas .sv .captions .edition.interleaf :is(.editionNo,.mini,.editionName small){display:none}
+#atlas .sv .captions .edition.interleaf .editionName{height:auto;max-height:100%;padding:0}
+#atlas .sv .captions .edition.interleaf .editionName strong{font:500 13px/1.22 "Segoe UI",sans-serif;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;letter-spacing:-.01em}
+#atlas .print .captions .edition.interleaf{border-bottom:1px solid var(--faint);background:var(--bg)}
+#atlas .print .captions .edition.interleaf:before{content:"[" attr(data-note) "]"}
+#atlas .desk .captions .edition.interleaf{border-radius:6px;background:#f9fbff}
+#atlas .print .captions .edition[data-detail="3"].leaf:not(.interleaf) .editionExtract{display:-webkit-box;overflow:hidden;-webkit-line-clamp:2;-webkit-box-orient:vertical;font:13px/1.2 var(--serif);overflow-wrap:anywhere}
+@container(max-width:640px){
+ #atlas .sv .surface .captions .edition[data-role=answer] .editionName strong{font-size:15px;-webkit-line-clamp:2}
+ #atlas .sv .surface .captions .edition[data-role=answer] .editionFoot{display:none}
+ #atlas .sv .surface .captions .edition[data-role=answer] .answerNo{font-size:12px;letter-spacing:0}
+ #atlas .sv .surface .captions .edition[data-role=answer] .paperCount svg{display:none}
+ #atlas .sv .surface .captions .edition[data-role=answer]{padding:9px 15px}
+ #atlas .sv .surface .captions .edition[data-role=answer].compact .editionName strong{font-size:18px;-webkit-line-clamp:2}
+ #atlas .print .surface .captions .edition.hub .editionName strong{font-size:22px}
+ #atlas .desk .surface .captions .edition.hub .editionName strong{font-size:19px}
+}
+@media (prefers-reduced-motion:reduce){#atlas .desk .captions .edition .deckSheet{transition:none!important}}
+/* Граница рабочей области следует за высотой редактора и шапки. */
+#atlas .sv .surface.onBoard .atlasMap :is(.pulse,.captions,.viewport){
+  --north:var(--nav-edge,70px);--south:var(--form-edge,135px);
+  mask-image:linear-gradient(to bottom,transparent 0,transparent var(--north),#000 calc(var(--north) + 24px),#000 calc(100% - var(--south) - 25px),transparent calc(100% - var(--south) - 3px),transparent)}
+#atlas .sv .atlasMap:has(.inspector:not([hidden])):after{inset:0 0 0 55%;background:linear-gradient(90deg,transparent 0,var(--bg) 15%,var(--bg))}
+#atlas .sv .atlasMap .captions .caption:not(.quiet) span{text-shadow:0 1px 5px #0f1730,0 0 8px #0f1730}
+/* Указатель с полями и стол. Отдельные расстояния чтения и ритм. */
+#atlas .print .captions .edition :is(.editionName,.editionNo){background:none;box-shadow:none}
+#atlas .print .captions .edition.leaf[data-role=edition] .editionName strong{font-family:var(--serif);font-weight:400;letter-spacing:-.012em}
+#atlas .print .captions .edition.leaf[data-role=edition].compact .editionName strong{font-size:clamp(16px,calc(15px * var(--unit)),26px)}
+#atlas .print .captions .edition.leaf[data-role=edition].tiny .editionName strong{display:-webkit-box;-webkit-line-clamp:2;white-space:normal}
+#atlas .print .captions .edition.hub.tiny .editionName strong{font-size:min(30px,calc(19px * var(--unit)))}
+#atlas .print .captions .edition.hub.tiny .editionNo{font-size:17px}
+#atlas .sv .captions .edition.tiny .editionPin{width:calc(5px * var(--unit))}
+#atlas .print .captions .edition.leaf.compact:not(.interleaf) .mini{width:60px;height:69px}
+#atlas .print .captions .edition.leaf.compact:not(.interleaf){gap:16px;padding-left:25px}
+#atlas .sv .captions .edition:is(.peek,:hover,[aria-pressed=true]) .editionName strong{color:var(--ink)}
+#atlas .sv .captions .edition[data-detail="3"]:not(.interleaf) .editionExtract{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;color:var(--body);font:400 13px/1.4 "Segoe UI",sans-serif;max-width:100%;overflow-wrap:anywhere}
+#atlas .print .captions .edition[data-detail="3"].hub .editionName strong{font-size:22px;line-height:1.11}
+#atlas .print .captions .edition[data-detail="3"] .editionName{max-height:100%;overflow:hidden}
+#atlas .print .captions .edition.leaf[data-detail="3"] .mini{width:33%;height:92%}
+#atlas .desk .captions .edition.leaf[data-detail="3"]:not([data-role=answer]) .editionExtract{display:none}
+#atlas .desk .captions .edition[data-role=answer][data-detail="3"] .editionName strong{font-weight:460;-webkit-line-clamp:5}
+#atlas .desk .captions .edition[data-role=answer][data-detail="0"] .editionName strong{display:-webkit-box;white-space:normal;-webkit-line-clamp:2}
+#atlas .desk .captions .edition.hub.tiny .editionName strong{display:-webkit-box;-webkit-line-clamp:2;white-space:normal;font-size:min(28px,calc(17px * var(--unit)))}
+#atlas .desk .captions .edition[data-role=answer] .editionName{overflow:hidden}
+#atlas .desk .captions .edition.hub .editionName{max-height:100%;overflow:hidden}
+#atlas .sv .captions .edition[data-tone=warn] .editionNo{color:var(--amber)}
+#atlas .sv .captions .edition .mini.withPaper{background-color:#fff}
+@media (prefers-reduced-motion:no-preference){
+ #atlas .sv .captions .edition .editionName{transition:color .22s}
+ #atlas .print .captions .edition[data-detail="3"] .editionExtract{animation:folioFadeIn .29s ease-out}
+ #atlas .desk .captions .edition[data-detail="3"] .editionExtract{animation:folioFadeIn .38s ease-out}
 }

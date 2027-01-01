@@ -24,6 +24,7 @@ CREATE TABLE IF NOT EXISTS changes(
  base TEXT, decision TEXT NOT NULL, title TEXT NOT NULL, body TEXT NOT NULL,
  writable INTEGER NOT NULL, refs TEXT NOT NULL CHECK(json_valid(refs)), assets TEXT NOT NULL CHECK(json_valid(assets)));
 CREATE INDEX IF NOT EXISTS change_request ON changes(request);
+CREATE TABLE IF NOT EXISTS edit_tags(receipt INTEGER NOT NULL REFERENCES receipts(id),label TEXT NOT NULL,PRIMARY KEY(receipt,label)) WITHOUT ROWID;
 CREATE TEMP TABLE incoming AS
  SELECT substr(name,length(root)+length('/Файлы/Версии/')+1) alias,-1 bytes
  FROM options,fsdir(root||'/Файлы/Версии') WHERE (mode & 61440)=32768;
@@ -54,6 +55,11 @@ CREATE VIEW IF NOT EXISTS entries AS
  family||' · '||item topic,substr(file,3,6)||'-'||substr(file,10,6)||'-'||lower(substr(hex(sha3(file,256)),1,8)) token,
  CASE WHEN kind='ветка' AND family IN (SELECT value FROM json_each(policy,'$.mutableBranches')) THEN 1 ELSE 0 END editable
  FROM receipts r CROSS JOIN options;
+CREATE TABLE IF NOT EXISTS git_versions(token TEXT PRIMARY KEY,oid TEXT UNIQUE NOT NULL,location TEXT NOT NULL) WITHOUT ROWID;
+CREATE VIEW IF NOT EXISTS source_versions AS
+ SELECT e.*,family||'/'||kind||'/'||item||'.'||ext location
+ FROM entries e WHERE status IN ('indexed','ai-error') AND route='text'
+ AND ext IN (SELECT value FROM json_each(e.policy,'$.versions.git'));
 CREATE VIEW IF NOT EXISTS accepted_edits AS
  SELECT e.*,c.request,c.op,c.base,c.decision,c.title,c.body,c.writable,c.refs,c.assets,
  'Знания/'||e.family||' · '||e.item||'.md' current_path

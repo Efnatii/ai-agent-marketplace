@@ -37,8 +37,35 @@ function localMap(){
   }
   const personal=join(A.userDir,'web.log');
   if(exists(personal))for(const s of utf(personal).split('\n'))if(s)put(s,'skip');
+  const fixed=new Map(rules),changes=join(A.userDir,'web-rules.json');
+  const mine=new Set(exists(changes)?read(changes).map(normalizeUrl).filter(Boolean):[]);
+  for(const key of mine)put(key,'block');
   for(const [a,b] of aliases){put(a,rules.get(b));put(b,rules.get(a));}
-  return {rules,aliases,invalid,area,personal};
+  return {rules,aliases,invalid,area,personal,fixed,mine,changes};
+}
+// Исключения конкретного устройства хранятся отдельно. Снять внешний запрет отсюда нельзя.
+function urlLedger(p){
+  let map=localMap();
+  if(p.action&&p.action!=='list'){
+    expect(p.action==='block'||p.action==='remove','Неизвестная операция с картой.');
+    expect(p.confirm===true,'Подтвердите правку карты.',403);
+    const key=normalizeUrl(p.url);
+    expect(key&&key.length<8192,'Нужен адрес HTTP или HTTPS без данных входа.');
+    if(p.action==='block')map.mine.add(key);
+    else expect(map.mine.delete(key),'Это правило пришло из другого источника. На устройстве его снять нельзя.',409);
+    save(map.changes,[...map.mine]);map=localMap();
+  }
+  const q=String(p.find||'').trim().toLowerCase();
+  const limit=Math.min(100,integer(p.limit,15)||15),start=integer(p.offset);
+  const items=[];let count=0,blocked=0,skipped=0;
+  const all=[...map.rules].sort((a,b)=>Number(map.mine.has(b[0]))-Number(map.mine.has(a[0]))||Number(b[1]==='block')-Number(a[1]==='block')||a[0].localeCompare(b[0]));
+  for(const [url,rule] of all){
+    if(rule==='block')blocked++;else if(rule==='skip')skipped++;
+    if(p.rule&&p.rule!==rule||q&&!url.toLowerCase().includes(q))continue;
+    if(count++<start||items.length===limit)continue;
+    items.push({url,rule,personal:map.mine.has(url),inherited:map.fixed.get(url)||null});
+  }
+  return {items,count,total:all.length,blocked,skipped,invalid:map.invalid,offset:start,next:count>start+limit?start+limit:null};
 }
 async function providerRows(target,q,source,dir){
   const {parseFeed,parseDocument,DomUtils}=A.html;

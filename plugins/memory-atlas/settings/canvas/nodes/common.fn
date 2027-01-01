@@ -52,6 +52,10 @@ function run(file,args,cwd,options={}){
         } else resolve({stdout,stderr,code:error?.code||0});
       });
     if(options.handle)options.handle.child=child;
+    if(typeof options.stdin==='string'){
+      child.stdin.on('error',()=>{});
+      child.stdin.end(options.stdin,'utf8');
+    }
   });
 }
 function task(dir,name,args=[],options={}){
@@ -111,3 +115,211 @@ function published(){
 }
 const kinds=/^(данные|проект|набор|образец|правило|метка|связь|ветка|навык|источник)$/;
 const validTag=(t,max)=>typeof t==='string'&&t.length<=max&&/^[а-яёa-z0-9+-]+$/i.test(t);
+// Одна и та же проекция для нового результата, истории и полотна. Чтение старого
+// формата не переписывает файлы зафиксированного запроса.
+function answerGraph(raw,info={}){
+  if(raw.schema===2)return raw;
+  const byCard=new Map((info.sources||[]).map(s=>[s.card,s]));
+  const names={note:'Заметки',procedure:'Навыки',knowledge:'Знания',guide:'Руководства',evidence:'Извлечения',
+    collection:'Коллекции',receipt:'Редакции',object:'Объекты и связи'};
+  const nodes=raw.nodes.filter(n=>n.id!=='query').map(n=>{
+    if(!n.card||n.name)return n;
+    const s=byCard.get(n.card);
+    return !s?n:{...n,name:s.name,line:s.line,through:s.through,version:s.ref,ref:s.kind==='knowledge'?s.ref:null,
+      when:s.when,excerpt:String(s.excerpt||'').slice(0,166)};
+  });
+  const primary=nodes.filter(n=>n.role==='hit');
+  const catalogue=info.summary?.mode==='каталог'||!raw.nodes.some(n=>n.id==='query')&&primary.length>0;
+  const groups=new Map(),edges=[];
+  const attach=(from,to,kind)=>edges.push({from,to,kind});
+  const grouped=catalogue||primary.length>14&&raw.edges.some(e=>e.from==='query'&&e.kind==='совпадение');
+  const groupsFor=new Set();
+  if(grouped){
+    for(const n of primary){
+      const k=n.kind||'note';
+      if(!groups.has(k))groups.set(k,[]);
+      groups.get(k).push(n);
+    }
+    let i=0;
+    for(const [k,items] of [...groups].sort((a,b)=>b[1].length-a[1].length)){
+      const id='section'+(++i),label=Object.hasOwn(names,k)?names[k]:String(k).slice(0,64);
+      nodes.push({id,role:'section',kind:k,title:label+' · '+items.length,count:items.length,excerpt:items.slice(0,4).map(n=>n.title).join(' · ').slice(0,240)});
+      attach('answer',id,'раздел');
+      for(const s of items){groupsFor.add(s.id);attach(id,s.id,'материал');}
+    }
+  }
+  for(const e of raw.edges){
+    if(e.from==='query'&&groupsFor.has(e.to))continue;
+    attach(e.from==='query'?'answer':e.from,e.to,e.kind);
+  }
+  const web=(info.web||[]).flatMap(g=>g.rows||[]);
+  for(const [i,s] of web.entries()){
+    const id='web'+i;
+    nodes.push({id,role:'web',title:s.title||s.url,url:s.url,excerpt:String(s.snippet||'').slice(0,240)});
+    attach('answer',id,'интернет');
+  }
+  for(const [i,s] of (info.attachments||[]).entries()){
+    const id='file'+i;
+    nodes.push({id,role:'attachment',title:s.name,excerpt:(s.tools||[]).join(' · '),sha256:s.sha256});
+    attach('query',id,'вложение');
+  }
+  const total=primary.length;
+  const title=catalogue?'Обзор памяти':total||web.length?'Ответ':'Без совпадений';
+  const lead=catalogue?'Карточек в обзоре — '+total+'. '+nodes.filter(n=>n.role==='section').map(n=>n.title).join(', ')+'.':String(info.lead||'');
+  nodes.unshift({id:'query',role:'query',title:'Запрос'},{id:'answer',role:'answer',title,count:total,excerpt:lead.slice(0,400),catalogue});
+  edges.unshift({from:'query',to:'answer',kind:'ответ'});
+  return {schema:2,nodes,edges};
+}
+function valuePattern(question){
+  if(/надбавк/iu.test(question))return /надбавк/iu;
+  if(/итого|сумм|общ[а-яё]+ стоимость|стоимость/iu.test(question))return /итого|сумм|стоимост/iu;
+  if(/цен|стоит|стоят|прайс|тариф|price/iu.test(question))return /цен|тариф|price/iu;
+  if(/склад|наличи|остал|остат|количеств|сколько|запас|quantity|stock/iu.test(question))return /остат|колич|наличи|запас|quantity|stock/iu;
+  return /артикул|наименован|код|sku/iu;
+}
+function rowEvidence(dir,options={}){
+  const db=readyDB(dir);
+  try{
+    if(!db.prepare("SELECT 1 FROM sqlite_master WHERE type='table' AND name='row_hits'").get())return {items:[],total:0,next:null};
+    const skip=integer(options.offset),limit=Math.min(40,integer(options.limit,12)||12),card=integer(options.card);
+    const from=' FROM row_hits t JOIN ranked r ON r.id=t.id AND r.card=t.card JOIN cards c ON c.rowid=t.card JOIN questions q ON q.id=t.id WHERE (?=0 OR t.card=?)';
+    const total=db.prepare('SELECT count(*) n'+from).get(card,card).n;
+    const items=db.prepare('SELECT t.card,t.id,t.payload,c.name,q.body question'+from+
+      ' ORDER BY t.id,r.position,t.line LIMIT ? OFFSET ?').all(card,card,limit,skip)
+      .map(x=>({...JSON.parse(x.payload),id:x.id,question:x.question,card:x.card,name:x.name,ref:x.name.match(/(\d{6}-\d{6}-[a-f0-9]{8})\.md$/)?.[1]}));
+    const distinct=new Map();
+    for(const r of items)distinct.set(r.card,{card:r.card,kind:'evidence',ref:r.ref,ext:'xlsx'});
+    const sources=[...distinct.values()],known=new Map(publicVersions().map(x=>[x.token,x.ext]));
+    for(const t of sources)t.ext=known.get(t.ref);
+    places({leadParts:items,sources});
+    return {items,total,next:skip+items.length<total?skip+items.length:null,offset:skip};
+  }finally{db.close();}
+}
+// Привязка к проверяемому адресу оригинала. При неоднозначности остаётся строка извлечения.
+function places(packet,dir=null){
+  let cached;
+  for(const fact of packet.leadParts||[]){
+    if(fact.place)continue;
+    const x=packet.sources.find(s=>s.card===fact.card);
+    const token=x?.ref;
+    if(!x||x.kind!=='evidence'||!['pdf','xlsx','docx','pptx'].includes(x.ext)||!/^\d{6}-\d{6}-[a-f0-9]{8}$/.test(token))continue;
+    const path=join(A.catalog,'Структуры',token+'.snapshot');
+    try{
+      let fragment=fact.fragment||fact.excerpt||((x.line===fact.line||!fact.line)&&x.excerpt);
+      if(!fragment&&dir&&fact.line>0&&fact.line===fact.through){
+        const db=readyDB(dir);
+        try{
+          const proof=db.prepare('SELECT body FROM cards WHERE rowid=? AND name=?').get(fact.card,x.name);
+          fragment=proof?.body?.split(/\r?\n/)[fact.line-1]?.trim();
+          if(fragment&&fragment.length<=900)fact.fragment=fragment;
+        }finally{db.close();}
+      }
+      if(!fragment)continue;
+      if(!exists(path))continue;
+      const attr=fs.lstatSync(path);if(!attr.isFile()||attr.size>9437184)continue;
+      const snapshot=cached?.token===token?cached.snapshot:utf(path).replace(/\r\n?/g,'\n');
+      const norm=s=>String(s??'').normalize('NFC').replace(/\s+/g,' ').trim().toLocaleLowerCase('ru');
+      const q=norm(fact.question||packet.questions?.find(q=>q.hits.includes(fact.card))?.title);
+      if(x.ext==='pdf'){
+        const phrase=norm(fragment);
+        if(phrase.length<7)continue;
+        const found=[];
+        for(const p of snapshot.matchAll(/^# Страница (\d+)\n([\s\S]*?)(?=^# Страница \d+\n|$(?![\s\S]))/gm)){
+          if(norm(p[2]).includes(phrase))found.push(+p[1]);
+          if(found.length>1)break;
+        }
+        if(found.length===1)fact.place={page:found[0],label:'Страница '+found[0]};
+      }else if(x.ext==='xlsx'){
+        if(!/^\s*\|.*\|\s*$/u.test(fragment))continue;
+        const values=fragment.trim().slice(1,-1).split(/(?<!\\)\|/).map(s=>norm(s.replace(/\\\|/g,'|')));
+        const cells=values.filter(t=>t&&t!=='nan'&&t!=='⟦формула без значения⟧');
+        if(cells.length<2||cells.length>128)continue;
+        const stored=cached?.token===token;
+        const groups=stored?cached.groups:new Map();
+        if(!stored)for(const row of snapshot.split('\n')){
+          const [addr,v]=row.split('\t'),m=/^(.+)!([A-Z]+)(\d+)$/.exec(addr);
+          if(!m||!v)continue;
+          const [,sheet,col,num]=m;
+          if(!groups.has(sheet))groups.set(sheet,new Map());
+          const rows=groups.get(sheet);
+          if(!rows.has(num))rows.set(num,new Map());
+          rows.get(num).set(col,norm(v));
+        }
+        cached={token,snapshot,groups};
+        const found=[];
+        for(const [sheet,rows] of groups){
+          if(fact.sheet&&groups.has(fact.sheet)&&fact.sheet!==sheet)continue;
+          const header=[...rows.values()].find(r=>r.size>1);
+          if(!header)continue;
+          for(const [num,fields] of rows){
+            if(fields===header||fields.size!==cells.length)continue;
+            const tests=[...fields.values()];
+            if(!tests.every((v,j)=>v===cells[j]||/^-?\d+\.0+$/.test(cells[j])&&v===cells[j].split('.')[0]))continue;
+            const choose=valuePattern(q);
+            const cols=[...header].filter(([,value])=>choose.test(value));
+            const fallback=/стоим|цен|прайс|тариф/iu.test(q)?/цен|тариф|стоимост/iu:/артикул|код|sku/iu;
+            const preferred=cols.length===1?cols:[...header].filter(([,value])=>fallback.test(value));
+            const col=preferred.length===1?preferred[0][0]:[...fields.keys()][0];
+            const address=sheet+'!'+col+num;
+            found.push({address,sheet,row:+num,label:address});
+            if(found.length>1)break;
+          }
+          if(found.length>1)break;
+        }
+        if(found.length===1)fact.place=found[0];
+      }else if(x.ext==='docx'||x.ext==='pptx'){
+        const found=[],part=norm(fragment).replace(/^#+\s*/u,'');
+        let index=-1,layer=-1,page=0;
+        for(const row of snapshot.split('\n')){
+          if(/^# Слайд /u.test(row)){page++;layer=-1;}
+          if(!row.includes('\t'))continue;
+          const data=row.split('\t');
+          if(x.ext==='pptx'&&!data[0].startsWith('Объект '))continue;
+          index++;layer++;
+          const v=norm(x.ext==='docx'?data[1]:data[data[3]?.startsWith('EMU ')?4:3]);
+          if(v.length<4||v!==part&&!(v.length>10&&part.includes(v)))continue;
+          if(x.ext==='docx')found.push({i:index,label:data[0].split(' · Heading')[0]});
+          else found.push({page,layer,label:'Слайд '+page+' · '+data[1]});
+          if(found.length>1)break;
+        }
+        if(found.length===1)fact.place=found[0];
+      }
+    }catch{/* Смена публикации не должна мешать чтению уже полученного ответа. */}
+  }
+  return packet;
+}
+function projectAnswer(dir,packet){
+  places(packet,dir);
+  if(packet.ai?.valid){
+    packet.ai=checkDraft(packet.ai,packet);
+    if(!packet.ai.valid){
+      packet.notes=[...(packet.notes||[]),draftWarning(packet.ai)];
+      if(packet.iteration)delete packet.iteration.changes;
+    }
+  }
+  if(packet.graph?.schema===2)return packet;
+  const raw=packet.graph||(!packet.graphCount||packet.graphCount>220?null:exists(join(dir,'graph.json'))&&read(join(dir,'graph.json')));
+  if(!raw)return packet;
+  const graph=answerGraph(raw,packet),answer=graph.nodes.find(n=>n.id==='answer');
+  return {...packet,graph:graph.nodes.length>220?null:graph,graphCount:graph.nodes.length,
+    ...(answer?.catalogue?{lead:answer.excerpt}:{})};
+}
+// Сведения о переданных документах берутся только из локально опубликованного каталога.
+function publicVersions(){
+  const file=join(A.catalog,'Версии.json');if(!exists(file))return [];
+  const doc=read(file);
+  expect(doc.v===1&&Array.isArray(doc.items),'Каталог редакций ещё обновляется.',503);
+  return doc.items.filter(x=>/^\d{6}-\d{6}-[a-f0-9]{8}$/.test(x.token)&&/^[a-f0-9]{64}$/.test(x.sha))
+    .map(x=>{
+      let list=x.edges;
+      if(typeof list==='string'){try{list=JSON.parse(list);}catch{list=[];}}
+      return {...x,edges:Array.isArray(list)?list.filter(e=>typeof e?.key==='string'&&typeof e?.reason==='string'):[]};
+    });
+}
+// Короткий заголовок отделён от технической подписи. У старых публикаций остаётся исходное название.
+function shortSourceName(v,kind,title){
+  if(!v||!v.object||!['receipt','guide','evidence'].includes(kind))return title;
+  const name=v.object.replace(/-/g,' '),ext=v.ext&&v.ext!=='atlas'?'.'+v.ext:'';
+  const base=(v.title&&v.ext==='atlas'?v.title:name)+ext;
+  return cap(kind==='receipt'?'Паспорт · '+base:kind==='guide'?'Разметка · '+base:base,142);
+}

@@ -1,0 +1,107 @@
+// Адрес и размерность проверяются независимо от наличия ссылки [n].
+// Это фильтр явных расхождений, а не оценка истинности свободного текста.
+function fixedFacts(packet){
+  const facts=packet.leadParts||[];
+  if(!facts.length||packet.gaps||packet.summary.missed||packet.summary.segments>3||packet.summary.conditions)return '';
+  const qs=packet.questions||[];
+  if(!qs.length||qs.some(q=>!facts.some(p=>q.hits.includes(p.card)&&(!p.question||p.question===q.title))))return '';
+  const body=facts.map(p=>{
+    const src=packet.sources.find(s=>s.card===p.card);
+    return ['Запрос: '+(p.question||qs[0].title),'['+p.card+'] '+(src?.title||'')+' · '+(p.place?.label||('строка '+p.line)),p.text].join('\n');
+  }).join('\n\n');
+  return 'Ответь по этим выдержкам. Не повторяй сами вопросы. Не пиши вводных слов и заголовков. Не угадывай номера страниц и единицы. Например, цена в рублях, а наличие — количество. Сохрани ссылки [число] после каждого вывода.\n\n'+body;
+}
+function prepareFacts(dir,packet){
+  const facts=fixedFacts(packet);
+  if(facts){
+    const db=readyDB(dir);
+    try{if(db.prepare('SELECT count(*) n FROM plan').get().n===1)save(join(dir,'facts.txt'),facts);}
+    finally{db.close();}
+  }
+}
+function checkDraft(ai,packet){
+  if(!ai?.valid)return ai;
+  const norm=s=>compact(s).toLocaleLowerCase('ru').replace(/(\d)[ \u202f](?=\d{3}(?!\d))/gu,'$1')
+    .replace(/(\d),(\d)/gu,'$1.$2').replace(/руб(?:лей|ль|ля)?(?!\p{L})\.?/gu,'₽');
+  const facts=packet.leadParts||[],allowed=new Map();
+  const entries=new Map((packet.sources||[]).map(s=>[s.card,s])),evidence=[];
+  for(const f of facts){
+    if(!allowed.has(f.card))allowed.set(f.card,[]);
+    allowed.get(f.card).push(f);
+  }
+  const strict=!!fixedFacts(packet);
+  const referenced=new Set(),risks=new Set();
+  const numbers=t=>new Set(t.match(/\d+(?:\.\d+)?|[¼½¾⅓⅔⅛⅜⅝⅞]/gu)||[]);
+  const units=t=>new Set(Array.from(t.matchAll(/(\d+(?:\.\d+)?)\s*(₽|\$|€|%|мм|см|км|м|кг|квт|мл|пиксел(?:я|ей|ь)|px)(?!\p{L})/gu),m=>m[1]+m[2].replace(/^пиксел.+$/u,'px')));
+  const addresses=t=>new Set(Array.from(t.matchAll(/(?:страниц[аеуы]|стр\.|лист(?:е|а|у)?|слайд(?:е|а|у)?)\s*(?:№\s*)?(\d+)/gu),m=>m[1]));
+  let clean=ai.text.replace(/(?:^|\n)\s*(?:вопрос|ответ)\s*№?\s*\d+\s*[:.]\s*/giu,'\n').replace(/^\s*\d+[.)]\s+/gmu,'');
+  // Модель может поставить номер источника как перед абзацем, так и после.
+  if(/^\s*\[\d+\]/u.test(clean)&&!/(\[\d+\])\s*[.!?]?\s*$/u.test(clean)){
+    const tokens=[...clean.matchAll(/(?:\[\d+\][ \t]*)+/gu)];
+    clean=tokens.map((m,i)=>clean.slice(m.index+m[0].length,tokens[i+1]?.index).trim()+' '+m[0].trim()).join('\n');
+  }
+  let from=0;
+  for(const group of clean.matchAll(/(?:\[\d+\]\s*)+/g)){
+    const verbatim=clean.slice(from,group.index).trim(),chunk=norm(verbatim);
+    from=group.index+group[0].length;
+    const ids=[...new Set(Array.from(group[0].matchAll(/\[(\d+)\]/g),m=>+m[1]))];
+    const pool=[],rows=[];
+    const pageRefs=addresses(chunk);
+    for(const id of ids){
+      referenced.add(id);
+      const src=entries.get(id);
+      const choices=allowed.get(id)||(!strict&&src?.excerpt?[{...src,text:src.excerpt}]:[]);
+      if(!choices.length){risks.add('ссылка');continue;}
+      const fullLabel=f=>norm(f.place?.label||('строка '+f.line));
+      const matchExact=choices.filter(f=>{
+        const label=fullLabel(f),at=label&&chunk.indexOf(label);
+        return label&&at>=0&&!/[\p{L}\d]/u.test(chunk.charAt(at+label.length));
+      });
+      const matchPage=choices.filter(f=>f.place?.page&&pageRefs.has(String(f.place.page)));
+      const direct=matchExact.length?matchExact:matchPage;
+      let picked=direct.length?direct:choices;
+      if(!direct.length&&choices.length>1){
+        const quoted=choices.filter(f=>norm(f.text).length>=8&&chunk.includes(norm(f.text)));
+        if(quoted.length)picked=quoted;
+        else{
+          const marked=[...numbers(chunk)];
+          const certain=marked.length?choices.filter(f=>{const set=numbers(norm(f.text));return marked.every(num=>set.has(num));}):[];
+          if(certain.length===1)picked=certain;
+        }
+      }
+      for(const f of picked){
+        const name=f.place?.label||'строка '+f.line;
+        pool.push(f.text+' '+name);
+        if(!rows.some(t=>t.card===id&&t.line===f.line&&t.label===name)){
+          rows.push({card:id,line:f.line,through:f.through||f.line,label:name,...(picked.length>1?{group:true}:{})});
+        }
+      }
+    }
+    if(!chunk||!/[\p{L}\d¼½¾⅓⅔⅛⅜⅝⅞]/u.test(chunk))continue;
+    let text=verbatim.replace(/^(?:[.?!]\s*)+(?=\p{L})/u,'');
+    for(const ref of rows){
+      const label=entries.get(ref.card)?.title+' · '+ref.label;
+      if(text.startsWith(label))text=text.slice(label.length).replace(/^[\s:—–-]+/u,'');
+    }
+    const proof=norm(pool.join(' '));
+    if(!proof)risks.add('ссылка');
+    if(text)evidence.push({text,refs:rows});
+    const values=numbers(proof),pairs=units(proof),pages=addresses(proof);
+    for(const n of numbers(chunk))if(!values.has(n))risks.add('число');
+    for(const unit of units(chunk))if(!pairs.has(unit))risks.add('единица');
+    for(const page of addresses(chunk))if(!pages.has(page))risks.add('адрес');
+    for(const m of chunk.matchAll(/[a-zа-яё0-9._-]+![a-z]{1,3}\d+/gu))if(!proof.includes(m[0]))risks.add('ячейка');
+    for(const [what,pattern] of [['цена',/(?:цен[аыеу]|стоимость|стоит)\s*(?:(?:составляет|равна|от|до)\s*)?[:—-]?\s*(\d+(?:\.\d+)?)/gu],
+      ['наличие',/(?:в наличии|остаток|на складе|доступно)\s*(?:(?:составляет|есть|осталось)\s*)?[:—-]?\s*(\d+(?:\.\d+)?)/gu]]){
+      const valid=new Set(Array.from(proof.matchAll(pattern),m=>m[1]));
+      if(valid.size)for(const m of chunk.matchAll(pattern))if(!valid.has(m[1]))risks.add(what);
+    }
+  }
+  if(strict)for(const f of facts)if(!referenced.has(f.card))risks.add('пропущена ссылка');
+  if(/[\p{L}\d]/u.test(clean.slice(from)))risks.add('вывод без ссылки');
+  if(!evidence.length)risks.add('нет вывода');
+  return risks.size?{...ai,valid:false,text:'',evidence:[],risks:[...risks]}:{...ai,screened:true,evidence};
+}
+function draftWarning(ai){
+  return (ai?.risks?.length?'Не прошла сверка черновика ('+ai.risks.join(', ')+').':'Не все ссылки черновика удалось проверить.')+' Сохранены подтверждённые выдержки.';
+}

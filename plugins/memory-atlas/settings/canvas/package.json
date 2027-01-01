@@ -1,6 +1,6 @@
 {
   "name": "memory-atlas-workspace",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Конфигурация локального рабочего места для клиента Атласа",
   "private": true,
   "engines": { "node": ">=24.14.0 <25" },
@@ -16,6 +16,7 @@
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.32.3",
+    "acorn": "8.19.0",
     "cytoscape": "3.35.1",
     "htmlparser2": "10.1.0",
     "imghash": "2.0.1",

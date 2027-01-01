@@ -3,6 +3,8 @@
 .timeout 15000
 BEGIN IMMEDIATE;
 CREATE TEMP TABLE checks(ok INT NOT NULL CHECK(ok=1));
+CREATE TABLE IF NOT EXISTS edit_tags(receipt INTEGER NOT NULL REFERENCES receipts(id),label TEXT NOT NULL,PRIMARY KEY(receipt,label)) WITHOUT ROWID;
+CREATE TABLE IF NOT EXISTS git_versions(token TEXT PRIMARY KEY,oid TEXT UNIQUE NOT NULL,location TEXT NOT NULL) WITHOUT ROWID;
 CREATE TEMP TABLE cards(path TEXT PRIMARY KEY,body TEXT NOT NULL);
 CREATE TEMP TABLE available AS
  SELECT *,topic||' · '||lower(substr(hex(sha3(family||'/'||item,256)),1,8)) object_name,
@@ -22,41 +24,69 @@ CREATE TEMP TABLE anchors AS
  AND k.term NOT IN ('распознанный','проверки','фильтр','распознавания','2024','2025','2026','2027','2028','2029','2030')
  GROUP BY n.src,n.dst,n.similarity HAVING count(*)>=3 OR sum(k.term GLOB '*[0-9]*')>=1;
 -- Обратные ссылки пересчитываются и при появлении цели после пометки.
-CREATE TEMP VIEW edges AS
- SELECT DISTINCT a.object_name src,b.object_name dst,'указано в пометке' reason FROM available a JOIN objects b ON a.family=b.family AND a.tag=b.item
+-- Связь между редакциями хранит оба точных идентификатора.
+-- Общие карточки объекта агрегируют связи, версии получают только свой список.
+CREATE INDEX available_token ON available(token);
+CREATE INDEX available_hash ON available(sha256);
+CREATE INDEX available_name ON available(object_name);
+CREATE TEMP TABLE arcs AS
+ SELECT DISTINCT a.token source,b.token target,a.object_name src,b.object_name dst,'указано в пометке' reason
+ FROM available a JOIN available b ON a.family=b.family AND a.tag=b.item
  WHERE a.kind='связь' AND a.object_name<>b.object_name
- UNION SELECT DISTINCT a.object_name,b.object_name,'ссылка из текущей редакции'
+ AND NOT EXISTS(SELECT 1 FROM available l WHERE l.family=b.family AND l.item=b.item AND l.kind=b.kind AND l.ext=b.ext AND l.id>b.id)
+ UNION SELECT a.token,b.token,a.object_name,b.object_name,'ссылка из текущей редакции'
  FROM branch_heads h JOIN available a ON a.id=h.id JOIN json_each(h.refs) r JOIN available b ON b.token=r.value
  WHERE h.op<>'delete' AND a.object_name<>b.object_name
  AND NOT EXISTS(SELECT 1 FROM branch_heads c WHERE c.family=b.family AND c.item=b.item AND c.op='delete')
- UNION SELECT DISTINCT a.object_name,b.object_name,'переданное вложение'
+ UNION SELECT a.token,b.token,a.object_name,b.object_name,'общая метка · '||p.label
+ FROM edit_tags p JOIN branch_heads x ON x.id=p.receipt JOIN available a ON a.id=x.id
+ JOIN edit_tags q ON q.label=p.label JOIN branch_heads y ON y.id=q.receipt JOIN available b ON b.id=y.id
+ WHERE a.family=b.family AND a.object_name<b.object_name AND x.op<>'delete' AND y.op<>'delete'
+ UNION SELECT a.token,b.token,a.object_name,b.object_name,'переданное вложение'
  FROM branch_heads h JOIN available a ON a.id=h.id JOIN json_each(h.assets) r JOIN available b ON b.sha256=r.value
  WHERE h.op<>'delete' AND a.object_name<>b.object_name AND b.kind<>'ветка'
- UNION SELECT a.object_name,b.object_name,'похожий текст, требуется проверка · '||printf('%.2f',max(n.similarity))||' · совпало '||substr(n.common,1,80)
+ UNION SELECT a.token,b.token,a.object_name,b.object_name,'похожий текст, требуется проверка · '||printf('%.2f',n.similarity)||' · совпало '||substr(n.common,1,80)
  FROM anchors n JOIN available a ON a.id=n.src JOIN available b ON b.id=n.dst
  WHERE a.policy->>'$.semantic.enabled'=1 AND n.similarity>=CAST(a.policy->>'$.semantic.minSimilarity' AS REAL)
  AND (a.route<>'change' OR a.id IN (SELECT id FROM branch_heads WHERE op<>'delete'))
  AND (b.route<>'change' OR b.id IN (SELECT id FROM branch_heads WHERE op<>'delete'))
- GROUP BY a.object_name,b.object_name
- UNION SELECT DISTINCT a.object_name,b.object_name,'одинаковый исходник' FROM available a JOIN available b USING(sha256)
- WHERE a.object_name<>b.object_name AND a.kind NOT IN ('метка','связь') AND a.bytes>0
- UNION SELECT DISTINCT a.object_name,b.object_name,'общий тег '||a.tag FROM available a JOIN available b USING(family,tag)
- WHERE a.object_name<>b.object_name AND a.kind NOT IN ('метка','связь') AND b.kind NOT IN ('метка','связь')
+ UNION SELECT a.token,b.token,a.object_name,b.object_name,'одинаковый исходник' FROM available a JOIN available b USING(sha256)
+ WHERE a.object_name<b.object_name AND a.kind NOT IN ('метка','связь') AND b.kind NOT IN ('метка','связь') AND a.bytes>0
+ UNION SELECT a.token,b.token,a.object_name,b.object_name,'общий тег '||a.tag FROM available a JOIN available b USING(family,tag)
+ WHERE a.object_name<b.object_name AND a.kind NOT IN ('метка','связь') AND b.kind NOT IN ('метка','связь')
  AND a.status='indexed' AND b.status='indexed' AND a.tag NOT REGEXP '^[0-9a-f]{32}$'
  AND a.tag NOT IN ('общий','без-тега','версия','отметка','сверить','новый','файл');
+CREATE TEMP TABLE edges AS SELECT DISTINCT src,dst,reason FROM arcs;
+CREATE INDEX edge_from ON edges(src);
+CREATE INDEX edge_to ON edges(dst);
+CREATE TEMP TABLE version_edges AS
+ SELECT source who,target peer,dst label,reason,0 incoming FROM arcs
+ UNION SELECT target,source,src,reason,1 FROM arcs;
+-- Снимок прежнего решения всё ещё указывает на прежнюю цель. В актуальный обзор такая ссылка не попадает.
+INSERT INTO version_edges SELECT a.token,b.token,b.object_name,'ссылка из прежней редакции',0
+ FROM changes c JOIN available a ON a.id=c.receipt JOIN json_each(c.refs) r JOIN available b ON b.token=r.value
+ WHERE c.decision='accepted' AND c.op<>'delete' AND a.object_name<>b.object_name
+ AND NOT EXISTS(SELECT 1 FROM branch_heads h WHERE h.id=a.id)
+ AND NOT EXISTS(SELECT 1 FROM branch_heads d WHERE d.family=b.family AND d.item=b.item AND d.op='delete');
+CREATE INDEX version_neighbors ON version_edges(who);
+CREATE TEMP TABLE grouped_neighbors AS SELECT who,json_group_array(json_object(
+ 'key',label,'token',peer,'reason',reason,'incoming',incoming) ORDER BY incoming,label,reason,peer) neighbors
+ FROM version_edges GROUP BY who;
+CREATE UNIQUE INDEX neighbors_for ON grouped_neighbors(who);
 WITH chronology AS (
  SELECT *,lag(token) OVER win earlier,lead(token) OVER win later FROM available
- WINDOW win AS (PARTITION BY family,item,kind ORDER BY received,id))
+ WINDOW win AS (PARTITION BY family,item,kind,ext ORDER BY received,id))
 INSERT INTO cards SELECT 'Реестр/Версия '||token||'.md',
  '# '||topic||' · '||tag||char(10)||char(10)||'[[Связи/'||object_name||']] · [[Наборы/'||set_name||']]'||char(10)||char(10)||
  CASE WHEN route='change' THEN '- История/'||token||'.snapshot'||char(10)
  WHEN status IN ('indexed','ai-error') THEN '- [[Вложения/Текст '||token||']]'||char(10) ELSE '- Содержимое не опубликовано. Нужна проверка формата или отдельный разбор.'||char(10) END||
  CASE WHEN length(summary)>0 THEN '- [[Черновики/Разбор '||token||']]'||char(10) ELSE '' END||
- CASE WHEN status IN ('indexed','ai-error') AND (kind IN ('образец','навык') OR route='office') THEN '- [[Разметка/Роли '||token||']]'||char(10) ELSE '' END||
+ CASE WHEN status IN ('indexed','ai-error') AND (kind IN ('образец','навык') OR route IN ('office','pdf','image') OR ext='svg') THEN '- [[Разметка/Роли '||token||']]'||char(10) ELSE '' END||
  '## Observations'||char(10)||char(10)||'- [поступление] '||replace(substr(received,1,19),'T',' ')||' UTC'||' · '||kind||' · '||coalesce(state,'проверить')||char(10)||
  '- UTC '||received||char(10)||
  '- [обработка] '||CASE status WHEN 'indexed' THEN 'в поиске' WHEN 'ai-error' THEN 'текст доступен, разбор неполный' ELSE 'требует проверки' END||' · '||ext||' · разделов '||segments||' · проверено моделью '||reviewed||char(10)||
  '- Формат '||coalesce(detected->>'$.format','не установлен')||' · '||coalesce(detected->>'$.id','')||' · '||bytes||' байт'||char(10)||
+ coalesce((SELECT '- Git '||oid||' · '||location||char(10) FROM git_versions WHERE git_versions.token=chronology.token),'')||
  CASE WHEN (detected->>'$.prediction') IS NOT NULL THEN '- Предположение Magika '||(detected->>'$.prediction')||char(10) ELSE '' END||
  CASE WHEN detected->>'$.blockhash' IS NOT NULL THEN '- Blockhash 8 '||(detected->>'$.blockhash')||char(10) ELSE '' END||
  '- SHA-256 '||sha256||char(10)||'- Оригинал '||original||char(10)||
@@ -88,6 +118,8 @@ CREATE TEMP TABLE sheets AS
  '---'||char(10)||'permalink: memory-atlas/live-'||lower(substr(hex(sha3(a.current_path,256)),1,24))||char(10)||
  'type: knowledge'||char(10)||'status: '||CASE WHEN a.op='delete' THEN 'archived' ELSE 'current' END||char(10)||
  'scope: "'||a.family||'"'||char(10)||'object_id: "'||a.item||'"'||char(10)||'version: '||a.token||char(10)||
+ CASE WHEN EXISTS(SELECT 1 FROM edit_tags WHERE receipt=a.id)
+ THEN 'tags: '||(SELECT json_group_array(label ORDER BY label) FROM edit_tags WHERE receipt=a.id)||char(10) ELSE '' END||
  '---'||char(10)||char(10)||CASE WHEN a.op='delete' THEN '# Запись снята с публикации'
  ELSE '# '||replace(replace(a.title,'[[','［［'),']]','］］')||char(10)||char(10)||replace(replace(a.body,'[[','［［'),']]','］］') END||
  char(10)||char(10)||'[[Реестр/Версия '||a.token||']]' body
@@ -106,25 +138,46 @@ CREATE TEMP TABLE notices AS
   CASE WHEN h.id=e.id AND h.op<>'delete' THEN h.current_path END path,
   CASE WHEN h.id=e.id AND h.op<>'delete' THEN c.refs ELSE '[]' END refs,
   CASE WHEN h.id=e.id AND h.op<>'delete' THEN c.assets ELSE '[]' END assets,
+  (SELECT json_group_array(label ORDER BY label) FROM edit_tags WHERE receipt=e.id) labels,
   CASE WHEN h.id=e.id AND h.op<>'delete' THEN (SELECT count(*) FROM json_each(c.refs) r WHERE
    NOT EXISTS(SELECT 1 FROM available b WHERE b.token=r.value AND b.object_name<>a.object_name
     AND NOT EXISTS(SELECT 1 FROM branch_heads d WHERE d.family=b.family AND d.item=b.item AND d.op='delete')))
    + (SELECT count(*) FROM json_each(c.assets) r WHERE NOT EXISTS(SELECT 1 FROM available b WHERE b.sha256=r.value))
    ELSE 0 END unresolved,
- CASE WHEN h.id=e.id AND h.op<>'delete' THEN coalesce((
- SELECT json_group_array(json_object('key',dst,'reason',reason) ORDER BY dst,reason)
- FROM (SELECT reason,dst FROM edges WHERE src=a.object_name UNION SELECT reason,src FROM edges WHERE dst=a.object_name)),'[]')
- ELSE '[]' END related
+ CASE WHEN c.decision='accepted' AND c.op<>'delete' THEN
+  coalesce((SELECT neighbors FROM grouped_neighbors WHERE who=e.token),'[]') ELSE '[]' END related
  FROM changes c JOIN entries e ON e.id=c.receipt LEFT JOIN available a ON a.id=e.id
  LEFT JOIN branch_heads h ON h.family=e.family AND h.item=e.item;
 INSERT INTO cards SELECT 'Операции.json',json_object('v',1,'events',
  json_group_array(json_object('id',request,'decision',decision,'op',op,'base',base,'token',token,
  'scope',family,'object',item,'received',received,'editable',writable,'current',active,'title',title,
- 'path',path,'edges',json(related),'refs',json(refs),'assets',json(assets),'unresolved',unresolved)
+ 'path',path,'edges',json(related),'tags',json(labels),'refs',json(refs),'assets',json(assets),'unresolved',unresolved)
  ORDER BY id)) FROM notices HAVING count(*)>0;
+-- В каталог клиента попадает описание открытой версии. Оригиналы остаются у оператора.
+WITH history_list AS (
+ SELECT a.*,lag(token) OVER v prior,lead(token) OVER v following,
+   CASE WHEN EXISTS(SELECT 1 FROM git_versions g WHERE g.token=a.token) THEN 'Git'
+     WHEN route='change' THEN 'изменение' WHEN status='review' THEN 'полная копия'
+     WHEN ext='xlsx' THEN 'листы и ячейки' WHEN ext='docx' THEN 'абзацы и таблицы' WHEN ext='pptx' THEN 'слайды и объекты'
+     WHEN route='pdf' THEN 'страницы PDF' WHEN route='text' THEN 'текст' ELSE 'полная копия' END edition
+ FROM available a
+ WINDOW v AS (PARTITION BY family,item,kind,ext ORDER BY received,id))
+INSERT INTO cards SELECT 'Версии.json',json_object('v',1,'intake','utc-us','items',json_group_array(json_object(
+ 'scope',a.family,'object',a.item,'kind',a.kind,'token',a.token,'received',a.received,'processed',a.processed,'tag',a.tag,'ext',a.ext,
+ 'label',a.kind||'__'||a.family||'__'||a.item||'__'||a.tag||'.'||a.ext,'prior',a.prior,'next',a.following,
+ 'current',a.following IS NULL,'method',a.edition,'sha',a.sha256,'bytes',a.bytes,'state',a.status,'detail',a.state,
+ 'format',a.detected->>'$.format','sections',a.segments,'inspected',a.reviewed,
+ 'staticFormulas',coalesce(a.detected->>'$.staticFormulas',0),
+ 'renderer',a.detected->>'$.renderer','renderPending',coalesce(a.detected->>'$.renderPending',0),
+ 'previewPending',coalesce(a.detected->>'$.editionPending',0),
+ 'pages',coalesce(a.detected->>'$.pages',0),'images',json(coalesce(a.detected->'$.images','[]')),
+ 'git',(SELECT oid FROM git_versions g WHERE g.token=a.token),'gitPath',(SELECT location FROM git_versions g WHERE g.token=a.token),
+ 'original',a.file,'title',(SELECT title FROM changes WHERE receipt=a.id AND decision='accepted'),
+ 'edges',json(coalesce((SELECT neighbors FROM grouped_neighbors WHERE who=a.token),'[]'))
+ ) ORDER BY a.received DESC,a.id DESC)) FROM history_list a;
 CREATE TEMP TABLE delta AS SELECT path,body,hex(sha3(body,256)) revision
  FROM cards c WHERE NOT EXISTS (SELECT 1 FROM projections WHERE key=c.path AND revision=hex(sha3(c.body,256)))
- OR (path='Операции.json' AND readfile((SELECT root FROM options)||'/Библиотека/Операции.json') IS NULL);
+ OR (path IN ('Операции.json','Версии.json') AND readfile((SELECT root FROM options)||'/Библиотека/'||path) IS NULL);
 INSERT INTO checks SELECT writefile(root||'/Библиотека/'||path,body)>0 FROM
  (SELECT * FROM delta ORDER BY path='Операции.json',path) CROSS JOIN options;
 INSERT OR REPLACE INTO projections SELECT path,revision FROM delta;
@@ -147,5 +200,7 @@ SELECT 'Updated '||count(*)||' cards' FROM delta;
 .once status.json
 SELECT json_object('utc',strftime('%Y-%m-%dT%H:%M:%fZ','now'),'items',count(*),'indexed',count(*) FILTER(WHERE status='indexed'),
  'pending',count(*) FILTER(WHERE status='queued'),'review',count(*) FILTER(WHERE status='review'),'damaged',count(*) FILTER(WHERE status='damaged'),
+ 'office_pending',count(*) FILTER(WHERE detected->>'$.renderPending'=1),
+ 'preview_pending',count(*) FILTER(WHERE detected->>'$.editionPending'=1),
  'ai_error',count(*) FILTER(WHERE status='ai-error'),'ai_sections',coalesce(sum(reviewed),0),'vector_pending',(SELECT count(*) FROM corpus WHERE ready=0),'vector_candidates',(SELECT count(*) FROM neighbors),'vector_links',(SELECT count(*) FROM anchors),'objects',(SELECT count(*) FROM objects),'edges',(SELECT count(*) FROM edges),'changed',(SELECT count(*) FROM delta)) FROM receipts;
 COMMIT;

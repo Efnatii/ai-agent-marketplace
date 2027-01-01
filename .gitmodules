@@ -126,3 +126,15 @@
 	path = upstream/memory-atlas/htmlparser2
 	url = https://github.com/fb55/htmlparser2.git
 	shallow = true
+[submodule "upstream/memory-atlas/acorn"]
+	path = upstream/memory-atlas/acorn
+	url = https://github.com/acornjs/acorn.git
+	shallow = true
+[submodule "upstream/memory-atlas/git"]
+	path = upstream/memory-atlas/git
+	url = https://github.com/git-for-windows/git.git
+	shallow = true
+[submodule "upstream/memory-atlas/libreoffice"]
+	path = upstream/memory-atlas/libreoffice
+	url = https://github.com/LibreOffice/core.git
+	shallow = true
