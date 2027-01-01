@@ -37,6 +37,27 @@ class ServiceBudget(unittest.TestCase):
         self.d['network']['ports'][0]['conductors']=['M','L']
         with self.assertRaises(ValueError):calculate(self.m,self.d,self.cases)
 
+    def test_converter_tag_and_inrush_limiter_are_different_devices(self):
+        self.m['duties']['UNIT']['reference']='Sheet 6'
+        self.d['network']['devices'].append(dict(service='UNIT',kind='limiter',label='PS',id='UNIT.LIMIT'))
+        row=calculate(self.m,self.d,self.cases)['rows'][0]
+        self.assertEqual((row['tag'],row['limiter_tag']),('POW','PS'))
+        line=self.m['settings']['synthesis']['service_ratings'][0]
+        line.update(converter_tag='PWR-A',tag_reference='Sheet 6')
+        labelled=calculate(self.m,self.d,self.cases)['rows'][0]
+        self.assertEqual((labelled['tag'],labelled['limiter_device']),('PWR-A','UNIT.LIMIT'))
+        self.assertEqual(labelled['profile'],row['profile'])
+        self.assertEqual(labelled['pair'],row['pair'])
+        for tag,source in (('PS','Sheet 6'),('UNIT.LIMIT','Sheet 6'),('PWR-A','Sheet 7')):
+            line.update(converter_tag=tag,tag_reference=source)
+            with self.assertRaises(ValueError):calculate(self.m,self.d,self.cases)
+
+    def test_anonymous_or_repeated_source_alias_is_rejected(self):
+        first=dict(duty='C',supply='Y',limit_ma=500,converter_tag='SRC')
+        with self.assertRaises(ValueError):validate([first])
+        first.update(tag_reference='Sheet 5')
+        with self.assertRaises(ValueError):validate([first,dict(first,duty='D',supply='Z',converter_tag='src')])
+
     def test_shared_bus_cannot_claim_the_rating_twice(self):
         self.d['supply_map']['T']=dict(self.d['supply_map']['U'])
         with self.assertRaises(ValueError):calculate(self.m,self.d,self.cases)

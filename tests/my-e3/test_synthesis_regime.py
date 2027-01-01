@@ -137,6 +137,15 @@ class NominalTests(TestCase):
                       dict(contract_results=[dict(id='D')]),dict(trial_sources=[dict(faults=[1])])]:
             with self.assertRaises(ValueError):rg.audit_results(dict(d,**extra),complete=True)
 
+    def test_topology_is_selected_without_injecting_switch_states(self):
+        from engine import panel_power
+        from unittest.mock import patch
+        branch=dict(id='T1',fast=True,separate=True)
+        with patch.object(panel_power,'product',side_effect=AssertionError('extra states')):
+            result=panel_power.break_choices(branch,nominal=True)
+        self.assertEqual([x['variant'] for x in result if x['eligible']],['series'])
+        self.assertEqual(result,panel_power.break_choices(branch))
+
     def test_nominal_radial_and_panel_modes(self):
         m,s=samples()
         for k,v in [('ac_case',dict(grid='only_A')),('panel',dict(REPAIR=True))]:

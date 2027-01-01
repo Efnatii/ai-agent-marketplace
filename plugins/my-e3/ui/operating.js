@@ -1008,10 +1008,15 @@ const serviceBoard=(()=>{
         const pending=y.missing_at_peak.length;
         const condition=y.unknown.length?pill('Ток неизвестен · '+y.unknown.length,'alert'):y.assumed.length?
            str('Подбор · '+y.assumed.length):y.interrupted.length?str('Самоотключение'):str('По модели');
-        return tr([chip(z.tag,'duty',z.duty),stage(z.supply),mono(z.rating),mono(z.pair.join(' / ')),f(y.at),f(y.fixed_ma),
+        const old=z.limiter_device===undefined;
+        const converter=chip(z.converter_tag||z.device,'device',z.device);
+        const limiter=old?(D.network.devices||[]).find(d=>d.kind==='limiter'&&d.service===z.duty):null;
+        const lid=z.limiter_device||limiter?.id;
+        const two=lid?chip(z.limiter_tag||limiter?.label||lid,'device',lid):mono('—');
+        return tr([two,converter,stage(z.supply),mono(z.rating),mono(z.pair.join(' / ')),f(y.at),f(y.fixed_ma),
           f(y.reserve_ma+y.candidate_ma),pending?mono(num(y.total_ma,2)+' + ?'):f(y.total_ma),limit,condition])
       }).join('');
-      const source=balances?table(['Источник','Шина','По проекту','Выход','t, мс','Задано, мА','Оценка, мА','Вместе, мА','До In, мА','Основание'],[balances],'ratedLimits'):'';
+      const source=balances?table(['Ограничитель','Источник','Шина','По проекту','Выход','t, мс','Задано, мА','Оценка, мА','Вместе, мА','До In, мА','Основание'],[balances],'ratedLimits'):'';
       const series=table(['Питание','Сеть','В работе','t, мс','Катушки','Прочие','По пределу','Лампы','Контакторы','Сумма, мА','Включение, мА','Данные'],rows,'ratedCurrentTable');
       return sheet(div(source+series,'ratedRows ratedSupplyList'),source?
         'До In · номинал минус учтённый рабочий ток. При знаке ? остаток включает неизвестные нагрузки. Пуск отдельно.':

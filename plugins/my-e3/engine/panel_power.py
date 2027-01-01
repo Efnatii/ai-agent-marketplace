@@ -51,8 +51,23 @@ def candidates(function,d):
         else:valid.append(item)
     return dict(service=function,category='breaker',chosen=valid[0] if valid else None,matched=valid,unknown=sorted(set(unknown)),denied=denied,
                 check='полюса, номинал и вид расцепителя',open='Проверить коммутацию N, режимы, уставки, исполнение, стойкость, селективность и аксессуары')
-def break_choices(d):
-    # Test each recipe against truth conditions, including failure of either interrupting member.
+def break_choices(d, *, nominal=False):
+    if nominal:
+        # Select by the devices on each conducting path, without forcing
+        # any pole or introducing additional operating conditions.
+        paths={'single':(('CB',),),'parallel':(('CB',),('FAST',)),
+               'series':(('CB','FAST'),),'fast_only':(('FAST',),)}
+        result=[]
+        for name,branches in paths.items():
+            reasons=[]
+            if d['separate'] and any('CB' not in p for p in branches):
+                reasons.append('потерян резервный разрыв')
+            if d['fast'] and any('FAST' not in p for p in branches):
+                reasons.append('нет быстрого разрыва')
+            result.append(dict(service=d['id'],category='topology',variant=name,eligible=not reasons,
+                 reason=', '.join(reasons)or 'Независимые последовательные органы разрыва'))
+        return result
+    # The unrestricted profile also evaluates the independent switch states.
     checks=list(product([False,True],repeat=2))
     options={'single':lambda x,y:x,'parallel':lambda x,y:x or y,'series':lambda x,y:x and y,'fast_only':lambda x,y:y}
     choices=[]
@@ -182,7 +197,7 @@ def power(model,capacity_choice=None,banks=None):
         d=ties[0]
         ensure(d['domain']=='AC415' and d['phase']=='3L','У секционной связи неверна система проводников')
         ensure(d.get('fast')and d.get('separate'),'Для двух независимых органов разрыва нужны оба условия')
-        assessed=break_choices(d)
+        assessed=break_choices(d,nominal=bool(model.get('operating_scope')))
         choices.extend(assessed)
         ensure([x['variant'] for x in assessed if x['eligible']]==['series'],'Нет однозначной реализации независимого разрыва')
         r=auto(d,poles(bar('A'),AC));push(d,'FAST',r,poles(bar('B'),AC),'Быстрый разрыв')

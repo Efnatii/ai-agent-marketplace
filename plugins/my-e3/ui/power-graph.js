@@ -269,6 +269,13 @@ function showNetworkDevice(k){
  const target=DUTY[d.service],poles=D.network.arcs?.filter(q=>q.device===d.id)||[],roles=networkActions(d);
  const ports=roles.map(r=>tr([str(actionKind(r)),mono(r.input?.join(' · ')||r.start),mono(r.output?.join(' · ')||r.end)]));
  const info={'Тип':deviceKind[d.kind]||d.kind,'Позиция':d.id,'Назначение':target?.title||d.service,...networkDeviceFacts(d)};
+ const rated=(D.service_currents?.ratings||[]).find(r=>r.device===d.id);
+ if(rated?.converter_tag){
+  info['Позиция']=rated.converter_tag;
+  info['Узел']=d.id;
+  info['Номинал']=rated.rating;
+  info['Основание']=rated.tag_reference;
+ }
  const article=d.candidate||d.selection?.article;
  if(article)info['Исполнение']=article;
  let h='<svg width="100%" height="62" viewBox="-54 -26 108 52" aria-hidden="true">'+powerSymbol(d,0,0,false,true)+'</svg>'+format(info);
@@ -286,7 +293,7 @@ function showNetworkDevice(k){
  if(ports.length)h+=split('Связи',table(['Роль','Откуда','Куда'],ports));
  if(!ports.length&&!poles.length)h+=note('Для этого элемента нет отдельных полюсов и воздействий.',true);
  if(d.refs?.length)h+=split('Основания',cites(d.refs));
- side(d.label||d.id,h+raw(d,'Свойства элемента'))
+ side(rated?.converter_tag||d.label||d.id,h+raw(d,'Свойства элемента'))
 }
 function networkParts(){
  const selected=Object.hasOwn(DUTY,opts.netService)?opts.netService:'';

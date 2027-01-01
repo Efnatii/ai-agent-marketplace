@@ -4,15 +4,23 @@ An agent may supply an exact numeric reading of a nameplate string. The
 unmodified service, physical secondary pair, monitor and power converter
 must agree before use. A margin never approves the product or its startup.
 """
-from .common import ensure, fields, integer, symbol
+from .common import ensure, fields, integer, rid, string, symbol
 from .panel_rules import VOLTAGES
 
 
 def validate(rows,model=None):
     ensure(type(rows)is list and 0<len(rows)<=128,'Укажите выходы преобразователей')
     seen=set()
+    claimed=set()
     for spec in rows:
-        fields(spec,('duty','supply','limit_ma'))
+        fields(spec,('duty','supply','limit_ma'),('converter_tag','tag_reference'))
+        ensure(('converter_tag' in spec)==('tag_reference' in spec),
+               'Укажите обозначение преобразователя и источник вместе')
+        if 'converter_tag' in spec:
+            tag=rid(spec['converter_tag'])
+            string(spec['tag_reference'],320)
+            ensure(tag.casefold() not in claimed,'Повтор обозначения преобразователя')
+            claimed.add(tag.casefold())
         unit=symbol(spec['duty'])
         supply=symbol(spec['supply'])
         count=integer(spec['limit_ma'],1,10**7)
@@ -20,6 +28,11 @@ def validate(rows,model=None):
         seen.add(unit)
         if model is None:continue
         service=model['duties'].get(unit,{})
+        if 'converter_tag' in spec:
+            ensure(service.get('reference')==spec['tag_reference'] and spec['tag_reference'].strip(),
+                   'Источник обозначения должен совпасть с основанием преобразователя')
+            reserved={str(d[k]).casefold() for d in model['duties'].values() for k in ('id','tag') if d.get(k)}
+            ensure(tag.casefold() not in reserved,'Обозначение уже принадлежит другому элементу')
         monitor=model['inputs'].get(supply,{})
         domain=monitor.get('domain','')
         volts=VOLTAGES.get(domain)
@@ -65,6 +78,16 @@ def calculate(model,data,profiles):
                and q.get('service')==unit and q.get('output')==paths[0]['end']]
         ensure(len(devices)==1 and devices[0].get('rating')==duty['rating'] and
                devices[0].get('output_a',ma/1000)*1000==ma,'Различаются номиналы в карточке и схеме')
+        # The duty tag is used by the primary inrush limiter in this recipe.
+        # Bind the reported name to the actual converter feeding this DC pair.
+        primary=[p for p in net['devices'] if p.get('service')==unit and p.get('kind')=='limiter']
+        ensure(len(primary)<=1,'Для преобразователя найдено несколько ограничителей')
+        limiter=primary[0] if primary else {}
+        if 'converter_tag' in cfg:
+            used={str(q[k]).casefold() for q in net['devices'] if q['id']!=devices[0]['id']
+                  for k in ('id','label') if q.get(k)}
+            ensure(cfg['converter_tag'].casefold() not in used,'Позиция занята другим аппаратом')
+        designation=cfg.get('converter_tag',devices[0]['id'])
         cases=[]
         for i,seq in enumerate(profiles):
             if not seq['field']:continue
@@ -84,7 +107,8 @@ def calculate(model,data,profiles):
         point=max(cases,key=lambda x:x['total_ma'],default=None)
         volts=VOLTAGES[domain]
         receipts.append(dict(**cfg,device=devices[0]['id'],pair=pair,source=duty['output'],
-             tag=duty['tag'],rating=duty['rating'],volts=volts,limit_w=round(volts*ma/1000,6),
+             tag=designation,limiter_tag=limiter.get('label'),limiter_device=limiter.get('id'),
+             rating=duty['rating'],volts=volts,limit_w=round(volts*ma/1000,6),
              title=duty['title'],refs=duty['refs'],basis=duty.get('reference'),profile=cases,
              max_observed=point,negative=bool(point and point['remaining_ma']<0),
              nominal_only=True,pickup_proved=False,approval=False))
