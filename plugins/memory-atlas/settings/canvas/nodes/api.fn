@@ -6,12 +6,15 @@ try{
   let out;
   if(verb==='info'){
     const url=String(A.prefs.memoryUrl||'');
-    out={version:'0.6.2',...published(),mode:A.prefs.mode,web:A.prefs.web,projects:projects({}),
+    out={version:'0.6.3',...published(),mode:A.prefs.mode,web:A.prefs.web,projects:projects({}),
       vision:!!A.prefs.vision,semantic:!!A.prefs.semantic,assistant:!!A.prefs.assistant,retention:A.prefs.autoCleanHours,
       defaultProvider:A.prefs.defaultProvider,parallel:A.prefs.parallel,
-      strictProvider:!!A.env.BRAVE_API_KEY,
+      strictProvider:searchReady('brave'),search:searchServices(),
       memoryUrl:/^https?:\/\/[^\/\s@]+(?:\/\S*)?$/i.test(url)?url:null,canSeal:exists(join(A.client,'recipient.txt')),
       inbox:exists(A.inbox),running:A.active.size,waiting:A.pending.length};
+  }else if(verb==='websetup'){
+    expect(msg.req.headers['x-atlas-output']!=='agent'&&msg.req.headers.origin==='http://'+msg.req.headers.host,'Настройки доступны в интерфейсе этого устройства.',403);
+    out=await configureSearch(p);
   }else if(verb==='models'){
     expect(msg.req.headers['x-atlas-output']!=='agent','Список относится к текущему устройству.',403);
     out={items:await A.runner.modelsForAccount(p.refresh===true)};
@@ -33,10 +36,16 @@ try{
     expect(msg.req.headers['x-atlas-output']!=='agent','Подтверждение доступно в браузере этого устройства.',403);
     const job=A.jobs.get(p.id),offer=job?.offer;
     expect(offer&&getJob(p.id).stage==='consent'&&!job.cancelled,'Этот проход уже не ожидает подтверждения.',409);
-    if(p.action==='accept'||p.action==='decline'){
+    if(p.action==='choose'){
+      expect(p.digest===offer.digest&&p.choice?.model,'Проверьте набор фрагментов и выбранную модель ещё раз.',409);
+      const choice=await A.runner.resolveModel(p.choice,offer.task);
+      expect(job.offer===offer&&!job.cancelled&&p.digest===offer.digest&&p.choice.model===choice.model&&p.choice.effort===choice.effort,'Проход или доступные модели изменились.',409);
+      offer.choose(choice);
+      out={choice:offer.choice,digest:offer.digest};
+    }else if(p.action==='accept'||p.action==='decline'){
       expect(p.digest===offer.digest,'Набор фрагментов изменился. Проверьте его ещё раз.',409);
       offer.finish(p.action==='accept');out={accepted:p.action==='accept'};
-    }else out={id:p.id,choice:offer.choice,purpose:offer.purpose,image:offer.image,prompt:offer.prompt,digest:offer.digest,count:offer.count,omitted:offer.omitted};
+    }else out={id:p.id,task:offer.task,choice:offer.choice,purpose:offer.purpose,image:offer.image,prompt:offer.prompt,digest:offer.digest,count:offer.count,omitted:offer.omitted};
   }else if(verb==='projects'){
     out=projects(p);
   }else if(verb==='webmap'){
@@ -144,8 +153,11 @@ try{
     const remote=links.filter(l=>l.to.startsWith('web:'));
     for(const l of remote)if(l.to==='web:selection')l.to='web:'+A.prefs.defaultProvider.replace(/^brave$/,'strict');
     for(const l of remote){
-      expect(l.value&&['web:news','web:chatgpt','web:selection','web:strict','web:google-search','web:yandex-search','web:duckduckgo','web:wikipedia','web:bing'].includes(l.to),'Укажите выделенный текст для поиска.');
-      expect(l.to!=='web:chatgpt'||msg.req.headers['x-atlas-output']!=='agent','Веб-поиск ChatGPT запускается из браузера этого устройства.',403);
+      const key=l.to==='web:strict'?'brave':l.to.slice(4), route=Object.hasOwn(A.webRoutes,key)?A.webRoutes[key]:null;
+      expect(l.value&&route&&A.prefs.web.includes(key),'Укажите выделенный текст и доступный источник.');
+      expect(!(route.ai||route.kind==='browser'||route.service)||(msg.req.headers['x-atlas-output']!=='agent'&&msg.req.headers.origin==='http://'+msg.req.headers.host),'Подтвердите внешний сервис в браузере этого устройства.',403);
+      if(route.tab)expect(p.browserTab===true,'Подтвердите открытие вкладки в браузере.',403);
+      expect(l.value.length<=(route.limit||1800),'Для '+route.name+' укажите не более '+(route.limit||1800)+' знаков.');
       expect(p.external===true,'Подтвердите отправку только выделенного текста в интернет.',403);
       expect(l.value.length<=1800,'Для веб-провайдера разбейте выделение на небольшие вопросы.');
     }

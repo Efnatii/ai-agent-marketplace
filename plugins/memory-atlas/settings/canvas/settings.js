@@ -42,6 +42,7 @@ fs.writeFileSync(join(userDir, 'atlas.json'), JSON.stringify(flow, null, 2));
 const runtime = Object.freeze({
   root:__dirname, fs, path, crypto, DatabaseSync, execFile, os, URL, home, client, requests, inbox, catalog, staging,
   bin, models, port, origin, prefs, raw, userDir,
+  webRoutes:JSON.parse(raw('providers.json')),webAccounts:new Map(),webSetup:{},
   uvx:join(os.homedir(), '.local', 'bin', 'uvx.exe'),
   loadHash:() => import('imghash'),
   TextDecoder, fetch, AbortSignal, html:require('htmlparser2'),

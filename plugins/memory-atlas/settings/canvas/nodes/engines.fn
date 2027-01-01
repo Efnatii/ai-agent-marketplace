@@ -68,7 +68,13 @@ function approvePacket(job,packet){
       if(job.cancelled)reject(Error('cancelled'));else resolve(allowed);
     };
     const cancel=()=>finish(false),expire=setTimeout(cancel,20*60*1000);
-    job.offer={...packet,finish};
+    const choose=choice=>{
+      job.recordChoice(packet.task,choice);
+      packet.choice=choice;
+      packet.digest=packetHash(packet.digest,uid()+JSON.stringify(choice));
+    };
+    packet.digest=packetHash(packet.digest,uid());
+    job.offer=Object.assign(packet,{choose,finish});
     (job.aborts??=new Set()).add(cancel);
     if(job.cancelled)cancel();
   });
@@ -78,7 +84,7 @@ async function gptDraft(source,dir,packet,previous,job,set){
   const login=await A.runner.account();
   expect(login.ok,login.note);
   const offer=promptForGPT(source,packet,previous);
-  offer.purpose='Сводка по источникам';
+  offer.purpose='Сводка по источникам';offer.task='engine';
   offer.choice=job.gpt.engine;offer.digest=packetHash(offer.digest,JSON.stringify(offer.choice));
   set('consent','Проверьте фрагменты перед отправкой в GPT',74);
   const ok=await approvePacket(job,offer);
@@ -137,6 +143,7 @@ async function requestAnalysis(job,offer,set,progress,image=null){
   const login=await A.runner.account();
   expect(login.ok,login.note);
   offer.choice=image?job.gpt.vision:job.gpt.retrieval;
+  offer.task=image?'vision':'retrieval';
   offer.digest=packetHash(offer.digest,JSON.stringify(offer.choice));
   set('consent','Проверить · '+offer.purpose,progress);
   if(!await approvePacket(job,offer)){job.noMoreGPT=true;return null;}

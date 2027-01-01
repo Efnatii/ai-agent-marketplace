@@ -11,6 +11,11 @@ async function textIndex(dir,job){
 async function execute(id){
   const dir=safeDir(A.requests,id),job=A.jobs.get(id),opts=read(join(dir,'options.json'));
   let state=getJob(id);
+  job.recordChoice=(task,choice)=>{
+    const gpt={...job.gpt,[task]:choice};
+    save(join(dir,'status.json'),{...state,gpt});
+    job.gpt=gpt;state.gpt=gpt;
+  };
   const started=A.now(),timeline=[];
   job.controller=new A.AbortController();
   state.queueMs=Math.max(0,Date.now()-Date.parse(state.created));

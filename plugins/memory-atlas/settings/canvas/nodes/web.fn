@@ -67,7 +67,74 @@ function urlLedger(p){
   }
   return {items,count,total:all.length,blocked,skipped,invalid:map.invalid,offset:start,next:count>start+limit?start+limit:null};
 }
+// Обычный и генеративный поиск используют отдельные явные маршруты. Ключи не попадают в конфигурацию запросов.
+const searchEnv={yandex:'YANDEX_SEARCH_API_KEY',brave:'BRAVE_API_KEY',serpapi:'SERPAPI_KEY',tavily:'TAVILY_API_KEY'};
+function searchAccount(service){
+  if(!Object.hasOwn(searchEnv,service))return {};
+  if(A.webAccounts.has(service))return A.webAccounts.get(service);
+  return {key:A.env[searchEnv[service]],folder:service==='yandex'?A.env.YANDEX_FOLDER_ID:undefined};
+}
+const searchReady=service=>{
+  const {key,folder}=searchAccount(service);
+  return !!key&&(service!=='yandex'||!!folder);
+};
+function searchPlugin(name){
+  if(!['google-search','yandex-search'].includes(name)||!/^\d+\.\d+\.\d+$/.test(A.prefs.webPluginVersion))return null;
+  const folder=join(A.env.CODEX_HOME||join(A.os.homedir(),'.codex'),'plugins','cache','efnatii-search-preview',name,A.prefs.webPluginVersion);
+  return ['server.mjs','setup.mjs','bridge-client.mjs','extension/manifest.json'].every(f=>exists(join(folder,f)))?folder:null;
+}
+function searchServices(){
+  const book=Object.fromEntries(A.prefs.web.filter(k=>Object.hasOwn(A.webRoutes,k)).map(k=>[k,A.webRoutes[k]]));
+  const services=[...new Set(Object.values(book).map(x=>x.service).filter(Boolean))];
+  return {book,keys:Object.fromEntries(services.map(s=>[s,searchReady(s)?(A.webAccounts.has(s)?'session':'env'):''])),
+    plugins:Object.fromEntries(['google-search','yandex-search'].map(k=>[k,!!searchPlugin(k)]))};
+}
+async function searchBridge(action,plugin){
+  const base=join(A.env.CODEX_HOME||join(A.os.homedir(),'.codex'),'search-bridge','extension');
+  const file=join(base,'codex-search-install.json');
+  const folder=searchPlugin(plugin)||searchPlugin('google-search')||searchPlugin('yandex-search');
+  if(!folder)return {state:'missing'};
+  const bundled=String(read(join(folder,'extension','manifest.json')).version);
+  const status=async start=>{
+    const response=await run(A.node,[join(A.root,'provider.mjs'),folder,start?'--connect':'--status'],folder,{timeout:12500});
+    const h=JSON.parse(response.stdout);
+    const prepared=exists(file)&&exists(join(base,'manifest.json'));
+    const installed=prepared?String(read(file).version):'';
+    const ready=h.status==='ready'&&h.count===1&&!!h.version&&h.reader===h.version&&
+      h.version.localeCompare(bundled,'en',{numeric:true})>=0;
+    return {state:ready?'ready':h.status==='ready'?'outdated':h.status,prepared,installed,bundled,
+      version:h.version,count:h.count,folder:prepared?base:''};
+  };
+  if(action==='status')return status(false);
+  if(A.webSetup.pending)return A.webSetup.pending;
+  if(action==='prepare'){
+    const before=await status(false);
+    if(before.prepared&&before.installed===bundled)return before;
+    expect(!A.webSetup.pending,'Подключение уже выполняется.',409);
+    A.webSetup.pending=run(A.node,[join(folder,'setup.mjs'),'--install'],folder,{timeout:24000}).then(()=>status(false));
+  }else A.webSetup.pending=status(true);
+  try{return await A.webSetup.pending;}finally{delete A.webSetup.pending;}
+}
+async function configureSearch(p){
+  const action=String(p.action||'status');
+  expect(['status','connect','prepare','set','forget'].includes(action),'Неизвестное действие.');
+  if(action==='set'||action==='forget'){
+    const service=String(p.service||'');
+    expect(Object.hasOwn(searchEnv,service)&&A.prefs.web.some(k=>A.webRoutes[k]?.service===service),'Источник отключён.',403);
+    if(action==='set'){
+      const key=p.key,folder=p.folder;
+      expect(typeof key==='string'&&/^[!-~]{8,1024}$/.test(key),'Проверьте ключ без пробелов и переносов.');
+      if(service==='yandex')expect(typeof folder==='string'&&/^[A-Za-z0-9_-]{1,50}$/.test(folder),'Для Яндекса нужен идентификатор каталога.');
+      A.webAccounts.set(service,{key,folder:service==='yandex'?folder:undefined});
+    }else A.webAccounts.delete(service);
+    return {keys:searchServices().keys};
+  }
+  expect(Object.values(searchServices().book).some(t=>t.kind==='browser')||action==='status','Мост отключён настройками клиента.',403);
+  try{return {bridge:await searchBridge(action,p.plugin)};}
+  catch{fail(action==='prepare'?'Не удалось подготовить расширение. Проверьте папку search-bridge и версию плагина.':'Не удалось проверить мост. Проверьте установку поискового плагина.',503);}
+}
 async function providerRows(target,q,source,dir,job,progress,group){
+  const route=A.webRoutes[target];
   const {parseFeed,parseDocument,DomUtils}=A.html;
   const plainHtml=raw=>DomUtils.textContent(parseDocument(raw||''));
   const byClass=(root,cls)=>DomUtils.findAll(el=>(el.attribs?.class||'').split(/\s+/).includes(cls),root.children||[]);
@@ -138,40 +205,102 @@ async function providerRows(target,q,source,dir,job,progress,group){
     const r=await get(u,{'User-Agent':'MemoryAtlas/0.5 (https://github.com/Efnatii/ai-agent-marketplace)'}),v=await r.json();
     return v.query.search.map(x=>({url:'https://'+host+'.wikipedia.org/?curid='+x.pageid,title:x.title,snippet:plainHtml(x.snippet)}));
   }
-  if(target==='brave'){
-    expect(A.env.BRAVE_API_KEY,'Строгий поиск остановлен. Нужен ключ Brave Search API.',503);
-    const urls=[...source.rules].filter(x=>x[1]!=='revisit').map(x=>x[0]).sort();
-    expect(!source.invalid&&urls.every(v=>v.length<=488&&!/[$|*^]/.test(v)),'Список исключений нельзя передать целиком. Запрос не отправлен.');
+  if(route.service){
+    const {key,folder}=searchAccount(route.service);
+    expect(searchReady(route.service),'Для этого источника подключите API в настройках поиска.',409);
+    const unpack=async r=>{
+      if(!r.ok){
+        if(r.status===401||r.status===403)fail('API отклонил доступ. Проверьте ключ и права.',403);
+        if(r.status===429)fail('Исчерпан лимит запросов провайдера.',429);
+        fail('Поисковый API вернул HTTP '+r.status+'.',502);
+      }
+      return r.json();
+    };
+    const post=(url,authorization,body)=>A.fetch(url,{method:'POST',redirect:'error',
+      signal:A.AbortSignal.any([job.controller.signal,A.AbortSignal.timeout(route.ai?75000:24000)]),
+      headers:{Authorization:authorization,'Content-Type':'application/json',Accept:'application/json'},
+      body:JSON.stringify(body)}).then(unpack);
+    if(route.service==='yandex'){
+      const query={searchType:'SEARCH_TYPE_RU',queryText:q};
+      const data=route.ai?{messages:[{role:'ROLE_USER',content:q}],folderId:folder,searchType:query.searchType}:
+        {query,folderId:folder,responseFormat:'FORMAT_XML'};
+      const packet=await post('https://searchapi.api.cloud.yandex.net/v2/'+(route.ai?'gen':'web')+'/search','Api-Key '+key,data);
+      if(route.ai){
+        group.summary=cap(tidy(packet.message?.content||''),2000);
+        return (packet.sources||[]).filter(x=>x.used!==false).slice(0,15).map(x=>({url:x.url,title:x.title,snippet:x.body||x.snippet||''}));
+      }
+      expect(typeof packet.rawData==='string','Яндекс не вернул XML с выдачей.',502);
+      const tree=parseDocument(Buffer.from(packet.rawData,'base64').toString('utf8'),{xmlMode:true,decodeEntities:true});
+      const first=(e,name)=>DomUtils.getElementsByTagName(name,e.children,true,1)[0];
+      expect(!first(tree,'error'),'Яндекс отклонил запрос. Проверьте параметры поиска и доступ.',502);
+      const val=(e,name)=>DomUtils.textContent(first(e,name)||[]);
+      return DomUtils.getElementsByTagName('doc',tree.children,true,20).map(e=>({url:val(e,'url'),title:val(e,'title'),
+        snippet:DomUtils.getElementsByTagName('passage',e.children,true,3).map(p=>DomUtils.textContent(p)).join(' ')||val(e,'headline')}));
+    }
+    if(route.service==='tavily'){
+      const packet=await post('https://api.tavily.com/search','Bearer '+key,{query:q,search_depth:'basic',max_results:10,include_answer:!!route.ai});
+      if(route.ai)group.summary=cap(tidy(packet.answer||''),2000);
+      return (packet.results||[]).map(x=>({url:x.url,title:x.title,snippet:plainHtml(x.content)}));
+    }
+    if(route.service==='serpapi'){
+      const u=new A.URL('https://serpapi.com/search.json');
+      for(const [k,v] of Object.entries({engine:'google',hl:/[а-яё]/iu.test(q)?'ru':'en',q,api_key:key}))u.searchParams.set(k,v);
+      const v=await unpack(await A.fetch(u,{redirect:'error',signal:A.AbortSignal.any([job.controller.signal,A.AbortSignal.timeout(24000)])}));
+      expect(!v.error,'SerpApi отклонил запрос. Проверьте доступ и квоту.',502);
+      return (v.organic_results||[]).slice(0,15).filter(x=>!JSON.stringify(x).includes(key)).map(x=>({url:x.link,title:x.title,snippet:x.snippet||''}));
+    }
+  }
+  if(route.service==='brave'){
+    const strict=target==='brave';
+    const urls=strict?[...source.rules].filter(x=>x[1]!=='revisit').map(x=>x[0]).sort():[];
+    expect((!strict||!source.invalid)&&urls.every(v=>v.length<=488&&!/[$|*^]/.test(v)),'Список исключений нельзя передать целиком. Запрос не отправлен.');
     const goggles=urls.map(v=>'|'+v+'|$discard').join('\n');
-    expect(Buffer.byteLength(goggles)<=3000&&q.length<=360,'Весь список или запрос не помещается у провайдера. Запрос не отправлен.');
+    expect(Buffer.byteLength(goggles)<=3000&&q.length<=route.limit,'Весь список или запрос не помещается у провайдера. Запрос не отправлен.');
     const approved=join(source.area,'Разрешено-передать.goggles');
     if(goggles)expect(exists(approved)&&utf(approved).replace(/\r\n/g,'\n').trim()===goggles,'Список исключений ещё не согласован для передачи провайдеру.');
     const u=new A.URL('https://api.search.brave.com/res/v1/web/search');
     u.searchParams.set('q',q);u.searchParams.set('count','20');if(goggles)u.searchParams.set('goggles',goggles);
-    const v=await (await get(u,{'X-Subscription-Token':A.env.BRAVE_API_KEY,Accept:'application/json'})).json();
+    const v=await (await get(u,{'X-Subscription-Token':searchAccount('brave').key,Accept:'application/json'})).json();
     return (v.web?.results||[]).map(x=>({url:x.url,title:x.title,snippet:plainHtml(x.description)}));
   }
-  expect(['google-search','yandex-search'].includes(target),'Провайдер недоступен.');
-  const folder=join(A.env.CODEX_HOME||join(A.os.homedir(),'.codex'),'plugins','cache','efnatii-search-preview',target,A.prefs.webPluginVersion);
-  expect(exists(join(folder,'server.mjs')),'Установите соответствующий поисковый плагин.');
+  const folder=searchPlugin(route.plugin);
+  expect(folder,'Установите поисковый плагин в каталоге Codex.',503);
+  const browser=route.kind==='browser';
+  if(browser){
+    progress('Проверяю браузер · '+route.name);
+    const h=await searchBridge('connect',route.plugin);
+    expect(h.state==='ready',h.state==='multiple_extensions'?'Оставьте один профиль с включённым мостом.':'Мост браузера не подключён. Откройте подключение или выберите API.',503);
+    if(job.cancelled)throw Error('cancelled');
+    progress('Ищу в браузере · '+route.name);
+  }
   const file=join(dir,'web-request.json');
-  save(file,{query:q,mode:'web',visibility:A.prefs.visibility==='hidden'?'hidden':'direct',limit:10,verify_content:false,
+  save(file,{query:q,mode:route.mode||'web',visibility:route.tab?'visible':browser?'hidden':'direct',limit:10,verify_content:false,
     report_title:'Запрос к памяти',comment:'Только отмеченный фрагмент.'});
   try{
     const raw=await run(A.node,[join(A.root,'provider.mjs'),folder,file],dir,{timeout:75000,handle:job});
-    const result=JSON.parse(raw.stdout);
-    const rows=[];
+    const result=JSON.parse(raw.stdout),rows=[];
     for(const item of result.content||[]){
       if(item.type!=='text')continue;
-      for(const match of item.text.matchAll(/^\d+\.\s+\[(.+?)\]\((https?:\/\/.+?)\)\s*$(?:\n   ([^\n]+))?/gm)){
-        rows.push({title:match[1],url:match[2],snippet:match[3]||''});
+      const report=String(item.text).replace(/\r/g,'');
+      for(const match of report.matchAll(/^\d+\. \[(.+?)\]\((https?:\/\/[^\n]+)\)[ \t]*((?:\n   [^\n]+)*)/gm)){
+        const notes=match[3].split('\n').map(x=>x.trim()).filter(Boolean);
+        let snippet=notes.at(-1)||'';
+        try{if(snippet.toLowerCase()===new A.URL(match[2]).hostname.replace(/^www\./,''))snippet='';}catch{continue;}
+        rows.push({title:match[1],url:match[2],snippet});
       }
-      if(!rows.length&&/(?:требует проверки|требует JavaScript|мост|войти в аккаунт|не передал|нет карточек|captcha|подтверждённых результатов нет)/i.test(item.text)){
-        const brand=target==='google-search'?'Google':'Яндекс';
-        fail(brand+' не отдал результаты напрямую. Проверьте подключение браузерного моста или выберите другой источник.',503);
+      if(route.ai){
+        const response=report.match(/(?:^|\n)Ответ\n([\s\S]*?)(?=\n\n(?:\d+ |Источники|Результаты|В ответе нет ссылок)|$)/u);
+        if(response)group.summary=cap(tidy(response[1]),2000);
       }
+      if(!rows.length&&/(?:captcha|капч|требует проверки|подтвердите, что)/iu.test(report))fail(route.name+' запрашивает проверку. Можно использовать API.',503);
+      if(!rows.length&&browser&&!route.tab&&/не удалось загрузить страницу без вкладки/i.test(report))
+        fail('Мост подключён, но страница не загрузилась в фоне. Попробуйте поиск с вкладкой.',503);
+      if(!rows.length&&browser&&/мост не отвечает|расширение не подключено|несколько профилей/i.test(report))
+        fail('Проверьте подключение моста и активный профиль.',503);
     }
-    expect(rows.length,'Поисковый плагин не передал подтверждённых ссылок.',503);
+    expect(rows.length,browser?(route.ai?'Поисковик не дал ответа ИИ с источниками. Попробуйте другой способ поиска.':'Браузер не передал ссылок. Попробуйте другой способ поиска.'):
+      route.name+' не вернул ссылки напрямую. Выберите браузер или API.',503);
+    if(route.ai&&!group.summary)group.warning='Получены ссылки без ответа ИИ.';
     return rows;
   }finally{if(exists(file))fs.unlinkSync(file);}
 }
@@ -187,15 +316,18 @@ async function lookup(links,dir,job,progress){
     const provider=l.to==='web:strict'?'brave':l.to==='web:selection'?A.prefs.defaultProvider:l.to.slice(4);
     const item={provider,query:l.value,rows:[],excluded:0,strict:provider==='brave'};
     try{
-      expect(A.prefs.web.includes(provider),'Этот провайдер отключён.');
+      expect(A.prefs.web.includes(provider)&&Object.hasOwn(A.webRoutes,provider),'Этот провайдер отключён.');
       const source=localMap();
-      const brand=({'google-search':'Google','yandex-search':'Яндекс',chatgpt:'GPT',bing:'Bing',wikipedia:'Википедия',duckduckgo:'DuckDuckGo',brave:'Brave',news:'Google Новости'})[provider];
+      const route=A.webRoutes[provider],brand=route.name;
+      item.kind=route.kind;item.ai=!!route.ai;
+      expect(l.value.length<=(route.limit||1800),'Сократите текст для провайдера.');
       const rows=await A.runner.limited(provider==='chatgpt'?'gpt':'web',job,async()=>{
         progress('Ищу в интернете · '+brand);
         return providerRows(provider,l.value,source,dir,job,progress,item);
       },()=>progress('В очереди · '+brand));
       if(job.cancelled)throw Error('cancelled');
       const current=localMap(),seen=new Set();
+      if(item.ai&&item.summary&&rows.some(x=>!normalizeUrl(x.url)))delete item.summary;
       for(const row of rows){
         const url=normalizeUrl(row.url);if(!url)continue;
         const id=current.aliases.get(url)||url,rule=current.rules.get(id)||current.rules.get(url);
@@ -213,9 +345,9 @@ async function lookup(links,dir,job,progress){
       if(!item.rows.length&&item.unrelated&&!item.excluded)item.error='Bing вернул только посторонние страницы. Выберите другой источник.';
     }catch(e){
       if(job.cancelled)throw e;
+      delete item.summary;
       item.error=e.public||(e.name==='TimeoutError'?'Провайдер не ответил вовремя.':'Провайдер недоступен. Проверьте соединение и настройки.');
-      if(!e.public)save(join(dir,'web-error.json'),{provider,code:e.code||e.cause?.code||e.name,
-        message:cap(String(e.message).split('http')[0],160),at:String(e.stack).split('\n').slice(1,4)});
+      if(!e.public)save(join(dir,'web-error.json'),{provider,code:cap(String(e.code||e.cause?.code||e.name),48)});
     }
     groups.push(item);
   }

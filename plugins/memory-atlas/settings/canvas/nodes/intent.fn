@@ -30,7 +30,8 @@ async function rewriteOffer(previous,text,base,project,p){
   if(!p.approval){
     while(offers.size>=64)offers.delete(offers.keys().next().value);
     const key=uid();offers.set(key,{digest,until:Date.now()+1200000});
-    return {offer:{choice,prompt,count:2,purpose:'Предложение правки',digest,key}};
+    if(p.replaceOffer)offers.delete(p.replaceOffer);
+    return {offer:{task:'edits',choice,prompt,count:2,purpose:'Предложение правки',digest,key}};
   }
   const ticket=offers.get(p.approval.key);
   expect(ticket&&ticket.digest===digest&&digest===p.approval.digest,'Запись или задание изменилось. Проверьте их ещё раз.',409);

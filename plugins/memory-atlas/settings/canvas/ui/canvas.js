@@ -222,6 +222,7 @@ const view=root.querySelector(".sv");let id=0;
  let cardPreview=[],trail=[],snapshot=null,selection=[0,0],mapContent=null;
  const drafts=new Map(),locals=new Map();
  const controls=AtlasTools({show,body,close,api,insert,escapeLabel,icon,notice,providers:providerNames,
+   returnSheet:()=>{if(trail.length)return trail.pop()();close();},
    scope:()=>project?.scope||'',settings:()=>settings,flags:()=>info||{},
    saveSettings:v=>{
      settings=v;setStore('semantic',String(v.semantic));setStore('assistant',String(v.assistant));
@@ -298,18 +299,23 @@ const view=root.querySelector(".sv");let id=0;
  async function checkPacket(key){
    const ticket=show('Отправить в ChatGPT?','wide packetSheet');
    const data=await api('packet',{id:key});if(ticket!==pane)return;
-   if(ticket!==pane)return;
    renderApproval(data,async action=>{
      await api('packet',{id:key,digest:data.digest,action});if(ticket===pane)close();activity.refresh();
+   },async choice=>{
+     const changed=await api('packet',{id:key,digest:data.digest,action:'choose',choice});
+     Object.assign(data,changed);
    });
  }
- function renderApproval(data,complete){
+ function renderApproval(data,complete,change){
    const top=node('div',null,'packetIntro'),details=node('pre',data.prompt,'packetPreview');
    const img=data.image;
    const desc=img?img.name+' · '+fmt(img.size)+' Б · весь файл':
      data.count+' '+plural(data.count,['фрагмент','фрагмента','фрагментов'])+(data.omitted?' · не вошло '+data.omitted:'');
    top.append(spanIcon('lock'),node('span',(data.purpose||'Сводка')+' · '+desc+' · без веб-поиска'));
-   if(data.choice)body.append(node('div',controls.modelLine(data.choice),'packetModel'));
+   if(data.choice){
+     const pick=controls.modelField(data.task||'engine',data.choice,change);
+     pick.classList.add('packetModel');body.append(pick);
+   }
    if(img){
      const pic=node('img',null,'approvalImage');pic.alt=img.name;pic.src='data:image/'+img.type+';base64,'+img.data;
      details.prepend(pic);
@@ -327,9 +333,22 @@ const view=root.querySelector(".sv");let id=0;
    const bar=node('div',null,'packetButtons');bar.append(no,ok);
    body.append(top,details,bar);
  }
- function rerunWeb(g){
+ function rerunWeb(g,setup=null){
    close();if(changing)shiftField(false);
-   selection=currentRange();controls.web(g.query,{source:g.provider==='chatgpt'?'wikipedia':'chatgpt',text:g.query});
+   selection=currentRange();
+   const book=info?.search?.book||{},route=book[g.provider],peer=Object.keys(book).find(k=>book[k].name===route?.name&&
+     (setup==='tab'?book[k].tab:book[k].kind===(setup==='bridge'?'browser':'api')&&!book[k].tab));
+   controls.web(g.query,{source:setup&&peer||g.provider,text:g.query,setup});
+ }
+ function retrySearch(box,g){
+   const t=info?.search?.book?.[g.provider];
+   if(g.error&&t?.kind==='browser'&&!t.tab&&Object.values(info.search.book).some(r=>r.name===t.name&&r.tab)&&!/(мост|профил)/iu.test(g.error))
+     box.append(btn('С вкладкой',()=>rerunWeb(g,'tab'),'siteMore'));
+   else if(g.error&&t?.plugin&&Object.values(info.search.book).some(r=>r.kind==='browser'&&r.plugin===t.plugin))
+     box.append(btn('Подключить мост',()=>rerunWeb(g,'bridge'),'siteMore'));
+   if(g.error&&t&&Object.values(info.search.book).some(r=>r.name===t.name&&r.kind==='api'&&r.service))
+     box.append(btn('Настроить API',()=>rerunWeb(g,'api'),'siteMore'));
+   box.append(btn('Сменить источник',()=>rerunWeb(g),'siteMore'));
  }
  function webRibbon(holder,d,request){
    const groups=d?.web||[];
@@ -346,9 +365,8 @@ const view=root.querySelector(".sv");let id=0;
      }
      const rest=btn('Все · '+rows.length,()=>detailsBook(null,d,request,'web'),'siteMore');
      items.append(rest);
-   }else{
-     items.append(btn('Сменить источник',()=>rerunWeb(g),'siteMore'));
    }
+   if(g.error||!rows.length)retrySearch(items,g);
    if(g.error&&d.summary.documents)holder.append(node('p',g.error,'siteWarning'));
    const open=act('route','Веб-выдача и исключения',()=>detailsBook(null,d,request,'web'));items.append(open);
    holder.append(items);
@@ -1027,7 +1045,8 @@ const view=root.querySelector(".sv");let id=0;
      let label=n.content;
      for(let j=i+1;n.type==='link_open'&&j<t.children.length&&t.children[j].type!=='link_close';j++)label+=t.children[j].content;
      const key=href.slice(4)==='selection'?info.defaultProvider:href.slice(4);
-     links.push((providerNames[key==='strict'?'brave':key]||'Поисковик')+' · '+label);
+     const id=key==='strict'?'brave':key,route=info.search?.book?.[id];
+     links.push({provider:providerNames[id]||'Поисковик',label,tab:!!route?.tab,gpt:id==='chatgpt',service:route?.service});
    }
    return links;
  }
@@ -1044,17 +1063,18 @@ const view=root.querySelector(".sv");let id=0;
    const urls=externalLinks(markdown);
    if(urls.length&&!external){
      const sourceProject=project.id;
-     const model=urls.some(x=>x.startsWith('ChatGPT ·'))?await controls.ensureGPT('webRoute',settings.gpt?.webRoute):null;
+     const model=urls.some(x=>x.gpt)?await controls.ensureGPT('webRoute',settings.gpt?.webRoute):null;
      if(markdown!==text.value.trim()||sourceProject!==project?.id||changing)return;
-     return controls.consent(urls,()=>{
+     return controls.consent(urls,confirmed=>{
        if(markdown!==text.value.trim()||sourceProject!==project?.id||changing)return notice('Запрос изменился. Ещё раз проверьте текст.');
-       return search({model});
+       return search({model:confirmed,browserTab:urls.some(x=>x.tab)});
      },model);
    }
    if(action('search').disabled)return;
    const owner=project.id,nodeField=text,previousBranch=branch,original=text.value;
    const ownerKey=owner+'-search',preferences={...settings},viewTicket=sequence;
    const params={markdown,external:!!external,project:owner,...preferences};
+   if(external?.browserTab)params.browserTab=true;
    if(external?.model)params.gpt={...preferences.gpt,webRoute:external.model};
    const direct=!activity.busy&&!graphView&&(!session||session.done);
    if(branch){params.parent=branch.id;params.parentKind=branch.kind;}
@@ -1902,7 +1922,8 @@ const view=root.querySelector(".sv");let id=0;
      help('Показано '+g.rows.length+' · исключено '+g.excluded+(g.strict?' · строгие исключения':' · список проверен на клиенте'));
      if(g.error)paragraph(g.error);
      if(g.summary)paragraph(g.summary);
-     if(!g.rows.length||g.unrelated)body.append(btn('Сменить источник',()=>rerunWeb(g),'siteMore'));
+     if(g.warning)help(g.warning);
+     if(!g.rows.length||g.unrelated)retrySearch(body,g);
      for(const result of g.rows){
        const a=node('a',result.title||result.url);
        a.href=result.url;a.target='_blank';a.rel='noopener noreferrer';body.append(a);
@@ -2661,12 +2682,12 @@ const view=root.querySelector(".sv");let id=0;
    const update=()=>{submit.disabled=!current.editable||!area.value.trim()||area.value.trim()===current.markdown.trim();};
    area.addEventListener('input',update);update();side.append(controls);drift(main);drift(side,85);
  }
- async function reviewChange(approval=null){
+ async function reviewChange(approval=null,choice=settings.gpt?.edits){
    const markdown=changeText.value.trim();
    if(!markdown){text.focus();return;}
    if(uploadCount||action('search').disabled)return;
    const saveProject=project.id,context=editTarget?.token;
-   const request={edits:settings.edits,gpt:{edits:settings.gpt?.edits},approval,project:saveProject,base:context,implicit:!!editTarget?.implicit,markdown,links,editable:writeAllowed,...(changeTags===null?{}:{tags:changeTags})};
+   const request={edits:settings.edits,gpt:{edits:choice},approval,project:saveProject,base:context,implicit:!!editTarget?.implicit,markdown,links,editable:writeAllowed,...(changeTags===null?{}:{tags:changeTags})};
    if(branch){request.parent=branch.id;request.parentKind=branch.kind;}
    const send=action('search');
    send.disabled=true;compose.setAttribute('aria-busy','true');
@@ -2682,7 +2703,11 @@ const view=root.querySelector(".sv");let id=0;
        close();
        if(action==='decline'){changeText.focus();return notice('Текст остался на устройстве. Укажите точную замену в кавычках.');}
        if(markdown!==changeText.value.trim()||context!==editTarget?.token||saveProject!==project.id)return;
-       return reviewChange({key:offer.key,digest:offer.digest});
+       return reviewChange({key:offer.key,digest:offer.digest},offer.choice);
+     },async choice=>{
+       const next=await api('change',{...request,approval:null,gpt:{edits:choice},replaceOffer:offer.key});
+       if(!next.offer||next.offer.prompt!==offer.prompt)throw Error('Данные изменились. Откройте предложение ещё раз.');
+       Object.assign(offer,next.offer);
      });
    }
    if(preview.clarify){
@@ -3124,6 +3149,11 @@ const view=root.querySelector(".sv");let id=0;
  surface.setAttribute('aria-busy','true');
  const initialized=safe(async()=>{
    info=await api('info');
+   for(const [k,r] of Object.entries(info.search?.book||{})){
+     if(k==='chatgpt'||k==='brave')continue;
+     const method=r.tab?'с вкладкой':r.label||({browser:'браузер',direct:'напрямую',api:'API',feed:'лента'})[r.kind];
+     providerNames[k]=r.name+(r.ai&&!r.mode&&!r.name.includes('ИИ')?' с ИИ':'')+(method?' · '+method:'');
+   }
    registry=info.projects;
    action('storage').hidden=false;
    await adoptProject(registry.current);

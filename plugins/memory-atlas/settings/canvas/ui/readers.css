@@ -511,8 +511,33 @@
 #atlas .sv .surface .passCompare .bookMain mark{background:none;box-shadow:none;color:var(--muted)}
 #atlas .sv .surface .passBook .passText .modelRef{vertical-align:baseline;position:relative;top:-.35em;display:inline-block;line-height:1.15}
 #atlas .sv .surface .passBook .answerPick{font-family:inherit}
-#atlas .sv .passBook .passInputs:has(.passField[hidden]){display:flex;align-items:center;gap:12px;justify-content:space-between}
-#atlas .sv .passBook .passInputs:has(.passField[hidden]) .passToggles{flex:1;margin:0}
+#atlas .sv .passBook .passInputs{display:flex;flex-wrap:wrap;align-items:center;gap:12px 11px;min-width:0;overflow-wrap:normal}
+#atlas .sv .paper.passBook .passInputs>.engineChoice{flex:1 0 100%;box-sizing:border-box;margin:0;min-width:0}
+#atlas .sv .paper.passBook .passInputs>.profileGPT{flex:1 0 100%;min-width:0;min-height:34px;gap:9px;margin:-5px 0 0;padding:4px 6px;box-sizing:border-box}
+#atlas .sv .passInputs .profileName{max-width:none;min-width:0;font-size:14px;font-weight:540;white-space:normal;overflow:visible}
+#atlas .sv .passInputs .profileLevel{flex:none;white-space:nowrap}
+#atlas .sv .passBook .passInputs .passToggles.mm{flex:1 0 max-content;max-width:100%;margin:0;gap:0}
+#atlas .sv .passBook .passInputs .passToggles .mmWords{white-space:nowrap;overflow-wrap:normal}
+#atlas .sv .surface .paper .sheetBody .passInputs .passFields{flex:1 1 100%;min-width:0;margin:0}
+#atlas .sv .surface .paper .sheetBody .passInputs .passFields:has(.seedEdit[hidden]){flex:1 0 max-content;width:auto;max-width:100%;justify-content:flex-end;gap:11px}
+#atlas .sv .passBook .passInputs .passFields:has(.seedEdit[hidden]) .runPass{margin-left:0}
+#atlas .sv .surface .paper .sheetBody .passInputs .passFields .passEdit{flex:0 0 92px}
+#atlas .sv .passBook .passInputs .passToggles:has(.mmSwitch[hidden]){flex:1 1 135px}
+#atlas .sv .passBook .passInputs .passToggles small{color:var(--muted);font-size:13px}
+@container (max-width:760px){
+ #atlas .sv .paper.passBook .bookPair{grid-template-columns:minmax(0,1fr);max-width:550px}
+ #atlas .print .paper.passBook:not(.passCompare) .bookSide{border-left:0;padding-left:0}
+ #atlas .sv .passBook .passList{max-height:145px}
+}
+@container (max-width:390px){
+ #atlas .sv .passBook .passInputs .profileName{font-size:13px}
+ #atlas .sv .passBook .passInputs .profileLevel{font-size:11px}
+ #atlas .sv .paper.passBook .passInputs>.profileGPT{padding-inline:1px;gap:5px}
+ #atlas .sv .paper.passBook .passInputs .engineChoice button.modelPick{padding-inline:1px;font-size:11.5px}
+ #atlas .sv .surface .paper .sheetBody .passInputs .passFields{flex-wrap:wrap}
+ #atlas .sv .surface .paper .sheetBody .passInputs .passFields .seedEdit{flex:1 0 100%}
+ #atlas .sv .passBook .passInputs .passFields:has(.seedEdit[hidden]) .runPass{margin-left:auto}
+}
 #atlas .sv .surface .passBook .passFieldInput input:focus-visible{border:0}
 #atlas .sv .surface .passBook .passFieldInput:has(input:focus-visible){box-shadow:inset 0 0 0 1px var(--edge);background:var(--wash)}
 #atlas .sv .surface .passBook .passFields label.passField{line-height:1.4}
