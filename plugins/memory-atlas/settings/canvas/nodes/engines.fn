@@ -12,6 +12,7 @@ async function meaning(id,dir,job,set){
       set('semantic','Сопоставляю запрос с индексом',50);
       const t=await A.runner.embed(id,envLocal(),job,s=>{
         if(s.phase==='loading')set('semantic','Загружаю модель поиска по смыслу',51);
+        else if(s.phase==='profiles')set('semantic','Индексирую карточки на устройстве · '+s.count+' из '+s.total,52);
         else if(s.total)set('semantic','Сопоставляю по смыслу · '+s.count+' из '+s.total,52+Math.round(12*s.count/s.total));
         else set('semantic','Сопоставляю фрагменты по смыслу',53);
       });
@@ -21,12 +22,13 @@ async function meaning(id,dir,job,set){
       const pre="CREATE TEMP TABLE runtime AS SELECT 'file:"+arg(join(A.client,'index','memory.db'))+"?mode=ro' catalog;";
       const lib=arg(join(A.bin,'vec0.dll'));
       const commands=['-batch','-bail','-init','NUL','-cmd',pre,'-cmd',".load '"+lib+"'",'query.db'];
-      await run(join(A.bin,'sqlite3.exe'),commands,dir,{log:'semantic.log',handle:job,stdin:utf(join(A.client,'query','semantic.sql'))});
-      await rank(dir);
+      const script=utf(join(A.client,'query','semantic.sql'));
+      await run(join(A.bin,'sqlite3.exe'),commands,dir,{log:'semantic.log',handle:job,
+        stdin:script+'\nINSERT INTO title_hits SELECT * FROM q.title_hits;\nINSERT INTO context_hits SELECT * FROM q.context_hits;\n'+utf(join(A.client,'query','rank.sql'))});
     }catch(e){
       if(job.cancelled)throw e;
       // Для несовместимой установки сохраняется штатная команда Basic Memory.
-      if(exists(join(dir,'intent','vectors.db')))throw e;
+      if(exists(join(dir,'intent','vectors.db'))||read(join(dir,'options.json')).reranker==='mpnet')throw e;
       set('semantic','Обновляю индекс вопроса через Basic Memory',55);
       await task(dir,'semantic',[],{handle:job});
     }
@@ -178,7 +180,7 @@ function searchOffer(dir){
   const db=readyDB(dir);
   try{
     const questions=db.prepare('SELECT q.id,q.body FROM questions q JOIN unique_questions u ON q.id=u.id AND u.leader=q.id ORDER BY q.id').all();
-    const find=db.prepare('SELECT card,evidence FROM hits WHERE id=? ORDER BY score,card LIMIT 6');
+    const find=db.prepare('SELECT card,evidence FROM ranked WHERE id=? ORDER BY position LIMIT 6');
     const input=[];
     let length=0;
     for(const q of questions){
@@ -205,7 +207,7 @@ function applySuggestions(dir,input,output){
   const changes=[],seen=new Set();
   try{
     db.exec('BEGIN');
-    const update=db.prepare('UPDATE hits SET score=score*? WHERE id=? AND card=? AND score<0 AND score>-90');
+    const update=db.prepare('INSERT OR REPLACE INTO model_order(weight,id,card) SELECT ?,?,? WHERE NOT EXISTS(SELECT 1 FROM identifiers WHERE id=?)');
     const insert=db.prepare('INSERT INTO hits(id,card,score,evidence) SELECT ?,?,?,? WHERE NOT EXISTS(SELECT 1 FROM hits WHERE id=? AND card=?)');
     const sample=db.prepare("SELECT rowid card,bm25(cards,4,1) score,snippet(cards,1,'‹','›',' … ',42) evidence FROM cards WHERE cards MATCH ? ORDER BY score,rowid LIMIT 4");
     const anchored=db.prepare('SELECT 1 FROM identifiers WHERE id=? LIMIT 1');
@@ -219,7 +221,7 @@ function applySuggestions(dir,input,output){
         for(const card of new Set(part.order.slice(0,6))){
           if(!q.candidates.some(c=>c.card===card))continue;
           const weight=1+0.6/(1+used.length);
-          if(update.run(weight,q.id,card).changes){mark.run(card,'порядок GPT',weight);used.push(card);}
+          if(update.run(weight,q.id,card,q.id).changes){mark.run(card,'порядок GPT',weight);used.push(card);}
         }
       }
       if(Array.isArray(part.phrases)&&!anchored.get(q.id)){
@@ -245,12 +247,12 @@ function applySuggestions(dir,input,output){
 async function assistSearch(dir,job,set,notes){
   if(job.noMoreGPT)return false;
   const {offer,input}=searchOffer(dir);
-  const raw=await requestAnalysis(job,offer,set,52);
-  if(!raw){notes.push('Передача для подбора отменена. Использованы совпадения по тексту.');return false;}
-  set('verify','Проверяю предложенные слова в исходных материалах',63);
+  const raw=await requestAnalysis(job,offer,set,66);
+  if(!raw){notes.push('Передача для подбора отменена. Сохранён локальный результат.');return false;}
+  set('verify','Проверяю предложенные слова в исходных материалах',71);
   const changes=applySuggestions(dir,input,raw);
   await rank(dir);
   save(join(dir,'retrieval.json'),{choice:offer.choice,engine:'chatgpt',digest:offer.digest,omitted:offer.omitted,changes});
-  if(offer.omitted)notes.push('Подбор GPT · '+offer.count+' фрагментов. Остальные '+offer.omitted+' обработаны по тексту.');
+  if(offer.omitted)notes.push('Подбор GPT · '+offer.count+' фрагментов. Остальные '+offer.omitted+' обработаны на устройстве.');
   return true;
 }

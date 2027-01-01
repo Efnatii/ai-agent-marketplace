@@ -6,12 +6,19 @@ try{
   let out;
   if(verb==='info'){
     const url=String(A.prefs.memoryUrl||'');
-    out={version:'0.6.9',...published(),mode:A.prefs.mode,web:A.prefs.web,projects:projects({}),
+    out={version:'0.6.10',...published(),mode:A.prefs.mode,web:A.prefs.web,projects:projects({}),
       vision:!!A.prefs.vision,semantic:!!A.prefs.semantic,assistant:!!A.prefs.assistant,retention:A.prefs.autoCleanHours,
-      defaultProvider:A.prefs.defaultProvider,parallel:A.prefs.parallel,
+      defaultProvider:A.prefs.defaultProvider,parallel:A.runner.readLimit(),mpnet:hasMPNet(),
       strictProvider:searchReady('brave'),search:searchServices(),
       memoryUrl:/^https?:\/\/[^\/\s@]+(?:\/\S*)?$/i.test(url)?url:null,canSeal:exists(join(A.client,'recipient.txt')),
-      inbox:exists(A.inbox),running:A.active.size,waiting:A.pending.length};
+      tickets:ticketProfile(),inbox:exists(A.inbox),running:A.active.size,waiting:A.pending.length};
+  }else if(verb==='workload'){
+    expect(msg.req.headers['x-atlas-output']!=='agent'&&msg.req.headers.origin==='http://'+msg.req.headers.host,'Нагрузку задаёт пользователь на этом устройстве.',403);
+    out=workload(p);
+    if(out.revision&&['apply','reset'].includes(p.action))nextJob={resume:true};
+  }else if(verb==='health'||verb==='diagnostics'){
+    expect(msg.req.headers['x-atlas-output']!=='agent'&&msg.req.headers.origin==='http://'+msg.req.headers.host,'Сведения доступны на этом устройстве.',403);
+    out=verb==='health'?await localHealth(p.refresh===true):diagnostics(p.id);
   }else if(verb==='websetup'){
     expect(msg.req.headers['x-atlas-output']!=='agent'&&msg.req.headers.origin==='http://'+msg.req.headers.host,'Настройки доступны в интерфейсе этого устройства.',403);
     out=await configureSearch(p);
@@ -149,6 +156,10 @@ try{
     expect(engine!=='chatgpt'||msg.req.headers['x-atlas-output']!=='agent','Выбор ChatGPT доступен в локальном интерфейсе.',403);
     const retrieval=clientRoute(p.retrieval??(p.semantic===false?'off':undefined),!!A.prefs.semantic);
     const vision=clientRoute(p.vision,!!A.prefs.vision);
+    expect(p.depth==null||[3,5,8].includes(p.depth),'Выберите 3, 5 или 8 материалов на фрагмент.');
+    expect(p.semanticSources==null||typeof p.semanticSources==='boolean','Проверьте настройку смысловых источников.');
+    expect(p.reranker==null||['minilm','mpnet'].includes(p.reranker),'Выберите локальную модель для сопоставления карточек.');
+    if(p.reranker==='mpnet'&&retrieval!=='off')expect(hasMPNet(),'MPNet недоступна на этом устройстве. Выберите MiniLM в настройках поиска.');
     if(p.input){
       const upload=getUpload(p.input);
       let raw;
@@ -185,6 +196,7 @@ try{
     fs.mkdirSync(dir,{mode:0o700});
     save(join(dir,'request.md'),md);
     const opts={webOnly,parent:p.parent||null,parentKind,parentTitle,parentPass,engine,gpt,project:project.id,projectScope:project.scope,projectTitle:project.title,input:p.input||null,files,links,created,
+      depth:p.depth??5,semanticSources:p.semanticSources!==false,reranker:p.reranker??'minilm',
       seed:generatorSeed(p.seed),retrieval,vision,semantic:retrieval!=='off',assistant:engine!=='extract'};
     save(join(dir,'options.json'),opts);
     out={id,created,project:project.id,parent:opts.parent,parentKind,parentTitle:opts.parentTitle,parentPass:opts.parentPass,engine,title:cap(tidy(md.slice(0,512).replace(/!?\[([^\]]*)\]\([^\n)]*\)/g,'$1').split('\n')[0].replace(/^#*\s*/,''))||'Запрос из файла',108),
@@ -262,40 +274,44 @@ try{
     const f=p.file?getUpload(p.file):null;
     const ext=f?extname(f.name).slice(1).toLowerCase()||'bin':'md';
     const id=uid(),sealed=p.sealed===true;
-    const project=getProject(p.project),created=now();
+    const project=getProject(p.project),created=now(),plan=ticketPlan(p,sealed);
     const origin=branchOrigin(project,p);
     let label='закрыто__'+id+'.age';
     if(!sealed){
       expect(kinds.test(p.kind)&&validTag(p.scope,24)&&validTag(p.object,36)&&validTag(p.tag,36)&&
         !/[+]/.test(p.scope+p.object),'Проверьте тип, область, объект и метку. Для пробелов используйте дефис.');
-      expect(/^[a-zа-яё0-9]{1,16}$/i.test(ext)&&!['age','tmp','part','crdownload'].includes(ext),'Выберите постоянный файл с допустимым расширением.');
+      expect(/^[a-zа-яё0-9]{1,16}$/i.test(ext)&&!['age','ticket','tmp','part','crdownload'].includes(ext),'Выберите постоянный файл с допустимым расширением.');
       expect(p.kind!=='ветка'||ext!=='atlas','Передайте изменение через предварительный просмотр.');
       label=[p.kind,p.scope,p.object,p.tag].join('__')+'.'+ext;
     }else expect(exists(join(A.client,'recipient.txt')),'Получатель шифрования не настроен.',409);
     // До первого обновления проекции старого сервера сохраняется исходный формат очереди.
     const versionsFile=join(A.catalog,'Версии.json');
     let stamp='';
-    if(!sealed&&exists(versionsFile)&&read(versionsFile).intake==='utc-us'){
+    if(plan.transport==='legacy'&&exists(versionsFile)&&read(versionsFile).intake==='utc-us'){
       const micros=Math.max(Date.now()*1000+parseInt(id.slice(-4),16)%1000,(context.get('intakeMicros')||0)+1);
       context.set('intakeMicros',micros);
       stamp=new Date(Math.floor(micros/1000)).toISOString().replace(/[-:.Z]/g,'')+String(micros%1000).padStart(3,'0')+'Z';
     }
     const transport=stamp?stamp+'__'+label:label;
-    expect(!exists(join(A.inbox,transport)),stamp?'Пакет с таким временем уже передан. Повторите передачу.':'Эта версия очереди принимает по одной редакции с одинаковыми метками. Дождитесь разбора первой.',409);
+    if(plan.transport!=='ticket')expect(!exists(join(A.inbox,transport)),stamp?'Пакет с таким временем уже передан. Повторите передачу.':'Эта версия очереди принимает по одной редакции с одинаковыми метками. Дождитесь разбора первой.',409);
     const dir=safeDir(A.requests,id,false);
-    fs.mkdirSync(dir,{mode:0o700});
     try{
-      const dest=join(dir,'payload');
-      if(f)fs.copyFileSync(f.file,dest,fs.constants.COPYFILE_EXCL);else fs.writeFileSync(dest,p.note,{flag:'wx',mode:0o600});
-      await task(dir,sealed?'seal':'send',sealed?[]:['NAME='+transport]);
-      out={id,received:now(),label,...(stamp?{stamp}:{}),sealed,state:'queued',url:A.origin+'/#edit-'+id};
+      if(plan.transport==='ticket'){
+        await postTicket(id,'intake',plan.priority,[{label,file:f?.file,sha256:f?.sha256,body:p.note}]);
+      }else{
+        fs.mkdirSync(dir,{mode:0o700});
+        const dest=join(dir,'payload');
+        if(f)fs.copyFileSync(f.file,dest,fs.constants.COPYFILE_EXCL);else fs.writeFileSync(dest,p.note,{flag:'wx',mode:0o600});
+        await task(dir,sealed?'seal':'send',sealed?[]:['NAME='+transport]);
+      }
+      out={id,received:now(),label,...plan,...(stamp?{stamp}:{}),sealed,state:'queued',url:A.origin+'/#edit-'+id};
       save(join(dir,'receipt.json'),out);
       const event={...out,op:'submit',created,project:project.id,editable:false,...origin,
         title:sealed?'Закрытый пакет':cap(tidy(p.title||f?.name||p.object),160)};
       if(!sealed)Object.assign(event,{scope:p.scope,object:p.object,tags:p.tag.split('+'),kind:p.kind,
         sha:f?.sha256||crypto.createHash('sha256').update(p.note).digest('hex')});
       save(join(changesDir,id+'.json'),event);
-    }catch{fail('Не удалось передать в очередь. Проверьте получателя, метку и доступ к папке.',409);}
+    }catch(e){if(e.public)throw e;fail('Не удалось передать в очередь. Проверьте получателя, метку и доступ к папке.',409);}
     finally{if(exists(join(dir,'payload')))fs.unlinkSync(join(dir,'payload'));}
   }else fail('Такой операции нет.',404);
   logAction(verb,p,out);

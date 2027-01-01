@@ -191,7 +191,9 @@ window.AtlasActivity=function({view,compose,node,btn,act,spanIcon,api,project,fo
       if(ticket===generation&&++alerts===2)notice('Ожидаю локальную службу. Запросы сохранены.');
     }finally{
       running=false;
-      schedule(next?Math.max(0,next-Date.now()):ticket!==generation?5:alerts?2500:document.hidden?3500:active().length?375:10000);
+      const open=active(),fresh=open.some(x=>!x.local&&Date.now()-Date.parse(x.created)<1500);
+      const pace=!open.length?10000:fresh?130:430;
+      schedule(next?Math.max(0,next-Date.now()):ticket!==generation?5:alerts?2500:document.hidden?3500:pace);
     }
   }
   function adopt(id){

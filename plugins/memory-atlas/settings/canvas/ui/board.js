@@ -5,7 +5,7 @@ class AtlasBoard{
     this.record=record;
     this.view=view;this.select=select;this.model=model;
     this.el=view.querySelector('.viewport');
-    this.motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.motion=!document.getElementById('atlas')?.matches('[data-motion="quiet"]')&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.pulse=view.querySelector('.pulse');this.dust=view.querySelector('.dust');
     this.inspector=view.querySelector('.inspector');
     this.percentage=view.querySelector('[data-key="zoomReset"]');
@@ -19,7 +19,11 @@ class AtlasBoard{
     this.glyphs=new Map();
     this.onVisible=()=>{if(document.hidden)this.releaseHover();else{this.labelsDirty=true;this.drawOnce();}};
     document.addEventListener('visibilitychange',this.onVisible);
-    this.onMoveEnd=e=>{if(e.propertyName==='height'||e.propertyName==='top')this.onVisible();};
+    this.onMoveEnd=e=>{
+      if(['height','top','transform','translate','bottom'].includes(e.propertyName)&&e.target.matches('.compose,.head,.surface')){
+        this.resize();this.onVisible();
+      }
+    };
     this.view.addEventListener('transitionend',this.onMoveEnd);
     this.readLayout();
     this.frame=0;this.last=0;this.scaleLevel=-1;this.hover=null;this.active=null;
@@ -31,7 +35,8 @@ class AtlasBoard{
       const bounds=this.el.getBoundingClientRect();
       const d=Math.min(250,Math.max(-250,e.deltaY*(e.deltaMode===1?17:e.deltaMode===2?120:1)));
       const z=this.nextZoom||this.cy.zoom();
-      this.zoom(z*Math.exp(-d*.0023),{x:e.clientX-bounds.x,y:e.clientY-bounds.y});
+      const rate=Number(document.getElementById('atlas')?.dataset.wheel)||1;
+      this.zoom(z*Math.exp(-d*.0023*rate),{x:e.clientX-bounds.x,y:e.clientY-bounds.y});
     };
     this.pointAt=(id,event)=>{
       if(!event||event.buttons||event.pointerType==='touch'||event.sourceCapabilities?.firesTouchEvents||
@@ -66,6 +71,7 @@ class AtlasBoard{
       }
       this.clear();
     });
+    this.cy.on('position add remove','node',()=>{this.routes=null;});
     this.cy.on('mousemove','node',e=>{this.pointAt(e.target.id(),e.originalEvent);if(this.hover)this.el.style.cursor='pointer';});
     this.cy.on('mouseout','node',e=>{if(this.hover===e.target.id())this.releaseHover();});
     this.cy.on('zoom',()=>{if(!this.starting)this.level();});
@@ -79,6 +85,7 @@ class AtlasBoard{
     this.starting=false;
     this.restyle();this.resize();
     this.begin=performance.now();this.drawOnce();
+    this.formTimer=setTimeout(()=>this.resize(),820);
   }
   theme(){
     const css=getComputedStyle(this.view);
@@ -117,7 +124,16 @@ class AtlasBoard{
       this.resize();
     }
     const edge=c.sky?'#95b8fa':c.print?'#8a6e57':'#708bb9';
-    cy.style([
+    if(!!this.fast!==this.large())cy.elements().removeStyle();
+    this.fast=this.large();this.routes=null;
+    if(this.fast){
+      const ratio=this.widthStep();
+      cy.style([
+        {selector:'node',style:{width:ratio.node,height:ratio.node,'background-opacity':0,'overlay-opacity':0,'events':c.sky?'yes':'no'}},
+        // Для плотных карт связи выводит denseLinks или AtlasEdition. Убираем второй слой.
+        {selector:'edge',style:{'display':'none','events':'no'}}
+      ]);
+    }else cy.style([
       {selector:'node',style:{'label':'','width':24,'height':24,'background-opacity':0,'border-width':0,'overlay-opacity':0,'z-index':6,'events':c.sky?'yes':'no'}},
       {selector:'edge',style:{'curve-style':'unbundled-bezier','control-point-distances':'data(bend)','control-point-weights':[.52],
         'source-endpoint':'inside-to-node','target-endpoint':'inside-to-node','edge-distances':'node-position',
@@ -141,14 +157,79 @@ class AtlasBoard{
       {selector:'edge.path',style:{'opacity':.94}}
     ]);
     if(changed)this.routeLinks();
-    this.scaleLevel=-1;this.level(true);this.paintBackground();
+    this.scaleLevel=-1;this.level(true);if(this.lastWidth)this.paintBackground();
     if(changed){
       this.highlight();this.drawOnce();
       if(this.motion)AtlasPrint.animate(this.captions,[{opacity:.08,translate:c.print?'-12px 0':'0 11px'},{opacity:1,translate:'0 0'}],{duration:420});
     }
   }
+  large(){return this.model.edges.length>950||this.model.nodes.length>680;}
+  widthStep(){
+    const z=this.cy.zoom(),unit=z<.055?.036:z<.12?.08:z<.24?.17:z<.47?.35:z<.92?.68:z<1.8?1.35:2.8;
+    this.widthUnit=unit;
+    return {node:clamp(10/unit,10,114)};
+  }
+  adjustWidth(){
+    clearTimeout(this.widthTimer);
+    this.widthTimer=setTimeout(()=>{
+      const cy=this.cy;
+      if(!cy||cy.destroyed()||!this.fast||this.styleName!=='sky')return;
+      const old=this.widthUnit,ratio=this.widthStep();
+      if(old!==this.widthUnit)cy.batch(()=>{
+        cy.nodes().style({width:ratio.node,height:ratio.node});
+      });
+    },220);
+  }
   captionReset(){
     this.labels.clear();this.edition.reset();this.captions.replaceChildren();this.labelsDirty=true;
+  }
+  // Как и в печатном виде, Cytoscape хранит исходные связи. Canvas рисует их
+  // одним путём на цвет. Каждое ребро остаётся отдельным отрезком с обоими концами.
+  denseLinks(ctx,cy,z,target,w,h){
+    const view=cy.pan(),width=this.pulse.width,height=this.pulse.height;
+    if(!this.routes||this.routes.focus!==target||this.routes.style!==this.styleName){
+      const paths=new Map(),lights=[];
+      let total=0;
+      for(const e of cy.edges()){
+        const u=e.source(),v=e.target(),a=u.position(),b=v.position(),kind=e.data('kind');
+        const hot=e.hasClass('path'),primary=kind==='ответ'||kind==='продолжение';
+        const change=kind==='редакция'||kind==='опубликовано'||kind==='переданное вложение';
+        const hue=hot?'#e3f2ff':change?this.colors.change:e.data('zone')||this.atlas?.tint?.get(u.id())||
+          this.atlas?.tint?.get(v.id())||(primary?'#c3d9ff':'#8ba9e8');
+        const weight=hot?3:primary||change?2:kind==='раздел'||kind==='материал'?1:0;
+        const group=hue+'-'+weight;
+        if(!paths.has(group))paths.set(group,{color:hue,weight,path:new Path2D()});
+        const {path}=paths.get(group);
+        path.moveTo(a.x,a.y);
+        const dx=b.x-a.x,dy=b.y-a.y;
+        const d=Math.hypot(dx,dy)||1;
+        const bend=primary?0:Math.sign(e.data('bend')||1)*Math.min(220,d*.085);
+        const cx=(a.x+b.x)*.5-dy/d*bend,y=(a.y+b.y)*.5+dx/d*bend;
+        if(!bend)path.lineTo(b.x,b.y);else path.quadraticCurveTo(cx,y,b.x,b.y);
+        total++;
+        if(lights.length<56&&(hot||!target&&!primary&&total%7===1))lights.push({e,cx,cy:y});
+      }
+      this.pulse.dataset.links=String(total);
+      this.routes={focus:target,style:this.styleName,lights,paths:[...paths.values()].sort((a,b)=>a.weight-b.weight)};
+    }
+    const cache=this.routes;
+    const key=[view.x,view.y,z,width,height].join('/');
+    if(key!==cache.key){
+      const surface=this.linkSheet??=document.createElement('canvas');
+      if(surface.width!==width||surface.height!==height){surface.width=width;surface.height=height;}
+      const c=surface.getContext('2d'),dx=width/w,dy=height/h;
+      c.resetTransform();c.clearRect(0,0,width,height);
+      c.setTransform(dx*z,0,0,dy*z,dx*view.x,dy*view.y);
+      const k=clamp(z/.58,0,1);
+      for(const {color,weight,path} of cache.paths){
+        c.strokeStyle=color;
+        c.lineWidth=([.69,.8,.98,1.55][weight]+k*.19)/z;
+        c.globalAlpha=target?(weight===3?.94:.065):[.086+.16*k,.31,.68,.96][weight];
+        c.stroke(path);
+      }
+      cache.key=key;
+    }
+    ctx.drawImage(this.linkSheet,0,0,w,h);
   }
   arrange(model){
     this.atlas=AtlasPlacement.library(model,this.styleName!=='sky');
@@ -336,7 +417,7 @@ class AtlasBoard{
   }
   routeLinks(){
     const cy=this.cy;
-    if(this.styleName!=='sky'||!cy||cy.destroyed())return;
+    if(this.styleName!=='sky'||this.large()||!cy||cy.destroyed())return;
     const curve=AtlasPlacement.curves(this.atlas,id=>cy.getElementById(id).position());
     if(!curve&&!cy.edges('.bundle').length)return;
     cy.batch(()=>{
@@ -490,6 +571,7 @@ class AtlasBoard{
     clearTimeout(this.resumeSync);this.waitingStructure=false;
     this.dropBranch(true);cancelAnimationFrame(this.settling);this.settling=0;cancelAnimationFrame(this.placement);this.placement=0;
     this.releaseFocus();
+    this.routes=null;
     this.model=model;
     const cy=this.cy,positions=this.arrange(model);
     const elements=[],nodeIds=new Set(),edgeIds=new Set();
@@ -538,7 +620,9 @@ class AtlasBoard{
     this.newAt=performance.now();
     // При открытии сначала задаём камеру. Размеры и подписи нужны только для её масштаба.
     if(initial)return;
-    this.scaleLevel=-1;this.level(true);this.highlight();
+    if(this.fast!==this.large())this.restyle();
+    else{this.scaleLevel=-1;this.level(true);}
+    this.highlight();
     if(!initial&&this.active){
       const n=cy.getElementById(this.active);
       if(!n.length)this.clear();
@@ -552,7 +636,7 @@ class AtlasBoard{
     const v=sky?(z<.32?0:z<.62?1:z<1.46?2:3):print?(z<.47?0:z<.85?1:z<1.52?2:3):(z<.48?0:z<.88?1:z<1.48?2:3);
     const levels=sky?['Обзор','Разделы','Связи','Выдержки']:print?
       ['Оглавление','Развороты','Сноски','Чтение']:['Папки','Стопки','Карточки','Фрагменты'];
-    this.percentage.textContent=Math.round(z*100)+'%';
+    this.percentage.textContent=(z<.05?Number((z*100).toFixed(z<.01?2:1)).toLocaleString('ru-RU'):Math.round(z*100))+'%';
     this.percentage.dataset.hint=levels[v]+' · Вернуть 100%';
     this.percentage.setAttribute('aria-label',levels[v]+' · '+this.percentage.textContent+' · Вернуть 100%');
     this.el.dataset.level=String(v);this.captions.dataset.level=String(v);
@@ -562,6 +646,11 @@ class AtlasBoard{
     const full=force||this.scaleLevel!==v;
     this.scaleLevel=v;this.lastScale=scale;
     if(this.styleName!=='sky'){this.drawOnce();return;}
+    if(this.fast){
+      if(!force)this.adjustWidth();
+      if(full||this.labelsAtZoom!==this.brief())this.relabel();
+      this.drawOnce();return;
+    }
     const unit=Math.max(.002,z),shape=clamp(z/.38,.22,1);
     cy.batch(()=>{
       cy.nodes('.hub').style({width:25*shape/unit,height:25*shape/unit});
@@ -591,14 +680,17 @@ class AtlasBoard{
     const key=focus&&(focus.data('request')||focus.data('activity'));
     return (key&&family.heads.find(n=>n.request===key))||family.heads.at(-1);
   }
+  brief(){return !!this.fast&&this.cy.zoom()<.13;}
   relabel(){
     if(this.styleName!=='sky'){this.labelsDirty=true;return;}
     const v=this.scaleLevel;
     const keep=new Set(),nodes=this.cy.nodes();
+    this.labelsAtZoom=this.brief();
     const selected=this.active&&this.cy.getElementById(this.active);
     const overview=selected&&(selected.data('catalogue')||this.atlas?.roots.has(this.active));
     for(const n of nodes){
       const x=this.at(n.data()),hub=!!x.activity||x.role==='answer',near=['section','hit','tag','edition','knowledge','archived'].includes(x.role);
+      if(this.labelsAtZoom&&this.hover!==x.id&&this.active!==x.id&&!n.hasClass('path')&&this.atlas?.repeated.get(x.id)>1)continue;
       if(x.role==='answer'&&(v===0||this.atlas&&v===1)&&!(x.passCount>1)&&!x.catalogue&&this.hover!==x.id&&this.active!==x.id)continue;
       const family=this.atlas?.zone.get(x.id),heading=family&&x.role==='section';
       if(heading&&this.headingFor(family)?.id!==x.id&&v<2&&x.id!==this.hover&&x.id!==this.active)continue;
@@ -609,7 +701,8 @@ class AtlasBoard{
       const index=this.atlas?.repeated.get(x.id);
       const detail=v===3?AtlasPrint.describe(x):null;
       const text=heading&&!this.active&&family.heads.length>1&&v<2?family.name+' · '+family.members.length:
-        AtlasPrint.compact(x.title||x.name||x.relation||'Материал')+(index?' · '+index:'');
+        AtlasPrint.compact(x.title||x.name||x.relation||'Материал')+
+        (index&&!this.labelsAtZoom?' · '+index:this.labelsAtZoom&&index===1&&this.atlas?.counts.get(x.title)>1?' ×'+this.atlas.counts.get(x.title):'');
       const date=detail&&(x.when||x.created)&&!detail.info?new Date(x.when||x.created):null;
       const when=date&&!isNaN(date)?(this.dateLabel??=new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'short',year:'numeric'})).format(date):'';
       const meta=detail?.info||when;
@@ -791,6 +884,7 @@ class AtlasBoard{
     return this.styleName==='sky'&&this.active&&!this.inspector.hidden?this.active:null;
   }
   highlight(){
+    this.routes=null;
     const cy=this.cy,x=cy.getElementById(this.pinned()||this.hover||this.active||'none');
     cy.batch(()=>{
       cy.elements().removeClass('quiet path current');
@@ -986,7 +1080,8 @@ class AtlasBoard{
     if(!this.inspector.hidden&&this.inspector.offsetLeft>0)
       map.style.setProperty('--panel-edge',this.inspector.offsetLeft+'px');
     map.style.setProperty('--nav-edge',Math.ceil(nav.bottom)+'px');
-    map.style.setProperty('--form-edge',Math.max(45,this.el.clientHeight-form.top)+'px');
+    this.formEdge=Math.max(45,Math.min(this.el.clientHeight*.48,this.el.clientHeight-form.top));
+    map.style.setProperty('--form-edge',this.formEdge+'px');
     this.lastWidth=this.el.clientWidth;this.lastHeight=this.el.clientHeight;
     const rect=this.el.getBoundingClientRect(),d=Math.min(2,devicePixelRatio);
     for(const canvas of [this.pulse,this.dust]){
@@ -1020,7 +1115,7 @@ class AtlasBoard{
     const reveal=clamp((z-.82)/.56,0,1);
     const r=hub?clamp(11.6+z*1.55,12,15):member?7+reveal*6:
       (['hit','knowledge','edition'].includes(n.data('role'))?3.85:2.6)*(1-reveal)+12*reveal;
-    return mark?Math.max(13,r*1.04):r*shape;
+    return mark?Math.max(13,r*1.04):r*shape*(this.fast&&!member?.53+.47*clamp(z/.31,0,1):1);
   }
   glyph(ctx,name,r,tint){
     if(!Object.hasOwn(icons,name))name='document';
@@ -1036,6 +1131,10 @@ class AtlasBoard{
     if(this.styleName!=='sky'){this.edition.paint(t);return;}
     if(this.motion&&!this.labelsDirty&&t-this.last<33){this.drawOnce();return;}
     this.last=t;
+    const inset=Math.max(45,Math.min(this.el.clientHeight*.48,this.el.clientHeight-this.view.querySelector('.compose').getBoundingClientRect().top));
+    if(Math.abs(this.formEdge-inset)>.9){
+      this.formEdge=inset;this.el.closest('.atlasMap').style.setProperty('--form-edge',inset+'px');this.labelsDirty=true;
+    }
     if(this.labelsDirty)this.layoutCaptions();
     const c=this.colors||this.theme(),ctx=this.pulse.getContext('2d'),w=this.el.clientWidth,h=this.el.clientHeight;
     ctx.clearRect(0,0,w,h);
@@ -1043,8 +1142,9 @@ class AtlasBoard{
     const pinned=this.pinned(),target=pinned||this.hover;
     const active=cy.getElementById(target||this.active||'none');
     const focused=!!active.length;
+    if(this.fast)this.denseLinks(ctx,cy,z,active.id()||'',w,h);
     const visible=cy.nodes().filter(n=>{const p=n.renderedPosition();return p.x>-130&&p.y>-130&&p.x<w+130&&p.y<h+130;});
-    const tone=n=>n.data('stage')==='consent'||n.data('tone')==='warn'?this.amber:n.data('tone')==='change'?c.change:n.data('role')==='answer'?'#bdd6ff':this.atlas?.zone.get(n.id())?.color||c.spot;
+    const tone=n=>n.data('stage')==='consent'||n.data('tone')==='warn'?this.amber:n.data('tone')==='change'?c.change:this.atlas?.tint?.get(n.id())||(n.data('role')==='answer'?'#bdd6ff':this.atlas?.zone.get(n.id())?.color||c.spot);
     // Описание удерживает тороид на выбранном узле даже во время перемещения и масштабирования.
     // Без открытой карточки работает только наведение, и колесо его сбрасывает.
     if(c.sky&&target&&focused&&(pinned||this.nextZoom==null)){
@@ -1056,10 +1156,12 @@ class AtlasBoard{
         AtlasPrint.orbit(ctx,clock*.18,x,y,size*(.81+.19*reveal),reveal,-.15,.28,clamp(size/183,.44,.75));
     }
     let i=0;
-    for(const e of (focused?cy.edges('.path'):cy.edges().slice(0,65))){
+    const lights=this.fast?this.routes.lights:focused?cy.edges('.path'):cy.edges().slice(0,65);
+    for(const item of lights){
+      const e=this.fast?item.e:item;
       if(i++>58||e.hasClass('quiet')||!focused&&e.hasClass('remote'))continue;
       const a=e.source().renderedPosition(),b=e.target().renderedPosition();
-      const controls=e.renderedControlPoints();
+      const controls=this.fast?[{x:item.cx*z+cy.pan().x,y:item.cy*z+cy.pan().y}]:e.renderedControlPoints();
       const q=(clock*(.078+.018*(i%5))+i*.184)%1;
       const p=controls?.[0]||{x:(a.x+b.x)*.5,y:(a.y+b.y)*.5};
       let x,y;
@@ -1101,6 +1203,9 @@ class AtlasBoard{
       const circle=r=>{ctx.beginPath();ctx.arc(0,0,r,0,Math.PI*2);};
       // Перед отрисовкой знака гасим линии под ним, в том числе у приглушённых соседей.
       ctx.globalAlpha=1;circle(radius+.55);ctx.fillStyle='#101729';ctx.fill();
+      if(this.fast&&z<.25&&!mark&&!waiting&&intro===1){
+        ctx.globalAlpha=(answer?.96:hub?.66:.82)*amount;ctx.fillStyle=col;ctx.fill();ctx.restore();continue;
+      }
       if(amount>.44&&(mark||hub||radius>=2.6)){
         const size=mark?49:hub?radius*2.32:radius*2.85;
         const g=ctx.createRadialGradient(0,0,0,0,0,size);
@@ -1136,7 +1241,7 @@ class AtlasBoard{
     if(this.motion)this.drawOnce();
   }
   destroy(){
-    clearTimeout(this.resumeSync);
+    clearTimeout(this.resumeSync);clearTimeout(this.formTimer);clearTimeout(this.widthTimer);
     this.dropBranch(true);cancelAnimationFrame(this.settling);
     cancelAnimationFrame(this.placement);this.remember();clearTimeout(this.saveTimer);cancelAnimationFrame(this.frame);this.ro.disconnect();
     this.el.removeEventListener('wheel',this.onWheel);
@@ -1242,8 +1347,9 @@ class AtlasEdition{
     const available=Math.max(104,bottom-top),wide=W-(W<640?26:W*.11);
     let z=clamp(Math.min(wide/(x2-x1),available/(y2-y1)),cy.minZoom(),1.08);
     let cx=(x1+x2)*.5*z,cy0=(y1+y2)*.5*z;
-    // В обзоре подписи сохраняют размер в пикселях. Проверяем получившуюся
-    // проекцию, а не только крайние координаты невидимых центров.
+    // В плотном оглавлении малая метка занимает место листа, её центр не смещается.
+    if(b.large()&&z<.275){b.move(z,{x:W*.5-cx,y:(top+bottom)*.5-cy0},animate?524:0);return;}
+    // У остальных подписей при отдалении остаётся минимальный размер в пикселях.
     for(let i=0;i<4;i++){
       const frame=AtlasPlacement.paperOverview(this,z);if(!frame)break;
       let l=Infinity,t=Infinity,r=-Infinity,d=-Infinity;
@@ -1358,6 +1464,10 @@ class AtlasEdition{
       item.point=!!extent?.compact;
       if(item.point){item.w=extent.dot;item.h=extent.dot;item.x=x;item.y=y;}
       positions.set(id,item);
+      if(b.fast&&item.point&&extent.ink){
+        item.dot=true;item.type=extent.type;item.tone=s.tone==='warn'?b.amber:s.tone==='change'?b.colors.change:extent.ink;
+        continue;
+      }
       if(x+item.w*.65<0||y+item.h*.68<0||x-item.w*.65>W||y-item.h*.68>H)continue;
       if(insert&&!insert.section&&z<.185&&(!b.atlas||this.byId.size>2300)){item.dot=true;continue;}
       const a=b.at(s);
@@ -1372,7 +1482,8 @@ class AtlasEdition{
       el.classList.toggle('regionHeading',!!insert?.section&&!item.point);
       if(b.atlas){
         const index=b.atlas.repeated.get(id);
-        el.dataset.glance=(a.role==='answer'?(a.catalogue?'Обзор':'Ответ'):AtlasPrint.cut(a.title||a.name||'',29))+(index?' · '+index:'');
+        const group=extent?.copies>1?' ×'+extent.copies:index?' · '+index:'';
+        el.dataset.glance=(a.role==='answer'?(a.catalogue?'Обзор':'Ответ'):AtlasPrint.cut(a.title||a.name||'',group?21:29))+group;
         if(insert?.section){
           const family=b.atlas.zone.get(id);
           el.dataset.region=b.active&&family?.heads.length>1?a.title:family?.name||a.title;
@@ -1423,6 +1534,7 @@ class AtlasEdition{
   // и подсветка используют тот же путь и фактические точки входа.
   connect(shown){
     const b=this.board,positions=this.positions,paths=this.paths=[];
+    this.lines=null;
     const curve=AtlasPlacement.curves(b.atlas,id=>{
       const p=positions.get(id);return p&&{x:p.cx,y:p.cy};
     });
@@ -1519,6 +1631,69 @@ class AtlasEdition{
       while(n<pins.length)pins[n++].hidden=true;
     }
   }
+  // Статичная часть печатной схемы и стола перерисовывается только при
+  // смене проекции или подсветки. Каждая связь сохраняет оба своих порта.
+  threads(ctx,W,H,target,t){
+    const b=this.board,z=b.cy.zoom(),width=b.pulse.width,height=b.pulse.height;
+    if(!this.lines||this.lines.target!==target||this.lines.width!==width||this.lines.height!==height){
+      const sheet=this.backdrop??=document.createElement('canvas');
+      if(sheet.width!==width||sheet.height!==height){sheet.width=width;sheet.height=height;}
+      const c=sheet.getContext('2d'),batches=new Map(),sparks=[],dots=new Map();
+      c.setTransform(width/W,0,0,height/H,0,0);c.clearRect(0,0,W,H);c.lineCap='round';
+      const near=clamp((z-.025)/.36,0,1),theme=this.print?['#986647','#956042','#b54519']:['#5b78bc','#4867c3','#205bec'];
+      let paintCount=0;
+      for(const line of this.paths){
+        const {e,primary,weak,change,v,u,a,c:handle}=line;
+        const focus=target&&(e.from===target||e.to===target);
+        const strength=focus?4:change?3:primary?2:e.kind==='раздел'||e.kind==='материал'?1:0;
+        const color=change?b.colors.change:focus?b.colors.spot:theme[Math.min(2,strength)];
+        const key=strength+color+(weak&&z>.1?'s':'');
+        if(!batches.has(key))batches.set(key,{path:new Path2D(),color,strength,dash:weak&&z>.1});
+        const p=batches.get(key).path;
+        p.moveTo(v.x,v.y);p.bezierCurveTo(a.x,a.y,handle.x,handle.y,u.x,u.y);
+        if(sparks.length<6&&(focus||!target&&strength>0&&!weak)&&Math.hypot(u.x-v.x,u.y-v.y)>28&&
+           Math.min(u.x,v.x)<W&&Math.min(u.y,v.y)<H&&Math.max(u.x,v.x)>0&&Math.max(u.y,v.y)>0)sparks.push(line);
+        paintCount++;
+      }
+      for(const {path,color,strength,dash} of [...batches.values()].sort((l,r)=>l.strength-r.strength)){
+        c.globalAlpha=target?(strength===4?.94:.07):[.13+near*.22,.26+near*.38,.47+near*.38,.69,.96][strength];
+        c.strokeStyle=color;c.lineWidth=[.71,.82,.94,1.1,1.63][strength]+.22*near;
+        c.setLineDash(dash?[2.7,4]:[]);c.stroke(path);
+      }
+      c.globalAlpha=1;c.globalCompositeOperation='destination-out';c.fillStyle='#000';
+      for(const [id,p] of this.positions){
+        if(p.dot){
+          if(p.cx<-8||p.cy<-8||p.cx>W+8||p.cy>H+8)continue;
+          const tone=p.tone,dim=target&&target!==id&&!this.near.get(target)?.some(l=>l.id===id);
+          const key=tone+'-'+Number(dim||0);
+          if(!dots.has(key))dots.set(key,{tone,path:new Path2D(),dim});
+          const dot=dots.get(key).path;
+          const r=(p.type===0?1.12:p.type===1?.94:.83)*.5*clamp(p.w,2.55,5.5);
+          if(p.type===1&&this.print){dot.moveTo(p.cx+r,p.cy);dot.arc(p.cx,p.cy,r,0,Math.PI*2);}
+          else dot.rect(p.cx-r,p.cy-r*(this.print?.9:.75),2*r,r*(this.print?1.8:1.5));
+        }else if(!p.point){
+          c.save();c.translate(p.cx,p.cy);c.rotate(p.tilt);
+          c.beginPath();c.roundRect(-p.w*.5,-p.h*.5,p.w,p.h,this.print?0:9);c.fill();c.restore();
+        }
+      }
+      c.globalCompositeOperation='source-over';
+      for(const {tone,path,dim} of dots.values()){
+        c.fillStyle=tone;c.globalAlpha=dim?.35:.9;c.fill(path);
+      }
+      this.lines={width,height,target,sheet,sparks,paintCount};
+    }
+    this.painted=this.lines.paintCount;
+    ctx.drawImage(this.lines.sheet,0,0,W,H);
+    if(!b.motion||!this.lines.sparks.length)return;
+    let i=0;
+    for(const {v,u,a,c} of this.lines.sparks){
+      const k=(t/5050+.19*i++)%1,l=1-k;
+      const point=f=>l*l*l*v[f]+3*l*l*k*a[f]+3*l*k*k*c[f]+k*k*k*u[f];
+      ctx.globalAlpha=Math.sin(k*Math.PI)*.79;ctx.fillStyle=b.colors.spot;
+      ctx.beginPath();ctx.arc(point('x'),point('y'),1.61,0,Math.PI*2);ctx.fill();
+    }
+    b.drawOnce();
+  }
   paint(t){
     const b=this.board;if(!b.colors)return;
     if(!b.labelsDirty&&b.motion&&t-b.last<27){b.drawOnce();return;}
@@ -1527,6 +1702,7 @@ class AtlasEdition{
     const ctx=b.pulse.getContext('2d'),W=b.el.clientWidth,H=b.el.clientHeight;
     ctx.clearRect(0,0,W,H);ctx.save();ctx.lineCap='round';
     const target=b.hover||b.active;let i=0,sparks=0;
+    if(b.fast){this.threads(ctx,W,H,target,t);ctx.restore();return;}
     this.painted=0;
     const z=b.cy.zoom(),dense=z<(b.atlas?.groups.length ? .7 : .42)&&this.links.length>96;
     const far=dense&&this.links.length>950&&z<.22;

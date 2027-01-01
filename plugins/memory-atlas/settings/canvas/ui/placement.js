@@ -165,6 +165,11 @@ window.AtlasPlacement=(()=>{
     for(const n of outside)if(!assigned.has(n.id)){
       const g={n,answers:[],more:[],overview:false};cards.push(g);add(n,g,0);
     }
+    const counts=new Map();
+    for(const g of cards){
+      if(g.n.role!=='query'||!g.n.title)continue;
+      counts.set(g.n.title,1+(counts.get(g.n.title)||0));
+    }
     const main=cards.filter(g=>g.overview),other=cards.filter(g=>!g.overview);
     // Два одинаковых запроса различимы и при совпадающих названиях разделов.
     const same=new Map();
@@ -177,7 +182,7 @@ window.AtlasPlacement=(()=>{
       repeated.set(g.n.id,i+1);
       if(g.answers.length===1)repeated.set(g.answers[0].id,i+1);
     }
-    return {groups,zone,sections,roots,boundary,byId,cards,main,other,repeated,assigned,sources};
+    return {groups,zone,sections,roots,boundary,byId,cards,main,other,repeated,counts,assigned,sources};
   }
   // Это граф для расчёта координат. На полотно попадают только исходные узлы и рёбра.
   function pack(atlas,model,scale,sheet){
@@ -186,7 +191,7 @@ window.AtlasPlacement=(()=>{
     const areas=parts.map((g,i)=>{
       const core=g.heads||[g.n,...g.answers],leaves=g.members||g.more;
       const hole=g.heads?1.24+Math.sqrt(core.length-1)*.51:core.length===1?(sheet?1.17:.92):1.72+Math.sqrt(core.length-2)*.41;
-      const r=Math.sqrt(hole*hole+leaves.length*(sheet?.57:.47))+(sheet?.69:.56);
+      const r=g.envelope||Math.sqrt(hole*hole+leaves.length*(sheet?.57:.47))+(sheet?.69:.56);
       const area={g,id:'r'+i,i,r,core,leaves,hole,adj:new Map(),weight:0,x:0,y:0};
       for(const n of [...core,...leaves])cell.set(n.id,area);
       return area;
@@ -201,6 +206,77 @@ window.AtlasPlacement=(()=>{
     for(const {a,b,score} of pairs.values()){
       const w=Math.log1p(score)+.056*Math.min(score,220);
       a.adj.set(b,w);b.adj.set(a,w);a.weight+=w;b.weight+=w;
+    }
+    // Повторные обращения к одной теме занимают общее место. Расчёт групп
+    // использует исходные рёбра. У каждого вопроса сохраняются свои ответы и позиции.
+    if(areas.length>160&&!atlas.packed){
+      const batches=new Map();
+      for(const a of areas){
+        const n=a.g.n;
+        const key=n?.role==='query'&&!a.g.overview&&atlas.counts?.get(n.title)>1?'query/'+n.title:a.id;
+        if(!batches.has(key))batches.set(key,[]);
+        batches.get(key).push(a);
+      }
+      if(batches.size<areas.length*.82){
+        const summaries=[];
+        for(const areas of batches.values()){
+          if(areas.length===1){
+            const one=areas[0];
+            summaries.push({n:one.core[0],answers:one.core.slice(1),more:one.leaves,overview:one.g.overview,envelope:one.r,areas});
+            continue;
+          }
+          const subnodes=areas.flatMap(a=>[...a.core,...a.leaves]);
+          const outer=areas.map(a=>a.r).sort((a,b)=>a-b);
+          const spacing=outer[Math.floor(outer.length*.55)]*(sheet?1.7:1.54);
+          let envelope=0;
+          for(const [j,a] of areas.entries()){
+            const t=2.39996323*j+areas[0].i*1.083,d=Math.sqrt(j)*spacing;
+            a.local={x:Math.cos(t)*d,y:Math.sin(t)*d};envelope=Math.max(envelope,d+a.r);
+          }
+          summaries.push({n:subnodes[0],answers:[],more:subnodes.slice(1),areas,envelope:envelope+.38});
+        }
+        // В большой истории источники иначе стягиваются в один центр. Распределяем
+        // серии вокруг их наиболее связанного раздела, изолированные оставляем отдельно.
+        const heads=summaries.filter(s=>s.areas[0].g.heads),clusters=new Map(heads.map(h=>[h.areas[0],[h]]));
+        const detached=[];
+        for(const unit of summaries){
+          if(clusters.has(unit.areas[0]))continue;
+          const weights=new Map();
+          for(const a of unit.areas)for(const [q,w] of a.adj)if(clusters.has(q))weights.set(q,(weights.get(q)||0)+w);
+          const target=[...weights].sort((a,b)=>b[1]-a[1])[0]?.[0];
+          if(target&&!unit.overview)clusters.get(target).push(unit);
+          else detached.push(unit);
+        }
+        atlas.bundles=new Map();atlas.tint=new Map();
+        let regions;
+        if(heads.length>=2&&detached.length<summaries.length*.7){
+          const masses=detached.map(g=>({...g,units:[g]}));
+          for(const [source,units] of clusters){
+            const subnodes=units.flatMap(unit=>[unit.n,...unit.answers,...unit.more]);
+            const area=units.reduce((r,s)=>r+s.envelope**2,0);
+            masses.push({n:subnodes[0],answers:[],more:subnodes.slice(1),units,envelope:Math.sqrt(area)*1.12});
+            for(const unit of units)for(const a of unit.areas)for(const n of a.core)atlas.tint.set(n.id,source.g.color);
+          }
+          const outer=pack({packed:true,main:masses,groups:[],other:[]},model,scale,sheet);
+          regions={areas:[]};
+          for(const center of outer.areas){
+            const units=center.g.units;
+            const inner=pack({packed:true,main:units,groups:[],other:[]},model,scale,sheet);
+            for(const sub of inner.areas){
+              sub.x+=center.x*1.17;sub.y+=center.y*1.17;
+              regions.areas.push(sub);
+            }
+          }
+        }else regions=pack({packed:true,main:summaries,groups:[],other:[]},model,scale,sheet);
+        for(const center of regions.areas){
+          const group=center.g.areas;
+          for(const a of group){
+            a.x=center.x+(a.local?.x||0);a.y=center.y+(a.local?.y||0);
+            if(group.length>1)for(const n of a.core)atlas.bundles.set(n.id,group[0].core[0].id);
+          }
+        }
+        return {areas,cell};
+      }
     }
     // CoSE в штатной поставке Cytoscape. Начальные точки различны и воспроизводимы.
     // В большом проекте не запускаем попарное отталкивание тысяч тел.
@@ -759,9 +835,52 @@ window.AtlasPlacement=(()=>{
       }
     }
   }
+  // На больших картах масштабируем сами листы, а для подписей отбираем свободные
+  // места на экране. Раздвигание тысяч точек фиксированного размера при каждом
+  // повороте колеса искажает форму графа и расстояния между его разделами.
+  function sheetIndex(edition,z){
+    const {board:b,byId,extras}=edition,{cy,atlas}=b;
+    const W=cy.width(),H=cy.height(),pan=cy.pan(),watch=b.active||b.linked;
+    const points=new Map(),dimensions=new Map(),choices=[],occupied=[],titles=new Set();
+    const limit=clip(Math.round(W*H/63500),5,25),small=W<690;
+    const top=H<565?63:89,bottom=H-(small?171:143);
+    const dot=clip(z*125+1.25,2.5,6),faint=z<.069;
+    const palette=edition.print?['#91482b','#40412d','#865337','#886557']:['#245df5','#4869b1','#6873b8','#8e6e39'];
+    for(const n of cy.nodes()){
+      const id=n.id(),raw=byId.get(id);if(!raw)continue;
+      const p=n.position(),x=p.x*z,y=p.y*z;
+      const insert=extras.get(id),fam=insert?.section&&atlas.zone.get(id),pin=watch===id||b.branch?.id===id;
+      const type=raw.tone==='change'?3:raw.activity?0:raw.role==='answer'?1:2;
+      const q={compact:true,ratio:1,w:dot,h:dot,dot,ink:palette[type],type};
+      points.set(id,{x,y});dimensions.set(id,q);
+      const cx=pan.x+x,cy0=pan.y+y;
+      if(!pin&&(cx<19||cx>W-19||cy0<top||cy0>bottom))continue;
+      const heading=fam&&b.headingFor(fam)?.id===id;
+      const title=heading?fam.name:raw.title||raw.name||'';
+      const question=!!raw.activity,answer=raw.role==='answer';
+      if(!pin&&!heading&&!question&&(!answer||faint))continue;
+      const ratio=Math.max(z,edition.print?.33:.346);
+      const w=heading?clip(53+24*Math.max(...title.split(/\s+/).map(t=>t.length)),205,382):small?275:edition.print?375:355;
+      const h=heading?(title.length>13?102:87):116;
+      const dx=ratio*w*.5+8,dy=ratio*h*.5+7;
+      if(!pin&&(cx<dx+6||cx>W-dx-6||cy0<top+dy||cy0>bottom-dy))continue;
+      const copies=atlas.counts?.get(title)||1;
+      const score=pin?1e6:heading?200:atlas.roots.has(id)?100:answer?0:12+Math.log(copies)*3;
+      choices.push({id,x,y,dx,dy,w,h,ratio,score,copies,title:answer?'↳ '+(edition.owner.get(id)||id):title});
+    }
+    for(const card of choices.sort((a,b)=>b.score-a.score)){
+      if(occupied.length>=limit)break;
+      if(titles.has(card.title)&&faint||occupied.some(o=>Math.abs(o.x-card.x)<o.dx+card.dx&&Math.abs(o.y-card.y)<o.dy+card.dy))continue;
+      titles.add(card.title);occupied.push(card);
+      const {id,ratio,w,h,copies}=card;
+      Object.assign(dimensions.get(id),{compact:false,ratio,w,h,copies});
+    }
+    return {points,dimensions};
+  }
   function paperOverview(edition,z){
     const b=edition.board,large=edition.byId.size>160;
     if(!b.atlas||z>=(large?.63:.35))return null;
+    if(b.large()&&z<.275)return sheetIndex(edition,z);
     const points=new Map(),dimensions=new Map(),fixed=new Set(),list=[];
     const limit=clip(Math.floor(b.cy.width()*b.cy.height()/56000),4,24);
     const many=b.atlas.cards.length>limit&&z<.245;

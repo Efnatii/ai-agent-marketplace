@@ -49,7 +49,7 @@ UPDATE receipts SET route=CASE WHEN bytes>json_extract((SELECT policy FROM optio
       WHEN ext IN (SELECT value FROM json_each((SELECT policy FROM options),'$.office')) THEN 'office'
       WHEN ext IN (SELECT value FROM json_each((SELECT policy FROM options),'$.pdf')) THEN 'pdf'
       WHEN ext IN (SELECT value FROM json_each((SELECT policy FROM options),'$.images')) THEN 'image'
-      ELSE 'other' END WHERE status='queued';
+      ELSE 'other' END WHERE status='queued' AND route='new';
 CREATE VIEW IF NOT EXISTS entries AS
  SELECT r.*,root,policy,root||'/Файлы/Версии/'||file original,root||'/Библиотека/' library,
  family||' · '||item topic,substr(file,3,6)||'-'||substr(file,10,6)||'-'||lower(substr(hex(sha3(file,256)),1,8)) token,

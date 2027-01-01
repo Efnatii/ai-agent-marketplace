@@ -10,24 +10,130 @@ import time
 from collections import OrderedDict
 from contextlib import closing
 from struct import pack
-from types import SimpleNamespace
-
 # stdout используется только для сообщений о ходе работы. Вызовы библиотек пишут в stderr.
 pipe = sys.stdout
 sys.stdout = sys.stderr
 base = (Path(os.environ["ATLAS_PROFILE"]) / "Запросы").resolve()
 name = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+headings = OrderedDict()
 label = f"FastEmbedEmbeddingProvider:{name}:384"
 model = None
 vectors = OrderedDict()
+deep_name = "sentence-transformers/paraphrase-multilingual-mpnet-base-v2"
+deep_model = None
 
 
 def report(key, **fields):
     print(json.dumps({"id": key, **fields}, ensure_ascii=True), file=pipe, flush=True)
 
 
+def cached_embeddings(key, encoder, name_key, width, entries, stats):
+    """В кэше клиента только отпечатки и векторы опубликованных текстов. Вопросы остаются в RAM."""
+    import numpy as np
+    db = None
+    cache = Path.cwd() / 'atlas-embeddings-v1.sqlite'
+    unique = {hashlib.sha256((name_key + '\0' + text).encode()).digest(): text for text in entries}
+    keys = [hashlib.sha256((name_key + '\0' + text).encode()).digest() for text in entries]
+    known = {}
+    try:
+        if not cache.is_symlink() and (not cache.exists() or cache.is_file()):
+            db = sqlite3.connect(cache, timeout=0.15)
+            db.execute('PRAGMA trusted_schema=OFF')
+            db.execute('CREATE TABLE IF NOT EXISTS items (digest BLOB PRIMARY KEY, data BLOB NOT NULL)')
+    except (OSError, sqlite3.Error):
+        if db:
+            db.close()
+        db = None
+    try:
+        for digest in unique:
+            if digest in headings:
+                headings.move_to_end(digest)
+                known[digest] = headings[digest]
+            elif db:
+                try:
+                    row = db.execute('SELECT data FROM items WHERE digest=?', (digest,)).fetchone()
+                    if row and isinstance(row[0], bytes) and len(row[0]) == width*4:
+                        arr = np.frombuffer(row[0], dtype='<f4')
+                        if 0.999 <= np.linalg.norm(arr) <= 1.001:
+                            known[digest] = arr
+                            stats["disk"] += 1
+                except sqlite3.Error:
+                    db.close()
+                    db = None
+        pending = [d for d in unique if d not in known]
+        stats['total'] += len(unique)
+        stats['encoded'] += len(pending)
+        for offset in range(0, len(pending), 16):
+            batch = pending[offset:offset + 16]
+            report(key, phase="profiles", count=offset, total=len(pending))
+            for digest, v in zip(batch, encoder.embed([unique[d] for d in batch], batch_size=16), strict=True):
+                if v.shape != (width,) or not np.isfinite(v).all():
+                    raise ValueError("dimensions")
+                known[digest] = np.asarray(v / max(np.linalg.norm(v), 1e-12), dtype='<f4')
+            if db:
+                try:
+                    with db:
+                        db.executemany('INSERT OR REPLACE INTO items VALUES(?,?)',
+                                       [(d, known[d].tobytes()) for d in batch])
+                        db.execute('DELETE FROM items WHERE rowid IN (SELECT rowid FROM items ORDER BY rowid DESC LIMIT -1 OFFSET 8192)')
+                except sqlite3.Error:
+                    db.close()
+                    db = None
+        headings.update(known)
+        while len(headings) > 8192:
+            headings.popitem(last=False)
+        stats['persistent'] = db is not None
+        return np.asarray([known[k] for k in keys], dtype=np.float32)
+    finally:
+        if db:
+            db.close()
+
+
+def card_index(key, src, deep):
+    """Вектора двух моделей сравниваются только в своих пространствах. Набор карточек задаёт каждый запрос."""
+    rows = []
+    titles, texts = [], []
+    # На крупных срезах основной KNN по фрагментам остаётся полным. Дополнительный разбор ограничен.
+    query = """SELECT rowid, name, substr(body,1,6144) FROM cards
+        WHERE name NOT GLOB 'Реестр/*' AND name NOT GLOB 'Связи/*'
+        AND name NOT GLOB 'Наборы/*' AND name NOT GLOB 'История/*'
+        AND name NOT GLOB 'Структуры/*'"""
+    size = src.execute("SELECT count(*) FROM (" + query + ")").fetchone()[0]
+    if size > 512:
+        query += """ AND rowid IN (SELECT card FROM hits GROUP BY card ORDER BY min(score),card LIMIT 160)"""
+    for card, path, source in src.execute(query + ' ORDER BY rowid'):
+        body = re.sub(r"\A---\r?\n[\s\S]*?\r?\n---\r?\n", '', source).strip()
+        if not body:
+            continue
+        match = re.search(r'^#\s+([^\n#]+)', body, re.M)
+        title = (match.group(1).strip() if match else Path(path).stem)[:300]
+        plain = re.sub(r"(^[- *]*(?:SHA-256|Поступление|Оригинал|Тип|Путь|Автоматическое извлечение).*$|^#{1,6} .+$|\[\[[^\]]+\]\])", '', body, flags=re.M)
+        if not title or re.fullmatch(r'(?:Текст|Роли|Версия) \d{6}-\d{6}-[a-f0-9]+', title):
+            continue
+        # Только дословная выдержка, которую можно найти в текущей версии.
+        line = next((s.strip() for s in plain.splitlines() if len(s.strip()) >= 12 and s.strip() in body), '')
+        rows.append((card, title, (line or body)[:590]))
+        titles.append(title)
+        texts.append(title + "\n\n" + ' '.join(plain.split())[:530])
+    stats = dict(total=0, encoded=0, disk=0, candidates=size)
+    heads = cached_embeddings(key, model, name, 384, titles, stats)
+    contexts = cached_embeddings(key, deep_model if deep else model, deep_name if deep else name,
+                                 768 if deep else 384, texts, stats)
+    return rows, heads, contexts, stats
+
+
+def nearest(dst, n, rows, table, matches, field):
+    import numpy as np
+    if matches is None:
+        return
+    close = np.flatnonzero(matches >= 0.36)
+    keep = close[np.argsort(-matches[close], kind="stable")[:32]]
+    dst.executemany(f"INSERT INTO {table} VALUES(?,?,?,?)",
+                    ((n, rows[i][0], round(float(matches[i]), 5), rows[i][field]) for i in keep))
+
+
 def embed(key):
-    global model
+    global model, deep_model
     if not re.fullmatch("[a-f0-9]{32}", key):
         raise ValueError("id")
     work = (base / key).resolve(strict=True)
@@ -40,7 +146,16 @@ def embed(key):
         from fastembed import TextEmbedding
         model = TextEmbedding(model_name=name, cache_dir=os.environ["ATLAS_MODELS"],
                               local_files_only=True, enable_cpu_mem_arena=False, threads=4)
-    from basic_memory.repository.semantic_chunking import compose_row_source_text, split_text_into_chunks
+    options = json.loads((work / 'options.json').read_text(encoding='utf-8-sig'))
+    deep = options.get('reranker') == 'mpnet'
+    if deep and deep_model is None:
+        from fastembed import TextEmbedding
+        report(key, phase="loading")
+        cold = True
+        deep_model = TextEmbedding(model_name=deep_name, cache_dir=os.environ["ATLAS_MODELS"],
+                                   local_files_only=True, enable_cpu_mem_arena=False, threads=4)
+    import numpy as np
+    from basic_memory.repository.semantic_chunking import split_text_into_chunks
     from basic_memory.repository.embedding_provider import unit_normalized
     report(key, phase="encoding")
     output = work / "intent"
@@ -60,15 +175,19 @@ def embed(key):
             CREATE TABLE search_vector_chunks(id INTEGER PRIMARY KEY, entity_id INTEGER,
                 source_type TEXT, embedding_status TEXT, embedding_model TEXT);
             CREATE TABLE search_vector_embeddings(embedding BLOB NOT NULL);
+            CREATE TABLE title_hits(id INTEGER,card INTEGER,similarity REAL,evidence TEXT, PRIMARY KEY(id,card));
+            CREATE TABLE context_hits(id INTEGER,card INTEGER,similarity REAL,evidence TEXT, PRIMARY KEY(id,card));
         """)
         query = """SELECT q.id, coalesce(q.subject,''), replace(replace(q.body,'[[','［［'),']]','］］')
                    FROM questions q JOIN unique_questions u ON q.id=u.id AND u.leader=q.id
                    ORDER BY q.id"""
         total = src.execute("SELECT count(*) FROM unique_questions WHERE id=leader").fetchone()[0]
+        rows, titles, contexts, stats = card_index(key, src, deep)
+        report(key, phase="encoding")
         for n, subject, body in src.execute(query):
-            doc = SimpleNamespace(type="entity", title=str(n), permalink=f"atlas-questions/{n}",
-                                  content_snippet=f"## Вопрос\n\n{subject}\n\n{body}".strip())
-            texts = split_text_into_chunks(compose_row_source_text(doc))
+            # Служебный номер и путь запроса искажают представление коротких вопросов.
+            question = (subject.strip() + "\n\n" + body.strip()).strip() if subject.strip() != body.strip() else body.strip()
+            texts = split_text_into_chunks(question) or [question]
             dst.execute("INSERT INTO entity VALUES (?,?)", (n, f"{n}.md"))
             ids = [hashlib.sha256(s.encode()).digest() for s in texts]
             batch = {k: s for k, s in zip(ids, texts) if k not in vectors}
@@ -79,11 +198,27 @@ def embed(key):
                     if len(raw) != 384 * 4:
                         raise ValueError("dimension")
                     vectors[k] = raw
+            best = context = None
+            extra = {}
+            if deep and rows:
+                missing = {k: txt for k, txt in zip(ids, texts) if (deep_name, k) not in vectors}
+                if missing:
+                    for k, v in zip(missing, deep_model.embed(list(missing.values()), batch_size=16), strict=True):
+                        vectors[deep_name, k] = v / max(np.linalg.norm(v), 1e-12)
+                extra = {k: vectors[deep_name, k] for k in ids}
             for k in ids:
                 chunks += 1
                 dst.execute("INSERT INTO search_vector_chunks VALUES (?,?,'entity','ready',?)", (chunks, n, label))
                 dst.execute("INSERT INTO search_vector_embeddings(rowid,embedding) VALUES(?,?)", (chunks, vectors[k]))
+                if rows:
+                    vector = np.frombuffer(vectors[k], dtype="<f4")
+                    score = titles @ vector
+                    best = score if best is None else np.maximum(best, score)
+                    relevance = contexts @ (extra[k] if deep else vector)
+                    context = relevance if context is None else np.maximum(context, relevance)
                 vectors.move_to_end(k)
+            nearest(dst, n, rows, 'title_hits', best, 1)
+            nearest(dst, n, rows, 'context_hits', context, 2)
             while len(vectors) > 768:
                 vectors.popitem(last=False)
             count += 1
@@ -94,6 +229,7 @@ def embed(key):
         dst.commit()
     temp.replace(result)
     report(key, phase="ready", queries=count, chunks=chunks, cached=hits, cold=cold,
+           titles=len(rows), profiles=stats, contextModel='mpnet' if deep else 'minilm',
            ms=round((time.monotonic() - start) * 1000))
 
 

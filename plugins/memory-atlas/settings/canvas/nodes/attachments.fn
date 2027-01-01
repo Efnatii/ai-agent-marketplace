@@ -128,9 +128,20 @@ async function planSections(text,dir,origins=new Map()){
     for(const {segment} of sentences){
       const free=segment.replace(/[«“"][^»”"]{1,80}[»”"]/gu,m=>/[,;?]|(?:^|\s)(?:и|или|а)\s/iu.test(m)?m:'');
       const simple=!fence&&segment.length<8000&&!/[\x60«»"<>|]|\]\(/.test(free);
-      const clauses=simple?segment.split(/(?:\s+(?:и|а|или|and|also)\s+|[,;]\s*(?:(?:и|а|and)\s+)?)(?=(?:сколько|како[ейвмгую]\p{L}*|каки[ехм]\p{L}*|какая|какую|когда|где|почему|для чего|что|как|нужн[оаы] ли|есть ли|можно ли|what|when|where|why|which|how)\s)/iu):[segment];
+      const clauses=[];
+      // Сохраняем вводную с зависимым вопросом. Следующий самостоятельный вопрос в той же строке отделяем.
+      const boundaries=/(?:\s+(?:и|а|или|and|also)\s+|[,;]\s*(?:(?:и|а|and)\s+)?)(?=(?:сколько|како[ейвмгую]\p{L}*|каки[ехм]\p{L}*|какая|какую|когда|где|почему|для чего|что|как|нужн[оаы] ли|есть ли|можно ли|what|when|where|why|which|how)\s)/giu;
+      let start=0;
+      if(simple)for(const match of segment.matchAll(boundaries)){
+        const intro=segment.slice(start,match.index);
+        const depends=/(?:^|\s)(?:проверить|проверь(?:те)?|узнать|убедиться|понять|выяснить|уточнить|расскажи(?:те)?|определить|подскажите|покажи(?:те)?|знать|скажите|объясни(?:те)?|что (?:делать|предпринять|будет|произойдёт|произойдет)|как (?:поступить|быть)|check|tell me|explain|find out|what (?:to do|should I do|happens))\s*$/iu.test(intro);
+        if(depends&&!match[0].startsWith(';'))continue;
+        clauses.push(intro);start=match.index+match[0].length;
+      }
+      clauses.push(segment.slice(start));
       const commonProduct=clauses.length>1&&clauses.every(c=>/цен|скольк|наличи|стои[тм]|стоимост|склад|остаток|количество|доступн|запас/iu.test(c))&&compoundIds(segment).length===1;
-      const separate=!commonProduct&&clauses.length>1&&clauses.every(s=>s.trim().length>5)&&/(?:\?|？|^(?:как|сколько|где|почему|что|how|what|when|which|where))/iu.test(segment);
+      const questionLead=/(?:^|\s)(?:как|сколько|како\p{L}*|каки\p{L}*|где|почему|когда|что|найди|покажи|нужн\p{L}*|ли|how|what|when|which|where|why)\s/iu.test(clauses[0]);
+      const separate=!commonProduct&&questionLead&&clauses.length>1&&clauses.every(s=>s.trim().length>5);
       const units=separate?clauses:[segment];
       const targeted=units.flatMap(c=>{
         if(!simple||c.length>650||!/(?:сколько|остат|артикул|цен[ауые]|наличи|склад|прайс|стоит)/iu.test(c))return [c];

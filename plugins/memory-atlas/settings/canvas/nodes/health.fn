@@ -1,0 +1,183 @@
+// Только проекция на этом устройстве. Дату публикации нельзя использовать как пульс службы.
+const regular=f=>{try{return fs.lstatSync(f).isFile();}catch{return false;}};
+const folder=f=>{try{return fs.lstatSync(f).isDirectory();}catch{return false;}};
+function optionalReport(dir,name,max=1024*1024){
+  const file=join(dir,name);
+  try{return regular(file)&&fs.statSync(file).size<=max?read(file):null;}catch{return null;}
+}
+const validTime=t=>typeof t==='string'&&Number.isFinite(Date.parse(t))?new Date(t).toISOString():null;
+
+function localEncoder(repo,modelFile){
+  if(!A.prefs.semantic)return false;
+  const revisions=join(A.models,repo,'snapshots');
+  try{
+    return fs.readdirSync(revisions).some(id=>/^[a-f0-9]{40}$/i.test(id)&&
+      ['config.json','tokenizer.json','tokenizer_config.json','special_tokens_map.json',modelFile].every(file=>{
+        try{
+          const info=fs.statSync(join(revisions,id,file));
+          return info.isFile()&&info.size>(file===modelFile?1048576:0);
+        }catch{return false;}
+      }));
+  }catch{return false;}
+}
+function hasMPNet(){return localEncoder('models--Xenova--paraphrase-multilingual-mpnet-base-v2','onnx/model.onnx');}
+function hasMiniLM(){return localEncoder('models--Qdrant--paraphrase-multilingual-MiniLM-L12-v2-onnx-Q','model_optimized.onnx');}
+
+async function inspectLocal(){
+  const index=join(A.client,'index','memory.db'),report=optionalReport(A.client,'index-status.json');
+  const result={at:now(),state:'unavailable',catalog:false,fts:false,documents:0,objects:0,vectors:0,fragments:0,
+    indexedAt:validTime(report?.checked),latest:null,editions:0,missing:0,extra:0,changed:0,checked:0,
+    model:null,waiting:null,stored:null,issues:[],examples:[],review:0,completed:0,semantic:!!A.prefs.semantic};
+  const sample=(reason,name)=>{
+    if(result.examples.length<5&&typeof name==='string'&&!path.isAbsolute(name)&&!name.includes('..'))
+      result.examples.push({reason,name:name.slice(0,200)});
+  };
+  if(!folder(A.catalog)){result.issues.push('catalog');return result;}
+  const files=new Set();
+  async function scan(dir){
+    const group=await fs.promises.readdir(dir,{withFileTypes:true});
+    for(const f of group){
+      if(/^(?:[.~]|Черновики$|На проверку$)/u.test(f.name)||f.isSymbolicLink())continue;
+      const file=join(dir,f.name);
+      if(f.isDirectory())await scan(file);
+      else if(f.isFile()&&/\.md$/i.test(f.name))files.add(relative(A.catalog,file).split(path.sep).join('/'));
+    }
+  }
+  try{
+    await scan(A.catalog);
+    result.catalog=true;result.documents=files.size;
+    if(!files.size)result.issues.push('empty');
+  }catch{result.issues.push('catalog');return result;}
+  try{
+    const file=join(A.catalog,'Версии.json');
+    if(exists(file)&&!regular(file))throw Error('format');
+    const versions=publicVersions();
+    result.editions=versions.length;
+    for(const x of versions){
+      if(x.state==='indexed')result.completed++;
+      else if(x.state==='review')result.review++;
+      const when=validTime(x.processed)||validTime(x.received);
+      if(when&&(!result.latest||when>result.latest))result.latest=when;
+    }
+    if(exists(file)&&fs.statSync(file).mtimeMs>Date.parse(result.indexedAt)+2000)result.issues.push('newer');
+  }catch{result.issues.push('publication');}
+  if(!regular(index)){result.issues.push('index');return result;}
+  let db;
+  try{
+    db=new A.DatabaseSync(index,{readOnly:true,timeout:220});
+    db.exec('BEGIN');
+    result.objects=db.prepare('SELECT count(*) n FROM entity').get().n;
+    db.prepare("SELECT rowid FROM search_index WHERE search_index MATCH 'atlas' LIMIT 1").get();
+    const indexed=db.prepare("SELECT count(*) n,count(distinct e.id) verified FROM search_index s JOIN entity e "+
+      "ON e.file_path=s.file_path AND e.project_id=s.project_id AND e.id=s.entity_id WHERE s.type='entity'").get();
+    result.fts=indexed.verified===result.objects&&result.objects>0;
+    if(!result.fts)result.issues.push('fts');
+    const rows=db.prepare("SELECT e.id,e.file_path name FROM entity e JOIN note_content n ON e.id=n.entity_id AND e.project_id=n.project_id "+
+      "JOIN project p ON p.id=e.project_id WHERE p.name='memory-atlas' AND lower(e.file_path) GLOB '*.md' ORDER BY e.id").all();
+    result.indexed=rows.length;
+    const source=db.prepare('SELECT markdown_content body FROM note_content WHERE entity_id=? LIMIT 1');
+    const norm=x=>x.replace(/^\uFEFF/,'').replace(/\r\n/g,'\n').trim();
+    // В больших коллекциях сверяем весь перечень и выборку текстов. Пользователь видит объём проверки.
+    const step=Math.max(1,Math.ceil(rows.length/256));
+    for(const [i,row] of rows.entries()){
+      if(!files.delete(row.name)){result.missing++;sample('missing',row.name);continue;}
+      if(i%step)continue;
+      const path=join(A.catalog,row.name);
+      if(!regular(path)||fs.statSync(path).size>2097152)continue;
+      const actual=await fs.promises.readFile(path,'utf8');
+      if(norm(actual)!==norm(source.get(row.id)?.body||'')){result.changed++;sample('changed',row.name);}
+      result.checked++;
+    }
+    result.extra=files.size;
+    for(const name of files){if(result.examples.length>=5)break;sample('extra',name);}
+    if(result.missing||result.extra||result.changed||(!result.checked&&rows.length))result.issues.push('drift');
+    if(!result.indexedAt||Number(report?.cards)!==result.objects)result.issues.push('stamp');
+    const v=db.prepare("SELECT count(*) n,count(*) FILTER(WHERE embedding_status IS NOT 'ready') waiting,"+
+      "count(*) FILTER(WHERE source_type='entity' AND embedding_status='ready') passages,"+
+      "min(embedding_model) model,count(distinct embedding_model) kinds FROM search_vector_chunks").get();
+    result.waiting=v.waiting;result.vectors=v.n-v.waiting;result.fragments=v.passages;
+    result.model=typeof v.model==='string'?v.model.split(':').slice(1,-1).join(':').slice(0,110):null;
+    if(result.semantic){
+      result.encoder=hasMiniLM();
+      if(!result.encoder||!regular(A.uvx))result.issues.push('encoder');
+      result.stored=db.prepare('SELECT count(*) n FROM search_vector_embeddings_rowids').get().n;
+      if(!v.passages||v.waiting||result.stored!==result.vectors||report?.vectors!==v.n||
+         v.kinds!==1||!v.model?.endsWith('paraphrase-multilingual-MiniLM-L12-v2:384')||!regular(join(A.bin,'vec0.dll')))result.issues.push('vectors');
+    }
+    if(!['sqlite3.exe','rg.exe'].every(f=>regular(join(A.bin,f)))||
+      !['rank.sql','semantic.sql','search.sql','hints.json'].every(f=>regular(join(A.client,'query',f))))result.issues.push('tools');
+  }catch{result.issues.push('index');}finally{db?.close();}
+  result.state=!result.documents||!result.fts?'unavailable':result.issues.length?'partial':'ready';
+  return result;
+}
+
+async function localHealth(refresh){
+  // Совпавшие проверки из разных вкладок используют одно чтение.
+  const memo=A.index;
+  if(!memo.check&&(refresh||!(Date.now()-Date.parse(memo.health?.at)<15000))){
+    memo.check=inspectLocal().then(v=>{memo.health=v;}).finally(()=>{memo.check=null;});
+  }
+  await memo.check;
+  const counts=workloadCounts();
+  return {...memo.health,tickets:ticketProfile(),inbox:folder(A.inbox),recipient:regular(join(A.client,'recipient.txt')),
+    active:counts.running,waitingJobs:counts.waiting,lanes:A.runner.workload().limits};
+}
+function workloadCounts(){
+  let running=0,approval=0;
+  for(const [id,job] of A.jobs){
+    if(job.offer)approval++;
+    else if(A.active.has(id)&&!job.position?.())running++;
+  }
+  return {running,approval,waiting:A.jobs.size-running,total:A.jobs.size};
+}
+
+
+function workload(p){
+  const before=A.runner.workload(),action=p.action||'read';
+  expect(['read','apply','reset'].includes(action),'Уточните действие для нагрузки.');
+  if(action!=='read'){
+    expect(p.revision===before.revision,'Нагрузка уже изменена в другой вкладке. Обновите показания.',409);
+    const values=action==='reset'?before.stock:p.limits;
+    expect(A.runner.valid(values),'Выберите допустимые значения параллельности.');
+    const next=Object.fromEntries(Object.keys(before.stock).map(k=>[k,values[k]]));
+    const file=A.runner.settingsPath;
+    expect(!exists(file)||regular(file),'Параметры клиента недоступны.',409);
+    save(file,next);
+    A.runner.tune(next);
+  }
+  const current=A.runner.workload();
+  current.lanes.read={active:A.reading.size,pending:A.pending.length};
+  return {...current,at:now(),...workloadCounts(),
+    cores:A.os.availableParallelism(),freeGiB:Math.round(A.os.freemem()/107374182.4)/10};
+}
+
+function diagnostics(id){
+  const current=getJob(id),source=current.root?getJob(current.root):current;
+  const dir=safeDir(A.requests,source.id),opts=optionalReport(dir,'options.json')||{};
+  const coverage=optionalReport(dir,'coverage.json'),vectors=optionalReport(dir,'vectors.json');
+  const progress=optionalReport(dir,'progress.json',4194304);
+  const retrieval=optionalReport(dir,'retrieval.json'),changes=Array.isArray(retrieval?.changes)?retrieval.changes:[];
+  const methods=new Set((opts.links||[]).map(e=>e.to).filter(x=>['rx:match','exact:match'].includes(x)));
+  const category=opts.webOnly?'web':methods.size?'exact':coverage?.mode==='каталог'?'catalog':'text';
+  const steps=[];
+  if(Array.isArray(progress)){
+    for(const row of progress){
+      const stage=row.stage;
+      if(stage==='preview'||typeof stage!=='string'||!Number.isFinite(row.ms))continue;
+      if(steps.at(-1)?.stage===stage)continue;
+      steps.push({stage,ms:row.ms});
+    }
+  }
+  const modelError=regular(join(dir,'semantic-error.json'));
+  return {id,root:source.id,category,methods:[...methods],coverage,steps:steps.slice(0,80),
+    fullText:source.fullText||null,
+    queued:source.queueMs,first:source.firstMs,total:source.ms,done:!!source.done,
+    passMs:current.ms,pass:current.pass,engine:current.engine,generated:!!current.generated,
+    requestMode:opts.retrieval||source.retrieval||'unknown',semanticSources:opts.semanticSources!==false,
+    vectors:vectors?.phase==='ready'?{chunks:vectors.chunks,cached:vectors.cached,titles:vectors.titles,ms:vectors.ms,cold:vectors.cold,
+      contextModel:vectors.contextModel,profiles:vectors.profiles}:null,
+    semanticError:modelError,semantic:!modelError&&coverage?.mode==='по тексту и смыслу',
+    gptError:regular(join(dir,'retrieval-error.json')),
+    gpt:retrieval?{parts:changes.length,added:changes.reduce((n,x)=>n+(x.added?.length||0),0),
+      ordered:changes.reduce((n,x)=>n+(x.ranked?.length||0),0),omitted:retrieval.omitted||0}:null};
+}

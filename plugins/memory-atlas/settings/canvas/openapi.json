@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Атлас · локальные проекты и запросы",
-    "version": "0.6.9"
+    "version": "0.6.10"
   },
   "paths": {
     "/api/info": {
@@ -218,6 +218,18 @@
                   "semantic": {
                     "type": "boolean",
                     "description": "Использовать локальные векторы."
+                  },
+                  "depth": {
+                    "type": "integer", "enum": [3, 5, 8],
+                    "description": "Число материалов на часть обычного запроса. По умолчанию 5. Точные условия проверяются по всему срезу."
+                  },
+                  "semanticSources": {
+                    "type": "boolean",
+                    "description": "Включать сильное смысловое сходство без текстового совпадения в основания. При false смысл меняет порядок и даёт предложения для проверки."
+                  },
+                  "reranker": {
+                    "type": "string", "enum": ["minilm", "mpnet"],
+                    "description": "Локальное сопоставление содержания карточек. По умолчанию minilm. Выбирайте mpnet только при mpnet=true в info. Поиск фрагментов остаётся в MiniLM."
                   },
                   "assistant": {
                     "type": "boolean",
@@ -791,6 +803,7 @@
                     "type": "string",
                     "description": "Текст пометки вместо file."
                   },
+                  "priority": {"type":"string","enum":["background","normal","high","urgent"],"description":"Приоритет открытой заявки .ticket. По умолчанию normal. urgent только при явной просьбе прервать текущую работу. Для sealed оставьте normal."},
                   "sealed": {
                     "type": "boolean",
                     "description": "Зашифровать для получателя до передачи."
@@ -945,6 +958,7 @@
                     "type": "string",
                     "description": "Фраза об изменении. При подтверждении повторите полный предложенный текст. Для частных данных используйте отдельную закрытую передачу."
                   },
+                  "priority": {"type":"string","enum":["background","normal","high","urgent"],"description":"Приоритет открытой заявки .ticket. По умолчанию normal. urgent только при явной просьбе прервать текущую работу. Для sealed оставьте normal."},
                   "confirm": {
                     "type": "boolean",
                     "description": "Только после явного поручения пользователя передать данные."

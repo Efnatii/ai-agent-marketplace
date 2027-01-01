@@ -100,7 +100,7 @@ function run(file,args,cwd,options={}){
 }
 function task(dir,name,args=[],options={}){
   const id=basename(dir);
-  expect(good(id)&&['search','semantic','summarize','send','seal'].includes(name),'Недопустимая операция.');
+  expect(good(id)&&['search','semantic','summarize','ticket','send','seal'].includes(name),'Недопустимая операция.');
   return run(join(A.bin,'task.exe'),['--taskfile',join(A.client,'query','Taskfile.yml'),name,'ID='+id,
     'READ_FROM='+A.catalog,...args],dir,{log:name+'.log',...options});
 }

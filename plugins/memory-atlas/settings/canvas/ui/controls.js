@@ -274,7 +274,7 @@ window.AtlasTools=function({show,returnSheet,body,close,api,insert,escapeLabel,i
     }
     return bridge;
   }
-  function webBridge(plugin,back){
+  function webBridge(plugin,back,context='search'){
     record('bridge');
     const box=begin('Браузерный мост','mmBridge',back);
     const title=text('Проверяю подключение…','bridgeLabel'),intro=text('','mmHelp'),badge=mark('browser');
@@ -287,7 +287,7 @@ window.AtlasTools=function({show,returnSheet,body,close,api,insert,escapeLabel,i
     note.setAttribute('role','status');
     help.append(fold,stack);
     const check=button('Подключить',()=>read('connect'),'connectBridge','link',true);
-    const more=button(back?'К поиску':'Закрыть',()=>returnSheet(),'mmAccept',back?'forward':'check');
+    const more=button(back?context==='settings'?'К настройкам':'К поиску':'Закрыть',()=>returnSheet(),'mmAccept',back?'forward':'check');
     const bottom=make('mmEnd',check,more);
     const browser=node('select','bridgeBrowser');
     browser.setAttribute('aria-label','Браузер для установки расширения');
@@ -356,7 +356,7 @@ window.AtlasTools=function({show,returnSheet,body,close,api,insert,escapeLabel,i
         const caption=b.state==='bridge_unavailable'?'Запустить мост':'Подключить';
         check.setAttribute('aria-label',caption);check.lastElementChild.textContent=caption;
         if(ok&&!unavailable){
-          note.textContent=back?'Вернитесь к поиску. Ввод и поисковая система сохранены.':'В поле запроса нажмите «+» → «Интернет». Выберите поисковую систему, затем «Браузер» или «С вкладкой».';
+          note.textContent=back&&context==='settings'?'Подключение можно использовать в меню «Интернет».':back?'Вернитесь к поиску. Ввод и поисковая система сохранены.':'В поле запроса нажмите «+» → «Интернет». Выберите поисковую систему, затем «Браузер» или «С вкладкой».';
           note.hidden=false;
         }else if(action==='prepare'&&b.prepared){
           note.textContent='Файлы готовы. Загрузите папку в браузере и включите приём запросов Codex.';
@@ -393,13 +393,18 @@ window.AtlasTools=function({show,returnSheet,body,close,api,insert,escapeLabel,i
     removed.observe(body,{childList:true});
     read('status');
   }
+  function webDefault(book,defaultProvider){
+    const all=Object.keys(book);
+    const chosen=settings().webRoute,saved=savedRoute(savedRoute('kind')==='ai'?'ai':'normal');
+    const ids=[chosen==='chatgpt'?'chatgpt':null,saved,defaultProvider,savedRoute('normal'),...all];
+    return ids.find(k=>all.includes(k)&&(k!=='chatgpt'||chosen!=='off'))||all[0];
+  }
   function web(value,state={}){
     record('web');
     const prefs=flags(),services=prefs.search||{},book=services.book||{};
     const box=begin('Поиск в интернете','mmWeb'),available=Object.keys(book);
     if(!available.length){box.append(text('В настройках клиента нет доступных источников.','mmHelp'));return;}
-    const accountMode=settings().webRoute==='chatgpt'?'chatgpt':null;
-    const first=[state.source,accountMode,savedRoute('kind')==='ai'?savedRoute('ai'):savedRoute('normal'),prefs.defaultProvider,available[0]].find(x=>available.includes(x));
+    const first=available.includes(state.source)?state.source:webDefault(book,prefs.defaultProvider);
     let source=first,ai=!!book[source].ai,bridge,account;
     const query=field('Только этот текст получит поисковик',state.text??value,'textarea','mmPublic');
     query.rows=2;
@@ -421,6 +426,8 @@ window.AtlasTools=function({show,returnSheet,body,close,api,insert,escapeLabel,i
       const q=query.value.trim();
       if(!q||q.length>(book[source].limit||1800))throw Error('Сократите текст для этого источника.');
       saveRoute(ai?'ai':'normal',source);saveRoute('kind',ai?'ai':'normal');
+      const next=source==='chatgpt'?'chatgpt':'off';
+      if(settings().webRoute!==next)saveSettings({...settings(),webRoute:next});
       insert('['+escapeLabel(q)+'](web:'+(source==='brave'?'strict':source)+')');
     },note,'forward');
     const subset=v=>available.filter(k=>!!book[k].ai===v);
@@ -729,14 +736,14 @@ window.AtlasTools=function({show,returnSheet,body,close,api,insert,escapeLabel,i
     }
     return chip;
   }
-  function engineOptions(current,select,help){
+  function engineOptions(current,select,help,access){
     const wrap=make('engineChoice'),controls=[],values=[['extract','Выдержки'],['local','Локально'],['chatgpt','ChatGPT']];
     wrap.setAttribute('role','group');wrap.setAttribute('aria-label','Источник сводки');
     let account=null;
     const draw=()=>{
       for(const b of controls)b.setAttribute('aria-pressed',String(b.dataset.engine===current));
       if(help)help.textContent=current==='chatgpt'?(account?.ok?'Перед отправкой покажу фрагменты':account?.note||'Проверяю вход…'):
-        current==='local'?'На устройстве · черновик со ссылками':'Быстро · только выдержки';
+        current==='local'?'Qwen3.5 2B · llama.cpp · на устройстве':'Выдержки · без генерации';
     };
     for(const [k,name] of values){
       const b=button(name,async()=>{
@@ -749,15 +756,17 @@ window.AtlasTools=function({show,returnSheet,body,close,api,insert,escapeLabel,i
     }
     draw();
     safe(async()=>{
-      account=await api('account');if(!wrap.isConnected)return;
+      // При смене раздела элементы временно сняты с экрана. Ответ нужен и при возврате.
+      account=await (access||api('account'));
       const g=controls[2];g.disabled=false;g.dataset.hint=account.note;
       g.classList.toggle('notReady',!account.ok);draw();
     })();
     return wrap;
   }
-  function engine(){
-    const box=begin('Модели клиента','mmEngine'),s=settings(),opts=flags();
-    const result={...s,gpt:{...s.gpt}},device=text('На устройстве','mmHelp');
+  function engine(back=null,host=null){
+    const box=host?make('mm mmEngine'):begin('Модели клиента','mmEngine',back),s={...settings()},opts=flags();
+    if(host)host.append(box);
+    const result={...s,gpt:{...s.gpt}},device=text('','mmHelp');
     const more=button('Проходы',()=>{extra.hidden=!extra.hidden;more.setAttribute('aria-expanded',String(!extra.hidden));if(!extra.hidden)pulse(extra);},'mmPassMore','repeat',true);
     const extra=make('mmPassOptions'),seed=field('Seed',s.seed??'','text'),times=field('Проходы',s.passes||1,'number');
     const dice=button('Новый случайный seed',()=>{seed.value=String(crypto.getRandomValues(new Uint32Array(1))[0]%4294967295);pulse(seed);},'mmDice','dice');
@@ -774,7 +783,7 @@ window.AtlasTools=function({show,returnSheet,body,close,api,insert,escapeLabel,i
     const roles=make('taskRoutes'),clouds=[];
     const hint=text('','mmHelp roleHelp');
     const tasks=[
-      ['retrieval','Поиск по смыслу',s.semantic&&opts.semantic,'Текст','Локально','GPT подбирает синонимы и сортирует выдержки.'],
+      ['retrieval','Подбор источников',s.semantic&&opts.semantic,'Текст','Локально','GPT уточняет подбор после локального поиска.'],
       ['vision','Изображения',opts.vision,'OCR','Локально','GPT увидит изображение целиком, включая метаданные.'],
       ['edits','Правки',opts.assistant,'Правила','Локально','GPT предлагает замену, если правило не распознало правку.'],
       ['webRoute','Интернет',false,'Поисковик',null,'Только запросы, отмеченные для интернета.']
@@ -798,6 +807,10 @@ window.AtlasTools=function({show,returnSheet,body,close,api,insert,escapeLabel,i
         for(const item of options.children)item.setAttribute('aria-pressed',String(item.dataset.value===v));
         describe();
       };
+      if(key==='webRoute')box.syncWeb=()=>{
+        const next=settings().webRoute;
+        if(next&&s.webRoute!==next){s.webRoute=next;choose(next);}
+      };
       for(const [v,name] of [['off',off],['local',local],['chatgpt','GPT']]){
         if(!name)continue;
         const control=button(name,()=>choose(v),'modelPick');
@@ -809,14 +822,15 @@ window.AtlasTools=function({show,returnSheet,body,close,api,insert,escapeLabel,i
       }
       line.append(text(label,'taskName'),options,picks.get(key));roles.append(line);choose(mode);
     }
+    const access=api('account').catch(()=>({ok:false,note:'Не удалось проверить вход. Откройте настройки ещё раз.'}));
     safe(async()=>{
-      const account=await api('account');if(!box.isConnected)return;
+      const account=await access;
       for(const control of clouds){
         control.disabled=!account.ok||control.dataset.task==='webRoute'&&!opts.web?.includes('chatgpt');
         if(!account.ok)control.dataset.hint=account.note;
       }
     })();
-    const group=engineOptions(result.engine,k=>{select(k);describe();},device);
+    const group=engineOptions(result.engine,k=>{select(k);describe();},device,access);
     group.setAttribute('aria-label','Сводка и повторные ответы');
     const top=make('summaryChoice',text('Сводка','taskName'),group,picks.get('engine'));
     box.append(top,roles,area);
@@ -828,7 +842,11 @@ window.AtlasTools=function({show,returnSheet,body,close,api,insert,escapeLabel,i
         if(!times.value||!times.checkValidity())throw Error('За один раз можно запросить от 1 до 32 проходов.');
         result.passes=Number(times.value);result.seed=result.engine==='local'&&seed.value?Number(seed.value):undefined;
       }else{delete result.passes;delete result.seed;delete result.usePrevious;}
-      result.semantic=result.retrieval!=='off';saveSettings(result);close();
+      const current=settings();
+      for(const k of ['depth','semanticSources','reranker'])if(k in current)result[k]=current[k];
+      if(s.webRoute!==current.webRoute&&result.webRoute===s.webRoute)result.webRoute=current.webRoute;
+      if(result.webRoute==='off'&&savedRoute('ai')==='chatgpt'&&savedRoute('kind')==='ai')saveRoute('kind','normal');
+      result.semantic=result.retrieval!=='off';saveSettings(result);if(host)close();else returnSheet();
     },make('deviceHelp',device,hint));
   }
   async function area(value){
@@ -880,17 +898,17 @@ window.AtlasTools=function({show,returnSheet,body,close,api,insert,escapeLabel,i
     const ok=commit(box,'Сохранить адрес',()=>{
       const url=urlValue(fieldUrl.value);
       if(!url)return;
-      save(url.href);close();
+      save(url.href);returnSheet();
     },note);
     function update(){
       const entry=fieldUrl.value.trim(),u=urlValue(entry);
       reset.hidden=!entry&&!value;ok.disabled=!u;open.hidden=!u;
       line.classList.toggle('hasError',!!entry&&!u);
-      description.textContent='Поиск работает на этом устройстве. Сервер открывается в браузере по ссылке.';
+      description.textContent='Внешняя страница откроется только по нажатию. Клиент использует локальный каталог.';
       note.textContent=entry&&!u?'Введите URL с http или https без пароля.':!entry?'Адрес сервера не указан.':'Ссылка сохраняется только в этом браузере.';
     }
     fieldUrl.addEventListener('input',update);enter(fieldUrl,ok);
     update();toFocus(fieldUrl);
   }
-  return {modelField,modelLine,modelName,ensureGPT,taskNames,engineOptions,inlineNumbers,storage,link,dates,exact,web,webBridge,bridgeStatus,ledger,tags,access,engine,area,consent,chips,toggle,commit,begin,button,make,text,field,mark,pulse,enter};
+  return {webDefault,webApps,webAccount,savedRoute,saveRoute,modelField,modelLine,modelName,ensureGPT,taskNames,engineOptions,inlineNumbers,storage,link,dates,exact,web,webBridge,bridgeStatus,ledger,tags,access,engine,area,consent,chips,toggle,commit,begin,button,make,text,field,mark,pulse,enter};
 };

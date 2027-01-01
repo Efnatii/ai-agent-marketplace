@@ -76,6 +76,7 @@ tasks:
           && test -s nodes/projects.fn && test -s node_modules/node-red/red.js
           && test -s nodes/attest.fn && test -s nodes/passes.fn && test -s nodes/repeat.fn
           && test -s adapters.cjs && test -s vectors.py
+          && test -s nodes/health.fn && test -s ui/preferences.js && test -s ui/preferences.css
           && test -s ui/writing.css && test -s ui/controls.js && test -s ui/readers.js
           && test -s ui/writer.js && test -s ui/paper.css
           && test -s nodes/device.fn && test -s nodes/journal.fn

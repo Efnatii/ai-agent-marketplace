@@ -19,7 +19,9 @@ INSERT INTO checks SELECT count(*)>0 FROM questions;
 CREATE VIRTUAL TABLE q USING fts5(body,tokenize='unicode61 remove_diacritics 2');
 INSERT INTO q(rowid,body) SELECT id,subject||' '||body FROM questions;
 CREATE VIRTUAL TABLE tokens USING fts5vocab(q,instance);
+-- atlas:cards
 CREATE VIRTUAL TABLE cards USING fts5(name,body,tokenize='unicode61 remove_diacritics 2');
+-- atlas:files
 -- Необязательная зафиксированная область клиента. Отбор всегда предшествует ранжированию.
 CREATE TEMP TABLE requested AS SELECT CAST(readfile('scope.json') AS TEXT) spec;
 CREATE TEMP TABLE allowed(name TEXT PRIMARY KEY);
@@ -36,21 +38,33 @@ INSERT INTO cards(name,body)
  AND ((SELECT spec FROM requested) IS NULL OR substr(rel,2) IN (SELECT name FROM allowed))
  ORDER BY name;
 INSERT INTO checks SELECT count(*)>0 OR (SELECT spec FROM requested) IS NOT NULL FROM cards;
+-- atlas:terms
 CREATE VIRTUAL TABLE words USING fts5vocab(cards,row);
 CREATE TABLE terms AS SELECT term,doc FROM words;
 CREATE UNIQUE INDEX lookup ON terms(term);
 CREATE INDEX stem ON terms(substr(term,1,5));
+-- atlas:query
 CREATE TABLE hints AS SELECT json_extract(value,'$.root') root,json_extract(value,'$.expand') extra FROM json_each(CAST(readfile((SELECT prefs FROM library)) AS TEXT));
 CREATE TABLE wanted AS
  SELECT doc id,term,count(*) weight FROM tokens
  WHERE (length(term)>=3 OR term GLOB '*[0-9]*') AND length(term)<=100
- AND term NOT IN ('для','или','нам','нужно','где','как','что','чем','его','при','все','это','так','есть','что','можно','без','про','the','and','with','from','for','нужен','найти','какие','какая','было','найди','проверь','какой')
+ AND term NOT IN ('для','или','нам','нужно','где','как','что','чем','его','при','все','это','так',
+   'есть','можно','без','про','the','and','with','from','for','нужен','найти','какие','какая',
+   'было','найди','проверь','какой','почему','чтобы','how','can','what','who','are','where','into',
+   'does','have','which','you','your','has','this','our','not','that','кто','если','нет',
+   'надо','хотел','только','уже','там','эти','когда','этого','такой','такое','такая','также','этот',
+   'вот','сколько','своей','потом','любой','какую','мне','могу','была','будет','нас','мои','мой',
+   'моя','могут','чего','чей','вам','свои','подскажи','расскажи','том','theirs','any','when','why',
+   'would','will','was','could','tell','more','please','find','some','should','there','about')
  GROUP BY doc,term;
 -- Не подменяем отсутствующий артикул сходством с заголовком. Список сохраняется также при частичном совпадении.
 CREATE TABLE identifiers AS SELECT DISTINCT w.id,w.term,t.doc IS NOT NULL present
  FROM wanted w LEFT JOIN terms t USING(term)
  WHERE w.term GLOB '*[0-9]*' AND (length(w.term) BETWEEN 5 AND 100 OR
- (length(w.term) BETWEEN 2 AND 4 AND w.term GLOB '*[^0-9]*'));
+  (length(w.term) BETWEEN 2 AND 4 AND w.term GLOB '*[^0-9]*'))
+  AND (w.term NOT IN ('2d','3d','4d','2д','3д','4д') OR
+       EXISTS(SELECT 1 FROM wanted z WHERE z.id=w.id AND (z.term GLOB 'артикул*' OR z.term IN ('код','sku','арт'))) OR
+       NOT EXISTS(SELECT 1 FROM wanted z WHERE z.id=w.id AND z.term!=w.term));
 CREATE INDEX identifiers_lookup ON identifiers(id);
 CREATE VIRTUAL TABLE positions USING fts5vocab(cards,instance);
 CREATE TABLE anchored AS SELECT DISTINCT i.id,p.doc card
@@ -79,5 +93,6 @@ CREATE TEMP TABLE first_hits AS
 CREATE TABLE hits AS SELECT id,card,score,evidence FROM first_hits;
 CREATE INDEX candidates_for_part ON hits(id,card);
 CREATE TABLE semantic(id INTEGER,card INTEGER,similarity REAL,evidence TEXT,PRIMARY KEY(id,card));
+CREATE TABLE title_hits(id INTEGER,card INTEGER,similarity REAL,evidence TEXT,PRIMARY KEY(id,card));
 CREATE TABLE methods(mode TEXT NOT NULL);
 INSERT INTO methods VALUES('по тексту');

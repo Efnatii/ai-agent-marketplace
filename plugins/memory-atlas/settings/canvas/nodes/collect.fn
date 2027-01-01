@@ -372,6 +372,11 @@ function collect(dir,scope,exact){
       const q=parts.get(hit.id),question=q?q.subject+' '+q.body:'';
       const reuse=data.has(hit.card);
       const x=loadCard(hit.card,'hit',hit.evidence,hit.similarity,question);
+      if(!exact&&!reuse){
+        const only=hit.by_text===null;
+        x.retrieval={text:hit.by_text,meaning:hit.by_meaning,passage:hit.passage,heading:hit.heading,context:hit.context,bm25:hit.bm25};
+        if(only)x.via=hit.passage!=null?'по смыслу':hit.context!=null?'по смыслу карточки':'по смыслу заголовка';
+      }
       if(!facts.has(hit.id))facts.set(hit.id,[]);
       const matches=matched?matched.all(hit.id,hit.card):[];
       if(matches.length){
@@ -395,6 +400,7 @@ function collect(dir,scope,exact){
     }
     for(const hit of db.prepare('SELECT * FROM nearby WHERE id IN (SELECT id FROM unique_questions WHERE id=leader) ORDER BY id,position').iterate()){
       const x=loadCard(hit.card,'possible',hit.evidence,hit.similarity);
+      if(x.role==='possible'&&hit.reason==='words')x.via='по части слов';
       if(!suggestions.has(hit.id))suggestions.set(hit.id,[]);
       suggestions.get(hit.id).push(x.card);
     }
@@ -478,7 +484,7 @@ function collect(dir,scope,exact){
     for(const q of questions){
       const id=separate?'q'+q.id:'query';
       if(separate){nodes.set(id,{id,role:q.hits.length?'part':'gap',title:cap(q.title,100)});link('query',id,'часть');}
-      for(const h of q.hits)link(id,'s'+h,'совпадение');
+      for(const h of q.hits)link(id,'s'+h,data.get(h)?.retrieval?.text===null?'по смыслу':'совпадение');
       for(const h of q.similar)link(id,'s'+h,'сходство');
     }
     const graph={nodes:[...nodes.values()],edges:[...edges.values()]};

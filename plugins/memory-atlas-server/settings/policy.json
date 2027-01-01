@@ -1,4 +1,13 @@
 {
+  "tickets": {
+    "maxBytes": 268435456,
+    "maxFiles": 128,
+    "allowUrgent": true,
+    "interruptModels": true,
+    "maxWorkers": 3,
+    "reserveMiB": 3072,
+    "workerMiB": 1024
+  },
   "maxExtractionBytes": 67108864,
   "maxUnpackedBytes": 134217728,
   "text": [

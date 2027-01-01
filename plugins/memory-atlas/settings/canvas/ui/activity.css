@@ -77,20 +77,6 @@
 #atlas .desk .paper .engineChoice .modelPick[aria-pressed=true]{color:var(--spot);background:white}
 #atlas .sv .paper .mmButton.notReady{opacity:.62}
 #atlas .sv .paper .passInputs .engineChoice{margin-bottom:8px}
-#atlas .sv .surface .compose .cloudChoice{position:absolute;right:calc(var(--pad) + 2 * var(--tool) + 9px);bottom:calc((var(--height) - var(--tool))/2);color:var(--spot);font-size:11px;line-height:1;font-weight:650;letter-spacing:.025em}
-#atlas .sv .surface.blank .compose .cloudChoice{bottom:12px;right:102px;width:36px;min-height:35px}
-#atlas .sv .surface:not(.blank) .compose{padding-right:calc(var(--tail) + var(--tool) + 4px)}
-#atlas .sv .surface:not(.blank) .compose .leaving{width:calc(100% - var(--lead) - var(--tail) - var(--tool) - 4px)}
-#atlas .sv .surface .compose .cloudChoice{display:grid;place-items:center;color:var(--muted);border-radius:50%}
-#atlas .sv .surface .compose .cloudChoice svg{width:17px;height:17px}
-#atlas .sv .surface .compose.usesGPT .cloudChoice{color:var(--pencil)}
-#atlas .sv .surface .compose.usesGPT .cloudChoice:after{content:"";position:absolute;right:4px;top:5px;width:5px;height:5px;border-radius:50%;background:currentColor}
-#atlas .sv .surface .compose .cloudChoice:is(:hover,:focus-visible){background:var(--soft);color:var(--ink)}
-#atlas .print .surface .compose .cloudChoice{border-radius:2px}
-#atlas .desk .surface .compose .cloudChoice{border-radius:8px}
-@container(max-width:460px){
- #atlas .sv .surface:not(.blank) .compose .cloudChoice{right:calc(var(--pad) + 2 * var(--tool) + 1px)}
-}
 @container(max-width:360px){
  #atlas .sv .surface .compose,#atlas .sv .surface:not(.blank) .compose,#atlas .sv .surface.blank .compose{width:calc(100cqw - 66px);left:calc(50% - 18px)}
  #atlas .sv .answer .actions{gap:4px;justify-content:space-between}

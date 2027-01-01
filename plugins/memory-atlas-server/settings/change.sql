@@ -43,6 +43,11 @@ WITH checked AS (
    WHEN p.op<>'add' AND h.writable<>1 AND p.editable<>1 THEN 'protected'
    WHEN p.op='edit' AND coalesce(p.policy->>'$.changes.update',0)<>1 THEN 'protected'
    WHEN p.op='delete' AND coalesce(p.policy->>'$.changes.archive',0)<>1 THEN 'protected'
+    WHEN EXISTS (SELECT 1 FROM ticket_files f WHERE f.file=p.file)
+     AND EXISTS (SELECT 1 FROM json_each(p.assets) a
+       WHERE NOT EXISTS(SELECT 1 FROM ticket_files f JOIN receipts r ON r.file=f.file
+         WHERE f.request=p.tag AND r.kind='данные' AND r.sha256=a.value AND r.status IN ('indexed','ai-error','review'))
+       AND NOT EXISTS(SELECT 1 FROM json_each(h.assets) old WHERE old.value=a.value)) THEN 'invalid'
    ELSE 'accepted' END verdict
  FROM parsed p LEFT JOIN branch_heads h ON h.family=p.family AND h.item=p.item)
 INSERT INTO changes(receipt,request,op,base,decision,title,body,writable,refs,assets)

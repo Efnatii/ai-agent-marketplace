@@ -13,6 +13,8 @@
 <link rel="stylesheet" href="/assets/activity.css">
 <link rel="stylesheet" href="/assets/journal.css">
 <link rel="stylesheet" href="/assets/overview.css">
+<link rel="stylesheet" href="/assets/preferences.css">
+<script defer src="/assets/preferences.js"></script>
 <script defer src="/assets/overview.js"></script>
 <script defer src="/assets/journal.js"></script>
 <script defer src="/assets/activity.js"></script>
@@ -44,17 +46,18 @@
           </button>
         </div>
         <button class="bridgeLaunch" data-key="bridge" aria-label="Браузерный мост" data-hint="Браузерный мост" hidden><i data-icon="browser"></i></button>
-        <button class="memory" data-key="memory" aria-label="Memory и устройство" aria-expanded="false">
+        <button class="prefLaunch" data-key="settings" aria-label="Настройки клиента" aria-keyshortcuts="Control+," aria-haspopup="dialog" data-hint="Настройки · Ctrl + ,"><i data-icon="tune"></i></button>
+        <button class="memory" data-key="memory" aria-label="Память" data-hint="Память" aria-expanded="false">
           <svg width="26" height="26" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><ellipse cx="16" cy="16" rx="6.9" ry="14.4" transform="rotate(32 16 16)"/><ellipse cx="16" cy="16" rx="6.9" ry="14.4" transform="rotate(92 16 16)"/><ellipse cx="16" cy="16" rx="6.9" ry="14.4" transform="rotate(152 16 16)"/></svg>
-          <span>Memory</span><i data-icon="out"></i>
+          <span>Память</span><i class="indexLight" aria-hidden="true"></i>
         </button>
         <div class="hostInfo" hidden>
+          <button class="statusItem" data-key="device"><i class="indexLight" aria-hidden="true"></i><span><strong>Локальная память</strong><small>Проверяю индекс…</small></span><i data-icon="forward"></i></button>
           <button data-key="library"><i data-icon="layers"></i>Разделы памяти<i data-icon="forward"></i></button>
           <button data-key="deliveries"><i data-icon="tray"></i>Передачи<i data-icon="forward"></i></button>
           <button data-key="versions"><i data-icon="history"></i>История версий<i data-icon="forward"></i></button>
-          <button data-key="bridgeHelp" hidden><i data-icon="browser"></i>Браузерный мост</button>
-          <button data-key="device"><i data-icon="tune"></i>Контекст устройства<i data-icon="forward"></i></button>
-          <button data-key="storage"><i data-icon="out"></i>Хранилище<i data-icon="forward"></i></button>
+          <button data-key="bridgeHelp" hidden><i data-icon="browser"></i>Браузерный мост<i data-icon="forward"></i></button>
+          <button data-key="storage" hidden><i data-icon="out"></i>Открыть хранилище<i data-icon="out"></i></button>
         </div>
       </header>
       <div class="results">
@@ -88,6 +91,7 @@
               <button class="more" data-key="open"><i data-icon="document"></i><span>subAGENTS.md</span><i data-icon="out"></i></button>
               <button class="expand" data-key="proof" aria-label="Источники"><i data-icon="layers"></i></button>
               <button class="expand" data-key="rows" aria-label="Строки таблиц" hidden><i data-icon="cellGrid"></i></button>
+              <button class="expand" data-key="how" aria-label="Как найден ответ" data-hint="Ход поиска" hidden><i data-icon="signal"></i></button>
               <button class="expand" data-key="passes" aria-label="Ещё ответ" hidden><i data-icon="repeat"></i></button>
               <button class="expand" data-key="map" aria-label="Граф проекта"><i data-icon="network"></i></button>
             </div>
@@ -115,9 +119,7 @@
         <button class="shift" data-key="shift" title="Изменить память · Alt+→" aria-label="Перейти к изменениям" aria-pressed="false"><i data-icon="forward"></i></button>
         <textarea rows="1" spellcheck="false" aria-label="Запрос в Markdown" placeholder="Что найти в памяти?"></textarea>
         <textarea class="changeText" rows="1" spellcheck="false" aria-label="Изменение памяти в Markdown" placeholder="Что запомнить или изменить?" hidden></textarea>
-        <button class="cloudChoice" data-key="assembly" aria-haspopup="dialog" aria-label="Модели клиента" data-hint="Модели клиента"><i data-icon="tune"></i></button>
         <button class="binding" data-key="binding" hidden></button>
-        <button class="projectMap" data-key="projectMap" title="Полотно проекта" aria-label="Полотно проекта" hidden><i data-icon="network"></i></button>
         <button class="add" data-key="menu" aria-label="Добавить в запрос" aria-expanded="false"><i data-icon="plus"></i></button>
         <button class="edit" data-key="editor" title="Раскрыть редактор" aria-label="Раскрыть редактор"><i data-icon="enlarge"></i></button>
         <button class="search" data-key="search" aria-label="Выполнить запрос" title="Выполнить · Ctrl + Enter"><i data-icon="search"></i></button>
@@ -131,7 +133,6 @@
           <button data-add="scope"><i data-icon="file"></i>Область</button>
           <button data-add="date"><i data-icon="calendar"></i>Срез по дате</button>
           <button data-add="exact"><i data-icon="exact"></i>Строка или .*</button>
-          <button data-add="engine"><i data-icon="tune"></i>Модели клиента</button>
           <button data-add="follow"><i data-icon="branch"></i>Уточнить вопрос</button>
           <button data-add="target"><i data-icon="pencil"></i>Указать запись</button>
           <button data-add="link"><i data-icon="network"></i>Связи</button>

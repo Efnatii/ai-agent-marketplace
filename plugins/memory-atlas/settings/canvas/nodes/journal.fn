@@ -14,6 +14,7 @@ const journalViews={
   change:'Поле правки памяти',question:'Поле запроса к памяти',web:'Параметры веб-поиска',
   browser:'Открыт веб-источник',webmap:'Карта веб-поиска',receipt:'Открыта квитанция',
   storage:'Открыт интерфейс хранилища',device:'Открыт контекст устройства',editor:'Открыт редактор',
+  preferences:'Настройки клиента',lookup:'Ход поиска',health:'Проверка готовности памяти',tuning:'Изменены настройки клиента',
   edition:'Сведения о редакции',sources:'Просмотр оснований ответа',fault:'Ошибка интерфейса'
 };
 function journalView(p){
@@ -30,6 +31,7 @@ const journalCommands={
   websetup:'Проверка моста',stop:'Остановка запроса',models:'Загрузка моделей',account:'Проверка аккаунта',
   receipt:'Чтение квитанции',versions:'Чтение версии',source:'Чтение источника',board:'Чтение полотна',
   library:'Чтение каталога',material:'Чтение материалов',preview:'Просмотр',targets:'Доступные записи',
+  workload:'Нагрузка клиента',health:'Готовность индекса',diagnostics:'Ход поиска',
   info:'Состояние клиента',status:'Статус запроса',history:'История',activity:'Обновление очереди'
 };
 function journalRecord(verb,p,out,code=0){
@@ -43,6 +45,13 @@ function journalRecord(verb,p,out,code=0){
       const reg=read(projectsFile);
       project=reg.items.some(x=>x.id===p?.project)?p.project:reg.current;
     }
+  }else if(verb==='workload'&&['apply','reset'].includes(p.action)){
+    subject=p.action==='apply'?'Изменены лимиты клиента':'Возвращены лимиты профиля';
+    const t=out.limits;
+    note='Поиск '+t.read+' · сводки '+t.summary+' · GPT '+t.gpt+' · интернет '+t.web;
+  }else if(verb==='health'&&p.refresh){
+    if(out.state!=='ready')stage='review';
+    note=out.documents+' карточек · '+out.vectors+' векторов';
   }else if(verb==='projects'&&['select','rename'].includes(p.action)){
     const match=out.items.find(t=>t.id===p.id);
     if(!match)return;
@@ -98,7 +107,7 @@ function logAction(...args){
   try{journalRecord(...args);}catch{journal.lost++;journal.revision++;}
 }
 function journalVersion(){
-  const names=[projectsFile,changesDir,A.requests,join(A.catalog,'Версии.json'),join(A.catalog,'Операции.json'),join(A.userDir,'events.sqlite')];
+  const names=[projectsFile,changesDir,A.requests,join(A.catalog,'Версии.json'),join(A.catalog,'Операции.json'),join(A.catalog,'Тикеты.json'),join(A.userDir,'events.sqlite')];
   const key=names.map(f=>{try{const s=fs.statSync(f);return s.mtimeMs+':'+s.size;}catch{return '-';}});
   return crypto.createHash('sha256').update([journal.session,journal.revision,...key].join('|')).digest('hex').slice(0,24);
 }
@@ -187,6 +196,11 @@ async function journalSnapshot(version){
     if(item){items.push(item);return;}
     const sent=await journalJSON(join(A.requests,id,'receipt.json'),true);
     if(!sent){warn('Запросы без статуса');return;}
+    if(sent.state==='unconfirmed'){
+      items.push({key:'u'+id,id,at:logDate(sent.received),kind:'transfer',stage:'error',
+        title:'Передача .ticket не подтверждена',note:'Перед повтором проверьте очередь · '+id});
+      return;
+    }
     // Для вложений правки имя каталога — ID передачи, а ID операции находится в конце метки.
     const pair=/^(ветка|данные)__.+__([a-f0-9]{32})\.[^.]+$/u.exec(sent.label||'');
     const op=good(sent.id)?sent.id:pair?.[2]||id;
@@ -210,7 +224,7 @@ async function journalSnapshot(version){
     const c=await journalJSON(join(changesDir,file.name));
     if(!good(c.id)||file.name!==c.id+'.json')throw Error('id');
     const send=c.op==='submit',match=byRequest.get(c.id);
-    const pub=c.sealed?null:send?intakeIssue(c,{intakes:receipts}).publication:
+    const pub=c.sealed?null:send?intakeIssue(c,{intakes:receipts,tickets:events.tickets}).publication:
       match&&match.scope===c.scope&&match?.object===c.object?match:null;
     const v=published.get(pub?.token),at=logDate(c.received||c.created);
     const deliveries=(transfers.get(c.id)||[]).sort((a,b)=>(a.at||'').localeCompare(b.at||''));
@@ -218,14 +232,30 @@ async function journalSnapshot(version){
       note:d.sealed?'Передан зашифрованный пакет':d.asset?'Передано вложение правки':'Передано в очередь',transfer:d.id}));
     if(!steps.length)steps.push({stage:c.sealed?'sealed':'sent',at,note:c.sealed?'Передан зашифрованный пакет':'Передано в очередь'});
     transfers.delete(c.id);
-    const stage=c.sealed?'sealed':pub?.decision||'waiting';
+    const ticket=events.tickets?.get(c.id);
+    const level=({background:'Фоновый',normal:'Обычный',high:'Высокий',urgent:'Срочный'})[c.priority];
+    const priority=c.transport==='ticket'?('.ticket · '+level):'';
+    const stages={queued:'waiting',running:'processing',staging:'prepare',invalid:'invalid',review:'review',
+      prepared:'prepared',retry:'retry',paused:'paused',resumed:'resumed',duplicate:'duplicate',collision:'collision',verified:'verified',done:'processed'};
+    const stage=c.sealed?'sealed':pub?.decision||(ticket?.stage==='done'?'waiting':stages[ticket?.stage]||'waiting');
+    if(priority)steps[0].note+=' · '+priority;
+    for(const entry of ticket?.history||[]){
+      const at=logDate(entry.at),key=stages[entry.event];
+      if(key&&at)steps.push({stage:key,at});
+    }
     if(pub){
       known.add(pub.token);
-      steps.push({stage,at:logDate(v?.processed||pub.processed||pub.received),note:logText(pub.title)});
+      const processed=logDate(v?.processed||pub.processed||pub.received);
+      steps.push({stage,at:processed,note:logText(pub.title)});
+      steps.sort((a,b)=>String(a.at).localeCompare(String(b.at)));
+      const last=steps.findLastIndex(x=>x.stage===stage);
+      if(last>=0&&last!==steps.length-1&&steps.at(-1).stage==='processed'){
+        steps[last].stage='processed';steps.at(-1).stage=stage;
+      }
     }
-    items.push({key:'c'+c.id,id:c.id,project:c.project||fallback.id,kind:send?'transfer':'change',action:'receipt',op:c.op,
+    items.push({key:'c'+c.id,id:c.id,project:c.project||fallback.id,kind:send?'transfer':'change',action:'receipt',op:c.op,done:c.sealed||!!pub||stage==='invalid',priority:c.priority,
       title:c.sealed?'Закрытый пакет':logText(c.title)||'Передача',stage,token:pub?.token,versioned:!!v,steps,at:steps.at(-1).at||at,
-      note:c.sealed?'':logText([c.scope,c.object,c.tag].filter(Boolean).join(' · '))});
+      note:c.sealed?'':logText([priority,c.scope,c.object,c.tag].filter(Boolean).join(' · '))});
   },()=>warn('Квитанции'));
   for(const batch of transfers.values())for(const t of batch){
     items.push({key:'t'+t.id,id:t.id,kind:'transfer',stage:t.sealed?'sealed':'sent',at:t.at,

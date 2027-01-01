@@ -1,12 +1,73 @@
-async function textIndex(dir,job){
-  // План уже разбит на фрагменты. Единственное ранжирование выполняем после проверки фильтров.
+// В памяти остаётся только последний индекс публикации, без запросов и их параметров.
+// Сверяем байты, а не дату файла. Для срезов и крупных библиотек действует обычная сборка SQLite.
+async function reuseIndex(file,source,scope,job){
+  const [prefix,schema,files,terms,suffix]=source.split(/^-- atlas:(?:cards|files|terms|query)\r?\n/m);
+  if(!suffix||!scope.paths.length||scope.paths.length>2048||scope.history||scope.end||scope.filters.length)return null;
+  let budget=4*1024*1024,slice=A.now();
+  const rows=[],sum=crypto.createHash('sha256').update(source);
+  for(const name of scope.paths){
+    const path=join(A.catalog,name),stat=fs.lstatSync(path);
+    if(!stat.isFile()||stat.size>budget)return null;
+    const body=fs.readFileSync(path);
+    if((budget-=body.length)<0)return null;
+    // Условия публикации из search.sql. В режиме без среза активны только обычные файлы Markdown.
+    if(name.startsWith('Знания/')&&body.includes('status: archived\n'))continue;
+    rows.push({name,bytes:Buffer.from(name),body});
+    if(A.now()-slice>12){await new Promise(ok=>setTimeout(ok,0));slice=A.now();}
+    if(job.cancelled)fail('Запрос остановлен.',409);
+  }
+  if(!rows.length)return null;
+  rows.sort((a,b)=>Buffer.compare(a.bytes,b.bytes));
+  for(const {bytes,body} of rows)sum.update(bytes.length+':').update(bytes).update(body.length+':').update(body);
+  const key=sum.digest('hex'),available=A.index.corpus;
+  const reuse=available?.key===key;
+  if(reuse){
+    await fs.promises.writeFile(file,available.data,{flag:'wx',mode:0o600});
+  }else{
+    const db=new A.DatabaseSync(file);
+    try{
+      db.exec('PRAGMA temp_store=MEMORY; BEGIN;'+schema);
+      const insert=db.prepare('INSERT INTO cards(name,body) VALUES(?,cast(? AS TEXT))');
+      for(const {name,body} of rows){
+        insert.run(name,body);
+        if(A.now()-slice>12){await new Promise(ok=>setTimeout(ok,0));slice=A.now();}
+        if(job.cancelled)fail('Запрос остановлен.',409);
+      }
+      db.exec(terms+'; COMMIT;');
+    }finally{db.close();}
+    if(fs.statSync(file).size<16*1024*1024)A.index.corpus={key,data:fs.readFileSync(file)};
+  }
+  return {script:prefix+suffix,reuse,count:rows.length};
+}
+async function textIndex(dir,job,simple,scope){
+  const start=A.now();
+  // Обычный вопрос проходит выборку и первичное ранжирование в одном процессе SQLite.
   const db=join(dir,'query.db'),sql=join(A.client,'query');
   expect(!exists(db)&&exists(join(dir,'sections.jsonl')),'Для подбора нужна новая папка запроса и список фрагментов.');
   fs.copyFileSync(join(dir,'sections.jsonl'),join(dir,'parts.jsonl'),fs.constants.COPYFILE_EXCL);
   const arg=f=>f.split(path.sep).join('/').replace(/'/g,"''");
   const context="CREATE TEMP TABLE library AS SELECT '"+arg(A.catalog)+"' path,'"+arg(join(sql,'hints.json'))+"' prefs; BEGIN;";
   const opts=['-batch','-bail','-init','NUL','-cmd',context,'query.db'];
-  await run(join(A.bin,'sqlite3.exe'),opts,dir,{log:'search.log',handle:job,stdin:utf(join(sql,'search.sql'))+'\nCOMMIT;\n'});
+  let script=utf(join(sql,'search.sql'))+'\n';
+  const cached=simple?await reuseIndex(db,script,scope,job):null;
+  if(cached)script=cached.script;
+  const indexed=Math.round(A.now()-start);
+  if(simple)script+=`
+    CREATE TABLE row_hits(id INTEGER,card INTEGER,line INTEGER,payload TEXT,PRIMARY KEY(id,card,line)) WITHOUT ROWID;
+    CREATE TEMP TABLE weights AS
+    WITH config AS MATERIALIZED (SELECT coalesce(CAST(readfile('options.json') AS TEXT)->>'$.projectScope','') scope)
+    SELECT cards.rowid card,
+      (CASE WHEN scope<>'' AND instr(body,'scope: "'||scope||'"') THEN 1.25 ELSE 1 END) *
+      (CASE WHEN name GLOB 'Вложения/*' THEN 1.65
+            WHEN name GLOB 'Реестр/*' OR name GLOB 'Наборы/*' OR name GLOB 'Связи/*' THEN 0.55 ELSE 1 END) factor
+    FROM cards CROSS JOIN config;
+    UPDATE hits SET score=hits.score*w.factor FROM weights w WHERE w.card=hits.card AND w.factor<>1;
+  `;
+  script+='COMMIT;\n';
+  if(simple)script+=utf(join(sql,'rank.sql'));
+  await run(join(A.bin,'sqlite3.exe'),opts,dir,{log:'search.log',handle:job,stdin:script});
+  return {strategy:cached?(cached.reuse?'reuse':'build'):'scope',checked:cached?.count||0,
+    preparationMs:indexed,totalMs:Math.round(A.now()-start)};
 }
 async function execute(id){
   const dir=safeDir(A.requests,id),job=A.jobs.get(id),opts=read(join(dir,'options.json'));
@@ -114,10 +175,16 @@ async function execute(id){
     if(input.length>12000)set('parts','Разбираю текст · '+Math.ceil(input.length/1024)+' тыс. знаков',13);
     const parts=await planSections(input,dir,origins);
     state.parts=parts.length;
-    set('search',parts.length>1?'Сопоставляю фрагменты · '+parts.length:'Сопоставляю материалы',18);
-    await textIndex(dir,job);
+    set('search',exact?'Проверяю точные условия':parts.length>1?'FTS5 · частей запроса '+parts.length:'Ищу по словам · FTS5 и BM25',18);
+    const norm=x=>compact(x).toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+    const simple=!exact&&!opts.parent&&!assets.length&&parts.length<=128&&!opts.links.some(x=>/^https?:\/\//i.test(x.to))&&
+      !parts.some(t=>compoundIds(t.text).length)&&!(()=>{
+        const titles=new Set(parts.map(t=>norm(t.text)));
+        return scope.paths.some(x=>titles.has(norm(basename(x).replace(/\.md$/i,''))));
+      })();
+    state.fullText=await textIndex(dir,job,simple,scope);
     if(exact)await literalHits(dir,patterns);
-    else {boost(dir,opts,assets);await rank(dir);}
+    else if(!simple){boost(dir,opts,assets);await rank(dir);}
     answer=collect(dir,scope,exact);
     if(!scope.paths.length)notes.push('В выбранном срезе нет публикаций. Снимите ограничение по дате или области.');
     preview();
@@ -132,17 +199,28 @@ async function execute(id){
       preview();
     }
     if(opts.semantic&&!exact&&scope.paths.length&&(!remote.length||localQuestion)){
-      try{
-        if(opts.retrieval==='chatgpt')await assistSearch(dir,job,set,notes);
-        else await meaning(id,dir,job,set);
-        answer=collect(dir,scope,false);
-        if(job.noMoreGPT)set('skipped','Без передачи фрагментов в GPT',64);
-      }catch(e){
-        if(job.cancelled)throw e;
-        save(join(dir,'semantic-error.json'),{message:e.message,cli:e.cliError||'',code:e.code||e.cliCode});
-        notes.push(e.public||'Поиск по смыслу недоступен. Сохранены текстовые совпадения.');
+      if(A.prefs.semantic){
+        try{
+          await meaning(id,dir,job,set);
+          answer=collect(dir,scope,false);
+        }catch(e){
+          if(job.cancelled)throw e;
+          save(join(dir,'semantic-error.json'),{message:e.message,cli:e.cliError||'',code:e.code||e.cliCode});
+          notes.push(e.public||'Поиск по смыслу недоступен. Сохранены текстовые совпадения.');
+        }
+        preview();
       }
-      preview();
+      if(opts.retrieval==='chatgpt'){
+        try{
+          if(await assistSearch(dir,job,set,notes))answer=collect(dir,scope,false);
+          if(job.noMoreGPT)set('skipped','Без передачи фрагментов в GPT',71);
+        }catch(e){
+          if(job.cancelled)throw e;
+          save(join(dir,'retrieval-error.json'),{message:e.message,code:e.code||e.cliCode});
+          notes.push(e.public||'Подбор GPT не завершён. Сохранён локальный результат.');
+        }
+        preview();
+      }
     }
     if((!exact||opts.engine==='chatgpt'&&answer.summary.mode!=='каталог')&&answer.summary.matched&&opts.assistant&&
        (!remote.length||localQuestion)&&!opts.links.some(x=>x.to==='atlas:extract')){
@@ -182,7 +260,7 @@ async function execute(id){
 }
 function release(id){
   A.reading.delete(id);
-  while(A.reading.size<Math.max(1,Math.min(6,Number(A.prefs.parallel)||1))&&A.pending.length){
+  while(A.reading.size<A.runner.readLimit()&&A.pending.length){
     const next=A.pending.shift();
     if(!A.jobs.has(next.id)||A.active.has(next.id))continue;
     A.active.add(next.id);A.reading.add(next.id);
@@ -192,5 +270,6 @@ function release(id){
     });
   }
 }
-if(A.jobs.has(msg.id)){A.pending.push({id:msg.id});release(null);}
+if(msg.resume===true)release(null);
+else if(A.jobs.has(msg.id)){A.pending.push({id:msg.id});release(null);}
 return null;

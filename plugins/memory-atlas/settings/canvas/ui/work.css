@@ -24,7 +24,7 @@
 #atlas .sv .actions{gap:12px}
 #atlas .sv .actions .expand{width:32px;height:32px;border-radius:50%}
 #atlas .sv .actions .expand:hover{background:var(--soft)}
-#atlas .sv .surface.onBoard :is(.projectMap,.step),#atlas .sv .surface.changing .step{display:none}
+#atlas .sv .surface.onBoard .step,#atlas .sv .surface.changing .step{display:none}
 #atlas .sv .surface.onBoard .head .ask{visibility:hidden}
 #atlas .sv .surface.onBoard .head{pointer-events:none}
 #atlas .sv .surface.onBoard .head>*{pointer-events:auto}

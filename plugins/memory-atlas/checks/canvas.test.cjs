@@ -11,6 +11,19 @@ const code=name=>readFileSync(join(__dirname,'../settings/canvas',name),'utf8');
 const {AtlasPrint,icons,AtlasBoard}=runInNewContext(code('ui/motion.js')+'\n'+code('ui/board.js')+'\n;({AtlasPrint,icons,AtlasBoard})',{
   window:{matchMedia:()=>({matches:true})},URL
 });
+test('Верхняя панель и меню добавления ссылаются на действующие обработчики',()=>{
+  const html=code('ui/index.html'),js=code('ui/canvas.js');
+  const buttons=new Set([...html.matchAll(/data-key="([^"]+)"/g)].map(m=>m[1]));
+  const additions=new Set([...html.matchAll(/data-add="([^"]+)"/g)].map(m=>m[1]));
+  assert.ok(buttons.has('settings')&&buttons.has('bridge')&&buttons.has('journal'));
+  assert.ok(additions.has('queue')&&!additions.has('settings'));
+  const from=js.indexOf('async function go(key)');
+  const go=js.slice(from,js.indexOf("view.addEventListener('pointerover'",from));
+  const option=js.slice(js.indexOf('async function option(key)'),js.indexOf('async function go(key)'));
+  for(const k of buttons)assert.ok(go.includes("case '"+k+"':"),k);
+  for(const k of additions)assert.ok(option.includes("key==='"+k+"'"),k);
+  assert.ok(!/<a\b[^>]*href=["'](?:#|javascript:)/i.test(html));
+});
 test('Тип документа, роль и значок не зависят от номера карточки',()=>{
   for(const [ext,symbol] of Object.entries({pdf:'leafPDF',xls:'cellGrid',xlsx:'cellGrid',ts:'code',cpp:'code',
     docx:'document',pptx:'slides',cdw:'bezier',mp4:'media',png:'photo',svg:'bezier',zip:'archive',newtype:'document'})){

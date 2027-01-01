@@ -32,7 +32,8 @@ CREATE TEMP TABLE sims AS
  SELECT u.leader,p.card,round(1.0-vec_distance_cosine(a.embedding,b.embedding),5) similarity,p.citation
  FROM qv u CROSS JOIN q.search_vector_embeddings a CROSS JOIN lib.search_vector_embeddings b
  JOIN passages p ON p.vector=b.rowid AND p.model=u.model
- WHERE a.rowid=u.vector AND b.embedding MATCH a.embedding AND b.k=60
+  WHERE a.rowid=u.vector AND b.embedding MATCH a.embedding AND b.k=60
+  AND b.rowid IN (SELECT vector FROM passages WHERE citation IS NOT NULL)
  AND b.project_id=(SELECT id FROM lib.project WHERE name='memory-atlas') AND p.citation IS NOT NULL;
 DELETE FROM semantic;
 WITH scored AS (

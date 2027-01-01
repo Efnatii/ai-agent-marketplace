@@ -12,26 +12,53 @@ module.exports=function adapters({userDir,models,prefs}) {
   mkdirSync(work,{recursive:true,mode:0o700});
   if(lstatSync(work).isSymbolicLink())throw Error('Unexpected link in inference folder');
 
+  const stock=Object.freeze({
+    read:Math.min(6,Math.max(1,Math.floor(Number(prefs.parallel)||1))),vectors:1,
+    summary:Math.min(2,Math.max(1,Math.floor(Number(prefs.parallelModels)||1))),gpt:2,web:4
+  });
+  const maximum=Object.freeze({read:6,vectors:1,summary:2,gpt:2,web:4});
+  const valid=s=>!!s&&Object.keys(maximum).every(k=>Number.isInteger(s[k])&&s[k]>=1&&s[k]<=maximum[k]);
+  let limits={...stock},revision=0,warning=false;
+  const settingsPath=join(userDir,'workload.json');
+  if(existsSync(settingsPath)){
+    try{
+      if(!lstatSync(settingsPath).isFile()||lstatSync(settingsPath).size>4096)throw Error('config');
+      const stored=JSON.parse(require('node:fs').readFileSync(settingsPath,'utf8'));
+      if(!valid(stored))throw Error('bounds');
+      for(const k of Object.keys(stock))limits[k]=stored[k];
+    }catch{warning=true;}
+  }
+  function workload(){
+    const lanes=Object.fromEntries([...tasks].map(([name,lane])=>[name,{active:lane.count,pending:lane.queue.length}]));
+    return {revision,warning,lanes,limits:{...limits},stock,maximum};
+  }
+  function tune(values){
+    if(!valid(values))throw Error('limits');
+    limits={...values};revision++;warning=false;
+    for(const [k,lane] of tasks){lane.capacity=limits[k];pump(lane);}
+  }
+
+  function pump(lane){
+    while(lane.queue.length&&lane.count<lane.capacity){
+      const item=lane.queue.shift();
+      item.job.aborts?.delete(item.abort);
+      item.job.position=null;
+      if(item.job.cancelled){item.reject(Error('cancelled'));continue;}
+      lane.count++;
+      Promise.resolve().then(item.operation).then(item.resolve,item.reject).finally(()=>{lane.count--;pump(lane);});
+    }
+  }
+
   // Лимит относится к тяжёлому этапу. Пока занята модель, подбор по тексту остаётся доступен.
   function limited(name,job,operation,waiting){
     let lane=tasks.get(name);
     if(!lane){
-      const capacity={vectors:1,summary:Math.max(1,Math.min(2,Number(prefs.parallelModels)||1)),gpt:2,web:4}[name];
+      const capacity=Object.hasOwn(limits,name)&&limits[name];
       if(!capacity)throw Error('unknown stage');
       lane={capacity,count:0,queue:[]};tasks.set(name,lane);
     }
     return new Promise((resolve,reject)=>{
       if(job.cancelled)return reject(Error('cancelled'));
-      function start(){
-        while(lane.queue.length&&lane.count<lane.capacity){
-          const item=lane.queue.shift();
-          item.job.aborts?.delete(item.abort);
-          item.job.position=null;
-          if(item.job.cancelled){item.reject(Error('cancelled'));continue;}
-          lane.count++;
-          Promise.resolve().then(item.operation).then(item.resolve,item.reject).finally(()=>{lane.count--;start();});
-        }
-      }
       const item={job,resolve,reject,operation};
       item.abort=()=>{
         const n=lane.queue.indexOf(item);
@@ -41,7 +68,7 @@ module.exports=function adapters({userDir,models,prefs}) {
       (job.aborts??=new Set()).add(item.abort);
       job.position=()=>lane.queue.indexOf(item)+1;
       lane.queue.push(item);
-      start();
+      pump(lane);
     });
   }
 
@@ -160,7 +187,7 @@ module.exports=function adapters({userDir,models,prefs}) {
         if(typeof cursor!=='string'||seen.has(cursor)||seen.size>30)return done(false);
         seen.add(cursor);more(cursor);
       });
-      send('initialize',{clientInfo:{name:'atlas_model_catalog',version:'0.6.9'},capabilities:{experimentalApi:true}},1);
+      send('initialize',{clientInfo:{name:'atlas_model_catalog',version:'0.6.10'},capabilities:{experimentalApi:true}},1);
     }).finally(()=>{listing=null;});
     return listing;
   }
@@ -239,5 +266,5 @@ module.exports=function adapters({userDir,models,prefs}) {
       child.stdin.end(prompt,'utf8');
     });
   }
-  return {limited,embed,account,generate,modelsForAccount,resolveModel};
+  return {limited,embed,account,generate,modelsForAccount,resolveModel,workload,tune,valid,settingsPath,readLimit:()=>limits.read};
 };

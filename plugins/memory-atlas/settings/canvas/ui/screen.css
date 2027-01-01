@@ -67,6 +67,9 @@ body{overscroll-behavior:none}
 #atlas .sv .mapWait::after{content:"";position:absolute;inset:0 57% 0 0;border-radius:inherit;background:var(--spot);animation:atlasLoadingMap .82s ease-in-out infinite alternate}
 @keyframes atlasLoadingMap{from{transform:translateX(-35%)}to{transform:translateX(168%)}}
 @media(prefers-reduced-motion:reduce){#atlas .sv .mapWait::after{animation:none;transform:translateX(65%)}}
+#atlas .sv .mapWait.measured{width:clamp(102px,15vw,224px)}
+#atlas .sv .mapWait.measured::after{animation:none;inset:0 auto 0 0;transform:none;width:var(--done);transition:width .18s ease-out}
+#atlas[data-motion=quiet] .sv .mapWait.measured::after{transition:none}
 #atlas .sv .viewport{position:absolute;inset:0;touch-action:none}
 #atlas .sv .mapbar{position:absolute;left:4%;bottom:clamp(145px,19%,196px);display:flex;align-items:center;border:1px solid var(--faint);border-radius:14px;box-shadow:0 5px 25px var(--shade);padding:4px;background:var(--pop)}
 #atlas .sv .mapbar button{font-size:13px;height:34px;padding:0 10px;gap:6px;border-radius:10px}
@@ -190,4 +193,27 @@ body{overscroll-behavior:none}
  #atlas .sv .compose{--gap:9px;--height:77px}
  #atlas .sv .answer{max-height:calc(100dvh - 205px)}
  #atlas .sv .overlay{padding:60px 0 8px}
+}
+/* На узком рабочем столе у каждой подписи собственное место, в том числе при наведении. */
+@container atlas (max-width:665px){
+  #atlas .desk .results .graph{container:proof-space / size}
+  #atlas .desk .results .object.master{left:27%;top:26%;width:37%;--angle:-6deg}
+  #atlas .desk .results .object.old{left:30%;top:76%;width:26%;--angle:4deg}
+  #atlas .desk .results .object.guide{left:75%;top:48%;width:30%;--angle:6deg}
+  #atlas .desk .results .object.master .mini{max-height:clamp(40px,calc(40cqh - 26px),124px)}
+  #atlas .desk .results .object.old .mini{max-height:clamp(36px,calc(36cqh - 26px),94px)}
+  #atlas .desk .results .object.guide .mini{max-height:clamp(70px,54cqh,167px)}
+  #atlas .desk .results .object .name{max-width:min(38cqw,162px)}
+}
+@container proof-space (max-height:170px){
+  #atlas .desk .results .object .mini b{display:none}
+  #atlas .desk .results .object .mini svg{max-height:80%}
+  #atlas .desk .results .object{gap:4px}
+}
+@container atlas (min-width:666px){
+  #atlas .desk .results .object.guide{left:72%;top:56%;width:27%}
+  #atlas .desk .results .object.master{left:29%;width:38%}
+}
+@container atlas (max-width:665px){
+  #atlas .desk .results .object.guide .vertex{left:-2px;right:auto;top:49%}
 }

@@ -5,7 +5,7 @@ function compose(answer,dir,opts,assets,web,notes,ai){
   const gaps=questions.filter(q=>!q.hits.length||q.missing.length);
   const title=x=>tidy(x).replace(/[\\*_\x60\[\]#!|]/g,'\\$&');
   const badge=x=>'['+x.card+']';
-  const ref=x=>badge(x)+' '+title(x.name)+(x.edition?' · ред. '+x.edition:'')+' · '+(x.line===x.through?'строка '+x.line:'строки '+x.line+'–'+x.through);
+  const ref=x=>badge(x)+' '+title(x.name)+(x.edition?' · ред. '+x.edition:'')+' · '+(x.line===x.through?'строка '+x.line:'строки '+x.line+'–'+x.through)+(x.retrieval?.text===null?' · по смыслу, проверить применимость':'');
   const sourceById=new Map(sources.map(t=>[t.card,t]));
   const excerpt=x=>x.excerpt.replace(/^\s*#+\s*/,'').replace(/\[\[([^\]]+)\]\]/g,'$1');
   const links=web.flatMap(g=>g.rows);
@@ -27,7 +27,7 @@ function compose(answer,dir,opts,assets,web,notes,ai){
     addresses.push({...item,through:item.line,excerpt:item.text,text:brief.at(-1)});
     selected.add(v);if(brief.length===3)break;
   }
-  let lead=hits.length?(brief.length>1?brief.join(' '):cards[0].text):similar.length?'Точных оснований нет. Есть близкие по смыслу материалы для проверки.':
+  let lead=hits.length?(brief.length>1?brief.join(' '):cards[0].text):similar.length?'Прямого ответа в памяти нет. Есть материалы для проверки.':
     links.length?'В памяти нет совпадений. Можно проверить результаты из интернета.':'В выбранных материалах совпадений нет.';
   if(!hits.length&&!similar.length&&gaps[0]?.missing?.length){
     const missing=gaps.flatMap(q=>q.missing).slice(0,4).map(x=>x.replace(/^[^ ·]+/u,k=>k.toUpperCase()));
@@ -198,8 +198,8 @@ function compose(answer,dir,opts,assets,web,notes,ai){
     write('## Что осталось проверить','');
     for(const q of gaps)write((summary.conditions?'- Условие '+q.id+' · ':'- Часть '+q.id+' · строки '+q.a+'–'+q.b+' · ')+title(q.title)+' · '+
       (q.missing.length?'нет обозначений '+q.missing.map(title).join(', '):'нет прямой опоры')+'.');
-    if(similar.length)write('','Сходство по смыслу требует самостоятельной проверки.','');
-    for(const x of similar)write('- '+ref(x)+' · '+x.cosine);
+    if(similar.length)write('','Частичные совпадения приведены для проверки. Они не подтверждают ответ.','');
+    for(const x of similar)write('- '+ref(x)+' · '+(x.cosine==null?'найдена только часть слов':'сходство '+x.cosine));
     for(const line of notes)write('- '+title(line));
     write('');
   }

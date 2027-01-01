@@ -1,6 +1,8 @@
 'use strict';
-const reduce=window.matchMedia('(prefers-reduced-motion:reduce)');
+const motionSystem=window.matchMedia('(prefers-reduced-motion:reduce)');
+const reduce={get matches(){return motionSystem.matches||document.getElementById('atlas')?.dataset.motion==='quiet';}};
 const icons={
+ signal:'M2.5 12h4l3.1-8.2L14 20l3-8h4.5',
  journal:'M9 5h12M9 12h12M9 19h12M3 5h1m-1 7h1m-1 7h1',
  sort:'M4 7l3-3 3 3M7 4v16M14 17l3 3 3-3M17 20V4',
  browser:'M2.5 7V5a2 2 0 0 1 2-2h15a2 2 0 0 1 2 2v6M2.5 7h19M2.5 7v10a2 2 0 0 0 2 2H9m4-6-1.5 1.5a3 3 0 0 0 4.25 4.25l1-1m1.25-3.5 1-1a3 3 0 0 1 4.25 4.25L21 19m-6-3 4 0',
