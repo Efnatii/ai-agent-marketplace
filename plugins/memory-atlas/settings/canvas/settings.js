@@ -43,6 +43,7 @@ const runtime = Object.freeze({
   root:__dirname, fs, path, crypto, DatabaseSync, execFile, os, URL, home, client, requests, inbox, catalog, staging,
   bin, models, port, origin, prefs, raw, userDir,
   webRoutes:JSON.parse(raw('providers.json')),webAccounts:new Map(),webSetup:{},
+  journal:{started:new Date().toISOString(),session:crypto.randomUUID(),revision:0,lost:0,query:new Map(),snapshots:new Map(),pending:null},
   uvx:join(os.homedir(), '.local', 'bin', 'uvx.exe'),
   loadHash:() => import('imghash'),
   TextDecoder, fetch, AbortSignal, html:require('htmlparser2'),
@@ -55,7 +56,7 @@ const runtime = Object.freeze({
 });
 const hosts = new Set(['127.0.0.1:'+port, 'localhost:'+port]);
 const policy = [
-  "default-src 'none'", "script-src 'self'", "style-src 'self' 'unsafe-inline'",
+  "default-src 'none'", "script-src 'self'", "worker-src 'self'", "style-src 'self' 'unsafe-inline'",
   "img-src 'self' blob: data:", "connect-src 'self'", "font-src 'self'",
   "base-uri 'none'", "form-action 'none'", "frame-ancestors 'none'", "object-src 'none'"
 ].join('; ');

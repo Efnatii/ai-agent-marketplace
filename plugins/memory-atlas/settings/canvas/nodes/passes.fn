@@ -67,7 +67,7 @@ function stopChain(start){
   let id=start;
   while(id&&A.jobs.has(id)){
     const pending=A.jobs.get(id);
-    save(join(safeDir(A.requests,id),'status.json'),{...getJob(id),stage:'stopped',note:'Серия остановлена. Проход не выполнялся.',done:true});
+    save(join(safeDir(A.requests,id),'status.json'),{...getJob(id),stage:'stopped',stageAt:now(),note:'Серия остановлена. Проход не выполнялся.',done:true});
     A.jobs.delete(id);
     id=pending.next;
   }

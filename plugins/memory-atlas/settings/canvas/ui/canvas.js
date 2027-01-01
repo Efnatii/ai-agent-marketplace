@@ -417,7 +417,11 @@ const view=root.querySelector(".sv");let id=0;
    return r;
  }
  AtlasPrint.firstPage=async token=>(await api('versions',{token,page:1})).image;
+ let journalScreen=null;
+ const journalState={};
+ function finishJournal(){journalScreen?.dispose();journalScreen=null;}
  function show(title,size='',back=null){
+   finishJournal();
    closeMenus();
    if(layer.hidden){trail=[];modal(true);}
    if(back)trail.push(back);
@@ -436,6 +440,7 @@ const view=root.querySelector(".sv");let id=0;
    return pane;
  }
  function close(){
+   finishJournal();
    if(layer.hidden)return;
    pane++;
    if(editor){text.value=editor.value;selection=[editor.selectionStart,editor.selectionEnd];text.setSelectionRange(...selection);updateDraft();}
@@ -1975,6 +1980,25 @@ const view=root.querySelector(".sv");let id=0;
    if(ticket===pane)body.append(r);
    if(topic==='web')requestAnimationFrame(()=>{if(ticket===pane)body.querySelector('.webHeading')?.scrollIntoView({block:'nearest'});});
  }
+ function showJournal(){
+   activity.hide();
+   const ticket=show('Журнал','spread journalBook');
+   $('.sheetHead .sectionHome')?.remove();
+   journalScreen=AtlasJournal({body,api,node,btn,act,spanIcon,copy,notice,statuses,providerNames,
+     state:journalState,live:()=>pane===ticket,
+     async openEvent(x,board=false){
+       if(x.action==='request')return navigate(x.id);
+       if(x.action==='project')return switchProject(x.project);
+       if(x.action==='version')return versionsView({token:x.token},showJournal);
+       if(x.action==='receipt'){
+         if(board)return navigate('edit-'+x.id);
+         const r=await api('receipt',{id:x.id});
+         if(ticket!==pane)return;
+         if(r.project!==project.id)await switchProject(r.project);
+         return receiptView(r,showJournal);
+       }
+     }});
+ }
  async function showHistory(state={}){
    const {main,side,ticket}=spread('История проекта','historyBook');
    const entries=state.entries||[],cached=new Map();
@@ -2016,6 +2040,7 @@ const view=root.querySelector(".sv");let id=0;
        }
      },state,entries.length?'В этом разделе пока пусто.':'Запросы и правки появятся здесь.');
      const tools=row(act('plus','Новый запрос',()=>{close();if(changing)shiftField(false);branch=null;syncMode();text.focus();},'primary'));
+     tools.append(act('journal','Общий журнал всех проектов',showJournal));
      if(session)tools.append(act('exact','Вернуть текст запроса',()=>loadRequest(session.id)));
      main.append(tools);
      if(!items.length){side.replaceChildren(eyebrow('На этом устройстве'),storyTitle(project.title),
@@ -3126,6 +3151,7 @@ const view=root.querySelector(".sv");let id=0;
        branch=null;syncMode();return;
      case 'shift':return shiftField();
      case 'history':return showHistory();
+     case 'journal':return showJournal();
      case 'home':return navigate('');
      case 'search':return search();
      case 'menu':{
@@ -3181,6 +3207,10 @@ const view=root.querySelector(".sv");let id=0;
  });
  document.addEventListener('keydown',e=>{
    if(e.defaultPrevented||e.isComposing)return;
+   if(!preparing&&e.altKey&&!e.ctrlKey&&!e.metaKey&&e.code==='KeyJ'&&(layer.hidden||journalScreen)){
+     e.preventDefault();if(journalScreen)journalScreen.focus();else showJournal();return;
+   }
+   if(journalScreen&&e.key==='Escape'&&journalScreen.back()){e.preventDefault();return;}
    if(e.altKey&&!preparing&&layer.hidden&&['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();shiftField(e.key==='ArrowRight');return;}
    if(e.key==='Escape'){
      if(activity.open){activity.hide();return;}
@@ -3231,6 +3261,11 @@ const view=root.querySelector(".sv");let id=0;
    if(settings.retrieval)settings.semantic=settings.retrieval!=='off';
    syncMode();
    await restore(location.hash.slice(1));
+   const entry=new URL(location.href);
+   if(entry.searchParams.has('journal')){
+     entry.searchParams.delete('journal');history.replaceState(history.state,'',entry);
+     if(layer.hidden)showJournal();
+   }
  }).finally(()=>{
    preparing=false;
    surface.removeAttribute('aria-busy');

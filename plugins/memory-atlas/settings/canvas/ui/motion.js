@@ -1,6 +1,11 @@
 'use strict';
 const reduce=window.matchMedia('(prefers-reduced-motion:reduce)');
 const icons={
+ journal:'M9 5h12M9 12h12M9 19h12M3 5h1m-1 7h1m-1 7h1',
+ sort:'M4 7l3-3 3 3M7 4v16M14 17l3 3 3-3M17 20V4',
+
+ down:'M12 4v16m-6-6 6 6 6-6',
+ refresh:'M4 10a8 8 0 1 1 .5 6M4 4v6h6',
  left:'M20 12H4m7-7-7 7 7 7',out:'M5 19 19 5M6 5h13v13',document:'M5 2h10l4 4v16H5zM14 2v6h5M8 12h8M8 16h6',
  close:'m5 5 14 14m-14 0L19 5',plus:'M4 12h16M12 4v16',search:'M18 10.5A7.5 7.5 0 1 1 3 10.5a7.5 7.5 0 0 1 15 0Zm-2.2 5.3L21 21',
  photo:'M3 4h18v16H3zm0 13 6-7 4 5 4-4 4 5M15 7a1 1 0 1 0 .1 0',file:'M3 5h7l3 3h8v12H3zm0 6h18',

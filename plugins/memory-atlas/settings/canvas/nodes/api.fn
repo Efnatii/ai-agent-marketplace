@@ -6,7 +6,7 @@ try{
   let out;
   if(verb==='info'){
     const url=String(A.prefs.memoryUrl||'');
-    out={version:'0.6.6',...published(),mode:A.prefs.mode,web:A.prefs.web,projects:projects({}),
+    out={version:'0.6.7',...published(),mode:A.prefs.mode,web:A.prefs.web,projects:projects({}),
       vision:!!A.prefs.vision,semantic:!!A.prefs.semantic,assistant:!!A.prefs.assistant,retention:A.prefs.autoCleanHours,
       defaultProvider:A.prefs.defaultProvider,parallel:A.prefs.parallel,
       strictProvider:searchReady('brave'),search:searchServices(),
@@ -20,6 +20,9 @@ try{
     out={items:await A.runner.modelsForAccount(p.refresh===true)};
   }else if(verb==='account'){
     out=await A.runner.account(!!p.refresh);
+  }else if(verb==='journal'){
+    expect(msg.req.headers['x-atlas-output']!=='agent'&&msg.req.headers.origin==='http://'+msg.req.headers.host,'Журнал доступен в интерфейсе этого устройства.',403);
+    out=await journalPage(p);
   }else if(verb==='activity'){
     const project=getProject(p.project);
     const requested=new Set((Array.isArray(p.ids)?p.ids:[]).filter(good).slice(0,240));
@@ -208,7 +211,7 @@ try{
       if(!A.active.has(id)){
         const at=A.pending.findIndex(t=>t.id===id);
         if(at!==-1)A.pending.splice(at,1);
-        save(join(A.requests,id,'status.json'),{...getJob(id),stage:'stopped',note:'Запрос остановлен до начала обработки.',done:true});
+        save(join(A.requests,id,'status.json'),{...getJob(id),stage:'stopped',stageAt:now(),note:'Запрос остановлен до начала обработки.',done:true});
         A.jobs.delete(id);
       }
     }
@@ -288,9 +291,11 @@ try{
     }catch{fail('Не удалось передать в очередь. Проверьте получателя, метку и доступ к папке.',409);}
     finally{if(exists(join(dir,'payload')))fs.unlinkSync(join(dir,'payload'));}
   }else fail('Такой операции нет.',404);
+  logAction(verb,p,out);
   msg.payload=out;
 }catch(e){
   msg.statusCode=e.status||500;
+  logAction(msg.req.params.verb,msg.payload,null,msg.statusCode);
   msg.payload={error:e.public||'Локальная операция не выполнена. Проверьте установку и свободное место.'};
   if(!e.public)node.warn('Операция '+msg.req.params.verb+' / '+(e.code||e.name));
 }

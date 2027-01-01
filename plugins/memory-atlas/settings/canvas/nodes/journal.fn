@@ -1,0 +1,179 @@
+// Общий журнал — локальное представление поверх уже сохранённых запросов,
+// квитанций и опубликованных редакций. В SQLite добавляются только действия,
+// у которых нет своего журнала. Тела запросов, ответы, ключи и URL туда не пишутся.
+const journal=A.journal;
+const journalCommands={
+  ask:'Запуск запроса',change:'Заявка на правку',queue:'Передача в очередь',
+  begin:'Подготовка вложения',upload:'Загрузка вложения',erase:'Удаление временной копии',
+  projects:'Операция с проектом',packet:'Подтверждение отправки',webmap:'Правила веб-поиска',
+  websetup:'Подключение поиска',stop:'Остановка запроса',models:'Загрузка моделей',account:'Проверка аккаунта',
+  receipt:'Чтение квитанции',versions:'Чтение версии',source:'Чтение источника',board:'Чтение полотна',
+  library:'Чтение каталога',material:'Чтение материалов',preview:'Просмотр',targets:'Доступные записи'
+};
+function journalRecord(verb,p,out,code=0){
+  if(!Object.hasOwn(journalCommands,verb))return;
+  let kind='system',subject=journalCommands[verb],project='',request='',stage='ready',note='';
+  if(code){
+    stage='error';note='HTTP '+Number(code);
+    if(['change','queue','ask'].includes(verb)){
+      const reg=read(projectsFile);
+      project=reg.items.some(x=>x.id===p?.project)?p.project:reg.current;
+    }
+  }else if(verb==='projects'&&['select','rename'].includes(p.action)){
+    const match=out.items.find(t=>t.id===p.id);
+    if(!match)return;
+    kind='project';project=p.id;subject=p.action==='rename'?'Проект переименован':'Открыт проект';
+    if(p.action==='rename')note=logText(match.title);
+  }else if(verb==='webmap'&&['block','remove'].includes(p.action)){
+    kind='web';subject=p.action==='block'?'Адрес исключён из поиска':'Личное исключение снято';
+    note=new A.URL(p.url).hostname;
+  }else if(verb==='websetup'&&['prepare','connect','set','forget'].includes(p.action)){
+    kind='web';subject=({prepare:'Подготовка расширения',connect:'Проверка браузерного моста',set:'Ключ доступен в сеансе',forget:'Доступ к источнику снят'})[p.action];
+    if(['set','forget'].includes(p.action))note=String(p.service);
+  }else if(verb==='packet'&&['choose','accept','decline'].includes(p.action)){
+    subject=({choose:'Изменена модель',accept:'Отправка разрешена',decline:'Отправка отклонена'})[p.action];
+    request=p.id;project=A.index.rows.get(request)?.project||fallback.id;
+    if(p.action==='decline')stage='stopped';
+  }else if(verb==='upload'&&out.complete)note=out.offset+' байт';
+  else if(verb!=='erase')return;
+  logLocal(kind,stage,subject,project,request,note);
+}
+function logAction(...args){
+  // Проблема записи дополнительного журнала не должна отменить выполненное действие.
+  try{journalRecord(...args);}catch{journal.lost++;journal.revision++;}
+}
+function journalVersion(){
+  const names=[projectsFile,changesDir,A.requests,join(A.catalog,'Версии.json'),join(A.catalog,'Операции.json'),join(A.userDir,'events.sqlite')];
+  const key=names.map(f=>{try{const s=fs.statSync(f);return s.mtimeMs+':'+s.size;}catch{return '-';}});
+  return crypto.createHash('sha256').update([journal.session,journal.revision,...key].join('|')).digest('hex').slice(0,24);
+}
+const logText=(x,n=310)=>String(x??'').replace(/[\u0000-\u001f]+/g,' ').replace(/\b(?:https?|file):\/\/[^\s]+/gi,'[ссылка]')
+  .replace(/\b(?:bearer\s+|sk-)[a-z0-9._~-]{8,}/gi,'[ключ]').replace(/\b(token|api[_-]?key|password|secret)\s*[=:]\s*\S+/gi,'$1=…').trim().slice(0,n);
+const logDate=x=>Number.isFinite(Date.parse(x))?new Date(x).toISOString():null;
+async function journalJSON(file,optional=false){
+  try{return JSON.parse((await fs.promises.readFile(file,'utf8')).replace(/^\uFEFF/,''));}
+  catch(e){if(optional&&e.code==='ENOENT')return;throw e;}
+}
+async function journalBatch(list,fn,onError){
+  for(let i=0;i<list.length;i+=16){
+    const part=await Promise.allSettled(list.slice(i,i+16).map(fn));
+    for(const item of part)if(item.status==='rejected')onError();
+  }
+}
+async function journalQuery(id,warn){
+  const dir=join(A.requests,id),cached=A.index.rows.get(id);
+  const old=journal.query.get(id);
+  if(old&&cached?.done&&old.row===cached)return old.item;
+  const r=cached?getJob(id):await journalJSON(join(dir,'status.json'),true);
+  if(!r||r.id!==id)return;
+  if(!r.done&&!A.jobs.has(id))Object.assign(r,{done:true,stage:'interrupted',note:'Служба была перезапущена.'});
+  const progress=await journalJSON(join(dir,'progress.json'),true).catch(()=>{warn();});
+  const raw=Array.isArray(progress)?progress:[];
+  const started=Date.parse(r.created)+(Number(r.queueMs)||0);
+  const steps=[{stage:'waiting',at:logDate(r.created),note:'Запрос поставлен в очередь'}];
+  for(const e of raw){
+    const exact=logDate(e.at);
+    const ms=Number(e.ms);
+    const at=exact||(Number.isFinite(started+ms)?new Date(started+ms).toISOString():null);
+    steps.push({stage:logText(e.stage,36),at,derived:!exact,note:logText(e.note),ms});
+  }
+  let at=logDate(r.stageAt);
+  if(!at&&r.done&&r.stage!=='interrupted'&&Number.isFinite(started+r.ms))at=new Date(started+r.ms).toISOString();
+  const stage=r.stage||'waiting',last=steps.at(-1);
+  if(stage===last.stage){
+    if(at&&r.stageAt){last.at=at;last.derived=false;}
+    if(r.note)last.note=logText(r.note);
+  }else steps.push({stage,at:stage==='interrupted'?null:at,note:logText(r.note),derived:!r.stageAt});
+  const providers=[];
+  if(r.webOnly||raw.some(x=>x.stage==='web')||r.links){
+    const results=await journalJSON(join(dir,'web.json'),true).catch(()=>{warn();});
+    if(Array.isArray(results))for(const g of results){
+      providers.push({name:logText(g.provider,50),ai:!!g.ai,found:g.rows?.length||0,excluded:Number(g.excluded)||0,error:!!g.error});
+    }
+  }
+  const models=[...new Set(Object.values(r.gpt||{}).filter(c=>c?.model).map(c=>logText(c.model,70)))];
+  const item={key:'q'+id,id,root:r.root||id,parent:r.parent||null,project:r.project||fallback.id,kind:r.webOnly?'web':'query',
+    action:'request',title:logText(r.title)||'Запрос',pass:r.pass||1,engine:r.engine||(r.model?'local':'extract'),models,providers,
+    seed:r.seed,usePrevious:!!r.usePrevious,stage,done:!!r.done,at:steps.at(-1).at||at||last.at||logDate(r.created),
+    derived:!!steps.at(-1).derived||stage==='interrupted',note:logText(r.note),queueMs:r.queueMs,ms:r.ms,
+    found:r.found,links:r.links,issue:!!r.webIssue||/с замечаниями/i.test(r.note)||providers.some(x=>x.error),steps};
+  if(cached?.done&&cached.stage!=='interrupted'&&journal.query.size<12000)journal.query.set(id,{row:cached,item});
+  return item;
+}
+async function journalSnapshot(version){
+  const registry=read(projectsFile),items=[],warnings=new Map();
+  const warn=k=>warnings.set(k,1+(warnings.get(k)||0));
+  const projects=registry.items.map(x=>({id:x.id,title:logText(x.title,92)}));
+  for(const x of registry.items)if(x.created)items.push({key:'p'+x.id,at:logDate(x.created),project:x.id,kind:'project',
+    action:'project',stage:'created',title:'Проект создан'});
+  let db;
+  try{
+    db=journalDB();
+    if(db)for(const e of db.prepare('SELECT * FROM events ORDER BY seq').iterate()){
+      items.push({key:'s'+e.seq,at:e.at,kind:e.kind,stage:e.stage,title:logText(e.subject),note:logText(e.note),
+        project:e.project,id:e.request,action:e.request?'request':e.kind==='project'?'project':''});
+    }
+  }catch{warn('Действия устройства');}finally{db?.close();}
+  if(journal.lost)warnings.set('Несохранённые действия',journal.lost);
+  const ids=(await fs.promises.readdir(A.requests,{withFileTypes:true})).filter(x=>x.isDirectory()&&good(x.name)).map(x=>x.name);
+  await journalBatch(ids,async id=>{
+    const item=await journalQuery(id,()=>warn('Ход поиска'));
+    if(item)items.push(item);
+  },()=>warn('Запросы'));
+  let events=[],versions=[];
+  try{events=manifest();}catch{warn('Решения хранилища');}
+  try{versions=publicVersions();}catch{warn('Редакции');}
+  const receipts=new Map(),published=new Map(),byRequest=new Map(),known=new Set();
+  for(const e of events)if(e.decision!=='duplicate')byRequest.set(e.id,e);
+  for(const v of versions){
+    published.set(v.token,v);
+    const k=v.sha+'|'+v.label;
+    if(!receipts.has(k))receipts.set(k,[]);
+    receipts.get(k).push(v);
+  }
+  const changes=(await fs.promises.readdir(changesDir,{withFileTypes:true})).filter(x=>x.isFile()&&/^[a-f0-9]{32}\.json$/.test(x.name));
+  await journalBatch(changes,async file=>{
+    const c=await journalJSON(join(changesDir,file.name));
+    if(!good(c.id)||file.name!==c.id+'.json')throw Error('id');
+    const send=c.op==='submit',match=byRequest.get(c.id);
+    const pub=c.sealed?null:send?intakeIssue(c,{intakes:receipts}).publication:
+      match&&match.scope===c.scope&&match?.object===c.object?match:null;
+    const v=published.get(pub?.token),at=logDate(c.received||c.created);
+    const steps=[{stage:c.sealed?'sealed':'sent',at,note:c.sealed?'Передан зашифрованный пакет':'Передано в очередь'}];
+    const stage=c.sealed?'sealed':pub?.decision||'waiting';
+    if(pub){
+      known.add(pub.token);
+      steps.push({stage,at:logDate(v?.processed||pub.processed||pub.received),note:logText(pub.title)});
+    }
+    items.push({key:'c'+c.id,id:c.id,project:c.project||fallback.id,kind:send?'transfer':'change',action:'receipt',op:c.op,
+      title:c.sealed?'Закрытый пакет':logText(c.title)||'Передача',stage,token:pub?.token,versioned:!!v,steps,at:steps.at(-1).at||at,
+      note:c.sealed?'':logText([c.scope,c.object,c.tag].filter(Boolean).join(' · '))});
+  },()=>warn('Квитанции'));
+  for(const e of events)if(!known.has(e.token)){
+    const v=published.get(e.token);
+    items.push({key:'o'+e.token,kind:'change',stage:e.decision,op:e.op,at:logDate(v?.processed||e.received),
+      title:logText(e.title||e.object),note:logText(e.scope),token:e.token,versioned:!!v,action:v?'version':''});
+    known.add(e.token);
+  }
+  for(const v of versions)if(!known.has(v.token)&&v.ext!=='age'){
+    items.push({key:'v'+v.token,kind:'version',versioned:true,stage:v.state,at:logDate(v.processed||v.received),token:v.token,
+      action:'version',title:logText(v.title||v.object),note:logText([v.scope,v.object,v.tag,v.ext].filter(Boolean).join(' · '))});
+  }
+  return {version,items,projects,warnings:Object.fromEntries(warnings)};
+}
+async function journalPage(p){
+  const version=journalVersion();
+  if(p.peek===true)return {version};
+  const offset=integer(p.offset);
+  let data=journal.snapshots.get(p.version||version);
+  if(!data){
+    expect(!offset,'Список изменился. Обновите журнал.',409);
+    if(!journal.pending)journal.pending=journalSnapshot(version).finally(()=>{journal.pending=null;});
+    data=await journal.pending;
+    journal.snapshots.set(data.version,data);
+    while(journal.snapshots.size>3)journal.snapshots.delete(journal.snapshots.keys().next().value);
+  }
+  const items=data.items.slice(offset,offset+240),next=offset+items.length;
+  return {version:data.version,items,total:data.items.length,next:next<data.items.length?next:null,
+    ...(!offset?{projects:data.projects,warnings:data.warnings}:{})};
+}

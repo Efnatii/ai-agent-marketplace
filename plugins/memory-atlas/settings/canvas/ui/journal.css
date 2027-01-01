@@ -1,0 +1,289 @@
+/* Журнал устройства. Полотно и его черновики остаются на заднем плане. */
+#atlas .sv .head .logLaunch{position:relative;flex:none;width:34px;height:34px;margin-left:-7px;color:var(--muted);border-radius:50%}
+#atlas .sv .head .logLaunch:hover{background:var(--soft);color:var(--spot)}
+#atlas .sv .head .logLaunch svg{width:20px;height:20px}
+@container atlas (min-width:741px){
+ #atlas .sv .surface.onBoard .head .project{max-width:min(310px,calc(46cqw - 210px))}
+}
+@container atlas (max-width:740px){
+ #atlas .sv .head .logLaunch{margin-left:-7px}
+}
+@container atlas (max-width:590px){
+ #atlas .sv .surface .head{grid-template-columns:minmax(0,1fr) auto auto auto auto;column-gap:5px}
+ #atlas .sv .surface .head .logLaunch{grid-area:1/3;margin:0;width:30px}
+ #atlas .sv .surface .head .modes{grid-column:4}
+ #atlas .sv .surface .head .memory{grid-column:5}
+}
+@container atlas (max-width:360px){
+ #atlas .sv .surface .head{column-gap:2px}
+ #atlas .sv .surface .head .logLaunch{width:26px}
+}
+#atlas .sv .paper.spread.journalBook{--band:clamp(78px,11.7dvh,119px)}
+#atlas .sv .paper.spread.journalBook .sheetHead #sheetTitle{
+ display:flex;align-items:center;gap:.46em;width:auto;max-width:none;font-weight:550;font-size:clamp(25px,2.55cqw,43px);
+ letter-spacing:-.045em;color:var(--ink);line-height:36px;overflow:visible
+}
+#atlas .sky .paper.spread.journalBook .sheetHead #sheetTitle:before{content:'';width:7px;height:7px;background:var(--spot);border-radius:100%;box-shadow:0 0 13px 2px #9ab7ff93}
+#atlas .print .paper.spread.journalBook .sheetHead #sheetTitle{font:400 clamp(29px,3.1cqw,51px)/36px var(--serif);letter-spacing:-.04em}
+#atlas .print .paper.journalBook .sheetHead{border:0}
+#atlas .sv .overlay .paper.spread.journalBook .sheetBody{display:block;flex:1;min-height:0;overflow:hidden;padding:0 0 clamp(14px,3.45dvh,44px);scrollbar-gutter:auto;font-size:14px}
+#atlas .sv .journalBook .eventLog{
+ --pad:clamp(12px,1.15cqw,24px);--term:var(--spot);--radius:13px;
+ --rule:color-mix(in srgb,var(--muted) 19%,transparent);--text-sm:clamp(12px,.93cqw,16px);
+ --columns:88px minmax(0,2.45fr) minmax(85px,1fr) minmax(82px,.9fr) 94px;
+ display:flex;flex-direction:column;min-height:0;width:100%;height:100%;gap:clamp(8px,1.65dvh,18px);
+ font-size:clamp(14px,1.08cqw,17px);font-variant-numeric:tabular-nums;line-height:1.4;color:var(--body);isolation:isolate
+}
+#atlas .sv .eventLog :is(button,input,select,dd,dt,div,span){min-width:0}
+#atlas .sv .eventLog :is(input,select,button){touch-action:manipulation}
+#atlas .sv .journalBook .eventLog button{box-shadow:none}
+#atlas .sv .journalBook .eventLog button:hover{box-shadow:none;color:var(--spot)}
+#atlas .sv .journalBook .eventLog button:disabled{opacity:.36;cursor:default}
+#atlas .sv .eventLog button:focus-visible{outline:1px solid var(--spot);outline-offset:-2px}
+#atlas .sv .eventLog .glyph{position:relative;height:34px;width:34px;flex:none;border-radius:10px;color:var(--muted);border:0;background:none}
+#atlas .sv .eventLog .glyph svg{width:17px;height:17px}
+#atlas .sv .eventLog .glyph:is(:hover,[aria-expanded=true],[aria-pressed=true]){background:var(--soft);color:var(--spot)}
+#atlas .sv .eventLog .glyph.hasUpdates:after,.logCalendar[aria-pressed=true]:after{content:'';position:absolute;right:2px;top:2px;width:7px;height:7px;border-radius:50%;background:var(--change)}
+#atlas .sv .eventLog .logTools{display:grid;grid-template-columns:minmax(250px,1fr) minmax(488px,1fr) auto;align-items:center;column-gap:clamp(10px,1.9cqw,46px)}
+#atlas .sv .eventLog .logSearch{display:flex;align-items:center;gap:6px;color:var(--muted);border-radius:var(--radius);background:var(--soft);padding:5px 7px 5px 15px;transition:background .25s}
+#atlas .sv .eventLog .logSearch:focus-within{background:color-mix(in srgb,var(--spot) 11%,var(--bg))}
+#atlas .sv .eventLog .logSearch:focus-within>svg{color:var(--spot)}
+#atlas .sv .surface .journalBook .eventLog .logSearch input.logQuery{
+ height:34px;flex:1;min-width:0;padding:3px 6px;width:100%;font:inherit;font-size:1.06em;background:none;border:none;
+ box-shadow:none;outline:0;caret-color:var(--spot);color:var(--ink);border-radius:0
+}
+#atlas .sv .eventLog .logSearch:has([data-setting=regex][aria-pressed=true]) input.logQuery{font:14px/1.3 var(--mono)}
+#atlas .sv .eventLog .logToggle{flex:none;border-radius:8px;width:34px;height:32px;font-size:15px;white-space:nowrap;letter-spacing:0}
+#atlas .sv .eventLog .logToggle[data-setting=regex]{font:600 17px/1 var(--mono)}
+#atlas .sv .eventLog .logToggle[aria-pressed=true]{background:var(--on);color:var(--spot);box-shadow:var(--key-edge)}
+#atlas .sv .eventLog .logSearch .glyph{width:27px;height:30px}
+#atlas .sv .eventLog .logSearch .glyph svg{width:14px;height:14px}
+#atlas .sv .eventLog .logFilters{display:flex;align-items:center;gap:8px}
+#atlas .sv .surface .journalBook .eventLog select.logSelect{
+ border:0;outline:0;box-shadow:none;background:transparent;width:100%;max-width:100%;height:37px;
+ border-radius:9px;color:var(--body);font:inherit;font-size:.94em;padding:0 4px;white-space:nowrap;text-overflow:ellipsis;cursor:pointer
+}
+#atlas .sv .surface .journalBook .eventLog select.logSelect option{color:var(--ink);background:var(--pop)}
+#atlas .sv .surface .journalBook .eventLog select.logSelect:is(:focus-visible,:hover,.filtered){background:var(--soft);color:var(--spot)}
+#atlas .sv .eventLog .logFilters .log-project{flex:1.37}
+#atlas .sv .eventLog .logFilters .log-kind{flex:1}
+#atlas .sv .eventLog .logFilters .log-status{flex:1.15}
+#atlas .sv .eventLog .logDates{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:13px}
+#atlas .sv .eventLog .logDates label{display:inline-flex;align-items:center;gap:7px;font-size:13px}
+#atlas .sv .surface .journalBook .eventLog input.logDate{font:inherit;width:139px;padding:6px 9px;background:none;border:1px solid var(--faint);color:var(--body);border-radius:8px;height:33px}
+#atlas .sv .eventLog .logPreset{color:var(--muted);padding:6px}
+#atlas .sv .eventLog :is(.logWarning,.logError){font-size:14px;color:var(--amber);line-height:1.35;overflow-wrap:anywhere}
+#atlas .sv .eventLog .logFrame{display:grid;min-height:0;flex:1;grid-template-columns:minmax(0,1fr) minmax(298px,29%);gap:clamp(25px,3.4cqw,74px)}
+#atlas .sv .eventLog .logIndex{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+#atlas .sv .eventLog :is(.logColumns,.logItem){
+ display:grid;width:100%;grid-template-columns:var(--columns);align-items:center;gap:clamp(8px,1cqw,22px);
+ padding:0 var(--pad);text-align:left
+}
+#atlas .sv .eventLog .logColumns{flex:none;height:38px;color:var(--muted);font-size:var(--text-sm);border-bottom:1px solid var(--rule);padding-right:calc(var(--pad) + 9px)}
+#atlas .sv .eventLog .logCol{justify-content:flex-start;gap:4px;height:100%;font-weight:440;font-size:inherit}
+#atlas .sv .eventLog .logCol.col-ms{justify-content:flex-end;white-space:nowrap}
+#atlas .sv .eventLog .logCol[aria-pressed=true]{color:var(--spot)}
+#atlas .sv .eventLog .logCol svg{width:13px;height:13px}
+#atlas .sv .eventLog .logCol[aria-pressed=false] svg{display:none}
+#atlas .sv .eventLog [data-asc=true] svg{transform:rotate(180deg)}
+#atlas .sv .eventLog .logRows{flex:1;overflow:auto;min-height:0;overscroll-behavior:contain;scrollbar-gutter:stable;scrollbar-width:thin;padding:4px 4px 5px 0}
+#atlas .sv .eventLog .logItem{
+ min-height:clamp(62px,8.8dvh,87px);padding-block:10px;border-radius:var(--radius);position:relative;
+ color:var(--body);font-size:inherit;transition:background-color .22s var(--ease),color .22s var(--ease)
+}
+#atlas .sv .eventLog .logItem:hover{background:color-mix(in srgb,var(--soft) 59%,transparent)}
+#atlas .sv .eventLog .logItem[aria-pressed=true]{background:var(--soft)}
+#atlas .sv .eventLog .logItem:before{content:'';position:absolute;left:0;width:2px;height:43%;top:29%;border-radius:5px;background:var(--spot);transform:scaleY(0);transition:transform .3s var(--ease)}
+#atlas .sv .eventLog .logItem[aria-pressed=true]:before{transform:scaleY(1)}
+#atlas .sv .eventLog .col-title{display:flex;gap:12px;align-items:center}
+#atlas .sv .eventLog .logItem .col-title svg{width:17px;height:17px;color:var(--muted)}
+#atlas .sv .eventLog .logItem[aria-pressed=true] .col-title svg{color:var(--spot)}
+#atlas .sv .eventLog .logSubject,#atlas .sv .eventLog .logItem .col-at{display:grid;min-width:0;gap:4px}
+#atlas .sv .eventLog .logItem :is(.logTitle,.logSub,.col-project,.col-ms,.logTime,.logDay){display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#atlas .sv .eventLog .logTitle{color:var(--ink);font-weight:515;letter-spacing:-.012em}
+#atlas .sv .eventLog .logItem :is(.logSub,.col-project,.col-ms,.logTime,.logDay){font-size:var(--text-sm);color:var(--muted)}
+#atlas .sv .eventLog .logItem .col-project,#atlas .sv .eventLog .logDay{font-size:.94em;color:var(--body)}
+#atlas .sv .eventLog .logItem .col-ms{text-align:right}
+#atlas .sv .eventLog [data-status=done]{--term:var(--change)}
+#atlas .sv .eventLog [data-status=stopped]{--term:var(--muted)}
+#atlas .sv .eventLog :is([data-status=review],[data-status=waiting]){--term:var(--amber)}
+#atlas .sv .eventLog [data-status=error]{--term:#ad3636}
+#atlas .sky .eventLog [data-status=error]{--term:#ffaba1}
+#atlas .sv .eventLog :is(.logItem .col-stage,.logStatus){font-size:var(--text-sm);color:var(--term);line-height:1.32;hyphens:auto}
+#atlas .sv .eventLog :is(.logItem .col-stage,.logStatus):before{content:'';display:inline-block;width:5px;height:5px;border-radius:50%;background:currentColor;margin:0 7px 2px 0}
+#atlas .sv .eventLog mark{background:color-mix(in srgb,var(--spot) 24%,transparent);color:var(--ink);border-radius:3px}
+#atlas .sv .eventLog :is(.logFooter,.logPager,.logOrder){display:flex;gap:6px;align-items:center}
+#atlas .sv .eventLog .logFooter{padding:8px 0 0;border-top:1px solid var(--rule);font-size:var(--text-sm);color:var(--muted);justify-content:space-between;gap:10px}
+#atlas .sv .eventLog .logPager{white-space:nowrap}
+#atlas .sv .eventLog .logPage{text-align:center;min-width:50px}
+#atlas .sv .eventLog .logTotals{display:flex;align-items:center;gap:8px}
+#atlas .sv .eventLog .logCount{line-height:1.15}
+#atlas .sv .eventLog .logTimeline li[aria-current=step]{font-weight:560;color:var(--spot)}
+#atlas .sv .eventLog .logTimeline li[aria-current=step]:before{box-shadow:0 0 0 4px var(--soft)}
+#atlas .sv .eventLog .logTimeline li[aria-current=step] time{color:var(--spot)}
+#atlas .sv .surface .journalBook .eventLog .logOrder select{height:30px;font-size:inherit;width:121px}
+#atlas .sv .eventLog .logOrder .glyph{height:30px;width:27px}
+#atlas .sv .eventLog .logOrder .glyph svg{width:15px}
+#atlas .sv .eventLog .logDetails{
+ min-width:0;position:relative;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;overflow-wrap:anywhere;
+ border-left:1px solid var(--rule);padding:9px 10px 20px clamp(18px,2.58cqw,58px);font-size:.96em
+}
+#atlas .sv .eventLog .logFrame.empty{grid-template-columns:1fr}
+#atlas .sv .eventLog .empty .logDetails{display:none}
+#atlas .sv .eventLog .logEmpty{display:grid;place-content:center;place-items:center;min-height:100%;padding:12px;gap:16px;text-align:center}
+#atlas .sv .eventLog .logEmpty strong{font-size:20px;letter-spacing:-.02em;font-weight:480}
+#atlas .sv .eventLog .logEmpty>svg{height:30px;width:30px;color:var(--spot)}
+#atlas .sv .eventLog .logMeta{display:flex;align-items:center;gap:8px;color:var(--spot)}
+#atlas .sv .eventLog .logStatus{margin-left:auto;text-align:right}
+#atlas .sv .eventLog .logReturn{display:none}
+#atlas .sv .eventLog .logHeadline{color:var(--ink);font-size:clamp(22px,1.91cqw,38px);line-height:1.18;letter-spacing:-.033em;font-weight:520;max-width:28em;margin:22px 0 11px;text-wrap:pretty}
+#atlas .sv .eventLog :is(.logByline,.logApprox){font-size:var(--text-sm);color:var(--muted);line-height:1.6}
+#atlas .sv .eventLog .logActions{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:17px 0 19px}
+#atlas .sv .eventLog .logOpen{display:inline-flex;gap:10px;color:var(--spot);background:var(--soft);padding:9px 14px;border-radius:10px;font-size:14px;font-weight:500}
+#atlas .sv .eventLog .logOpen svg{width:14px;height:14px}
+#atlas .sv .eventLog .logOpen:hover{background:var(--action);color:var(--contrast)}
+#atlas .sv .eventLog .logFacts{display:grid;align-items:baseline;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:7px 20px;font-size:.96em;padding-block:17px;margin:17px 0;border-block:1px solid var(--rule)}
+#atlas .sv .eventLog .logFacts dt{color:var(--muted)}
+#atlas .sv .eventLog .logFacts dd{margin:0;text-align:right;color:var(--ink)}
+#atlas .sv .eventLog .logNote{margin:14px 0;color:var(--body)}
+#atlas .sv .eventLog .logTimeline{list-style:none;padding:3px 0 0;margin:12px 0}
+#atlas .sv .eventLog .logTimeline li{display:grid;grid-template-columns:73px minmax(0,1fr);gap:16px;padding:0 0 16px;position:relative;line-height:1.45}
+#atlas .sv .eventLog .logTimeline time{font-size:12px;color:var(--muted);padding-top:2px}
+#atlas .sv .eventLog.byPhase .logTime,#atlas .sv .eventLog.byPhase .logTimeline time{font-size:11.5px;letter-spacing:-.022em}
+#atlas .sv .eventLog.byPhase .logTimeline li{grid-template-columns:82px minmax(0,1fr)}
+#atlas .sv .eventLog.byPhase .logTimeline li:before{left:80px}
+#atlas .sv .eventLog.byPhase .logTimeline li:not(:last-child):after{left:82px}
+#atlas .sv .eventLog .logTimeline li:not(:last-child):after{position:absolute;content:'';left:72px;top:15px;height:calc(100% - 9px);width:1px;background:var(--rule)}
+#atlas .sv .eventLog .logTimeline li:before{position:absolute;content:'';left:70px;top:8px;width:5px;height:5px;border-radius:50%;background:var(--spot)}
+#atlas .sv .eventLog .logTimeline li:last-child:before{background:var(--term)}
+#atlas .sv .eventLog .logTimeline li:last-child span{color:var(--term)}
+/* Три оформления используют одинаковые данные и сохраняют выделение. */
+#atlas .sky .eventLog .logTimeline li:last-child:before{box-shadow:0 0 10px 1px var(--term)}
+#atlas .sky .eventLog .logDetails{background:radial-gradient(ellipse at 93% 18%,#1d285437,transparent 70%)}
+#atlas .sky .eventLog .logItem[aria-pressed=true]{background:linear-gradient(105deg,#95b7ff21,#6e9fff0d)}
+#atlas .print .journalBook .eventLog{--radius:2px;--rule:#56361626}
+#atlas .print .eventLog .logSearch,#atlas .print .eventLog .logSearch:focus-within{padding-left:3px;background:transparent;box-shadow:inset 0 -1px var(--rule)}
+#atlas .print .eventLog .logTitle{font:400 clamp(17px,1.38cqw,24px)/1.13 var(--serif);letter-spacing:-.019em}
+#atlas .print .eventLog .logHeadline{font:400 clamp(26px,2.4cqw,45px)/1.12 var(--serif);letter-spacing:-.033em}
+#atlas .print .eventLog .logItem{border-bottom:1px solid color-mix(in srgb,var(--rule) 68%,transparent)}
+#atlas .print .eventLog .logItem[aria-pressed=true]{background:linear-gradient(90deg,var(--soft),transparent)}
+#atlas .print .eventLog .logOpen,#atlas .print .eventLog .logToggle{border-radius:4px}
+#atlas .print .eventLog .logFacts{border-color:var(--rule)}
+#atlas .print .eventLog .logMeta{font-style:italic}
+#atlas .desk .eventLog .logDetails,#atlas .desk .eventLog .logIndex{
+ background:var(--pop);border:1px solid var(--faint);border-radius:18px;box-shadow:0 6px 22px #374d7410
+}
+#atlas .desk .eventLog .logFrame{gap:clamp(14px,1.55cqw,30px)}
+#atlas .desk .eventLog .logDetails{padding:clamp(16px,1.9cqw,38px)}
+#atlas .desk .eventLog .logIndex{padding:6px 8px}
+#atlas .desk .eventLog .logSearch{background:#fff;box-shadow:0 3px 18px #374d7414}
+#atlas .desk .eventLog .logTimeline li:before{border-radius:1px}
+#atlas .desk .eventLog .logItem[aria-pressed=true]:before{display:none}
+#atlas .desk .eventLog .logTitle{font-weight:560}
+#atlas .desk .eventLog .logOpen{background:var(--action);color:var(--contrast)}
+#atlas .desk .eventLog .logOpen:hover{background:color-mix(in srgb,var(--action) 85%,black)}
+@container atlas (max-width:1180px){
+ #atlas .sv .journalBook .eventLog{--columns:83px minmax(0,2.16fr) minmax(88px,1fr) minmax(93px,.95fr) 89px}
+ #atlas .sv .eventLog .logFrame{gap:18px}
+ #atlas .sv .eventLog .logItem .col-title{gap:8px}
+ #atlas .sv .eventLog .logDetails{padding-left:17px}
+ #atlas .sv .eventLog .logTools{grid-template-columns:minmax(225px,1fr) minmax(434px,1.18fr) auto}
+ #atlas .sv .eventLog .logFilters{gap:4px}
+}
+@container atlas (max-width:1050px){
+ #atlas .sv .eventLog .logFrame{grid-template-columns:minmax(0,1fr)}
+ #atlas .sv .eventLog .logFrame:not(.chosen) .logDetails,#atlas .sv .eventLog .logFrame.chosen .logIndex{display:none}
+ #atlas .sv .eventLog .logDetails{border-left:none;padding:14px max(16px,calc(50% - 315px)) 24px}
+ #atlas .sv .eventLog .logReturn{display:inline-flex;background:var(--soft);margin-right:7px}
+ #atlas .sv .eventLog .logHeadline{font-size:clamp(24px,3.7cqw,38px)}
+ #atlas .sv .journalBook .eventLog{--columns:87px minmax(0,2.5fr) minmax(84px,1fr) minmax(98px,.98fr) 94px}
+}
+@container atlas (max-width:850px){
+ #atlas .sv .eventLog .logTools{grid-template-columns:minmax(0,1fr) 34px;gap:8px}
+ #atlas .sv .eventLog .logFilters{grid-row:2;grid-column:1/-1}
+ #atlas .sv .eventLog .logSearch{padding:3px 7px 3px 12px}
+ #atlas .sv .eventLog .logRefresh{justify-self:end}
+ #atlas .sv .eventLog .logFlip{width:25px}
+ #atlas .sv .eventLog .logItem .col-title{gap:10px}
+ #atlas .sv .eventLog .logTools .logSelect{font-size:13px;height:33px}
+}
+@container atlas (max-width:740px){
+ #atlas .sv .paper.spread.journalBook{--band:66px}
+ #atlas .sv .paper.spread.journalBook .sheetHead #sheetTitle{font-size:23px}
+ #atlas .sv .journalBook .eventLog{--columns:83px minmax(0,1fr) minmax(87px,.52fr) 98px;--pad:9px;gap:9px}
+ #atlas .sv .eventLog .logItem .col-ms,#atlas .sv .eventLog .logColumns .col-ms{display:none}
+ #atlas .sv .eventLog .logSearch{gap:3px}
+ #atlas .sv .eventLog .logItem{min-height:62px}
+ #atlas .sv .eventLog .logFooter{padding-top:6px}
+ #atlas .sv .eventLog .logDetails{padding:6px 4px 25px}
+ #atlas .sv .eventLog .logFrame.chosen .logDetails{display:block}
+}
+@container atlas (max-width:610px){
+ #atlas .sv .eventLog .logColumns{display:none}
+ #atlas .sv .eventLog .logRows{border-top:1px solid var(--rule);scrollbar-gutter:auto;padding-right:0}
+ #atlas .sv .eventLog .logItem{display:grid;grid-template-columns:76px minmax(0,1fr);gap:4px 10px;align-items:start;padding-block:13px;border-bottom:1px solid var(--faint)}
+ #atlas .sv .eventLog .logItem .col-title{grid-column:2;grid-row:1;align-items:flex-start}
+ #atlas .sv .eventLog .logItem .col-title svg{display:none}
+ #atlas .sv .eventLog .logItem .col-at{grid-column:1;grid-row:1}
+ #atlas .sv .eventLog .logItem .col-project{grid-column:2;grid-row:2;font-size:12px;color:var(--muted)}
+ #atlas .sv .eventLog .logItem .col-stage{grid-column:1;grid-row:2;font-size:12px}
+ #atlas .sv .eventLog .logItem .col-stage:before{display:none}
+ #atlas .sv .eventLog .logFilters .log-project{flex:1.16}
+ #atlas .sv .eventLog .logFilters .log-status{flex:1.1}
+ #atlas .sv .eventLog .logFilters{gap:3px}
+ #atlas .sv .eventLog .logFilters .glyph{width:30px;height:32px}
+ #atlas .sv .surface .journalBook .eventLog .logFilters select.logSelect{font-size:12.5px;padding-inline:0}
+ #atlas .sv .eventLog .logPager,#atlas .sv .eventLog .logFooter,#atlas .sv .eventLog .logOrder{gap:2px}
+ #atlas .sv .eventLog .logTotals{gap:3px}
+ #atlas .sv .eventLog .logTotals .glyph{width:24px;height:30px}
+ #atlas .sv .eventLog .logTotals .glyph svg{width:15px;height:15px}
+ #atlas .sv .eventLog .logCount{padding-left:0}
+ #atlas .sv .eventLog .logPager .glyph{width:30px}
+ #atlas .sv .eventLog .logPage{min-width:38px}
+ #atlas .sv .surface .journalBook .eventLog .logOrder select{width:102px;padding:0}
+ #atlas .sv .eventLog .logDates{gap:6px 10px}
+ #atlas .sv .eventLog .logDates label{flex:1;min-width:40%;gap:4px}
+ #atlas .sv .surface .journalBook .eventLog input.logDate{width:100%;min-width:0;padding:5px}
+ #atlas .sv .eventLog .logPreset{padding:3px}
+ #atlas .sv .eventLog .logDetails{padding-top:2px}
+ #atlas .sv .eventLog .logFacts{margin:12px 0}
+ #atlas .sv .eventLog .logHeadline{margin-top:16px}
+}
+@container atlas (max-width:410px){
+ #atlas .sv .journalBook .eventLog{--pad:6px;font-size:13px}
+ #atlas .sv .eventLog .logItem{grid-template-columns:71px minmax(0,1fr);column-gap:8px}
+ #atlas .sv .eventLog .logToggle{width:31px}
+ #atlas .sv .eventLog .logFooter{font-size:11.5px}
+ #atlas .sv .eventLog .logPager .glyph{width:26px}
+ #atlas .sv .eventLog .logFilters .glyph{width:26px}
+ #atlas .sv .eventLog .logDay{font-size:12px}
+ #atlas .sv .eventLog .logRefresh{width:30px}
+ #atlas .sv .eventLog .logTools{grid-template-columns:minmax(0,1fr) 30px;column-gap:5px}
+ #atlas .sv .surface .journalBook .eventLog .logOrder select{width:86px}
+ #atlas .sv .eventLog .logSearch{padding-left:9px}
+ #atlas .sv .eventLog .logSearch .glyph{width:23px}
+ #atlas .sv .eventLog .logSearch input.logQuery{font-size:14px;padding-inline:3px}
+ #atlas .sv .eventLog .logSearch:has(.logClear:not([hidden]))>svg{display:none}
+ #atlas .sv .paper.spread.journalBook .sheetHead #sheetTitle{font-size:21px}
+}
+@container atlas (max-width:350px){
+ #atlas .sv .surface .journalBook .eventLog .logOrder select{width:75px}
+ #atlas .sv .eventLog .logPage{min-width:19px}
+ #atlas .sv .eventLog .logCount{overflow-wrap:anywhere}
+ #atlas .sv .paper.spread.journalBook .sheetHead #sheetTitle{font-size:18px}
+ #atlas .sky .paper.spread.journalBook .sheetHead #sheetTitle:before{display:none}
+ #atlas .sv .eventLog .logPager .glyph{width:22px}
+ #atlas .sv .eventLog .logOrder .glyph{width:21px}
+ #atlas .sv .eventLog .logItem{column-gap:4px}
+}
+@media(max-height:570px){
+ #atlas .sv .overlay .paper.spread.journalBook{--band:57px}
+ #atlas .sv .journalBook .eventLog{gap:6px}
+ #atlas .sv .eventLog .logDates{max-height:63px;overflow:auto}
+ #atlas .sv .eventLog .logFooter{padding:0}
+ #atlas .sv .eventLog .logColumns{height:32px}
+ #atlas .sv .overlay .paper.spread.journalBook .sheetBody{padding-bottom:7px}
+}
+@media(prefers-reduced-motion:reduce){
+ #atlas .sv .eventLog *{animation:none;transition:none}
+}

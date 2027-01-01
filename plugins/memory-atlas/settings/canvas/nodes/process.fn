@@ -26,7 +26,7 @@ async function execute(id){
     if(job.cancelled&&!done)fail('Запрос остановлен. Уже найденные материалы остаются доступны.',409);
     const ms=Math.round(A.now()-started);
     state={...state,stage,note,progress:Math.max(state.progress||0,progress||0),done,ms,stageAt:now()};
-    timeline.push({stage,ms,note});
+    timeline.push({stage,ms,note,at:state.stageAt});
     save(join(dir,'progress.json'),timeline);
     save(join(dir,'status.json'),state);
   }

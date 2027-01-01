@@ -78,6 +78,8 @@ tasks:
           && test -s adapters.cjs && test -s vectors.py
           && test -s ui/writing.css && test -s ui/controls.js && test -s ui/readers.js
           && test -s ui/writer.js && test -s ui/paper.css
+          && test -s nodes/device.fn && test -s nodes/journal.fn
+          && test -s ui/journal.js && test -s ui/journal-worker.js && test -s ui/journal.css
     cmds:
       - >-
         node.exe --permission --allow-fs-read=* -e "const fs=require('node:fs');

@@ -1,0 +1,26 @@
+// Локальные действия без собственного файла квитанции.
+function journalDB(write=false){
+  const file=join(A.userDir,'events.sqlite');
+  if(!write&&!exists(file))return;
+  if(exists(file)&&!fs.lstatSync(file).isFile())throw Error('events');
+  const db=new A.DatabaseSync(file,{readOnly:!write,timeout:350});
+  try{
+    if(write)db.exec('CREATE TABLE IF NOT EXISTS events(seq INTEGER PRIMARY KEY,at TEXT NOT NULL,kind TEXT NOT NULL,stage TEXT NOT NULL,subject TEXT NOT NULL,project TEXT,request TEXT,note TEXT)');
+    return db;
+  }catch(e){db.close();throw e;}
+}
+function logLocal(kind,stage,subject,project='',request='',note='',at=now()){
+  let db;
+  try{
+    db=journalDB(true);
+    db.prepare('INSERT INTO events(at,kind,stage,subject,project,request,note) VALUES(?,?,?,?,?,?,?)')
+      .run(at,kind,stage,subject,project,request,note);
+  }catch{A.journal.lost++;}finally{
+    A.journal.revision++;
+    try{db?.close();}catch{}
+  }
+}
+if(!A.journal.registered){
+  A.journal.registered=true;
+  logLocal('system','ready','Клиент запущен','','','',A.journal.started);
+}
