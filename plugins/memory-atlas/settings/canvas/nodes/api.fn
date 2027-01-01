@@ -6,7 +6,7 @@ try{
   let out;
   if(verb==='info'){
     const url=String(A.prefs.memoryUrl||'');
-    out={version:'0.6.0',...published(),mode:A.prefs.mode,web:A.prefs.web,projects:projects({}),
+    out={version:'0.6.1',...published(),mode:A.prefs.mode,web:A.prefs.web,projects:projects({}),
       semantic:!!A.prefs.semantic,assistant:!!A.prefs.assistant,retention:A.prefs.autoCleanHours,
       strictProvider:!!A.env.BRAVE_API_KEY,
       memoryUrl:/^https?:\/\/[^\/\s@]+(?:\/\S*)?$/i.test(url)?url:null,canSeal:exists(join(A.client,'recipient.txt')),

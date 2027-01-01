@@ -1,0 +1,101 @@
+/* Встроенный выбор материалов и полноэкранное письмо */
+#atlas .sv .overlay .paper.toolSheet.mmPickup{width:min(490px,93cqw)}
+#atlas .sv .paper.mmPickup .sheetBody{overscroll-behavior:contain}
+#atlas .sv .mm.mmPickup{position:relative;gap:13px;min-width:0}
+#atlas .sv .mm.mmPickup .pickZone{border:0;display:grid;grid-template-columns:auto minmax(0,1fr) auto;min-height:96px;box-shadow:none;text-align:left}
+#atlas .sv .mm.mmPickup .pickZone.has{min-height:60px}
+#atlas .sv .mm.mmPickup .pickZone.has .mmHelp{display:none}
+#atlas .sky .mm.mmPickup .pickZone{background:radial-gradient(ellipse at 0 50%,#718fd72b,transparent),#9bb8ff08}
+#atlas .print .mm.mmPickup .pickZone{background:#8472490b;border-block:1px solid var(--faint);border-radius:0}
+#atlas .desk .mm.mmPickup .pickZone{background:#f1f5ff}
+#atlas .sv .mm.mmPickup .pickZone:hover,#atlas .sv .mm.mmPickup.dragging .pickZone{background:color-mix(in srgb,var(--spot) 15%,transparent)}
+#atlas .sv .mm.mmPickup .mmHelp{line-height:1.4}
+#atlas .sv .mm.mmPickup .mmEnd{margin-top:1px;border-top:1px solid var(--faint);padding-top:12px}
+#atlas .sv .mm.mmPickup :is(.pickHead,.pickNav){display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+#atlas .sv .mm.mmPickup .pickHead{justify-content:space-between;min-height:32px;padding-left:6px}
+#atlas .sv .mm.mmPickup .pickCap{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#atlas .sv .mm.mmPickup .pickNav{font-variant-numeric:tabular-nums;flex:none}
+#atlas .sv .mm.mmPickup .pickNav .pickPage{display:grid;place-items:center;width:32px;height:32px;padding:0;border:none;background:transparent;color:inherit;box-shadow:none;border-radius:50%}
+#atlas .sv .mm.mmPickup .pickNav .pickPage:hover:enabled{color:var(--ink);background:var(--soft)}
+#atlas .sv .mm.mmPickup .pickNav svg{width:15px;height:15px}
+#atlas .sv .mm.mmPickup .pickSelected{max-height:171px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#atlas .sv .mm.mmPickup .pickItem{display:grid;grid-template-columns:40px minmax(0,1fr) 30px;gap:10px;width:100%;height:auto;min-height:57px;text-align:left;background:transparent;border:0;color:var(--ink);padding:7px 6px;border-radius:var(--curve);font-weight:480}
+#atlas .sv .mm.mmPickup .pickItem>.mmIcon{justify-self:center;color:var(--muted);transition:color .16s}
+#atlas .sv .mm.mmPickup .pickItem:hover{background:var(--soft)}
+#atlas .sv .mm.mmPickup .pickItem:hover>.mmIcon{color:var(--spot)}
+#atlas .sv .mm.mmPickup .pickItem .mmWords{display:flex;flex-direction:column;justify-content:center;gap:2px;align-items:stretch;min-width:0}
+#atlas .sv .mm.mmPickup .pickItem .mmWords>span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#atlas .sv .mm.mmPickup .pickItem .mmWords>.mmHelp{font-size:12px;font-weight:400}
+#atlas .sv .mm.mmPickup .pickSelected .pickItem{color:var(--spot)}
+#atlas .sv .mm.mmPickup .pickStatus.issue{color:var(--ink)}
+#atlas .sv .paper .writingThumb{display:grid;place-items:center;background:var(--soft);color:var(--spot);height:38px;width:38px;border-radius:9px;overflow:hidden;flex:none}
+#atlas .sv .paper .writingThumb.photo{background:repeating-conic-gradient(#20253408 0 25%,transparent 0 50%) 0 0/16px 16px,var(--soft)}
+#atlas .sky .paper .writingThumb.photo{background-color:#b6c5e41a}
+#atlas .sv .paper .writingThumb>img{display:block;object-fit:contain;width:100%;height:100%;min-width:0;min-height:0}
+#atlas .sv .paper .writingThumb svg{width:18px;height:18px}
+#atlas .sv .paper.editorBook .sheetBody{padding:clamp(10px,4.7dvh,66px) 3% clamp(16px,6.7dvh,91px);grid-template-rows:minmax(0,1fr);overflow:hidden;min-width:0;scrollbar-gutter:auto}
+#atlas .sv .paper.editorBook .writingPad{--edge:clamp(0px,3.3cqw,46px);margin:auto;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto auto;width:min(952px,100%);min-height:0;height:100%;position:relative;isolation:isolate}
+#atlas .sky .paper.editorBook .writingPad{width:min(900px,100%)}
+#atlas .print .paper.editorBook .writingPad{width:min(810px,100%)}
+#atlas .desk .paper.editorBook .writingPad{width:min(940px,100%);padding:clamp(14px,3.2cqw,38px) var(--edge) 17px;background:linear-gradient(90deg,transparent calc(var(--edge) - 12px),#dce7ff calc(var(--edge) - 12px) calc(var(--edge) - 11px),transparent calc(var(--edge) - 11px)),white;border-radius:14px;box-shadow:0 8px 33px #1529540b,0 1px 3px #15295412,0 0 0 1px #243f6910}
+#atlas .sv .surface .paper.editorBook .sheetBody .writingPad>:is(.draftBox,.writingView){grid-row:1;position:relative;min-height:0;height:100%;overflow:auto;scrollbar-width:thin;margin:0;overscroll-behavior:contain;overflow-wrap:anywhere;scroll-padding:0 0 20px}
+#atlas .sv .surface .paper.editorBook .sheetBody .writingPad :is(.draftBox,.fileNotes,.writingView,.writingFormats)[hidden]{display:none!important}
+#atlas .sv .surface .paper.editorBook .sheetBody .writingPad .draftBox textarea.big:is(:focus,:not(:focus)){
+  display:block;width:100%;min-width:0;height:100%;min-height:0;max-height:none;scrollbar-width:thin;resize:none;overflow:auto;
+  line-height:30px;padding:8px 12px 35px 1px;scroll-padding:8px 0 35px;tab-size:2;overscroll-behavior:contain
+}
+#atlas .sky .surface .paper.editorBook .sheetBody .writingPad .draftBox textarea.big:is(:focus,:not(:focus)){font-size:clamp(17px,1.43cqw,21px);line-height:1.67}
+#atlas .print .surface .paper.editorBook .sheetBody .writingPad .draftBox textarea.big:is(:focus,:not(:focus)){font-size:clamp(19px,1.8cqw,25px);line-height:1.57}
+#atlas .desk .surface .paper.editorBook .sheetBody .writingPad .draftBox textarea.big:is(:focus,:not(:focus)){background:repeating-linear-gradient(transparent 0 29px,#e8eef7 29px 30px) 0 6px / 100% 30px local}
+#atlas .sv .paper.editorBook .writingPad.dragging{box-shadow:0 0 0 1px var(--spot)}
+#atlas .sv .paper.editorBook .writingPad .writingView{padding:10px 2px 24px}
+#atlas .sv .paper.editorBook .writingPad .writingView>:first-child{margin-top:0}
+#atlas .sv .paper.editorBook .writingPad .writingView .writingRef{display:inline-flex;gap:6px;color:var(--spot);align-items:baseline;text-decoration:none;overflow-wrap:anywhere}
+#atlas .sv .paper.editorBook .writingRef .mmIcon{display:inline-grid;width:14px;height:14px}
+#atlas .sv .paper.editorBook .writingRef svg{width:100%;height:100%}
+#atlas .sv .paper.editorBook .writingFigure{display:grid;gap:7px;margin:24px 0;max-width:100%;justify-items:start}
+#atlas .sv .paper.editorBook .writingFigure .writingThumb{width:min(380px,100%);height:clamp(120px,27dvh,320px)}
+#atlas .sv .paper.editorBook .writingFigure .writingCaption{color:var(--muted);font-size:13px}
+#atlas .sv .paper.editorBook :is(.writingTools,.writingFormats,.writingActions,.writingChip,.fileNotes){display:flex;flex-direction:row;align-items:center;gap:4px;min-width:0;flex-wrap:nowrap}
+#atlas .sv .paper.editorBook .writingPad .fileNotes{grid-row:2;gap:8px;overflow-x:auto;scrollbar-width:thin;padding:12px 0;margin:0;background:transparent;border:0}
+#atlas .sv .paper.editorBook .writingChip{flex:none;max-width:100%;border-radius:10px;background:var(--soft);padding:4px 5px 4px 6px;font-size:13px;line-height:1.2}
+#atlas .sv .paper.editorBook .writingChip .writingThumb{width:30px;height:30px;border-radius:6px}
+#atlas .sv .paper.editorBook .writingName{padding-inline:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:300px;color:var(--ink)}
+#atlas .sv .paper.editorBook .writingBytes{color:var(--muted);font-size:12px;white-space:nowrap;padding-right:3px}
+#atlas .sv .paper.editorBook .writingTools{grid-row:3;gap:8px;min-height:59px;margin-top:11px;padding-top:14px;border-top:1px solid var(--faint)}
+#atlas .sky .paper.editorBook .writingTools{border-image:linear-gradient(90deg,#90bfff80,#a2bcf02a 46%,#9abdfa1c) 1}
+#atlas .sv .paper.editorBook .writingFormats{border-left:1px solid var(--faint);padding-left:9px}
+#atlas .sv .paper.editorBook .writingPad button.glyph{color:var(--body);background:transparent;border:0;border-radius:9px;display:grid;place-items:center;flex:none;width:37px;min-width:0;height:37px;padding:0;margin:0;box-shadow:none}
+#atlas .sv .paper.editorBook .writingPad button.glyph:hover,#atlas .sv .paper.editorBook .writingPad button.glyph[aria-pressed=true]{background:var(--soft);color:var(--spot)}
+#atlas .sv .paper.editorBook .writingPad button.glyph.primary{background:var(--action);color:var(--contrast);border-radius:50%;width:41px;height:41px}
+#atlas .desk .paper.editorBook .writingPad button.glyph.primary{border-radius:12px}
+#atlas .print .paper.editorBook .writingPad button.glyph.primary{border-radius:5px}
+#atlas .sv .paper.editorBook .writingPad button.glyph svg{width:18px;height:18px}
+#atlas .sv .paper.editorBook .writingPad .writingChip button.glyph{width:28px;height:28px;color:var(--muted)}
+#atlas .sv .paper.editorBook .writingPad .writingChip button.glyph:hover{color:var(--ink)}
+#atlas .sv .paper.editorBook .writingPad .writingChip button.glyph svg{width:15px;height:15px}
+#atlas .sv .paper.editorBook .writingTools .count{font:400 12px/1.4 'Segoe UI',sans-serif;color:var(--muted);margin:0 11px 0 auto}
+@container (max-width:700px){
+ #atlas .sv .paper.editorBook .sheetBody{padding:5px 0 13px}
+ #atlas .desk .paper.editorBook .writingPad{--edge:18px;padding-bottom:9px}
+ #atlas .sv .paper.editorBook .writingTools{gap:3px;padding-top:9px;min-height:43px;margin-top:5px}
+ #atlas .sv .paper.editorBook .writingTools .count{font-size:0;margin:0 0 0 auto}
+ #atlas .sv .paper.editorBook .writingTools :is(.writingFormats,.writingActions){gap:0}
+ #atlas .sv .paper.editorBook .writingPad button.glyph{width:32px;height:36px}
+ #atlas .sv .paper.editorBook .writingPad button.glyph.primary{width:36px;height:36px}
+ #atlas .sv .paper.editorBook .writingFormats{padding-left:2px}
+ #atlas .sv .paper.mmPickup .sheetBody{padding-inline:17px}
+ #atlas .sv .paper .mm.mmPickup{gap:8px}
+ #atlas .sv .mm.mmPickup .pickZone{min-height:75px;padding:10px 13px}
+}
+@container (max-width:370px){
+ #atlas .sv .paper.editorBook .writingPad .writingFormats .glyph:last-child{display:none}
+ #atlas .sv .paper.editorBook .writingTools{gap:0}
+ #atlas .sv .paper.editorBook .writingBytes{display:none}
+}
+@media(max-height:510px){
+ #atlas .sv .paper.editorBook .sheetBody{padding-block:0 7px}
+ #atlas .sv .paper.editorBook .writingTools{padding-top:5px;min-height:40px;margin-top:2px}
+ #atlas .desk .paper.editorBook .writingPad{padding-block:6px}
+ #atlas .sv .paper.editorBook .writingPad .fileNotes{padding-block:5px}
+}

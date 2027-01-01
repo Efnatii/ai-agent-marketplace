@@ -69,10 +69,17 @@ async function inspectFile(ref,dir,n,report){
     try{fs.rmdirSync(temp);}catch{}
   }
 }
-async function planSections(text,dir){
-  let slice=A.now();
+async function planSections(text,dir,origins=new Map()){
+  let slice=A.now(),origin=null;
+  const savedHeadings=[];
   const parts=[], headings=[], lines=text.split('\n');
   const splitter=new Intl.Segmenter('ru',{granularity:'sentence'});
+  const emit=(s,a,b)=>{
+    if(!s.trim())return;
+    const p={index:parts.length+1,start_line:a,end_line:b,heading_path:headings.filter(Boolean),text:s};
+    if(origin){p.source=origin.name;p.role=origin.role;p.source_line=origin.start+a-origin.line;}
+    parts.push(p);
+  };
   const put=(s,a,b)=>{
     if(!s.trim())return;
     if(s.length>1200){
@@ -80,22 +87,32 @@ async function planSections(text,dir){
       for(let pos=0;pos<tokens.length;){
         let end=Math.min(pos+1180,tokens.length);
         if(end<tokens.length)for(let k=end;k>pos+900;k--)if(/[\s,;.:!?]/.test(tokens[k-1])){end=k;break;}
-        parts.push({index:parts.length+1,start_line:a,end_line:b,heading_path:headings.filter(Boolean),text:tokens.slice(pos,end).join('')});
+        emit(tokens.slice(pos,end).join(''),a,b);
         if(end===tokens.length)break;
         pos=end-80;
       }
-    }else parts.push({index:parts.length+1,start_line:a,end_line:b,heading_path:headings.filter(Boolean),text:s});
+    }else emit(s,a,b);
   };
   let acc='',first=1,last=1,fence='';
   function flush(){if(acc.trim())put(acc,first,last);acc='';}
   for(let i=0;i<lines.length;i++){
     if((i%24===0)&&A.now()-slice>48){await new Promise(r=>setTimeout(r,0));slice=A.now();}
-    const line=lines[i],mark=/^\s*(\x60{3,}|~{3,})/.exec(line);
+    if(origins.has(i+1)){
+      flush();
+      if(!origin){savedHeadings.length=0;savedHeadings.push(...headings);}
+      origin=origins.get(i+1);fence='';headings.length=0;
+      if(!origin)headings.push(...savedHeadings);
+    }
+    // Не превращаем большие отступы в сотни «пропущенных» вопросов. input.md остаётся дословным.
+    const original=lines[i],line=original.length>1200&&!fence?original.replace(/[\t \u00a0\u202f]{16,}/g,' '):original;
+    const mark=/^\s*(\x60{3,}|~{3,})/.exec(line);
     if(mark){flush();fence=fence?'':mark[1][0];continue;}
     const head=!fence&&/^(#{1,6})\s+(.+?)\s*#*\s*$/.exec(line);
     if(head){
       flush();headings.length=head[1].length-1;headings.push(head[2]);
-      if(!lines.slice(i+1,i+5).some(s=>s.trim()&&!s.startsWith('#')))put(head[2],i+1,i+1);
+      let body=false;
+      for(let j=i+1;j<Math.min(i+5,lines.length)&&!origins.has(j+1);j++)if(lines[j].trim()&&!lines[j].startsWith('#')){body=true;break;}
+      if(!body)put(head[2],i+1,i+1);
       continue;
     }
     if(!line.trim()){flush();continue;}

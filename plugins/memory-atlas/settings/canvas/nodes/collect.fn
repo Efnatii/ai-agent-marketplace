@@ -320,7 +320,9 @@ function collect(dir,scope,exact){
   const summary=read(join(dir,'coverage.json'));
   try{
     const refs=new Map(),ranked=new Map(),suggestions=new Map(),data=new Map(),facts=new Map();
-    const parts=new Map(db.prepare('SELECT q.id,q.subject,q.start_line a,q.end_line b,q.body,u.leader FROM questions q JOIN unique_questions u ON q.id=u.id AND q.id=u.leader ORDER BY q.id').all().map(row=>[row.id,row]));
+    const parts=new Map(db.prepare("SELECT q.id,q.subject,q.start_line a,q.end_line b,q.body,u.leader,"+
+      "json_extract(i.line,'$.source') file,json_extract(i.line,'$.source_line') sourceLine,json_extract(i.line,'$.role') role "+
+      "FROM questions q JOIN unique_questions u ON q.id=u.id AND q.id=u.leader LEFT JOIN incoming i ON i.rowid=q.part ORDER BY q.id").all().map(row=>[row.id,row]));
     const cardBodies=db.prepare('SELECT name,body FROM cards WHERE rowid=?');
     const positions=new Map(exact?db.prepare('SELECT * FROM direct').all().map(r=>[r.card,r]):[]);
     const flags=new Map(!exact?db.prepare('SELECT card,group_concat(kind) AS kind FROM signals GROUP BY card').all().map(s=>[s.card,s.kind]):[]);
@@ -417,6 +419,7 @@ function collect(dir,scope,exact){
     for(const row of parts.values()){
       const q={id:row.id,title:cap(compact(row.body),260),head:row.subject,a:row.a,b:row.b,missing:missing.get(row.id)||[],
         hits:ranked.get(row.id)||[],similar:suggestions.get(row.id)||[],facts:facts.get(row.id)||[]};
+      if(row.file){q.file=row.file;q.fileLine=row.sourceLine;q.attachment=row.role;}
       questions.push(q);
     }
     if(exact){
@@ -480,13 +483,19 @@ function collect(dir,scope,exact){
     }
     const graph={nodes:[...nodes.values()],edges:[...edges.values()]};
     const sources=[...data.values()];
+    let previewQuestions=questions;
+    if(!exact&&questions.length>1&&questions.some(q=>q.attachment==='query')){
+      // Короткая подпись до или после задания не должна вытеснить из сводки само задание.
+      const main=q=>q.attachment==='query'||/[?？\d]/.test(q.title)||(q.title.match(/[\p{L}]{3,}/gu)||[]).length>=3;
+      previewQuestions=questions.filter(main);
+    }
     if((exact||questions.length>1)&&summary.mode!=='каталог'||scope.begin||scope.history){
       const preferred=new Map();
-      for(const q of questions)if(q.hits.length&&!preferred.has(q.hits[0]))preferred.set(q.hits[0],preferred.size);
+      for(const q of previewQuestions)if(q.hits.length&&!preferred.has(q.hits[0]))preferred.set(q.hits[0],preferred.size);
       sources.sort((a,b)=>(preferred.get(a.card)??1e9)-(preferred.get(b.card)??1e9)||
         (b.role==='hit')-(a.role==='hit')||(b.endpoint==='after')-(a.endpoint==='after')||
         String(b.when||'').localeCompare(String(a.when||'')));
     }
-    return {summary,graph,questions,sources,scope:{filters:scope.filters,begin:scope.begin,end:scope.end,diff:scope.diff,history:scope.history,all:scope.all}};
+    return {summary,graph,questions,previewQuestions,sources,scope:{filters:scope.filters,begin:scope.begin,end:scope.end,diff:scope.diff,history:scope.history,all:scope.all}};
   }finally{db.close();}
 }

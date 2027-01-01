@@ -78,7 +78,7 @@ function compose(answer,dir,opts,assets,web,notes,ai){
         if(leadParts.length>=3)break;
       }
     }else if(questions.length>1){
-      for(const q of questions){
+      for(const q of answer.previewQuestions||questions){
         const best=q.facts?.[0];if(!best)continue;
         const x=sourceById.get(best.card);
         add(x,best,scope.begin||scope.history,q.title);
@@ -94,6 +94,9 @@ function compose(answer,dir,opts,assets,web,notes,ai){
       add(hits[0],{...hits[0],text:lead},false,questions[0]?.title);
     }
     if(leadParts.length)lead=leadParts.map(x=>x.text).join(' ');
+    else if(answer.previewQuestions&&answer.previewQuestions.length<questions.length&&!answer.previewQuestions.some(q=>q.hits.length)){
+      lead='Нашлись совпадения только с подписями вокруг вложений. По содержанию заданий прямого подтверждения нет.';
+    }
   }
   places({leadParts,sources,questions});
   const graph=answerGraph(answer.graph,{sources,summary,lead,leadParts,attachments:assets,web});
@@ -132,7 +135,7 @@ function compose(answer,dir,opts,assets,web,notes,ai){
   if(!hits.length)write(lead,'');
   const used=new Set(),shown=new Set();
   for(const q of questions){
-    if(questions.length>1)write('### '+q.id+'. '+title([q.head,q.title].filter(Boolean).join(' · ')),'');
+    if(questions.length>1||q.file)write('### '+q.id+'. '+title([q.file&&q.file+' · строка '+q.fileLine,q.head,q.title].filter(Boolean).join(' · ')),'');
     if(q.hits.length){
       for(const card of q.hits){
         const source=sourceById.get(card);if(!source)continue;

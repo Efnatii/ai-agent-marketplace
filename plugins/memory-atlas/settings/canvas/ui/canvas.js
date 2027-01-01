@@ -160,7 +160,11 @@ const view=root.querySelector(".sv");let id=0;
  new IntersectionObserver(items=>{intersect=items[0].isIntersecting;mediaState()}).observe(surface);
  const action=k=>$('[data-key="'+k+'"]'), body=$('.sheetBody');
  const reader=window.markdownit({html:false,linkify:false,typographer:false,breaks:false});
- reader.renderer.rules.image=(tokens,i)=>reader.utils.escapeHtml(tokens[i].content||'Вложение');
+ reader.renderer.rules.image=(tokens,i,opts,env)=>{
+   const t=tokens[i],name=reader.utils.escapeHtml(t.content||'Вложение');
+   const local=env?.writer&&/^atlas:file\/([a-f0-9]{32})$/.exec(t.attrGet('src')||'');
+   return local?'<span data-local-figure="'+local[1]+'">'+name+'</span>':name;
+ };
  const compact=s=>String(s||'').replace(/\s+/g,' ').trim();
  const short=(s,max)=>s.length>max?s.slice(0,max-1).replace(/[\s,.:;]+$/,'')+'…':s;
  const shortName=x=>x?.title||'Материал';
@@ -208,7 +212,7 @@ const view=root.querySelector(".sv");let id=0;
  const providerNames={duckduckgo:'DuckDuckGo',wikipedia:'Википедия','google-search':'Google','yandex-search':'Яндекс',brave:'Brave · строгие исключения',bing:'Bing'};
  const statuses={review:'Проверить формат',sealed:'Закрытый пакет',ready:'Готово',interrupted:'Прервано',error:'Ошибка',stopped:'Остановлено',waiting:'Ожидает обработки',accepted:'Принято',protected:'Защищено',conflict:'Версия изменилась',invalid:'Ошибка формата',exists:'Уже существует',size:'Превышен размер',duplicate:'Повтор'};
  let session=null,data=null,info=null,poll=0,sequence=0,graphView=null,toastTimer=0,editor=null;
- let selected=0,filesMode='file',uploadCount=0,settings={semantic:true,assistant:true},pane=0;
+ let selected=0,uploadCount=0,settings={semantic:true,assistant:true},pane=0;
  let cardPreview=[],trail=[],snapshot=null,selection=[0,0],mapContent=null;
  const drafts=new Map(),locals=new Map();
  const controls=AtlasTools({show,body,close,api,insert,escapeLabel,icon,notice,providers:providerNames,
@@ -786,31 +790,58 @@ const view=root.querySelector(".sv");let id=0;
    }
    await load();
  }
- async function upload(file,role='file'){
+ const writing=AtlasWriting({node,act,show,body,controls,active:()=>pane,back:()=>go('back'),close,api,notice,reader,
+   locals,upload,discard,copy,fmt,escapeLabel,profile:()=>({id:project?.id,title:project?.title,scope:project?.scope,
+     changing,value:text.value,ttl:info?.retention||24})});
+ async function discard(id,clean=false){
+   await api('erase',{id});locals.delete(id);
+   if(!clean)return;
+   const pattern=new RegExp('!?\\[(?:\\\\.|[^\\]])*\\]\\(atlas:(?:file|query)/'+id+'\\)','g');
+   for(const d of drafts.values())d.value=d.value.replace(pattern,'');
+   for(const f of [searchText,changeText])f.value=f.value.replace(pattern,'');
+   updateDraft();
+ }
+ async function upload(file,role='file',progress=null){
+   if(!file.size)throw Error('Пустой файл.');
+   const owner=project?.id;
    const f=await api('begin',{name:file.name});
    let pos=0,part;
-   if(!file.size)throw Error('Пустой файл.');
-   while(pos<file.size){
-     const chunk=new Uint8Array(await file.slice(pos,pos+768*1024).arrayBuffer());
-     let binary='';
-     for(let i=0;i<chunk.length;i+=16384)binary+=String.fromCharCode(...chunk.subarray(i,i+16384));
-     part=await api('upload',{id:f.id,offset:pos,base64:btoa(binary),final:pos+chunk.length===file.size});
-     pos=part.offset;
-   }
-   if(!part.complete)throw Error('Передача не завершена.');
-   if(role!=='private')locals.set(f.id,{...part,role});
-   return part;
+   try{
+     while(pos<file.size){
+       progress?.(pos,file.size);
+       const chunk=new Uint8Array(await file.slice(pos,pos+768*1024).arrayBuffer());
+       let binary='';
+       for(let i=0;i<chunk.length;i+=16384)binary+=String.fromCharCode(...chunk.subarray(i,i+16384));
+       part=await api('upload',{id:f.id,offset:pos,base64:btoa(binary),final:pos+chunk.length===file.size});
+       if(part.offset!==pos+chunk.length)throw Error('Проверьте длину переданной части.');
+       pos=part.offset;
+     }
+     if(!part.complete)throw Error('Передача не завершена.');
+     progress?.(pos,file.size);
+     if(role!=='private'){
+       locals.set(f.id,{...part,role,owner,blob:file.size<=24*1048576&&file.type.startsWith('image/')?file:undefined});
+       for(const x of [...locals.values()].filter(x=>x.blob).slice(0,-16))delete x.blob;
+     }
+     return part;
+   }catch(e){await discard(f.id).catch(()=>{});throw e;}
  }
  async function attach(files,role='file'){
    if(!files.length)return;
+   const owner=project.id,field=text,wasChanging=changing,value=field.value,point=currentRange(),added=[];
    uploadCount++;action('search').disabled=true;
    try{
-     const adds=[];
      for(const file of files){
-       const f=await upload(file,role);
-       adds.push((file.type.startsWith('image/')?'!':'')+'['+escapeLabel(f.name)+'](atlas:'+role+'/'+f.id+')');
+       if(project.id!==owner)throw Error('Проект сменился. Добавьте файлы заново.');
+       const f=await upload(file,role);added.push(f);
      }
-     insert(adds.join('\n'));notice('Добавлено к запросу · '+files.length,2100);
+     if(owner!==project.id||wasChanging!==changing||text!==field||!layer.hidden||value!==field.value){
+       notice('Файлы доступны в выборе вложений исходного проекта.');return;
+     }
+     insert(added.map(f=>writing.link(f,role)).join('\n'),point);
+     notice('Добавлено к запросу · '+files.length,2100);
+   }catch(e){
+     for(const f of added)await discard(f.id).catch(()=>{});
+     throw e;
    }finally{uploadCount--;action('search').disabled=uploadCount>0;}
  }
  function externalLinks(value){
@@ -1641,7 +1672,7 @@ const view=root.querySelector(".sv");let id=0;
    for(const issue of data.notes)help(issue);
    if(data.summary?.conditions&&data.summary.mode!=='каталог'){
      body.append(node('h3','Условия поиска'));
-     for(const q of data.questions)paragraph(q.title+' · '+(q.hits.length?fmt(q.hits.length)+' совп.':'не найдено'));
+     for(const q of data.questions)paragraph((q.file?q.file+' · '+q.fileLine+' — ':'')+q.title+' · '+(q.hits.length?fmt(q.hits.length)+' совп.':'не найдено'));
    }
    if(data.scope?.end){
      body.append(node('h3','Версии на дату'));
@@ -1742,52 +1773,11 @@ const view=root.querySelector(".sv");let id=0;
    renderList(state.filter||'');
  }
  function showEditor(){
-   const ticket=show(changing?'Изменение памяти':'Запрос в Markdown','wide editorBook');
-   const label=node('label',null,'draftBox');
-   editor=node('textarea',null,'big');editor.setAttribute('aria-label','Текст запроса');
-   editor.spellcheck=false;editor.value=text.value;editor.setSelectionRange(...selection);label.append(editor);
-   const preview=node('article',null,'doc');preview.hidden=true;
-   const toggle=act('document','Предпросмотр',()=>{
-     preview.hidden=!preview.hidden;
-     label.hidden=!preview.hidden;
-     navIcon(toggle,preview.hidden?'document':'code',preview.hidden?'Предпросмотр':'К Markdown');
-     if(!preview.hidden){
-       preview.innerHTML=reader.render(editor.value);
-       for(const a of preview.querySelectorAll('a'))a.removeAttribute('href');
-       if(!preview.textContent.trim())preview.append(node('p','Поле пока пустое.'));
-       drift(preview);
-     }else{editor.focus({preventScroll:true});drift(editor);}
-   });
-   const count=node('small',null,'count');
-   const footer=row(toggle,act('copy','Копировать',()=>copy(editor.value)),count,act('check','Вернуться к полотну',close,'primary'));
-   editor.placeholder=changing?'Что запомнить или изменить?':'Сформулируйте запрос…';
-   const measure=()=>{count.textContent=fmt(editor.value.length)+' зн. · '+fmt(editor.value.split('\n').length)+' стр.';};
-   editor.addEventListener('input',measure);
-   editor.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();close();}});
-   body.append(label,preview);
-   const rows=node('div',null,'fileNotes');
-   for(const [id,f] of locals){
-     if(!editor.value.includes(id))continue;
-     const remove=act('close','Удалить временную копию · '+f.name,async()=>{
-       if(remove.disabled)return;
-       const box=editor;remove.disabled=true;
-       try{
-         await api('erase',{id});locals.delete(id);
-         const line=new RegExp('!?\\[(?:\\\\.|[^\\]])*\\]\\(atlas:(?:file|query)/'+id+'\\)','g');
-         const clean=t=>t.replace(line,'');
-         for(const d of drafts.values())d.value=clean(d.value);
-         for(const f of [searchText,changeText,box])f.value=clean(f.value);
-         if(ticket===pane){measure();remove.parentElement.remove();if(!preview.hidden)toggle.click();}
-         notice('Временная копия удалена.');
-       }finally{remove.disabled=false;}
-     });
-     rows.append(row(spanIcon(f.role==='query'?'document':'photo'),node('small',f.name+' · '+fmt(f.offset)+' байт'),remove));
-   }
-   if(rows.childElementCount){
-     rows.append(node('small','Копии доступны '+(info?.retention||24)+' ч. Разобранный текст останется в истории.'));
-     body.append(rows);
-   }
-   body.append(footer);measure();editor.focus({preventScroll:true});
+   const box=text;
+   const sync=({value,a,b})=>{
+     box.value=value;box.setSelectionRange(a,b);selection=[a,b];updateDraft();
+   };
+   writing.edit({value:box.value,a:selection[0],b:selection[1]},sync,el=>editor=el);
  }
  function updateGraphStyle(){graphView?.restyle();}
  const byId=x=>registry?.items?.find(k=>k.id===x);
@@ -2184,6 +2174,7 @@ const view=root.querySelector(".sv");let id=0;
    if(r.stage==='conflict'&&r.canCompare)actions.prepend(act('split','Сверить мою правку',()=>recheck(r,infoOf),'primary'));
    else if(problem)actions.append(act('layers','Выбрать актуальную запись',()=>pickTarget('target',null,false,infoOf)));
    actions.append(act('info','Сведения о передаче',metadata),act('link','Скопировать ссылку',()=>copy(r.url||location.origin+'/#edit-'+r.id)));
+   actions.append(act('pencil','Все правки',()=>showHistory({filter:'change'})));
    side.append(node('small',stamp(c?.received||r.created)),actions);
    if(!r.done){
      const poll=async()=>{
@@ -2600,7 +2591,7 @@ const view=root.querySelector(".sv");let id=0;
        fileList.append(make('mmFile',thumb,meta,button('Убрать '+f.name,()=>{entries.splice(index,1);draw();},'mmSoft','close')));
      }
      for(const [id,f] of locals){
-       if(entries.some(i=>i.id===id)||eligible.childElementCount>=4)continue;
+       if(f.owner!==project.id||entries.some(i=>i.id===id)||eligible.childElementCount>=4)continue;
        eligible.append(button(f.name,()=>add([{id,name:f.name,size:f.offset,lastModified:id}]),'mmAddTag','plus',true));
      }
      fileList.hidden=!entries.length;eligible.hidden=!eligible.childElementCount;choose.classList.toggle('has',!!entries.length);
@@ -2725,9 +2716,7 @@ const view=root.querySelector(".sv");let id=0;
      return;
    }
    if(key==='link'||key==='target')return pickTarget(key);
-   if(key==='file'||key==='query'){
-     filesMode=key;$('.files').value='';$('.files').click();return;
-   }
+   if(key==='file'||key==='query')return writing.picker(key,s=>insert(s));
    if(key==='url')return controls.link(value,changing);
    if(key==='queue')return queue();
    if(key==='scope')return controls.area(value);
@@ -2765,7 +2754,6 @@ const view=root.querySelector(".sv");let id=0;
      graphView?.zoom(graphView.cy.zoom()*(e.deltaY<0?1.32:.81),{x:e.clientX,y:e.clientY});
    });
  },{passive:false});
- $('.files').addEventListener('change',e=>safe(()=>attach([...e.target.files],filesMode)));
  let dragging=0;
  surface.addEventListener('dragenter',e=>{
    if(!layer.hidden||!e.dataTransfer.types.includes('Files'))return;

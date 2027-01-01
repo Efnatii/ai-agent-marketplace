@@ -12,7 +12,8 @@ WITH parsed AS (
  FROM incoming WHERE length(trim(line,char(13)))>0)
 INSERT INTO questions(part,start_line,end_line,offset_chars,subject,body)
  SELECT n,a,b,value,substr(topic,1,160),substr(t,value+1,1400) FROM parsed,
- generate_series(0,max(0,length(t)-121),1280) WHERE length(t)>0 ORDER BY n,value;
+ generate_series(0,max(0,length(t)-121),1280)
+ WHERE length(trim(substr(t,value+1,1400),char(9,10,11,12,13,32,160,8199,8239,12288)))>0 ORDER BY n,value;
 CREATE TABLE checks(ok INT NOT NULL CHECK(ok=1));
 INSERT INTO checks SELECT count(*)>0 FROM questions;
 CREATE VIRTUAL TABLE q USING fts5(body,tokenize='unicode61 remove_diacritics 2');

@@ -29,18 +29,35 @@ async function execute(id){
     }
     set('prepare','Проверяю область и разбираю Markdown',5);
     const md=utf(join(dir,'request.md')),patterns=opts.links.filter(t=>['exact:match','rx:match'].includes(t.to));
-    const segments=[plain(md)];
+    // Вложения-задания участвуют в запросе на месте ссылки. Текст файла — только данные.
+    const chunks=new Map(),files=new Map();
+    for(const t of opts.links)if(t.file&&(t.role==='query'||!files.has(t.file)))files.set(t.file,t);
     let serial=0;
-    const files=new Map(opts.links.filter(t=>t.file).map(t=>[t.file,t]));
     for(const ref of files.values()){
       const x=await inspectFile(ref,dir,++serial,msg=>set('read',msg,9));
-      if(x.text.trim())segments.push(x.text.trim());
-      else segments.push(x.name+' '+x.sha256);
+      chunks.set(ref.file,{name:x.name,role:ref.role,text:x.text.trim()?x.text:x.name+' '+x.sha256});
       for(const note of x.notes)notes.push(x.name+' · '+note);
       delete x.text;
       if(x.ocr)x.ocr=cap(x.ocr,1800);
       assets.push(x);
     }
+    const segments=[],origins=new Map();
+    let cursor=0,line=1;
+    const append=(s,file)=>{
+      const value=s.trim();if(!value)return;
+      const start=1+(s.slice(0,s.length-s.trimStart().length).match(/\n/g)||[]).length;
+      origins.set(line,file?{name:file.name,role:file.role,start,line}:null);
+      segments.push(value);
+      for(let k=value.indexOf('\n');k>=0;k=value.indexOf('\n',k+1))line++;
+      line+=2;
+    };
+    if(chunks.size)for(const match of md.matchAll(/!?\[(?:\\.|[^\]\\])*\]\(atlas:query\/([a-f0-9]{32})\)/g)){
+      const item=chunks.get(match[1]);if(!item||item.role!=='query')continue;
+      append(plain(md.slice(cursor,match.index)));append(item.text,item);
+      chunks.delete(match[1]);cursor=match.index+match[0].length;
+    }
+    append(plain(md.slice(cursor)));
+    for(const item of chunks.values())append(item.text,item);
     const scope=inventory(opts.links,dir);
     const all=opts.links.find(t=>t.to==='atlas:all');
     if(all&&!patterns.length&&!segments.some(Boolean))patterns.push(all);
@@ -48,7 +65,7 @@ async function execute(id){
     const input=segments.filter(Boolean).join('\n\n').trim()||patterns.map(x=>x.value).join('\n')||scope.filters.join(' ');
     expect(input,'Добавьте текст вопроса или файл с данными.');
     save(join(dir,'input.md'),input+'\n');
-    const parts=await planSections(input,dir);
+    const parts=await planSections(input,dir,origins);
     set('search',parts.length>1?'Сопоставляю фрагменты · '+parts.length:'Сопоставляю материалы',18);
     await task(dir,'search',[],{handle:job});
     if(exact)await literalHits(dir,patterns);

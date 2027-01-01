@@ -138,6 +138,9 @@ const AtlasPrint = {
   }
 };
 Object.assign(icons,{
+ eye:'M2 12C4.4 7.5 8 5 12 5s7.6 2.5 10 7c-2.4 4.5-6 7-10 7s-7.6-2.5-10-7Zm13 0a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z',
+ bold:'M7 12h7a4 4 0 0 0 0-8H7v16h8a4 4 0 0 0 0-8h-1M8 4v16',
+ italic:'M11 4h8M5 20h8M15 4 9 20',
  repeat:'M4 10a8 8 0 0 1 14-3l2 2m0-5v5h-5M20 14a8 8 0 0 1-14 3l-2-2m0 5v-5h5',
  dice:'M7 3h10q4 0 4 4v10q0 4-4 4H7q-4 0-4-4V7q0-4 4-4ZM7.6 7.6h.5v.5h-.5zM12 12h.5v.5H12ZM16 16h.5v.5H16Z',
  cellGrid:'M3 4h18v16H3zM3 9h18M3 14.5h18M9 4v16M15 9v11',
@@ -168,6 +171,7 @@ Object.assign(icons,{
  shrink:'M4 10h6V4m4 0v6h6m0 4h-6v6m-4 0v-6H4',
  route:'M6 3a3 3 0 1 0 .1 0M18 15a3 3 0 1 0 .1 0M9 6h6a3 3 0 0 1 0 6H9a3 3 0 0 0 0 6h6',
  block:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M6 6l12 12',
+ trash:'M3 6h18M9 6V3h6v3m4 0-.9 13a2 2 0 0 1-2 2H7.9a2 2 0 0 1-2-2L5 6m5 4v7m4-7v7',
  tag:'M3 3h7l11 11-7 7L3 10V3zm4 4a1 1 0 1 0 0 .1',
  calendar:'M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2M3 10h18M8 3v4m8-4v4M7 14h2m4 0h3m-9 3h2',
  pin:'M14 3l7 7-3 1-4 4-1 5-9-9 5-1 4-4zM8 16l-5 5',
