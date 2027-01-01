@@ -1,8 +1,14 @@
 #Requires -Version 7.0
-param([switch]$CompactTools, [switch]$CodexTools, [switch]$Call, [switch]$ListTools)
+param(
+    [switch]$CompactTools, [switch]$CodexTools, [switch]$Call, [switch]$ListTools,
+    [ValidatePattern('^[a-f0-9]{64}$')][string]$ArchiveSha256
+)
 if ($CompactTools -and $CodexTools) { throw 'Choose one Instant tool profile.' }
 if ($Call -and $ListTools) { throw 'Choose either -Call or -ListTools.' }
 . (Join-Path $PSScriptRoot 'Bootstrap.ps1')
+if ($PSBoundParameters.ContainsKey('ArchiveSha256') -and $ArchiveSha256 -ne $InstantManifest.sha256) {
+    throw 'Instant package changed. Reload the Instant MCP configuration before starting this client.'
+}
 $homePath = $env:INSTANT_INSTALL_ROOT
 if (-not $homePath -and $env:INSTANT_PLUGIN_MODE -ne 'offline' -and (Test-Path -LiteralPath $InstantClsid)) {
     $library = (Get-Item -LiteralPath $InstantClsid).GetValue('')

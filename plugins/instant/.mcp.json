@@ -8,7 +8,9 @@
         "-NonInteractive",
         "-File",
         "./Start-Instant.ps1",
-        "-CodexTools"
+        "-CodexTools",
+        "-ArchiveSha256",
+        "104547e0c1ec98c67c6f32ec893d0bb6fee9cd598e14122a66745914160c74ab"
       ],
       "cwd": ".",
       "env_vars": [
