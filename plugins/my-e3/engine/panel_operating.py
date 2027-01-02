@@ -279,10 +279,16 @@ def rated(it,m,b,ctrl,pack,run,d,t,proof):
         d['service_effects']=effects=collect(m,d)
         t['service_effects']=effects['summary']
         from .panel_service_energy import collect as loops
-        if electrical:=loops(d):
+        from .panel_service_endpoints import ReceiverScan
+        terminals=ReceiverScan(d)
+        if electrical:=loops(d,endpoints=terminals):
             d['service_energy']=electrical
             t['service_energy']=electrical['summary']
             if electrical['summary']['disagree']:t['passed']=False
+            if scanned:=terminals.finish():
+                d['service_endpoints']=scanned
+                t['service_endpoints']=scanned['summary']
+                if scanned['summary']['failed']:t['passed']=False
             from .panel_service_sources import trace_origins
             if paths:=trace_origins(d):
                 t['service_sources']['paths']=paths
@@ -305,6 +311,10 @@ def rated(it,m,b,ctrl,pack,run,d,t,proof):
         if any(q[k] for q in (obligations['summary']['actual'],obligations['summary']['reference'])
                for k in ('unresolved','mismatch')):t['passed']=False
     if d.get('service_energy') and d.get('service_motion'):
+        from .panel_service_links import measure as observed_edges
+        if edges:=observed_edges(d):
+            d['service_links']=edges
+            t['service_links']=edges['summary']
         from .panel_service_response import analyse as event_check
         if response:=event_check(d,m.get('settings',{}).get('synthesis',{}).get('open_priority',())):
             d['service_response']=response

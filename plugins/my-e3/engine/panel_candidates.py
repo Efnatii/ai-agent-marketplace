@@ -118,12 +118,13 @@ def screening(m, network, base, run, opts, users, top, baseline, reuse, trials=N
     # actual eligible topologies first to avoid solving the same MILP twice.
     planned=set()
     def joint_trial(parent):
-        key=digest([parent['inline'],parent.get('factors',{}),parent.get('technology')])
+        key=digest([parent['inline'],parent.get('factors',{}),parent.get('technology'),parent.get('preserve_cells',[])])
         if key in planned:return
         planned.add(key)
         next_row=dict(id='J'+str(len(planned)),parent=parent['id'],inline=parent['inline'],
                       factors=parent.get('factors',{}),state='screened',joint=True)
         if 'technology'in parent:next_row['technology']=parent['technology']
+        if parent.get('preserve_cells'):next_row['preserve_cells']=parent['preserve_cells']
         if 'sources'in parent:next_row['sources']=parent['sources']
         agenda.append(next_row)
         if trials is not None:trials.append(next_row)
@@ -178,8 +179,33 @@ def screening(m, network, base, run, opts, users, top, baseline, reuse, trials=N
             if 'changeover_reset' in methods:
                 new=len(agenda)
                 eligible=[x for x in finalists if x.get('joint')]
-                for x in sorted(eligible,key=priority)[:2]:
+                for i,x in enumerate(sorted(eligible,key=priority)[:2]):
                     joint_trial(dict(x,technology=[*x.get('technology',[]),'changeover_reset']))
+                    if i==0 and 'changeover_feedback' in methods:
+                        joint_trial(dict(x,technology=[*x.get('technology',[]),'changeover_reset','changeover_feedback']))
+                for ix in range(new,len(agenda)):
+                    child=agenda[ix]
+                    yield child
+                    if child.get('incompatible_cells'):
+                        # Counterexamples, never a user-edited netlist. Keep the old
+                        # circuit only for the affected cells. One retry, whole model.
+                        last_try=len(agenda)
+                        joint_trial(dict(child,preserve_cells=child['incompatible_cells']))
+                        if len(agenda)>last_try:yield agenda[-1]
+            if 'common_monitor' in methods:
+                new=len(agenda)
+                eligible=[x for x in finalists if x.get('joint')]
+                if eligible:
+                    x=min(eligible,key=priority)
+                    joint_trial(dict(x,technology=[*x.get('technology',[]),'common_monitor']))
+                for ix in range(new,len(agenda)):yield agenda[ix]
+            if 'rail_budget' in methods:
+                new=len(agenda)
+                eligible=[x for x in finalists if x.get('joint')]
+                by_length=sorted(eligible,key=lambda v:(v['assignment'].get('control_mm',float('inf')),priority(v)))
+                if eligible:
+                    for x in (min(eligible,key=priority),by_length[0]):
+                        joint_trial(dict(x,technology=[*x.get('technology',[]),'rail_budget']))
                 for ix in range(new,len(agenda)):yield agenda[ix]
             if 'dual_reset' in methods:
                 from .panel_dual_reset import targets
@@ -196,7 +222,8 @@ def screening(m, network, base, run, opts, users, top, baseline, reuse, trials=N
         value=row['assignment']['pitch_mm'] if goal=='width' and row.get('joint') else actual[goal]
         uncovered=len([r for r in base.get('input_demand',()) if r['signal'] not in row.get('distribution',{})
                        and r.get('fits') is None]) if 'distribution' in (opts.get('technology') or ()) else 0
-        return uncovered,not row.get('recovered_internal'),value,actual['count'],actual['groups'],actual['power'],row['id']
+        over='rail_budget' in (opts.get('technology') or ()) and row.get('joint') and row['assignment'].get('rail_budget',{}).get('discrete_fit') is not True
+        return uncovered,not row.get('recovered_internal'),bool(over),value,actual['count'],actual['groups'],actual['power'],row['id']
     for row in queue():
         cut = row['inline']
         if row.get('factors') and excluded.intersection(placements(row).items()):
@@ -212,7 +239,8 @@ def screening(m, network, base, run, opts, users, top, baseline, reuse, trials=N
             continue
         pack={}
         try:
-            pack = lower(m,network,base,run,inline=cut,reuse=reuse,factors=row.get('factors'),technology=row.get('technology'))
+            pack = lower(m,network,base,run,inline=cut,reuse=reuse,factors=row.get('factors'),technology=row.get('technology'),
+                         preserve_cells=row.get('preserve_cells',()))
             if row.get('technology'):
                 ensure(pack['predicate_sources']==row.get('sources',{}),'Изменилось питание условий')
                 row['devices']=pack['instruments']
@@ -266,6 +294,11 @@ def screening(m, network, base, run, opts, users, top, baseline, reuse, trials=N
         if row.get('joint') and actual['minimum_current']:faults.append('minimum_current')
         if not joint and actual['minimum_current']>baseline['minimum_current']:faults.append('minimum_current')
         wires=row['wires']=compare(m,base,pack,cut,row.get('factors',{}),proven=proven)
+        if pack.get('reset_selectors') and not wires['passed'] and not row.get('preserve_cells'):
+            affected={q['signal'] for q in wires.get('proofs',()) if q.get('counterexample')
+                      and q.get('status')=='sat' and q.get('leg') in ('RESET','SET')}
+            if affected and affected < set(pack['reset_selectors']):
+                row['incompatible_cells']=sorted(affected)
         if not wires['passed']:faults.append('path_equivalence')
         if any(not q['passed'] for q in wires['intermediates']):
             excluded.update((q['signal'],q['rail']) for q in wires['intermediates'] if not q['passed'])
@@ -393,7 +426,8 @@ def select(it, run, compute):
                     run.branch = (previous+'.' if previous else '')+'mapping.'+row['id']
                 try:
                     other = compute(it,run,inline=row['inline'],reuse=reuse,prior_pack=base,factors=row.get('factors'),joint=joint if row.get('joint') else None,
-                                    technology=row.get('technology'))
+                                    technology=row.get('technology'),**({'preserve_cells':row['preserve_cells']}
+                                    if row.get('preserve_cells') else {}))
                 except ValueError as exc:
                     row.update(state='infeasible', detail=str(exc)[:400])
                     continue

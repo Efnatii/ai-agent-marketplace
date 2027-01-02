@@ -32,10 +32,17 @@ def prepared_ports(spec):
 
 
 def prepare(old,spec,source=None,proof=None):
-    fields(spec,('id','title'),('settings','logic','sensors','recompute','retention','dedicated_release','isolated_outputs','permit_pairs','add_passes','hold_permits','open_priority'))
+    fields(spec,('id','title'),('settings','logic','sensors','recompute','retention','dedicated_release','isolated_outputs','permit_pairs','add_passes','hold_permits','open_priority','position_group'))
     rid(spec['id'])
     ensure(spec['id']!=BASE,'BASE зарезервирован за исходным решением')
     string(spec['title'],140)
+    if 'position_group' in spec:
+        ensure(set(spec)<={'id','title','dedicated_release','isolated_outputs','permit_pairs','add_passes','open_priority','position_group'},
+               'Комплект положения проверяют отдельно от произвольных поправок')
+        from .panel_position_group import proposal
+        rest={k:v for k,v in spec.items()if k!='position_group'}
+        base=prepare(old,rest,source,proof) if set(rest)-{'id','title'} else original(old)
+        return proposal(base,spec['position_group'])
     if 'open_priority' in spec:
         ensure(set(spec)<={'id','title','dedicated_release','isolated_outputs','permit_pairs','add_passes','open_priority'},
                'Порядок отключения проверяют отдельно от иных изменений формул')
@@ -134,6 +141,45 @@ def stamp(it):
     return digest([it['modules'],policy(it['settings']),it.get('regions',{})])
 
 
+def module_edits(base,item):
+    """Persist changes only within an existing module. Resources are ordered lists."""
+    ensure(len(item['modules'])==len(base['modules']),'Изменился набор модулей ветви')
+    patches={}
+    for i,(old,part) in enumerate(zip(base['modules'],item['modules'])):
+        edits={k:{name:v for name,v in part.get(k,{}).items() if v!=old.get(k,{}).get(name)}
+               for k in ('logic','inputs')}
+        if part.get('resources')!=old.get('resources'):
+            before=old.get('resources',())
+            after=part.get('resources',())
+            ensure([x['id'] for x in before]==[x['id'] for x in after],
+                   'Нельзя менять состав или порядок карточек в ветви')
+            edits['resources']={x['id']:x for x,y in zip(after,before) if x!=y}
+        if any(edits.values()):patches[str(i)]=edits
+    return patches
+
+
+def restore_modules(actual,edits):
+    for idx,fields in edits.items():
+        mod=actual['modules'][int(idx)]
+        for group,patch in fields.items():
+            ensure(group in ('logic','inputs','resources'),'Неизвестный раздел изменений')
+            if not patch:continue
+            if group=='resources':
+                ensure(set(patch)<={r['id'] for r in mod['resources']} and
+                       all(k==v['id'] for k,v in patch.items()),'Утрачена принадлежность карточки')
+                mod[group]=[deepcopy(patch[x['id']]) if x['id'] in patch else x for x in mod[group]]
+            else:mod[group].update(deepcopy(patch))
+
+
+def checked_edits(base,item):
+    """Reject a non-replayable change before scheduling any hardware solve."""
+    changes=module_edits(base,item)
+    opened={'modules':deepcopy(base['modules'])}
+    restore_modules(opened,changes)
+    ensure(opened['modules']==item['modules'],'Нельзя восстановить все изменения исходных модулей')
+    return changes
+
+
 def explore(name,parent,note,impact,options=None,grid=None,target=None,max_trials=None,preview=False):
     old,tag,_=base(name,parent,note,impact)
     from .panel_trial_guard import history,gate
@@ -157,6 +203,7 @@ def explore(name,parent,note,impact,options=None,grid=None,target=None,max_trial
         source=snapshot['results']
     for spec in specs:
         trial=prepare(it,spec,source)
+        checked_edits(it,trial)
         k=spec['id']
         ensure(k not in ids,'Повтор ID варианта '+k)
         ids.add(k)
@@ -200,6 +247,7 @@ def adopt(name,parent,note,impact,build_id,variant,identity,diagnostic=False):
     ensure(diagnostic or chosen['trial']['eligible'],
            'Ветка потеряла подтверждение либо не выполнила условия. Для отдельной доработки укажите diagnostic=true.')
     policy=next(r for r in old['study']['options'] if r['id']==variant)
+    ensure('position_group' not in policy,'Альтернативный комплект положения доступен для сравнения')
     ensure('open_priority' not in policy and 'open_priority' not in policy.get('settings',{}).get('synthesis',{}),
            'Порядок возврата допуска проверяется в опытном варианте')
     ensure('hold_permits' not in policy,'Дополнительную блокировку сравнивают в опытной ветви')
@@ -303,6 +351,7 @@ def merits(delta,summary,request):
     from .panel_trial_guard import goal
     if target and not goal(target) and target not in issues['recovered']:blocked.append('target')
     return dict(eligible=not blocked,blocked_by=blocked,lost=lost,gained=gained,
+                link_observations=delta.get('link_observations',{}),
                 recovered=issues['recovered'],new=issues['new'],repeated=len(issues['persistent']),
                 changed_observation=issues['different_observation'],changed_test=issues['changed_test'],unobserved=issues['no_longer_observed'])
 
@@ -402,6 +451,7 @@ def compile_study(it,run,previous):
             row.update(state='stalled',reason='Повтор той же причины. Измените способ решения.');continue
         if count>=request['max_trials']:
             row.update(state='budget',reason='За пределами бюджета серии');continue
+        patches=checked_edits(base_item,item)
         if 'recompute' in spec:
             from .panel_memory_trial import assess
             screen=reusable_stage(run,'memory_screen',[formal_basis,key,spec['recompute']],
@@ -483,12 +533,6 @@ def compile_study(it,run,previous):
             lookup[stage]=pool[address]
         # Restore exact validated predicates and localized policy without
         # interpreting a historical trial through a newer compiler.
-        patches={}
-        for i,part in enumerate(item['modules']):
-            original_part=base_item['modules'][i]
-            edits={k:{name:v for name,v in part.get(k,{}).items() if v!=original_part.get(k,{}).get(name)}
-                   for k in ('logic','inputs')}
-            if any(edits.values()):patches[str(i)]=edits
         full[f'trial.{number}']=dict(stages=lookup,settings=item['settings'],regions=item.get('regions',{}),
             edits=patches,summary=computed[0],proof={k:v for k,v in computed[1].items() if k not in proof or v!=proof[k]},
             remove=sorted(set(proof)-set(computed[1])))
@@ -538,9 +582,7 @@ def project(b,variant=None):
     actual['settings']=header['settings']
     actual.pop('regions',None)
     if header['regions']:actual['regions']=header['regions']
-    for idx,fields in header['edits'].items():
-        for group,mod in fields.items():
-            if mod:actual['modules'][int(idx)][group].update(mod)
+    restore_modules(actual,header['edits'])
     ensure(stamp(actual)==row['stamp'],'Не совпадает формальная модель ветви')
     proof={k:v for k,v in b['proof'].items() if k not in header['remove']}
     proof.update(header['proof'])

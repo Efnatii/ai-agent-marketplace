@@ -75,13 +75,19 @@ def measured(b):
                 open=sum(False not in s and None in s for s in selected.values()))
 
 
+def link_sets(data):
+    logical={s['source']+' → '+s['sink'] for s in data.get('joins',[]) if s.get('demonstrated')}
+    observed={s['source']+' → '+s['sink'] for s in data.get('service_links',{}).get('rows',())}
+    return logical,observed
+
+
 def confirmations(b):
     data=b['results']
     functions=data.get('functions',[])
     return dict(local={s['signal'] for s in functions if s['local']},qualified={s['signal']for s in functions if s['model_observed']},
              chain={s['signal']for s in functions if s.get('chain',{}).get('complete')},
              both={s['signal']for s in functions if len(s['checks'])==2},
-             links={(s['source']+' → '+s['sink']) for s in data.get('joins',[])if s.get('demonstrated')},
+             links=set.union(*link_sets(data)),
              requirements={s for s,t in b['proof'].items()if t.get('level')=='contract' and t.get('test_ok')})
 
 
@@ -90,6 +96,8 @@ def diff(first,last):
         return {k:t[k]for k in ('build','identity','at','revision','engine')}
     f=first['editor']['intent'];g=last['editor']['intent']
     a,b=confirmations(first),confirmations(last)
+    ideal_a,events_a=link_sets(first['results'])
+    ideal_b,events_b=link_sets(last['results'])
     old,fail,missing=operation(first)
     new,bad,waiting=operation(last)
     a['checks']=old;b['checks']=new
@@ -109,6 +117,8 @@ def diff(first,last):
     trace=affected(f,g)
     return dict(before=outline(first),after=outline(last),same_solver=comparable,
           same_register=digest(f['registry'])==digest(g['registry']),changed=trace,
+          link_observations=dict(logical=delta(ideal_a,ideal_b),timed=delta(events_a,events_b),
+                                 now_timed_only=sorted((ideal_a-ideal_b)&events_b)),
           confirmations={k:delta(a[k],b[k]) for k in a},issues=dict(repeated=sorted(common),
           persistent=sorted(same),different_observation=sorted(common-same-changed) if comparable else [],
           changed_test=sorted(changed),changed_engine=not comparable,

@@ -18,7 +18,7 @@ BODY={
 }
 # Catalogue p. 24, diagram for electronic trips. Only the indicated side
 # of this specific family occupies an internal pocket with no added width.
-INTERNAL={('L_CS','357153'),('R_FTS','357149')}
+INTERNAL={('L_CS','357153'),('L_CS','357155'),('R_FTS','357149')}
 SIDE={
     '2CDS200912R0001':(8.8,'https://www.electricautomationnetwork.com/PDF/ENGLISH/ABB/ABB2CDS200912R0001.pdf'),
     '2CDS200922R0001':(8.8,'https://asset.conrad.com/media10/add/160267/c1/-/en/001826879DS01/datasheet-1826879-abb-s2c-sh6r-auxiliary-switch-1-pcs.pdf'),

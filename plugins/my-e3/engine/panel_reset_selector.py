@@ -64,7 +64,19 @@ def isolation(paths,run,clear):
     return dict(poles=len(poles),solver=status,passed=status=='unsat',counterexample=example)
 
 
-def compile_cells(m,batch,qualifiers,pressed,select,prove,rows,points,valid):
+def inputs_eligible(m,sources,excluded,feedback):
+    if sources & excluded:return False
+    for k in sources:
+        control=m['settings'].get('controls',{}).get(k)
+        raw=m['inputs'].get(k,{})
+        if control:
+            if not feedback or control.get('policy') not in ('open_repeater','closed_repeater'):return False
+        if raw.get('contact_resource') or raw.get('contact_capacity'):
+            if not feedback or raw.get('contact_policy')=='direct':return False
+    return True
+
+
+def compile_cells(m,batch,qualifiers,pressed,select,prove,rows,points,valid,*,feedback=False):
     grouped=defaultdict(dict)
     for rec in batch:grouped[rec['signal']][rec['branch']]=rec
     excluded={x for family in m['settings'].get('separate',()) for x in family}
@@ -78,9 +90,7 @@ def compile_cells(m,batch,qualifiers,pressed,select,prove,rows,points,valid):
         from .formula import names
         sources=names(z['expected'])
         # A fixed contact on an operator or sensor cannot be turned into a CO.
-        if any(k in excluded or k in m['settings'].get('controls',{}) or
-               any(m['inputs'].get(k,{}).get(v) for v in ('contact_resource','contact_capacity'))
-               for k in sources):continue
+        if not inputs_eligible(m,sources,excluded,feedback):continue
         guard=select(n,'PICKUP',raw)
         old=sum(width(t)[0] for r in (a,z) for t in r['parts'])
         cost=width(tree)[0]+width(guard)[0]
@@ -100,6 +110,7 @@ def compile_cells(m,batch,qualifiers,pressed,select,prove,rows,points,valid):
         row['points'].extend(e['id'] for e in all_edges)
         row['branches']=dict(SET=[e['id'] for e in all_edges],RESET=[e['id'] for e in switches])
         selections[n]=dict(cell=n,original=old,groups=cost,saved=old-cost,isolation=isolate,
+            secondary=sorted(k for k in sources if feedback and not inputs_eligible(m,{k},set(),False)),
             contacts=[p['id'] for p in switches],supply=a['supply'])
     return selections
 
@@ -109,6 +120,7 @@ def verify_assignment(data):
     selected=data.get('reset_selectors',{})
     if not selected:return
     contacts={p['id']:p for p in data['wire_contacts']}
+    coils={p['id']:p for p in data.get('coils',())}
     for key,r in selected.items():
         pins=defaultdict(list)
         for k in r['contacts']:
@@ -116,6 +128,11 @@ def verify_assignment(data):
             pins[p['pair']].append(p)
         ensure(len(pins)==r['isolation']['poles'],'Изменено число групп сброса '+key)
         for pair,p in pins.items():
+            for e in p:
+                if e.get('drive') in r.get('secondary',()):
+                    unit=coils.get(e.get('owner'),{})
+                    ensure(unit.get('driver')==e['drive'] and unit.get('start') and unit.get('back'),
+                           'Нужен назначенный промежуточный аппарат '+pair)
             ensure(len(p)==2 and all(e.get('owner') and e.get('group_no') is not None
                 and len(e.get('pins',()))==2 for e in p) and
                 len({(e['owner'],e['group_no'],e['pins'][0],e['left']) for e in p})==1 and

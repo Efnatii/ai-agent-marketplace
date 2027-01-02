@@ -109,7 +109,7 @@ def bind(it, answer):
             selected = project(anchor, choice['id'])
             rows.append(receipt(selected['editor']['intent'], selected['results'], choice['id']))
     from .panel_campaign import original
-    raw[STAGE] = dict(version=2, context=context(it), baseline=digest(original(it)), rows=rows)
+    raw[STAGE] = dict(version=3, context=context(it), baseline=digest(original(it)), rows=rows)
     return answer
 
 
@@ -121,6 +121,7 @@ def history(name, item):
     snapshot=digest(original(item))
     current=engine_hash()
     records = []
+    prior_transfer=None
     available=None
     with st.opened(name) as db:
         for build, key, version in db.execute('SELECT d.build,d.key,b.engine FROM dependency d JOIN build b ON b.id=d.build WHERE d.stage=? ORDER BY d.build', (STAGE,)):
@@ -128,9 +129,26 @@ def history(name, item):
             ensure(value is not None and digest([PROFILE, STAGE, value]) == key,
                    'Изменена запись проверенного варианта')
             if value['context'] == basis:
+                prior_transfer=build if value.get('version',0)==2 and value.get('baseline')==snapshot else None
                 if version==current and value.get('baseline')==snapshot:
                     available=build
                 records.extend(dict(r, build=build, same_version=version==current) for r in value['rows'])
+        # Older guards recorded only sampled differences. Read a single
+        # authenticated stage from the last matching base, never its waveforms.
+        if prior_transfer is not None:
+            old=db.execute('SELECT key FROM dependency WHERE build=? AND stage=?',
+                           (prior_transfer,'transfer_proof')).fetchone()
+            base=next((r for r in reversed(records) if r['build']==prior_transfer and r['variant']=='BASE'),None)
+            if old and base:
+                from .panel_service_outcomes import transmission
+                tr=st.cache_get(db,old[0],'transfer_proof')
+                ensure(tr is not None and digest([PROFILE,'transfer_proof',tr])==old[0],
+                       'Повреждено сопоставление физических цепей')
+                base['issues']=dict(base['issues'])
+                for name,result,v in transmission(dict(transfer_proof=tr)):
+                    if result is False:
+                        base['issues'][name]=dict(cause=digest([v['definition'],v['category'],v['signals']]),
+                                                 witness=v['witness'],score=v['objective'])
     for r in records:
         r['cached']=r['build']==available and r['variant']!='BASE'
     return records

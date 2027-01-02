@@ -174,6 +174,7 @@ add('panel_explore','Спланировать серию в одной реда�
     'Для опыта питания памяти передайте только id, title, retention с отпечатком hypothesis из panel_read retention_study. '
     'hold_permits принимает ID правил запрета допуска по команде отключения того же аппарата. Только для проверки. '
     'open_priority принимает обозначения приводных аппаратов. В опыте проверяет снятие допуска до команды открытия и возврат после её снятия. '
+    'position_group проверяет дополнительную контактную группу положения на питании привода из совместимого комплекта. Укажите обозначения аппаратов. '
     'add_passes добавляет к подбору способы из synthesis.technology с сохранением действующих. '
     'grid перебирает параметры поиска. target берётся из progress.retries. preview исключает запись.',
     dict(**PANEL_EDIT,options=LIST,grid=MAP,max_trials=INT,target=STR,preview=BOOL),tuple(PANEL_EDIT),True)

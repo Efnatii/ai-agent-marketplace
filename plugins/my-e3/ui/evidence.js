@@ -41,7 +41,7 @@ function installEvidence(){
  }
  if(M.operating){
    evidenceNames.ownership='Группы';
-   register('rated',serviceBoard.draw,'operating_scope','electrical electric_peaks electric_meta rated_power scenarios states dial_check transfer_proof service_trace service_motion service_delta service_groups service_currents service_release service_conditions service_pairs service_actuators data_coupling service_load service_messages service_readings service_effects service_metering service_startup service_register basis_queue service_energy service_ports service_implications service_domain service_ct wire_contacts frames frame_signals bodies coils logic');
+   register('rated',serviceBoard.draw,'operating_scope','electrical electric_peaks electric_meta rated_power scenarios states dial_check transfer_proof service_trace service_motion service_delta service_groups service_currents service_release service_conditions service_pairs service_actuators data_coupling service_load service_messages service_readings service_effects service_metering service_startup service_register basis_queue service_energy service_ports service_implications service_response service_links service_domain service_ct wire_contacts frames frame_signals bodies coils logic');
    titles.rated=6;
    sel.rated=serviceBoard.views()[0][0]
  }

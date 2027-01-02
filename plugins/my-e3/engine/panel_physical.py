@@ -127,7 +127,7 @@ def exclusive(m):
             tried=[dict(order=list(t[1]),size=t[0])for t in candidates],table=[dict(inputs=dict(zip(keys,bb)),output=v[0])for bb,v in sorted(table.items())]))
     return out
 
-def lower(m,b,ctrl,run=None,*,inline=(),reuse=None,factors=None,technology=None,prior=None):
+def lower(m,b,ctrl,run=None,*,inline=(),reuse=None,factors=None,technology=None,prior=None,preserve_cells=()):
     from .panel_jobs import stage as step
     from .panel_channels import outputs
     feed=feeds(m,b);batch=[]
@@ -283,7 +283,7 @@ def lower(m,b,ctrl,run=None,*,inline=(),reuse=None,factors=None,technology=None,
             from .panel_prearmed import prepare
             raw=prepare(m,n,feed,ready_proofs)
         final=replace(raw)
-        if compact and powered and q.get('behavior')=='hold' and q.get('reset'):
+        if compact and n not in preserve_cells and powered and q.get('behavior')=='hold' and q.get('reset'):
             pickup=pickup_request(raw)
             if pickup is not None:qualifiers[n]=replace(pickup)
         if 'rail_gate' in methods:
@@ -330,7 +330,8 @@ def lower(m,b,ctrl,run=None,*,inline=(),reuse=None,factors=None,technology=None,
     pressed=pressed_taps(m,batch)
     selectors={}
     if compact:
-        selectors=compile_cells(m,batch,qualifiers,pressed,select,prove_network,byname,points,valid)
+        selectors=compile_cells(m,batch,qualifiers,pressed,select,prove_network,byname,points,valid,
+                               feedback='changeover_feedback' in methods)
         ensure(selectors,'Нет подходящих групп сброса')
     for record in batch:
         if record['signal'] in selectors and record['branch'] in ('SET','RESET'):continue
@@ -340,6 +341,13 @@ def lower(m,b,ctrl,run=None,*,inline=(),reuse=None,factors=None,technology=None,
                  q.get('group') or any(record['signal'] in x for x in m['settings'].get('separate',[])) or q.get('role')in ('command','trip','interlock','dry'))
         key=(rail,record['branch'],module_lookup.get(record['signal'],record['signal']) if allowed else record['signal'])
         if allowed:key=key+(q['role'],)
+        if ('common_monitor' in methods and allowed and record['branch']=='SET'
+            and q.get('behavior','comb')=='comb' and not q.get('strategy') and
+            q['role'] in ('monitor','alarm','contact','state','indicator') and
+            not q.get('reset') and not q.get('required') and not q.get('admit')):
+            # Partition by actual feed *and return*. Keep the rest of the
+            # branch private. Distinct rails never share a contact.
+            key=(rail,'SET',tuple(feed[rail]['pair']),'monitors')
         bundles[key].append(record)
     def make(items,origin,prev,rail,branch):
         left=list(items)
@@ -406,6 +414,7 @@ def lower(m,b,ctrl,run=None,*,inline=(),reuse=None,factors=None,technology=None,
         own[0]['self_hold']=True
         byname[name]['holding_contact']=own[0]['id']
     return dict(**({'prepared_conditions':ready_proofs}if ready_proofs else {}),
+                **({'bind_rail_limit':True} if 'rail_budget' in methods else {}),
                 **({'reset_selectors':selectors} if selectors else {}),
                 **({'diverse_release':diverse} if diverse else {}),
                 **({'side_indication':extensions} if extensions else {}),

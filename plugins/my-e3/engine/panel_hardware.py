@@ -119,6 +119,9 @@ def realize(m,b,pack,ctrl,*,joint=None,plan_cache=None):
     if orders:
         from .panel_open_order import links
         joint=dict(joint,open_priority=list(links(m,orders)))
+    if pack.pop('bind_rail_limit',False):
+        from .panel_portfolio import rail_limit
+        joint=rail_limit(joint,std)
     selected,solution=optimize(joint,inventory(m['settings'],m),std)
     pack['joint_plan']=solution
     if not solution['optimal']:
@@ -220,10 +223,15 @@ def assign(m,b,model,formal,*,_settled=None,_plans=None,_chosen=None,_plan_cache
             physical[-1].update(article=addon['article'],basis=addon['source'],parent=addon['parent'],
                                 extension=addon['side'],mm=addon['width_mm'],verified=False)
         if spec:
-            obs,uses,contact=allocate(m,spec,uses,origin)
-            from .panel_operator_rails import split
-            obs,uses,second=split(m,lines,n,spec,origin,obs,uses,contact,
-                                  circuits=circuit,contacts=model['wire_contacts'])
+            from .panel_position_group import channels
+            dual=channels(m,lines,spec,origin,uses) if raw and q['kind']=='feedback' else None
+            if dual:
+                obs,uses,contact,second=dual
+            else:
+                obs,uses,contact=allocate(m,spec,uses,origin)
+                from .panel_operator_rails import split
+                obs,uses,second=split(m,lines,n,spec,origin,obs,uses,contact,
+                                      circuits=circuit,contacts=model['wire_contacts'])
             # If the count cannot cover the requested number, keep the
             # unmet functions for diagnosis. Never invent extra terminals.
             occupied=[u for u,z in obs]
@@ -315,7 +323,7 @@ def assign(m,b,model,formal,*,_settled=None,_plans=None,_chosen=None,_plan_cache
                         if second:
                             broadcast[origin]=drives[-1]
                             drives[-1]['contact_id']=identifier+tag+'.IN'
-                            drives[-1]['mode']='Раздельные группы кнопки. Проверить изоляцию и время отпускания.'
+                            drives[-1]['mode']='Раздельные группы аппарата. Проверить изоляцию и время отпускания.'
                         btn=next(d for d in physical if d['id']==owned);btn['assigned']+=1
                         btn['pins'].append(identifier+tag+'.IN')
             swap={'nc':'no','no':'nc','co':'co'}
@@ -425,7 +433,7 @@ def assign(m,b,model,formal,*,_settled=None,_plans=None,_chosen=None,_plan_cache
         poles=[p['group_no'] for p in feeding]
         ensure(len(feeding)==1+len(mechanism['independent_pickups'])==len(set(poles)) and
                len({p['origin'] for p in feeding})==len(poles) and all(q['assigned'] for q in feeding),
-               'Для групп кнопки нужны раздельные источники и контактные пары')
+               'Для групп аппарата нужны раздельные источники и контактные пары')
     ensure(all(t['owner']in owned for t in rows),'Хозяин контакта не определён')
     unique=Counter((y[0]['owner'],y[0]['group_no'])for y in switch.values())
     ensure(all(v==1 for v in unique.values()),'Двойное использование группы')

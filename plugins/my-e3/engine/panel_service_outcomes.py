@@ -8,7 +8,26 @@ from collections import defaultdict
 from .common import digest
 
 
+def transmission(data):
+    """A stable witness for a single terminal obligation (independent of page or equipment tag)."""
+    for row in data.get('transfer_proof',{}).get('rows',()):
+        if row.get('kind') in ('analog','inline'):continue
+        n=row['signal']
+        terms=(row.get('when') or {}).get('terms',())
+        parents={v[k] for v in terms for k in ('input','supply')}
+        env=row.get('counterexample') or {}
+        witness=dict(true=sorted(k for k,v in env.items() if v),
+                     false_rails=sorted(p['supply'] for p in terms if env.get(p['supply']) is False),
+                     conditions=list(terms),status=row['status'])
+        result=None if row['status']=='unknown' else row['passed']
+        yield 'nominal.transfer.'+n,result,dict(first=witness,category='hardware',
+            signals=[n]+sorted(parents-{n}),refs=data.get('logic',{}).get(n,{}).get('refs',[]),
+            witness=digest([n,witness]),definition=digest(['local-transfer',n]),
+            objective=[int(result is not True)])
+
+
 def measurements(data):
+    yield from transmission(data)
     rules = data.get('service_implications', {})
     motion = data.get('service_motion', {})
     response=data.get('service_response',{})

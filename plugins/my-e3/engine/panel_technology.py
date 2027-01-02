@@ -13,7 +13,7 @@ from .common import ROOT,digest,ensure
 from . import formula as F,formal
 from .panel_control import parse,query
 
-PASSES=('rail_gate','instrument','annunciator','feedback_rail','integral','distribution','side_indication','partition','dual_reset','self_hold','timer_poles','motor_contacts','ready_gate','share_ready','changeover_reset')
+PASSES=('rail_gate','instrument','annunciator','feedback_rail','integral','distribution','side_indication','partition','dual_reset','self_hold','timer_poles','motor_contacts','ready_gate','share_ready','changeover_reset','changeover_feedback','common_monitor','rail_budget')
 
 
 @lru_cache(None)
@@ -29,6 +29,8 @@ def validate(passes):
            and len(passes)==len(set(passes)),
            'Неизвестный или повторный способ реализации')
     ensure('share_ready' not in passes or 'ready_gate' in passes,'Общему разрешению нужна проверка фронта')
+    ensure('changeover_feedback' not in passes or 'changeover_reset' in passes,
+           'Вторичная группа требует проверки установки и сброса')
     ensure('distribution' not in passes or 'integral' in passes,'Для распределения нужен профиль аппарата')
 
 

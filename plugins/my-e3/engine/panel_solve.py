@@ -160,7 +160,7 @@ def _electrical(it,run,previous,*,screen=None):
         if 'release' in totals:totals['release']['manufacturing']=False
     return answer
 
-def _compute(it,run=None,previous=None,*,screen=None,inline=(),reuse=None,prior_pack=None,factors=None,joint=None,technology=None):
+def _compute(it,run=None,previous=None,*,screen=None,inline=(),reuse=None,prior_pack=None,factors=None,joint=None,technology=None,preserve_cells=()):
     from .panel_regime import project
     m=project(it,join(it))
     nominal=bool(m.get('operating_scope'))
@@ -267,7 +267,8 @@ def _compute(it,run=None,previous=None,*,screen=None,inline=(),reuse=None,prior_
         if any(t['class']=='ups_out'for t in m['duties'].values()) or any(q.get('kind')=='supply'for q in m['inputs'].values()):
             from .panel_physical import lower
             with (run.reading() if run else nullcontext()):
-                pack=lower(m,b,ctrl,run,inline=inline,reuse=reuse,factors=factors,technology=technology,prior=prior_pack)
+                pack=lower(m,b,ctrl,run,inline=inline,reuse=reuse,factors=factors,technology=technology,prior=prior_pack,
+                           preserve_cells=preserve_cells)
             from .panel_hardware import realize
             realize(m,b,pack,ctrl,joint=joint)
             totals['passed']=bool(totals['passed'] and not pack['allocation']['unmatched']

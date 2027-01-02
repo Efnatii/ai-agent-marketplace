@@ -211,6 +211,9 @@ def plans(it,data,failed):
             kind=v['category']
             hint,eligible=ACTIONS[kind]
             details.update(definition=v.get('definition'),objective=v.get('objective'))
+            if key.startswith('transfer.'):
+                hint='Сверьте питание обратной связи и цепи получателя. Проверьте отдельную группу аппарата без изменения условия команды.'
+                details['transfer']=v.get('first')
             if kind=='time':
                 hint='Проверьте путь до получателя, задержки аппаратов и границу следующего события. Сохраните исходную отметку.'
             elif kind=='conflict':

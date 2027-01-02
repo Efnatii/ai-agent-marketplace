@@ -71,6 +71,28 @@ def pitch(bases,card):
     return max(ticks) if ticks else None
 
 
+def rail_limit(spec,pack):
+    """Restrict control rows to the actual free fragments of the chosen study.
+    Breaker side blocks remain in total width and in the breaker footprint.
+    The aggregate bound never certifies the subsequent discrete packing.
+    """
+    from .panel_indication import width
+    q=spec['plan']
+    ensure(q.get('rails_mm') and q.get('rails_source'),'Нужен измеренный набор реек')
+    segments=intervals(q)
+    spare=sum(hi-lo for _,lo,hi in segments)
+    reserved=sum(units(k['pitch_mm'])*k['count'] for k in q.get('hardware',()))
+    side=units(width(pack))
+    available=spare-reserved
+    ensure(available>0,'Не осталось свободных участков управления')
+    caps=spec['caps'].copy()
+    limit=(available+side)/1000
+    caps['max_pitch_mm']=min(caps.get('max_pitch_mm',limit),limit)
+    return dict(spec,caps=caps,rail_budget=dict(segments=len(segments),free_mm=spare/1000,
+                reserved_mm=reserved/1000,control_mm=available/1000,breaker_mm=side/1000,
+                gap=units(q.get('gap_mm',0)),extras=sum(k['count'] for k in q.get('hardware',()))))
+
+
 def topology(spec,stock,pack,*,blacklist=()):
     """Translate a design to integer rows. Minimise only named device envelopes.
 
@@ -232,6 +254,14 @@ def optimize(spec,stock,pack,*,blacklist=()):
         upper('power',((k,cols[k]['power'])for k in all_k),round(limits['max_va']*1e8)-fixed['power'])
     if 'max_pitch_mm'in limits:
         upper('width',((k,cols[k]['width'])for k in all_k),units(limits['max_pitch_mm'])-fixed['width'])
+    policy=spec.get('rail_budget')
+    if policy:
+        result['rail_budget']=dict(policy)
+        gap=policy['gap']
+        if gap:
+            total=units(policy['control_mm'])+units(policy['breaker_mm'])
+            slack=(policy['segments']-policy['extras']-fixed['count'])*gap
+            upper('pitch_with_gaps',((k,cols[k]['width']+gap)for k in all_k),total-fixed['width']+slack)
     for name,cap in sorted(spec['rails'].items()):
         upper('rail.'+name,((k,q['amp']) for k,q in enumerate(cols) if q['rail']==name),
               round(cap*100000)-data['supply'][name])
@@ -313,3 +343,16 @@ def verify(pack,decision,contract):
            'Суммарный ток собранного варианта больше заданного')
     decision.update(actual_count=len(seen),actual_pitch_mm=sum(spans)/1000,actual_power_va=power,
                     fit=None,validated=True)
+    control=round(decision['actual_pitch_mm']-decision.get('side_mm',0),5)
+    decision['control_mm']=control
+    if decision.get('available_mm') is not None:
+        extras=sum(units(x['pitch_mm'])*x['count'] for x in contract.get('hardware',()))/1000
+        decision['control_short_by_mm']=max(0,round(control+extras-decision['available_mm'],5))
+    if decision.get('rail_budget'):
+        from .panel_mount import read
+        verdict,study=read(contract,pack)
+        detail=study.get('packing') or {}
+        ensure(abs(study['minimum_mm']-control)<1.e-5,'Изменился состав устройств управления')
+        decision['rail_budget'].update(discrete_fit=detail.get('fit'),contract_result=verdict,
+            gap_mm=study.get('gap_mm'),reason=detail.get('reason'),construction_approval=False)
+        ensure(detail.get('fit') is True and not study.get('unknown'),'Не подтверждена разбивка по свободным рядам')

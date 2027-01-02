@@ -93,7 +93,8 @@ def population(data,contract,other=None):
         width=max(dims['width'],s.get('pitch_mm') or 0,b.get('mm') or 0)
         units.append(dict(id=c['id'],name=c['driver'],domain=c['domain'],supply=c['supply'],
                 article=article,socket=socket,width=width,height=dims['height'],depth=dims['depth'],
-                terminals=2+sum(len(c) for c in b.get('groups',()) if isinstance(c,list)),source=dims['source']))
+                terminals=2+sum(len(c) for c in b.get('groups',()) if isinstance(c,list)),source=dims['source'],
+                **({'calculation':dims['calculation'],'datum':dims['datum']} if dims.get('calculation') else {})))
     return units,unknown
 
 

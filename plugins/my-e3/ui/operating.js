@@ -1,6 +1,7 @@
 /* Coordinates, labels and filters only. Read the selected build's rated data. */
 const serviceBoard=(()=>{
  const views=()=>[
+  ...(M.view_sizes?.service_response?[['ratedReceiver','Время реакции']]:[]),
   ...(M.view_sizes?.electric_peaks?[['ratedLoad','Токи по линиям'],['ratedGrid','Матрица нагрузок']]:[]),
   ...(M.view_sizes?.service_startup?[['ratedStartup','Индикация при пуске']]:[]),
   ...(M.summary?.service_ports?.ports?[['ratedBoundary','Сигналы на границе']]:[]),
@@ -1153,8 +1154,63 @@ const serviceBoard=(()=>{
      combo('ratedState',[['all','Заданные функции'],['change','Изменение уровня'],['low','Всегда 0'],['high','Всегда 1'],
        ['direct','Есть наблюдение'],['inline','В цепи потребителя'],['extra','Добавил компилятор']],opts.ratedState||'all','Уровни');
  }
+ function receiverBoard(){
+   const data=D.service_response,links=D.service_links?.rows||[],s=data.summary;
+   const modes=[['commands','Открытие и возврат'],['edges','Смена уровня'],['points','Реакция получателя'],
+     ...(links.length?[['poles','Контакт в цепи']]:[])];
+   const filter=modes.find(([k])=>k===opts.ratedEvent)?.[0]||modes[0][0];
+   setbar(modeBar()+combo('ratedEvent',modes,filter,'Ход команды')+spacer+
+     chip(M.operating.criterion,'basis',M.operating.criterion)+inp('Команда, контакт, аппарат'));
+   const name=k=>k&&D.logic?.[k]?chip(k,'showFn',k):mono(k||'—');
+   const owner=k=>k&&bodies[k]?chip(k,'body',k):mono(k||'—');
+   const time=n=>Number.isFinite(n)?val(n,3):mono('—');
+   const status=(v,why)=>v==null?sub('Нет данных'):v?pill('Совпало','info'):pill('Проверить','bad')+(why?.length?' '+str(why.join(' · ')):'');
+   const grid=(rows,cols,item,note,counts=[])=>sheet(div(stats([['Режим','Номинальный'],...counts])+
+     page(rows,cols,item,40),'ratedRows ratedResponse'),note);
+   if(filter==='poles'){
+     const rows=links.flatMap(r=>(r.circuit.poles||[]).map(p=>({r,p}))).filter(({r,p})=>match([r.source,r.sink,p.owner,p.contact,p.pins,r.power,r.circuit.source_net,r.circuit.receiver_net]));
+     return grid(rows,['Условие','Питание','Сеть','Аппарат','Выводы','Контакт','Сеть приёмника','Получатель','Время, мс','До, мс'],
+       ({r,p})=>tr([name(r.source),mono(r.power),mono(r.circuit.source_net),owner(p.owner),mono(p.pins.join('–')),
+         mono([p.before,p.after].map(v=>v?'Замкнут':'Разомкнут').join(' → ')),mono(r.circuit.receiver_net),name(r.sink),time(r.at),time(r.until)]),
+       'Остальные входы и питание неизменны. Изменение контакта проверено по цепи с обратным проводником.',
+       [['Связи',links.length],['Видно только с задержкой',D.service_links.summary.timed_only]]);
+   }
+   if(filter==='points'){
+     const rows=(data.checkpoints?.events||[]).flatMap(e=>Object.keys(e.recipients).length?
+       Object.entries(e.recipients).map(([k,r])=>({e,k,r})):[{e,k:'',r:{}}])
+       .filter(({e,k,r})=>match([k,r.duty,r.button,r.rule,e.period,e.expr,e.properties]));
+     return grid(rows,['Опыт','Сигнал','Условие, мс','Контакт, мс','Получатель','На входе, мс','Подтверждение, мс','Сверка'],
+       ({e,k,r})=>tr([str(events[e.period]?.title||e.period),name(k),time(e.start),time(e.until),name(r.duty||r.button),
+         time(r.at),r.result==='already'?sub('Уже открыт'):time(r.feedback??r.available),status(e.matched,e.errors)]),
+       'Время от начала опыта. Для кнопки указана готовность до нажатия. Пробы только по входам учтены отдельно.',
+       [['События',s.checkpoints?.events??0],['Только входы',s.checkpoints?.input_only??0]]);
+   }
+   if(filter==='edges'){
+     const rows=data.spans.flatMap(x=>x.edges.length?x.edges.map(z=>({x,z})):[{x,z:{}}]).filter(({x,z})=>match([x.properties,z.signal,z.contact,z.pins,z.stages?.map(t=>t.owner)]));
+     return grid(rows,['Условия','Сигнал','Аппараты по порядку','Пара','Начало, мс','Окончание, мс','Расчёт, мс','Модель, мс','Сверка'],
+       ({x,z})=>tr([mono(x.properties.join(' · ')),name(z.signal),(z.stages||[]).map(t=>owner(t.owner)).join(' → '),
+         mono(z.pins?.join('–')||'—'),time(x.trigger_ms),time(x.settled_ms),time(z.expected_ms),time(z.measured_ms),status(x.matched,x.reasons)]),
+       'Сверка номинальных задержек. Допуск получателя проверяется отдельно.',
+       [['Задержки',s.chains.total],['Совпало',s.chains.matched],['Нет данных',s.chains.unknown]]);
+   }
+   const rows=data.orders.filter(r=>match([r.duty,r.source,r.trip,r.permit,r.violations,r.missing]));
+   const max=Math.max(1,...data.orders.map(q=>Math.max(q.end_ms||0,q.restore_ms||0)));
+   const bar=r=>{
+     if(![r.arrival_ms,r.end_ms,r.restore_ms].every(Number.isFinite))return mono('—');
+     const start=220*r.arrival_ms/max,end=220*r.end_ms/max,back=220*r.restore_ms/max;
+     return '<svg role="img" class="delayTime" viewBox="0 0 220 16" aria-label="Команда и возврат"><rect class="base" y="6" width="220" height="4"/>'+
+       '<rect class="before" y="4" x="'+start+'" width="'+Math.max(0,end-start)+'" height="8"/>'+
+       '<path d="M'+back+' 0v16" stroke="currentColor" stroke-width="1.7"/></svg>'
+   };
+   return grid(rows,['Источник','Привод','Команда','0 … '+num(max,2)+' мс','Начало, мс','Конец, мс','Допуск','Возврат, мс','Зазор, мс','Положение, мс','Порядок'],
+     r=>tr([name(r.source),mono(r.duty),name(r.trip),bar(r),time(r.arrival_ms),time(r.end_ms),name(r.permit),time(r.restore_ms),
+       time(r.gap_ms),r.status==='already'?sub('Уже открыт'):time(r.result_ms),status(r.matched,r.violations)]),
+     'Отсчёт от команды. Полоса показывает сигнал на приводе. Черта отмечает возврат допуска. Времена расчётные.',
+     [['Команды',s.orders.total],['Совпало',s.orders.matched],['Нет наблюдения',(s.unobserved||[]).join(' · ')||'—']]);
+ }
  function paint(){
    const key=sel.rated;
+   if(key==='ratedReceiver'&&D.service_response)return receiverBoard();
    const comboBox=key==='ratedReadings'?readingsBar():key==='ratedTiming'?combo('timingSet',[['all','Контрольные точки'],['missed','Пропущенные отметки']],opts.timingSet||'all','События'):key==='ratedEnergy'?energyBar():key==='ratedWindows'?obligationBar():key==='ratedBoundary'?edgeBar():key==='ratedCT'?currentLoopBar():key==='ratedRegister'?registerBar():key==='ratedStartup'?startBar():key==='ratedMeter'?meterBar():key==='ratedEffects'?effectBar():key==='ratedDemand'?activationBar():key==='ratedDigital'?ingressBar():['ratedDelta','ratedEdges'].includes(key)?deltaBar():key==='ratedConditions'?conditionBar():['ratedCurrents','ratedCurrentSteps','ratedConsumers'].includes(key)?powerSelect(key):['ratedJoined','ratedOrders'].includes(key)&&D.service_motion?.paths?.length>1?
      combo('ratedJoint',D.service_motion.paths.map((x,i)=>[i,x.title]),opts.ratedJoint||0,'Команды'):key==='ratedTrace'?serviceBar():key==='ratedGrid'?combo('ratedLine',D.electric_meta.refs.map((z,i)=>[i,z]),opts.ratedLine||0,'Линия'):'';
    setbar(modeBar()+comboBox+spacer+chip(M.operating.criterion,'basis',M.operating.criterion)+inp('Аппарат, режим, сигнал'));

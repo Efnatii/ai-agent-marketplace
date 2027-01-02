@@ -105,7 +105,7 @@ def path_witness(paths,start,end):
     return result
 
 
-def collect(data):
+def collect(data,*,endpoints=None):
     """Distinguish physically timed poles, observed inputs and imposed memory."""
     coils={c['id']:c for c in data.get('coils',())}
     if not coils:return
@@ -135,6 +135,7 @@ def collect(data):
             sources=defaultdict(set)
             for s,(positive,negative) in pairs.items():
                 if state[s]:sources[net[positive]].add(positive)
+            if endpoints is not None:endpoints.observe(key,at,following,state,net,sources)
             for name in names:
                 c=coils[name]
                 pos,neg=pairs[c['supply']]
