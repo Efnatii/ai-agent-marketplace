@@ -127,6 +127,25 @@ def exclusive(m):
             tried=[dict(order=list(t[1]),size=t[0])for t in candidates],table=[dict(inputs=dict(zip(keys,bb)),output=v[0])for bb,v in sorted(table.items())]))
     return out
 
+def guard_trunk(config,rule,record,source):
+    """Only a passive series before the split. Reserve a private tail.
+
+    A common precondition is a shared dependency. Never share safety,
+    independent contacts, terminal commands or opposing feeds. Identical
+    requirements, supply pair and role are the domain of one comparison.
+    """
+    if (rule.get('role') not in ('interlock','permit') or rule.get('behavior','comb')!='comb'
+            or not rule.get('refs') or not source.get('found') or not source.get('pair')
+            or record['branch']!='SET' or not rule.get('supply')
+            or rule['supply']!=record['supply'] or record['origin']!=source['pair'][0]
+            or len(record['parts'])<2 or 'prefix' not in config['passes']
+            or any(rule.get(k) for k in ('critical','target','strategy','group','required','reset','admit'))):
+        return
+    split={x for pair in config.get('separate',()) for x in pair}
+    if record['signal'] in split or set(F.names(record['expected']))&split:return
+    return (record['supply'],'SET',tuple(source['pair']),'permissive',rule['role'],tuple(sorted(rule['refs'])))
+
+
 def lower(m,b,ctrl,run=None,*,inline=(),reuse=None,factors=None,technology=None,prior=None,preserve_cells=()):
     from .panel_jobs import stage as step
     from .panel_channels import outputs
@@ -366,13 +385,18 @@ def lower(m,b,ctrl,run=None,*,inline=(),reuse=None,factors=None,technology=None,
             # Partition by actual feed *and return*. Keep the rest of the
             # branch private. Distinct rails never share a contact.
             key=(rail,'SET',tuple(feed[rail]['pair']),'monitors')
+        if ('guard_trunk' in m['settings'].get('synthesis',{}).get('technology',())
+                and record['signal'] not in pressed and record['signal'] not in local_inputs
+                and record['signal'] not in sealed):
+            key=guard_trunk(m['settings'],q,record,feed.get(rail,{})) or key
         bundles[key].append(record)
-    def make(items,origin,prev,rail,branch):
+    def make(items,origin,prev,rail,branch,*,permissive=False):
         left=list(items)
         # Split recursively by useful common series terms. Every load keeps a private suffix.
         while left:
             before=len(left)
-            weights=Counter(d for r in left if len(r['parts'])>1 for d in set(r['parts']))
+            weights=Counter(d for r in left if len(r['parts'])>1 for d in set(r['parts'])
+                            if not permissive or d[0] in ('no','nc'))
             key=min((k for k in weights if weights[k]>1),
                 key=lambda k:(-(weights[k]-1)*len(F.names(k)),digest([k,m['settings']['seed']])),default=None)
             if key is None:break
@@ -387,7 +411,8 @@ def lower(m,b,ctrl,run=None,*,inline=(),reuse=None,factors=None,technology=None,
             folded.append(dict(id=label,source=origin,output=end,branch=branch,supply=rail,signals=[r['signal'] for r in picked],
                 contacts=[q['id']for q in group],saved=(len(picked)-1)*len(group)))
             for r in picked:r['parts'].remove(key)
-            make(picked,end,prev+group,rail,branch)
+            if permissive:folded[-1].update(scope='permissive',shared_dependency=True,approval=False)
+            make(picked,end,prev+group,rail,branch,permissive=permissive)
         for r in left:
             n=r['signal'];bt=r['parts'];tail=bt[0]if len(bt)==1 else ('&',*bt)
             own=[];stage(count,n,origin,r['end'],tail,own,branch)
@@ -418,7 +443,7 @@ def lower(m,b,ctrl,run=None,*,inline=(),reuse=None,factors=None,technology=None,
             byname[name]['edge_tap']=dict(contact=port['id'],source=pressed[name],net=edge['end'],
                                           saved=1,separate_release=True)
         else:
-            make(vs,vs[0]['origin'],[],key[0],key[1])
+            make(vs,vs[0]['origin'],[],key[0],key[1],permissive=key[3:4]==('permissive',))
     ensure(len({p['id']for p in points})==len(points),'Повтор контактов в общем контуре')
     ensure(not (injected & {p['drive'] for p in points}),'Остались контакты исключённого повторителя')
     for n,line in factors.items():

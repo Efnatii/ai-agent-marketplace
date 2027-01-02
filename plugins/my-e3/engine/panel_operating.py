@@ -350,6 +350,11 @@ def rated(it,m,b,ctrl,pack,run,d,t,proof):
             if (delivery['summary']['status'].get('different') or delivery['summary']['response_errors']
                     or delivery['summary']['terminal'].get('different')):
                 t['passed']=False
+            from .panel_service_travel import observe as final_motion
+            if travel:=final_motion(d):
+                d['service_travel']=travel
+                t['service_travel']=travel['summary']
+                if travel['summary']['local']['failed']:t['passed']=False
     from .panel_service_ports import projection
     if edges:=projection(d):
         d['service_ports']=edges

@@ -65,10 +65,12 @@ def realize(m,b,pack,ctrl,*,joint=None,plan_cache=None):
             verify_motor(data,nominal=m.get('operating_scope',{}).get('profile')=='nominal')
         data['separation']=separation(m,data)
         data.update(catalog(m,data))
+        # Each alternative owns its demand. Build it from the pins just
+        # assigned before resolving the operator kit or any timer input.
+        data.update(accounting(m,data))
         data.update(report(m,data))
         from .panel_timer_isolation import assign_inputs
         assign_inputs(data,m.get('interval_arms',()))
-        data.update(accounting(m,data))
         if data.get('diverse_release'):
             from .panel_dual_reset import certify
             certify(data)

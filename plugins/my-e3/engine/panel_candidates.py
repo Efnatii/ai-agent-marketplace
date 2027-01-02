@@ -374,6 +374,7 @@ def outcomes(it,baseline,candidate,row):
     if not candidate[2].get('scenarios'):
         reasons.append('no_scenarios')
     row['review'] = dict(traces=traces, lost_functions=removed_proof, lost=lost, new=new, no_longer_observed=removed, changed=changed,
+        assigned_controls=delta['issues']['assigned_controls'],
         recovered=delta['issues']['recovered'], persistent=len(delta['issues']['persistent']),
         changed_observation=delta['issues']['different_observation'], reasons=reasons,
         scenarios=len(candidate[2].get('scenarios', [])), model_passed=bool(now['passed']),

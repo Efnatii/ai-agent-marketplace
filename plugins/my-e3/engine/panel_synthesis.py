@@ -59,7 +59,7 @@ def validate(opt):
         check_passes(opt['technology'])
         if 'rail_budget' in opt['technology']:
             ensure((opt.get('joint') or {}).get('mount'),'Выберите измеренные ряды шкафа')
-        ensure(not {'distribution','side_indication','dual_reset','timer_poles','motor_contacts','changeover_reset','common_monitor'}.intersection(opt['technology']) or bool(opt.get('joint')),
+        ensure(not {'distribution','side_indication','dual_reset','timer_poles','motor_contacts','changeover_reset','common_monitor','guard_trunk'}.intersection(opt['technology']) or bool(opt.get('joint')),
                'Назначение общих групп требует совместного подбора и проверки нагрузки')
     if 'joint' in opt:
         from .panel_portfolio import validate as check_joint

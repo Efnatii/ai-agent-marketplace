@@ -14,7 +14,7 @@ from . import formula as F,formal
 from .panel_control import parse,query
 
 PASSES=('rail_gate','instrument','annunciator','feedback_rail','integral','distribution','side_indication','partition','dual_reset','self_hold','timer_poles','motor_contacts','ready_gate','share_ready','changeover_reset','changeover_feedback','common_monitor','rail_budget','edge_seal','admission_contact','cascade_feedback','timer_input_load','interval_arm')
-PASSES+=('interval_permit',)
+PASSES+=('interval_permit','guard_trunk')
 
 
 @lru_cache(None)

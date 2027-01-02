@@ -91,6 +91,65 @@ def confirmations(b):
              requirements={s for s,t in b['proof'].items()if t.get('level')=='contract' and t.get('test_ok')})
 
 
+def recovered_controls(first,last,absence):
+    """Disappearance of a negative finding does not imply a repair.
+
+    Check the actual source of every earlier shortage. Demand rows alone
+    do not prove an installed contact. The same signal needs a real kit
+    and unique assigned pairs at each point of use, including repeaters.
+    This compares model allocations only, never approves a device.
+    """
+    from collections import Counter
+    findings={'diagnosis.'+q['id']:q for q in first.get('findings',())
+              if q.get('id') in ('overdrawn','controls')}
+    keys=findings.keys()&set(absence)
+    if not keys:return {}
+    demand={r['signal']:r for r in last.get('input_demand',())}
+    ops={r['signal']:r for r in last.get('operator_assemblies',())}
+    ledger={}
+    for r in last.get('group_usage',()):
+        pair=(r['owner'],r['group'])
+        if pair in ledger:return {}
+        ledger[pair]=r
+    def valid(n):
+        r=demand.get(n,{})
+        o=ops.get(n,{})
+        if (r.get('fits') is not True or not r.get('uses') or not o.get('matched')
+            or not o.get('terminals') or not o.get('kit') or o.get('actual')!=r['uses']
+            or r.get('groups')!=len(r['uses']) or not o.get('owner')):return False
+        slots={q['number']:q for q in o.get('slots',())}
+        if len(slots)!=len(o.get('slots',())):return False
+        seen=set()
+        for u in r['uses']:
+            serial=u['group']
+            if serial in seen:return False
+            seen.add(serial)
+            contact=slots.get(serial,{})
+            actual=ledger.get((o['owner'],serial),{})
+            if (u.get('owner')!=o['owner'] or u.get('drive')!=n or not u.get('contacts')
+                    or not actual.get('assigned') or not contact.get('article')
+                    or any(u.get(k)!=actual.get(k) for k in
+                    ('drive','contacts','pins','targets','mechanical','source','feeds'))):
+                return False
+            pins=contact.get('pins') or []
+            if (not u.get('pins') or len(pins)<2 or not pins[0] or
+                any(len(p)!=2 or p[0]!=pins[0] or not p[1] or p[1] not in pins[1:] for p in u['pins'])):
+                return False
+        return (sorted(seen)==o.get('assigned') and
+                Counter(q['mechanical'] for q in r['uses'])==r.get('physical_demand'))
+    results={}
+    for key in sorted(keys):
+        row=findings[key]
+        names=sorted(set(row.get('signals',())))
+        if not names or row.get('count')!=len(names):continue
+        if not all(valid(n) for n in names):continue
+        if any(r.get('fits') is False for r in demand.values()):continue
+        if key=='diagnosis.controls' and any(not q.get('matched') for q in ops.values()):continue
+        results[key]=[dict(signal=n,owner=ops[n]['owner'],groups=ops[n]['assigned'],
+                           evidence=digest(demand[n]['uses']),physical_approval=False) for n in names]
+    return results
+
+
 def diff(first,last):
     def outline(t):
         return {k:t[k]for k in ('build','identity','at','revision','engine')}
@@ -100,6 +159,8 @@ def diff(first,last):
     ideal_b,events_b=link_sets(last['results'])
     old,fail,missing=operation(first)
     new,bad,waiting=operation(last)
+    repairs=recovered_controls(first['results'],last['results'],fail.keys()-bad.keys()-waiting-new)
+    new.update(repairs)
     a['checks']=old;b['checks']=new
     def delta(g,h):
         return dict(earlier=len(g),current=len(h),lost=sorted(g-h),gained=sorted(h-g),kept=len(g&h))
@@ -120,6 +181,7 @@ def diff(first,last):
           link_observations=dict(logical=delta(ideal_a,ideal_b),timed=delta(events_a,events_b),
                                  now_timed_only=sorted((ideal_a-ideal_b)&events_b)),
           confirmations={k:delta(a[k],b[k]) for k in a},issues=dict(repeated=sorted(common),
+          assigned_controls=repairs,
           persistent=sorted(same),different_observation=sorted(common-same-changed) if comparable else [],
           changed_test=sorted(changed),changed_engine=not comparable,
           recovered=sorted((fail.keys() & new)-changed) if comparable else [],

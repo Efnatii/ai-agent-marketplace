@@ -221,6 +221,7 @@ def report(model,pack):
         q=mechanisms.get(name,{})
         r=demand.get(name,{})
         kit=q.get('kit')
+        ensure(not kit or r,'Отсутствует расчёт потребности для выбранного органа управления '+name)
         possible=bool(kit and r.get('fits') and not q.get('unassigned'))
         used=r.get('uses',[])
         assigned=sorted({t['group']for t in used if t.get('owner')==q.get('owner')})
@@ -238,7 +239,8 @@ def report(model,pack):
                     physical_demand=r.get('physical_demand'),factory_capacity=q.get('factory_capacity',q.get('available')),
                     assigned=assigned,actual=used,matched=possible,selection=q.get('selection'),kit=kit,
                     **({'independent_pickups':q['independent_pickups']} if q.get('independent_pickups') else {}),
-                    reason=None if possible else 'Нет потребителей входа' if not q else 'Не хватает разрешённых контактов',
+                    reason=None if possible else 'Нет потребителей входа' if not q else
+                    'Не вычислена потребность входа' if not r else 'Не хватает разрешённых контактов',
                     refs=q.get('refs',cfg['refs']),terminals=bool(possible and all(t['assigned'] for t in used)),
                     verified=bool(possible and r.get('verified')),physical_approval=False))
     body=[dict(catalogue_rows[k],quantity=n,signals=sorted(owners[k]))for k,n in sorted(amounts.items())]

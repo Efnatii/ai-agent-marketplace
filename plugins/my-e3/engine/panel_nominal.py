@@ -57,7 +57,7 @@ def inspect(b,args):
         return dict(**header(b),**info,forecast=screen(b['editor']['intent'],d))
     if view=='overview':
         blocks=('operating_scope','rated_power','contracts','service_trace',
-                'service_motion','service_conditions','service_effects','service_currents','service_delivery',
+                'service_motion','service_conditions','service_effects','service_currents','service_delivery','service_travel',
                 'service_sources','service_pairs','service_metering','service_startup','service_register','service_domain','service_ct','service_ports','service_implications','service_static','service_energy','service_response','service_arrivals','service_endpoints','basis_queue','service_load','service_messages','service_readings','data_coupling','dial_check')
         return dict(**header(b),**info,source=newest['criterion'],actual=actual,excluded=out_of_scope(scope),
               periods=[{k:q[k] for k in ('id','title','kind','start','duration','counts')}
