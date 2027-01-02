@@ -1371,7 +1371,7 @@ class AtlasEdition{
     const el=make('button','edition'+(hub?' hub':' leaf'));
     el.type='button';el.dataset.nodeId=id;el.dataset.tone=x.tone;el.dataset.role=x.role;
     const full=AtlasPrint.compact(x.title||x.name||x.relation||'Материал');
-    const title=AtlasPrint.cut(hub||x.ext?full:AtlasPrint.title(full),this.small?50:84);
+    const title=AtlasPrint.cut(hub||x.ext||x.role==='web'?full:AtlasPrint.title(full),this.small?50:84);
     el.setAttribute('aria-label',full);if(title!==full)el.dataset.hint=full;
     const description=AtlasPrint.describe(x),kind=description.label;
     if(AtlasPrint.format(x))el.classList.add('isFile');
@@ -1421,7 +1421,7 @@ class AtlasEdition{
     const when=x.created?new Date(x.created):null;
     const stamp=when&&Number.isFinite(+when)?when.toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'';
     const file=x.role==='edition',state=x.stage==='review'?'На проверке':file?(x.current?'Действующая':'В истории'):null;
-    const caption=hub?stamp:x.sample?.name||state|| (x.through>x.line?'Строки '+x.line+'–'+x.through:x.line?'Строка '+x.line:kind);
+    const caption=hub?stamp:x.role==='web'?AtlasPrint.hostname(x.url):x.sample?.name||state|| (x.through>x.line?'Строки '+x.line+'–'+x.through:x.line?'Строка '+x.line:kind);
     label.append(heading);if(caption&&x.role!=='answer')label.append(make('small','',caption));
     const excerpt=description.info;
     if(excerpt&&excerpt!==caption&&x.role!=='answer')label.append(make('span','editionExtract',excerpt));

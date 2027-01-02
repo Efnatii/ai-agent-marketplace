@@ -18,7 +18,9 @@ test('Верхняя панель и меню добавления ссылаю�
   assert.ok(buttons.has('settings')&&buttons.has('bridge')&&buttons.has('journal'));
   assert.ok(additions.has('queue')&&!additions.has('settings'));
   const from=js.indexOf('async function go(key)');
-  const go=js.slice(from,js.indexOf("view.addEventListener('pointerover'",from));
+  const end=js.indexOf("view.addEventListener('click'",from);
+  assert.ok(from>=0&&end>from);
+  const go=js.slice(from,end);
   const option=js.slice(js.indexOf('async function option(key)'),js.indexOf('async function go(key)'));
   for(const k of buttons)assert.ok(go.includes("case '"+k+"':"),k);
   for(const k of additions)assert.ok(option.includes("key==='"+k+"'"),k);

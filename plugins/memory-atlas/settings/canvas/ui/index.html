@@ -61,44 +61,34 @@
         </div>
       </header>
       <div class="results">
-        <div class="graph" aria-label="Связанные материалы">
-          <div class="scene">
-            <canvas class="nebula" aria-hidden="true"></canvas>
-            <svg class="threads" aria-hidden="true"></svg>
-            <button class="nucleus" data-key="map" aria-label="Открыть граф"><i data-icon="axis"></i></button>
-            <button class="object master" data-node="1" hidden>
-              <span class="mini art" aria-hidden="true"><span class="folio"></span><b></b><small></small></span>
-              <span class="name"><b></b><span></span></span><span class="vertex"></span>
-            </button>
-            <button class="object guide" data-node="2" hidden>
-              <span class="mini manual" aria-hidden="true"><span class="folio"></span><b></b><small></small></span>
-              <span class="name"><b></b><span></span></span><span class="vertex"></span>
-            </button>
-            <button class="object old" data-node="3" hidden>
-              <span class="mini past" aria-hidden="true"><span class="folio"></span><b></b><small></small></span>
-              <span class="name"><b></b><span></span></span><span class="vertex"></span>
-            </button>
-          </div>
-        </div>
         <article class="result" aria-live="polite">
-          <div class="answer">
-            <div class="fromAnswer" hidden></div>
-            <div class="rubric"><span class="dot"></span><span class="rubricText"></span><span class="passNav" hidden></span></div>
-            <h2></h2>
-            <div class="prose"></div>
-            <div class="webRibbon" hidden></div>
+          <div class="answer" id="atlas-answer">
+            <div class="answerReading">
+              <div class="fromAnswer" hidden></div>
+              <div class="rubric"><span class="dot"></span><span class="rubricText"></span><span class="passNav" hidden></span></div>
+              <h2></h2>
+              <div class="prose"></div>
+              <div class="webRibbon" hidden></div>
+              <div class="answerMeta" hidden></div>
+            </div>
             <div class="actions">
-              <button class="more" data-key="open"><i data-icon="document"></i><span>subAGENTS.md</span><i data-icon="out"></i></button>
+              <button class="more" data-key="open" aria-label="Открыть subAGENTS.md"><i data-icon="document"></i></button>
               <button class="expand" data-key="proof" aria-label="Источники"><i data-icon="layers"></i></button>
-              <button class="expand" data-key="rows" aria-label="Строки таблиц" hidden><i data-icon="cellGrid"></i></button>
-              <button class="expand" data-key="how" aria-label="Как найден ответ" data-hint="Ход поиска" hidden><i data-icon="signal"></i></button>
-              <button class="expand" data-key="passes" aria-label="Ещё ответ" hidden><i data-icon="repeat"></i></button>
+              <button class="expand glyph" data-key="rows" aria-label="Строки таблиц" hidden><i data-icon="cellGrid"></i></button>
+              <button class="expand glyph" data-key="how" aria-label="Как найден ответ" data-hint="Ход поиска" hidden><i data-icon="signal"></i></button>
+              <button class="expand glyph" data-key="passes" aria-label="Ещё ответ" hidden><i data-icon="repeat"></i></button>
               <button class="expand" data-key="map" aria-label="Граф проекта"><i data-icon="network"></i></button>
+              <button class="expand glyph" data-key="copyUrl" aria-label="Скопировать адрес" hidden><i data-icon="copy"></i></button>
             </div>
           </div>
-          <span class="joint" aria-hidden="true"></span>
         </article>
-        <svg class="bridges" aria-hidden="true"></svg>
+        <aside class="sourceShelf" aria-label="Источники запроса" hidden>
+          <div class="sourceTools" hidden></div>
+          <div class="sourceFlow" role="list" aria-label="Результаты"></div>
+          <p class="sourceEmpty" role="status" hidden></p>
+        </aside>
+        <svg class="sourceWires" aria-hidden="true"></svg>
+        <button class="sourceHub" data-key="answerMap" aria-label="Результат на графе проекта" data-hint="Результат на графе проекта" hidden><i data-icon="axis"></i></button>
       </div>
       <div class="atlasMap" hidden>
         <canvas class="dust" aria-hidden="true"></canvas>

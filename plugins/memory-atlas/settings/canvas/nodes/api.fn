@@ -6,7 +6,7 @@ try{
   let out;
   if(verb==='info'){
     const url=String(A.prefs.memoryUrl||'');
-    out={version:'0.7.0',...published(),mode:A.prefs.mode,web:A.prefs.web,projects:projects({}),
+    out={version:'0.7.1',...published(),mode:A.prefs.mode,web:A.prefs.web,projects:projects({}),
       vision:!!A.prefs.vision,semantic:!!A.prefs.semantic,assistant:!!A.prefs.assistant,retention:A.prefs.autoCleanHours,
       defaultProvider:A.prefs.defaultProvider,parallel:A.runner.readLimit(),mpnet:hasMPNet(),
       strictProvider:searchReady('brave'),search:searchServices(),
