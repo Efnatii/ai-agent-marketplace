@@ -187,7 +187,7 @@ module.exports=function adapters({userDir,models,prefs}) {
         if(typeof cursor!=='string'||seen.has(cursor)||seen.size>30)return done(false);
         seen.add(cursor);more(cursor);
       });
-      send('initialize',{clientInfo:{name:'atlas_model_catalog',version:'0.7.1'},capabilities:{experimentalApi:true}},1);
+      send('initialize',{clientInfo:{name:'atlas_model_catalog',version:'0.7.2'},capabilities:{experimentalApi:true}},1);
     }).finally(()=>{listing=null;});
     return listing;
   }

@@ -29,11 +29,12 @@ const view=root.querySelector(".sv");let id=0;
  text.addEventListener('input',()=>compose.classList.toggle('writing',text.value.length>0));
  const options={width:64,power:85};
  const transient=[];
- let overview=null;
+ let overview=null,sourceView=null;
  function dropOverview(){overview?.destroy();overview=null;}
  function mediaState(){
   const live=theta&&intersect&&!!view.clientWidth&&layer.hidden&&$('.atlasMap').hidden;
   overview?.display(intersect&&!!view.clientWidth&&layer.hidden&&$('.atlasMap').hidden&&!blank);
+  sourceView?.display(intersect&&!!view.clientWidth&&layer.hidden&&$('.atlasMap').hidden&&!blank&&!overview);
   tide.show(live&&blank);
  }
  function placeholder(){
@@ -84,12 +85,12 @@ const view=root.querySelector(".sv");let id=0;
    }
    else if(blank)play(compose,[{scale:'.975',opacity:.72},{scale:'1',opacity:1}],340);
    else if(!graphView&&!overview){
-     play(result,[{opacity:.84,translate:(ink?'-9px':'9px')+' 3px'},{opacity:1,translate:'0 0'}],315);
+     play($('.answer'),[{opacity:.84,translate:(ink?'-9px':'9px')+' 3px'},{opacity:1,translate:'0 0'}],315);
      const visible=$('.sourceFlow').getBoundingClientRect();
      let delay=0;
      for(const el of all('.sourceEntry')){
        const r=el.getBoundingClientRect();
-       if(r.bottom<visible.top||r.top>visible.bottom)continue;
+       if(el.hidden||r.bottom<visible.top||r.top>visible.bottom)continue;
        play(el.querySelector('.sourceLabel'),[{opacity:.82,translate:ink?'0 5px':'7px 0'},{opacity:1,translate:'0 0'}],320,delay);
        delay=Math.min(110,delay+18);
      }
@@ -234,7 +235,7 @@ const view=root.querySelector(".sv");let id=0;
    }});
  const resultsPane=$('.results');
  const providerLabel=g=>g?.choice?controls.modelName(g.choice):g?.provider?providerNames[g.provider]||g.provider:'';
- const sourceView=AtlasResultView({
+ sourceView=AtlasResultView({
    host:resultsPane,view,node,act,btn,fmt,spanIcon,mode:()=>id,kind:shortType,caption,provider:providerLabel,
    read:readEntry,change:()=>render({preview:true})
  });
@@ -1041,6 +1042,7 @@ const view=root.querySelector(".sv");let id=0;
      navIcon(action('proof'),'left','К результатам');
    }else{
      navIcon(open,'document','Открыть subAGENTS.md');
+     open.append(node('span','subAGENTS.md','documentName'),spanIcon('out'));
      navIcon(action('proof'),set.only?'route':'layers',set.only?'Веб-выдача и исключения':'Материалы запроса');
    }
    open.hidden=active?active.web?!active.href:active.card==null:!data?.files?.includes('answer');
@@ -2414,7 +2416,7 @@ const view=root.querySelector(".sv");let id=0;
      empty(false);results.inert=true;
      surface.classList.add('onBoard');
      if(opening)map.classList.add('preparingMap');
-     map.hidden=false;overview?.display(false);
+     map.hidden=false;mediaState();
      if(opening){
        record('board',focus);
        graphView=new AtlasBoard(view,g,x=>safe(()=>inspectNode(x)),record);

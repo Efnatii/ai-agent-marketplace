@@ -12,9 +12,10 @@ function block(start,end){
   const a=common.indexOf('function '+start+'('),b=common.indexOf('function '+end+'(',a);
   assert.ok(a>=0&&b>a);return common.slice(a,b);
 }
-const {fromNet,print,data,snapshot}=runInNewContext([
+const {fromNet,print,data,snapshot,places,badge,sheet}=runInNewContext([
   block('answerGraph','valuePattern'),block('fromNet','webMemo'),code('ui/motion.js'),code('ui/overview.js'),
-  '({fromNet,print:AtlasPrint,data:window.AtlasResultData,snapshot:window.AtlasResultSnapshot})'
+  '({fromNet,print:AtlasPrint,data:window.AtlasResultData,snapshot:window.AtlasResultSnapshot,',
+  'places:window.AtlasSourcePlaces,badge:window.AtlasSourceBadge,sheet:window.AtlasSheetPath})'
 ].join('\n'),{window:{matchMedia:()=>({matches:true})},URL});
 const row=i=>({url:'https://site'+(i===6?2:i)+'.example/topic?id='+i,title:'Материал '+i,snippet:''});
 const group=(n=6)=>({provider:'test',query:'Вопрос',excluded:0,rows:Array.from({length:n},(_,i)=>row(i+1))});
@@ -88,4 +89,63 @@ test('Домен не выдается за формат файла. Актив�
     assert.equal(r.entries[0].href,undefined);
   }
   assert.equal(typeof print.orbit,'function');
+});
+
+test('В каждой композиции помещается от одного до шести материалов с различимыми точками связи',()=>{
+  for(let n=1;n<=6;n++){
+    const sky=places(0,n),desk=places(2,n);
+    assert.equal(places(1,n).length,0); // Набор примечаний выполняет браузер.
+    for(const items of [sky,desk]){
+      assert.equal(items.length,n);
+      assert.equal(new Set(items.map(p=>p.x+','+p.y)).size,n);
+      for(const p of items){
+        assert.ok(p.x>0&&p.x<100&&p.y>0&&p.y<100);
+        assert.equal(p.west,p.x<50);
+      }
+    }
+    for(const p of desk){
+      assert.ok(p.w>0&&p.h>0&&p.x-p.w/2>=0&&p.x+p.w/2<=100&&p.y-p.h/2>=0&&p.y+p.h/2<=100);
+      assert.ok(Math.abs(p.angle)>0&&Math.abs(p.angle)<10);
+    }
+    assert.equal(new Set(sky.map(p=>p.x)).size,n);
+  }
+  for(const mode of [0,1,2])assert.equal(places(mode,0).length,0);
+});
+
+test('Плашка сайта отличает адрес видео от одноимённого поддомена и не запрашивает внешние обложки',()=>{
+  const stamp=host=>badge({web:true,host,href:'https://'+host+'/view',src:{cover:'260101-010101-abcd1234'}});
+  assert.equal(stamp('ru.wikipedia.org').initial,'W');
+  assert.equal(stamp('youtube.com').video,true);
+  assert.equal(stamp('m.youtube.com').video,true);
+  assert.equal(stamp('youtu.be').video,true);
+  assert.equal(stamp('youtube.com.example').video,false);
+  assert.equal(stamp('notyoutube.com').video,false);
+  assert.equal(stamp('example.org').token,null);
+  assert.equal(stamp('example.org').ext,'');
+  assert.equal(stamp('example.org').tint,stamp('example.org').tint);
+  const local=badge({web:false,src:{title:'Документ.pdf',sample:{cover:'260101-010101-abcd1234'}}});
+  assert.equal(local.ext,'PDF');
+  assert.equal(local.token,'260101-010101-abcd1234');
+});
+
+test('Связь огибает соседний лист, начинается на ответе и заканчивается в точке выбранного источника',()=>{
+  const field={x:0,y:0,w:600,h:520},obstacle={x:240,y:45,w:256,h:215};
+  const path=blocks=>sheet(666,260,195,120,field,blocks);
+  assert.equal(path([]).split(' C').length,2);
+  const pieces=path([obstacle]).split(' C');
+  assert.equal(pieces.shift(),'M666 260');
+  assert.equal(pieces.length,3);
+  let x=666,y=260;
+  for(const s of pieces){
+    const [u,v,w,h,a,b]=s.split(' ').map(Number);
+    for(let j=0;j<=80;j++){
+      const t=j/80,k=1-t;
+      const cubic=(x1,x2,x3,x4)=>k*k*k*x1+3*t*k*k*x2+3*t*t*k*x3+t*t*t*x4;
+      const px=cubic(x,u,w,a),py=cubic(y,v,h,b);
+      assert.ok(Number.isFinite(px)&&Number.isFinite(py));
+      assert.ok(px<obstacle.x||px>obstacle.x+obstacle.w||py<obstacle.y||py>obstacle.y+obstacle.h);
+    }
+    x=a;y=b;
+  }
+  assert.equal(x,195);assert.equal(y,120);
 });
