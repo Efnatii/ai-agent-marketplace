@@ -57,7 +57,7 @@ def inspect(b,args):
         return dict(**header(b),**info,forecast=screen(b['editor']['intent'],d))
     if view=='overview':
         blocks=('operating_scope','rated_power','contracts','service_trace',
-                'service_motion','service_conditions','service_effects','service_currents','service_delivery','service_travel',
+                'service_motion','service_conditions','service_effects','service_currents','service_delivery','service_travel','service_drive','service_consequences',
                 'service_sources','service_pairs','service_metering','service_startup','service_register','service_domain','service_ct','service_ports','service_implications','service_static','service_energy','service_response','service_arrivals','service_endpoints','basis_queue','service_load','service_messages','service_readings','data_coupling','dial_check')
         return dict(**header(b),**info,source=newest['criterion'],actual=actual,excluded=out_of_scope(scope),
               periods=[{k:q[k] for k in ('id','title','kind','start','duration','counts')}
@@ -132,6 +132,18 @@ def inspect(b,args):
         response=d.get('service_response')
         ensure(response,'Нет сверки временны́х цепочек. Нужен расчёт с питанием и движением.')
         info.update(totals=response['summary'],receipt=response['receipt'],scope_of_proof='catalogue_nominal')
+        if 'service_consequences' in d:
+            facts=d['service_consequences']
+            info.update(consequences=dict(summary=facts['summary'],scope=facts['scope'],receipt=facts['receipt'],
+                episodes=[dict(q,destinations=[p for p in q['destinations'] if not by_signal or p['signal']==by_signal])
+                          for q in facts['rows'] if (not at or q['period']==at)
+                          and (not by_signal or by_signal in q['requested'] or
+                               any(p['signal']==by_signal for p in q['destinations']))]))
+        if 'service_drive' in d:
+            info.update(drive_receipt=d['service_drive']['receipt'],drive_windows=[
+                dict(z,open=[p for p in z['open'] if not at or p['period']==at])
+                for z in d['service_drive']['rows'] if not by_signal or
+                    by_signal in (z['duty'],*z['commands'].values())])
         items=[]
         for section in ('orders','spans'):
             for q in response[section]:

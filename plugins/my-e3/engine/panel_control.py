@@ -60,7 +60,7 @@ def query(p,env,limit=2500):
         s.add(v if high else low)
         witness[k]=high
     return 'sat',witness
-def optimize(n,cond,opt):
+def optimize(n,cond,opt,binding=None):
     raw=body(n,cond)
     direct=F.normalize(raw)
     options=[('direct',direct)]
@@ -68,8 +68,11 @@ def optimize(n,cond,opt):
     if 'absorb'in opt['passes']:
         try:options.append(('absorb',F.simplify(F.expand(direct))))
         except OverflowError:pass
-    names=sorted(F.names(raw)|F.names(parse(cond.get('intent',cond['expr']))))
+    keys=F.names(raw)|F.names(parse(cond.get('intent',cond['expr'])))
+    if binding:keys=(keys-{binding[0]}) | F.names(binding[1])
+    names=sorted(keys)
     env={k:z3.Bool(k)for k in names}
+    if binding:env[binding[0]]=formal.expr(binding[1],env)
     expected=body(n,dict(cond,expr=cond.get('intent',cond['expr'])))
     from .panel_search import expression
     seen=set();rows=[];valid=[]
@@ -160,16 +163,22 @@ def parallel_truth(n,branch,names,items,start,end,expected):
     return dict(name=n,branch=branch,inputs=names,rows=size,active=int(np.count_nonzero(got)),failed=bad,
                 counterexample=sample,bitmap=np.where(got,np.uint8(1),np.uint8(0)).tobytes().hex(),passed=not bad)
 
-def exhaustive(n,branch,items,start,end,expected):
-    names=sorted(F.names(expected)|{e['drive']for e in items})
+def exhaustive(n,branch,items,start,end,expected,binding=None):
+    keys=F.names(expected)|{e['drive']for e in items}
+    if binding:
+        keys=(keys-{binding[0]}) | F.names(binding[1])
+        ensure(len(keys)<=9,'Слишком много входов одного шлейфа')
+    names=sorted(keys)
     if len(names)>18:
         from .panel_symbolic import prove
         return prove(n,branch,names,items,start,end,expected)
-    if len(names)>8:
+    if len(names)>8 and not binding:
         return parallel_truth(n,branch,names,items,start,end,expected)
     count=0;on=0;bad=0;sample=None;bitmap=bytearray()
     for vals in product((False,True),repeat=len(names)):
-        ctx=dict(zip(names,vals));want=F.ref(expected,ctx)
+        ctx=dict(zip(names,vals))
+        if binding:ctx[binding[0]]=F.ref(binding[1],ctx)
+        want=F.ref(expected,ctx)
         got=traverses(closed(items,ctx),start,end);on+=int(got);count+=1
         bitmap.append(int(got))
         if want!=got:
@@ -251,19 +260,26 @@ def allocate(model,points,owners):
 def control(model,run=None):
     from .panel_jobs import stage as step
     items=[];loads=[];choices=[];proof=[];count=Counter();trans=[];origins=[]
+    # A factored continuity loop is tested against the original, independent
+    # stop equation at every setting of the actual switches and power rail.
+    bindings={z['signal']:(z['permission'],body(z['permission'],model['logic'][z['permission']]))
+              for z in model.get('series_release',())}
     for n in model['order']:
         q=model['logic'][n]
         from .panel_search import for_functions
         opt,_=for_functions(model,n)
         arg={k:opt[k] for k in ('seed','budget','passes','objectives')}
-        t,options,match=step(run,'synthesis',[n,q,arg],lambda:optimize(n,q,opt),n)
+        binding=bindings.get(n)
+        extra=[binding] if binding else []
+        t,options,match=step(run,'synthesis',[n,q,arg,*extra],lambda:optimize(n,q,opt,binding),n)
         choices.extend(options)
         domain=q['domain']
         positive=rail(q);end='A.'+n
         origin=positive+'.L'
         paths=[];stage(count,n,origin,end,t,paths,'SET')
         expected=body(n,dict(q,expr=q.get('intent',q['expr'])))
-        proof.append(step(run,'truth',[n,paths,origin,end,expected],lambda:exhaustive(n,'set',paths,origin,end,expected),n))
+        proof.append(step(run,'truth',[n,paths,origin,end,expected,*extra],
+                          lambda:exhaustive(n,'set',paths,origin,end,expected,binding),n))
         items.extend(paths)
         role=q.get('behavior','comb')
         if role not in ('comb','threshold'):

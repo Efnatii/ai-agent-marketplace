@@ -111,6 +111,8 @@ def screen(intent,data):
     cap=specification(dict(intent,settings=policy),options,data)
     if 'timer_input_load' in options.get('technology',()):
         cap['timer_input_load']=True
+    for key in ('timer_assignment','open_reserve'):
+        if key in options.get('technology',()):cap[key]=True
     ensure(cap['plan'].get('rails_mm') and cap['plan'].get('rails_source'),'Не задан источник длин реек')
     cap['open_priority']=[dict(duty=v['duty'],permit=v['permit'],trip=v['trip']) for v in result.get('opening_order',())]
     ensure(set(options.get('open_priority',()))==set(v['duty'] for v in cap['open_priority']),

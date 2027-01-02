@@ -391,6 +391,9 @@ def join(it, *, draft=False):
     if not draft and 'interval_arm' in it['settings'].get('synthesis',{}).get('technology',()):
         from .panel_interval_arm import prepare as qualify_interval
         d['interval_arms']=qualify_interval(d,modules,owners,it['settings'])
+    if not draft and 'series_release' in it['settings'].get('synthesis',{}).get('technology',()):
+        from .panel_series_release import prepare as energize
+        d['series_release']=energize(d,modules,owners,it['settings'])
     if 'probe_series' in it['settings'].get('synthesis',{}):
         proposal=it['settings']['synthesis']['probe_series']
         from .panel_family_screen import estimate_scope

@@ -55,8 +55,8 @@ def realize(m,b,pack,ctrl,*,joint=None,plan_cache=None):
     # Memo lifetime is bounded by a single screening round. Only stock plans
     # may cross alternatives. Never share assignments, burdens or terminals.
     if plan_cache is None:plan_cache={}
-    def complete(data,chosen=None):
-        data.update(assign(m,b,data,ctrl,_chosen=chosen,_plan_cache=plan_cache))
+    def complete(data,chosen=None,profiles=None):
+        data.update(assign(m,b,data,ctrl,_chosen=chosen,_plan_cache=plan_cache,_profiles=profiles))
         if data.get('reset_selectors'):
             from .panel_reset_selector import verify_assignment
             verify_assignment(data)
@@ -127,10 +127,15 @@ def realize(m,b,pack,ctrl,*,joint=None,plan_cache=None):
     if 'timer_input_load' in available:
         ensure(std.get('timer_wiring'),'Нет входов с подтверждённой схемой подключения')
         joint=dict(joint,timer_input_load=True)
+    profiles=None
+    if 'timer_assignment' in available:
+        from .panel_slot_assignment import loads
+        profiles=loads(std)
+        joint=dict(joint,timer_assignment=True)
     orders=m['settings'].get('synthesis',{}).get('open_priority')
     if orders:
         from .panel_open_order import links
-        joint=dict(joint,open_priority=list(links(m,orders)))
+        joint=dict(joint,open_priority=list(links(m,orders)),open_reserve='open_reserve' in available)
     if pack.pop('bind_rail_limit',False):
         from .panel_portfolio import rail_limit
         joint=rail_limit(joint,std)
@@ -138,15 +143,26 @@ def realize(m,b,pack,ctrl,*,joint=None,plan_cache=None):
     pack['joint_plan']=solution
     if not solution['optimal']:
         ensure(False,'Совместный подбор · '+solution['status'])
-    complete(pack,selected)
+    complete(pack,selected,profiles)
+    if profiles:
+        ensure(loads(pack)==profiles,'После подбора изменился состав входов таймеров')
+        uses={point for g in pack['switches'] for r in g['requests'] for point in r['points']}
+        statuses=Counter(mark for row in pack['timer_wiring']['rows']
+                         for key,mark in row['thresholds'].items() if key in uses)
+        ensure(set(statuses)<={'nominal','reference'} and sum(statuses.values())==len(uses.intersection(profiles)),
+               'Назначен недопустимый контакт входа таймера')
+        solution['pole_limits'].update(assigned=dict(statuses))
     verify(pack,solution,joint['plan'])
     if orders:
         from .panel_open_order import evaluate
         solution['opening_order']=evaluate(pack,joint['open_priority'])
+        if 'open_reserve' in available:
+            ensure(min(min(v['lead_ms'],v['return_ms']) for v in solution['opening_order'])>=solution['reserve_ms'],
+                   'При назначении физических выводов уменьшился запас времени')
     return pack
 
 
-def assign(m,b,model,formal,*,_settled=None,_plans=None,_chosen=None,_plan_cache=None):
+def assign(m,b,model,formal,*,_settled=None,_plans=None,_chosen=None,_plan_cache=None,_profiles=None):
     stock=inventory(m['settings'],m)
     lag=m['measures'].get('SAFETY_PULSE',{}).get('values',{}).get('RELAY_LAG')
     def reusable(policy):
@@ -391,9 +407,17 @@ def assign(m,b,model,formal,*,_settled=None,_plans=None,_chosen=None,_plan_cache
                     typ='co'if not slot or(slot[1]and slot[2])else 'no'if slot[2]else'nc'
                     available.append((j,k+1,typ,slot))
             bins=defaultdict(list)
-            for leg in sorted(legs,key=lambda t:(polarity(t)!='co',t['pack'])):
+            ordered=sorted(legs,key=lambda t:(polarity(t)!='co',t['pack']))
+            forced=None
+            if 'timer_assignment' in m['settings'].get('synthesis',{}).get('technology',()):
+                requests=[dict(kind=polarity(r),points=r['points']) for r in ordered]
+                allocations[-1]['requests']=requests
+                if _profiles and any(p in _profiles for r in ordered for p in r['points']):
+                    from .panel_slot_assignment import bind as bind_slots
+                    forced=bind_slots(requests,_profiles,names,stock,available)
+            for i,leg in enumerate(ordered):
                 want=polarity(leg)
-                choice=min((x for x in available if x[2]in(want,'co')),key=lambda z:(z[2]!=want,z[0],z[1]))
+                choice=forced[i] if forced else min((x for x in available if x[2]in(want,'co')),key=lambda z:(z[2]!=want,z[0],z[1]))
                 available.remove(choice);bins[choice[0]].append((leg,*choice[1:]))
             for j,chosen in sorted(bins.items()):
                 cat=stock[names[j]]if names else None

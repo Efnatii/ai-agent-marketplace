@@ -57,9 +57,14 @@ def validate(opt):
     if 'technology' in opt:
         from .panel_technology import validate as check_passes
         check_passes(opt['technology'])
+        if 'open_reserve' in opt['technology']:
+            ensure(opt.get('open_priority'),'Выберите приводы для расчёта запаса возврата')
+        if 'timer_assignment' in opt['technology']:
+            ensure('timer_input_load' in opt['technology'] and opt.get('joint'),
+                   'Для назначения входов требуется совместный подбор с учётом тока таймеров')
         if 'rail_budget' in opt['technology']:
             ensure((opt.get('joint') or {}).get('mount'),'Выберите измеренные ряды шкафа')
-        ensure(not {'distribution','side_indication','dual_reset','timer_poles','motor_contacts','changeover_reset','common_monitor','guard_trunk'}.intersection(opt['technology']) or bool(opt.get('joint')),
+        ensure(not {'distribution','side_indication','dual_reset','timer_poles','motor_contacts','changeover_reset','common_monitor','guard_trunk','series_release'}.intersection(opt['technology']) or bool(opt.get('joint')),
                'Назначение общих групп требует совместного подбора и проверки нагрузки')
     if 'joint' in opt:
         from .panel_portfolio import validate as check_joint

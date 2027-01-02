@@ -37,7 +37,7 @@ def links(m, duties):
         yield dict(duty=duty, trip=trip, permit=hold)
 
 
-def proposal(old, duties, receipt=None):
+def proposal(old, duties, receipt=None, *, reserve=False):
     from .panel_project import revise_logic
     from .panel_rules import join
     m = join(old)
@@ -65,6 +65,10 @@ def proposal(old, duties, receipt=None):
             receipt.append(dict(p, before=before, after=after, basis=digest([q, m['logic'][x]]),
                                 refs=q['refs'], static='inhibit_and_restore', physical_approval=False))
     options['open_priority'] = sorted(duties)
+    if reserve:
+        from .panel_technology import validate as check_passes
+        options['technology']=[*options['technology'],'open_reserve']
+        check_passes(options['technology'])
     revise_logic(old, item, changes)
     return item
 
@@ -101,20 +105,46 @@ def margins(guard, motor):
     return motor['make'] - guard['make'], guard['release'] - motor['release']
 
 
-def conflicts(pack, orders, columns, stock):
+def pair_margins(pack, orders, columns, stock):
     index = defaultdict(list)
     for i, col in enumerate(columns):
         index[col['bank']].append(i)
-    excluded = set()
+    options = {}
     for _, a, b, _, _ in arms(pack, orders):
         left, right = index[a['allocation_key']], index[b['allocation_key']]
         ensure(left and right, 'Не найден состав групп для сравнения времён')
         for i in left:
             for j in right:
                 pair = margins(stock[columns[i]['code']], stock[columns[j]['code']])
-                if not pair or min(pair) <= 0:
-                    excluded.add((i, j))
-    return sorted(excluded)
+                options[i,j]=min(pair) if pair else None
+    return options
+
+
+def conflicts(pack, orders, columns, stock):
+    return sorted(pair for pair,value in pair_margins(pack,orders,columns,stock).items()
+                  if value is None or value<=0)
+
+
+def order_reserve(values,active,caps,row):
+    """Maximise the *smallest* lead/return at the same primary objective.
+
+    The ordinal gives an integral MILP without rounding decimal delays into
+    milliseconds. A constraint binds only if both control arms are used.
+    Every possible pair of a mixed bank is covered, not just one device.
+    """
+    from math import inf
+    levels=sorted({v for v in values.values() if v is not None and v>0})
+    if not levels:return
+    rank={v:i+1 for i,v in enumerate(levels)}
+    slot=len(caps)
+    top=len(levels)
+    caps.append(top)
+    for (i,j),v in sorted(values.items()):
+        if v not in rank:continue
+        delta=top-rank[v]
+        if delta:
+            row([(slot,1),(active((i,)),delta),(active((j,)),delta)],-inf,top+delta)
+    return slot,levels
 
 
 def evaluate(pack, orders):

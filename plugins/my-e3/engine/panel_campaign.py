@@ -70,9 +70,21 @@ def prepare(old,spec,source=None,proof=None):
         ensure(set(spec)<={'id','title','dedicated_release','isolated_outputs','permit_pairs','add_passes','open_priority'},
                'Порядок отключения проверяют отдельно от иных изменений формул')
         rest={k:v for k,v in spec.items() if k!='open_priority'}
+        # A compound trial must install the drive order before validating
+        # its objective. Validate the original list first, including duplicates.
+        reserve=False
+        if 'add_passes' in rest:
+            from .panel_technology import validate as check_passes
+            before=old['settings'].get('synthesis',{}).get('technology',[])
+            ensure(type(rest['add_passes']) is list and rest['add_passes'],'Нужен список проходов')
+            check_passes([*before,*rest['add_passes']])
+            if 'open_reserve' in rest['add_passes']:
+                reserve=True
+                rest['add_passes']=[v for v in rest['add_passes'] if v!='open_reserve']
+                if not rest['add_passes']:del rest['add_passes']
         base=prepare(old,rest,source) if set(rest)-{'id','title'} else original(old)
         from .panel_open_order import proposal
-        return proposal(base,spec['open_priority'],proof)
+        return proposal(base,spec['open_priority'],proof,reserve=reserve)
     if 'hold_permits' in spec:
         ensure(set(spec)<={'id','title','dedicated_release','isolated_outputs','permit_pairs','add_passes','hold_permits'},
                'Проверка приоритета использует исходные условия без правки логики и наблюдений')

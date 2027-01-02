@@ -124,6 +124,11 @@ def topology(spec,stock,pack,*,blacklist=()):
     jobs=[]
     denied=[]
     input_contacts={}
+    profiles={}
+    if spec.get('timer_assignment'):
+        from .panel_slot_assignment import loads,bounds
+        profiles=loads(pack)
+        ensure(profiles and spec.get('timer_input_load'),'Нет нагрузок входных контактов')
     if spec.get('timer_input_load'):
         from .panel_timer_isolation import limits as input_limit
         input_contacts={q['signal']:q for q in pack['timer_wiring']['rows']}
@@ -134,7 +139,7 @@ def topology(spec,stock,pack,*,blacklist=()):
             if row['denied'] or (group['key'],code) in blocked:continue
             c=stock[code]
             if any_approved and not c.get('verified'):continue
-            if input_contacts and any(input_limit(input_contacts[n],c)=='below'
+            if input_contacts and not profiles and any(input_limit(input_contacts[n],c)=='below'
                    for n in group['consumers'] if n in input_contacts):
                 denied.append([group['key'],code])
                 continue
@@ -156,6 +161,13 @@ def topology(spec,stock,pack,*,blacklist=()):
             columns.append(dict(bank=g['key'],code=code,rail=rail,capacity=available,
                                 count=1,width=w,power=ma*v,amp=ma,groups=len(c['groups']),ub=g['number']))
         if a==len(columns):missing.append(g['key'])
+        elif profiles:
+            extra=bounds(g,profiles,columns[a:],stock)
+            if extra:
+                want=(*want[:-1],*(need for _,need in extra),want[-1])
+                for j,c in enumerate(columns[a:]):
+                    row=c['capacity']
+                    c['capacity']=(*row[:-1],*(coeff[j] for coeff,_ in extra),row[-1])
         jobs.append((a,len(columns),want))
     return dict(columns=columns,jobs=jobs,missing=missing,denied=denied,fixed=fixed,supply=supply)
 
@@ -195,6 +207,9 @@ def optimize(spec,stock,pack,*,blacklist=()):
                 method='HiGHS',model_only=True,optimal=False,steps=[],
                 scope='Выбор корпусов и сравнение сумм для всех возбуждённых катушек. Отдельно проверяются пуск, совместимость, отказы и размещение.')
     if data['missing'] or not n:return {},dict(result,status='missing')
+    if spec.get('timer_assignment'):
+        result['pole_limits']=dict(banks=sum(len(w)>4 for _,_,w in data['jobs']),
+            conditions=sum(len(w)-4 for _,_,w in data['jobs']),method='Hall',physical_approval=False)
     floor=result['lower_bounds']=lower_bounds(data)
     if floor['impossible']:return {},dict(result,status='infeasible',failure='capacity')
     excess={k:round(floor[v]-limits[k],8) for k,v in (
@@ -230,12 +245,17 @@ def optimize(spec,stock,pack,*,blacklist=()):
             row([(i,1) for i in mask]+[(switch,-upper_count)],-np.inf,0)
             row([(i,1) for i in mask]+[(switch,-1)],0,np.inf)
         return gates[ident]
+    reserve=None
     if spec.get('open_priority'):
-        from .panel_open_order import conflicts
-        exclusions=conflicts(pack,spec['open_priority'],cols,stock)
+        from .panel_open_order import pair_margins,order_reserve
+        pairs=pair_margins(pack,spec['open_priority'],cols,stock)
+        exclusions=sorted(pair for pair,value in pairs.items() if value is None or value<=0)
         for i,j in exclusions:
             row([(active((i,)),1),(active((j,)),1)],-np.inf,1)
         result['timing_exclusions']=len(exclusions)
+        if spec.get('open_reserve'):
+            reserve=order_reserve(pairs,active,caps,row)
+            if not reserve:return {},dict(result,status='infeasible',failure='timing')
     rules=0
     for terms,demand,mask in relations(pack,cols,stock):
         if not mask:
@@ -279,8 +299,13 @@ def optimize(spec,stock,pack,*,blacklist=()):
     constraints=[LinearConstraint(mat,pre,post)]
     steps=result['steps']
     chosen=None
-    for goal in dict.fromkeys([spec['goal'],'count','width','power']):
-        costs=[q[goal] for q in cols]+[0]*len(gates)
+    goals=[spec['goal']]+(['reserve'] if reserve else [])+['count','width','power']
+    for goal in dict.fromkeys(goals):
+        if goal=='reserve':
+            costs=[0]*n
+            costs[reserve[0]]=-1
+        else:
+            costs=[q[goal] for q in cols]+[0]*(n-len(cols))
         common=reduce(gcd,costs) or 1
         target=np.asarray([x//common for x in costs],dtype=float)
         candidate=None
@@ -301,7 +326,12 @@ def optimize(spec,stock,pack,*,blacklist=()):
         chosen=candidate
         optimum=int(target@chosen)
         constraints.append(LinearConstraint(target,optimum,optimum))
-        steps.append(dict(goal=goal,value=(optimum*common+fixed[goal])/{'power':1e8,'width':1000}.get(goal,1)))
+        if goal=='reserve':
+            ensure(0 < -optimum <= len(reserve[1]),'Не определён временной запас групп')
+            result['reserve_ms']=reserve[1][-optimum-1]
+            steps.append(dict(goal=goal,value=result['reserve_ms'],unit='ms',basis='catalogue_nominal'))
+        else:
+            steps.append(dict(goal=goal,value=(optimum*common+fixed[goal])/{'power':1e8,'width':1000}.get(goal,1)))
     picked=defaultdict(list)
     totals=fixed.copy()
     draws=data['supply'].copy()

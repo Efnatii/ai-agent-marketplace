@@ -226,7 +226,12 @@ def _compute(it,run=None,previous=None,*,screen=None,inline=(),reuse=None,prior_
     if m.get('interval_arms'):
         results['interval_arms']=m['interval_arms']
         totals['interval_arms']=len(m['interval_arms'])
-        totals['declared_functions']=totals.get('declared_functions',len(m['logic']))-len(m['interval_arms'])
+        totals['declared_functions']=totals.get('declared_functions',len(m['logic']))-sum(
+            1+len(x.get('permission',{})) for x in m['interval_arms'])
+    if m.get('series_release'):
+        results['series_release']=m['series_release']
+        totals['series_release']=len(m['series_release'])
+        totals['declared_functions']=totals.get('declared_functions',len(m['logic']))-len(m['series_release'])
     if m.get('mechanisms'):
         results['mechanisms']=list(m['mechanisms'].values())
         totals['mechanisms']=dict(count=len(m['mechanisms']),declared_only=True,

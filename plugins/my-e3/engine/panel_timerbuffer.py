@@ -43,13 +43,24 @@ def attach(pack,plans):
             dict(role='transistor',inputs=[cell['id'],neg],to=sink),
             dict(role='coil',inputs=[pos,sink],to=name),
             dict(role='isolated_output',inputs=[cell['pair'][0],name],to=cell['output'])]
-        common=dict(id=name,driver=sig,supply=supply,domain='DC24',ma=stage['ma'],mm=None)
+        documented=stage['article']==PART
+        common=dict(id=name,driver=sig,supply=supply,domain='DC24',ma=stage['ma'],mm=15.5 if documented else None)
         pack['bodies'].append(dict(**common,category='timer_buffer',article=stage['article'],
             source=stage['source'],basis=stage['scope'],group='output',candidate=stage['article'],coil=None,
             pins=[],assigned=1,capacity=1,make=stage['make_ms'],release=stage['open_ms'],refs=cell['refs']))
         pack['coils'].append(dict(**common,start=pos,back=sink,kind='timer_buffer',target='output',
             invert=False,matched=True,verified=False,timed=True))
         a=pack['allocation']
+        if documented:
+            # J226, pp. 10 and 12: diode coil pin 5 is +, pin 1 is -.
+            # Terminal assignments are socket designations, not field terminals.
+            pack['bodies'][-1].update(coil=['A1','A2'],groups=[['11','12','14']],
+                  socket='P2RF-05-PU',device_mm=13,catalogue_basis=CAT+'#page=12',
+                  source_digest='818bb8dd395d0519bfb30ca52d0fdf47e7483e42bbdd95c328f55756bee73012')
+            cell['buffer'].update(socket='P2RF-05-PU',mounting=CAT+'#page=12',polarity=CAT+'#page=10',
+                 pins={'A1':pos,'A2':sink,'11':cell['pair'][0],'14':cell['output']},
+                 coil_pins={'A1':'5','A2':'1'},free=['12'])
+            a['known_mm']=round(a.get('known_mm',0)+common['mm'],2)
         for k in ('bodies','catalogue','repeaters'):a[k]+=1
         a['unconfirmed']=a.get('unconfirmed',0)+1
         ledger=next((c for c in pack['coil_power'] if c['source']==supply),None)

@@ -204,6 +204,12 @@ def rated(it,m,b,ctrl,pack,run,d,t,proof):
             from .panel_service_motion import replay
             d['service_motion']=replay(m,d)
             t['service_motion']=motion=d['service_motion']['summary']
+            from .panel_service_drive import analyse as drive_window
+            if receiver:=drive_window(d):
+                d['service_drive']=receiver
+                t['service_drive']=dv=receiver['summary']
+                if (dv['routes']!=dv['drives'] or dv['matched']!=dv['observations']
+                        or dv['within']!=dv['window_count']):t['passed']=False
             from .panel_service_aperture import analyse as windows
             if aperture:=windows(d):
                 d['service_aperture']=aperture
@@ -359,6 +365,11 @@ def rated(it,m,b,ctrl,pack,run,d,t,proof):
     if edges:=projection(d):
         d['service_ports']=edges
         t['service_ports']=edges['summary']
+    from .panel_service_consequences import inspect_open
+    if outcomes:=inspect_open(d):
+        d['service_consequences']=outcomes
+        t['service_consequences']=outcomes['summary']
+        if outcomes['summary']['failed']:t['passed']=False
     from .panel_basis import nominal as register
     d['basis_queue'],t['basis_queue'],d['service_register']=register(it,d,proof)
     t['service_register']=d['service_register']['summary']

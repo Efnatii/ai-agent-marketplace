@@ -49,6 +49,16 @@ def finder55():
 
 
 def enrich(stock,options):
+    # 55.34.8.012 and 55.34.8.240 fit the same socket. This shares only
+    # the mounting pitch, never the winding, operating limits or timing.
+    if 'finder55' in options.get('relay_series',()):
+        for item in stock.values():
+            if (item.get('article')=='55.34.8.012.0000' and item.get('voltage')==12
+                and item.get('groups')==[[str(10*i+j) for j in (1,2,4)] for i in range(1,5)]
+                and item.get('socket') in (None,'94.84.2')):
+                item.update(socket='94.84.2',device_mm=item.get('device_mm',item.get('mm')),
+                            mm=max(27,item.get('mm') or 0),
+                            catalogue_basis='Finder 55.34 · 94.84.2 · 27 мм · '+FINDER+'#page=14')
     for extra in contact_catalog(options.get('relay_series',[])):
         existing=next((k for k,c in stock.items() if c['article']==extra['article']),None)
         if existing:
