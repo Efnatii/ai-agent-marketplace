@@ -595,10 +595,14 @@ function shortlist(plan,language) {
   const task=plan.task;
   if(language||task.lang||task.discovery||!task.scope.size||task.exclude.size)return;
   const [best,second]=[...task.scope].sort((a,b)=>b[1]-a[1]);
-  const family=['python','powershell'].find(k=>Object.hasOwn(guide[k],best[0]));
+  const families=['python','powershell','node'].filter(k=>Object.hasOwn(guide[k],best[0]));
+  // Node and Bun have separate available packages. Only try the Node
+  // preference when the guide does not require an isolated Node runner.
+  // Absence, a different winner or a missing entry falls through to all hosts.
+  const family=families.length===1?families[0]:undefined;
   const explicit=[...task.queryWords].some(w=>w!==best[0]&&!task.scope.has(w)&&
     ['node','powershell','python'].some(k=>Object.hasOwn(guide[k],w)));
-  if(!explicit&&family&&!guide.node[best[0]]&&best[1]>(second?.[1]??0)+25)
+  if(!explicit&&family&&(family!=='node'||!guide.node[best[0]]?.[3])&&best[1]>(second?.[1]??0)+25)
     return {family,name:best[0]};
 }
 function usable(task,data) {
@@ -616,6 +620,7 @@ function usable(task,data) {
 // 740. Whitespace rules out an exact identifier (10000); scope and every
 // explicit token remain eligible. Unknown or ambiguous cases fall back.
 function guaranteed(plan, name) {
+  if(plan.language&&name===plan.query)return true;
   const terms=plan.terms.length;
   const ceiling=32+110*terms+96+(terms===1?45:0);
   const priority=plan.task.scope.get(name);
@@ -623,6 +628,11 @@ function guaranteed(plan, name) {
 }
 function candidates(plan) {
   const {language,task,query}=plan;
+  // Match the literal name first, using a fresh directory listing. Keep
+  // the regular search for an absent or unusable module, aliases and typos.
+  if(language&&language!=='program'&&!task.disable&&
+     Object.hasOwn(guide[language==='bun'?'node':language]??{},query)&&
+     (validName.test(query)||npmName.test(query)))return new Set([query]);
   if (!language || language==='program' || !/\s/u.test(query) ||
       !task.multi || task.disable || task.unsupported || task.exclude.size || !task.scope.size) return;
   const table=guide[language==='bun'?'node':language];

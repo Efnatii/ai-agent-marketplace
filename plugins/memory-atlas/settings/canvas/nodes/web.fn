@@ -134,8 +134,49 @@ async function searchBridge(action,plugin){
   A.webSetup[action]=work;
   try{return await work;}finally{delete A.webSetup[action];}
 }
+// Состав исключений утверждается при отправке каждого запроса. Сохраняем только хеш.
+function providerFilter(target,q,source){
+  expect(target==='brave'||target==='wikipedia-new','Для этого провайдера нет удалённого фильтра.');
+  const wiki=target==='wikipedia-new',host=wiki?(/[а-яё]/iu.test(q)?'ru':'en')+'.wikipedia.org':'';
+  const keys=[...source.rules].filter(([,v])=>v!=='revisit').map(([url])=>url).sort();
+  const titles=new Set(),numbers=new Set();
+  if(wiki){
+    for(const k of keys){
+      const u=new A.URL(k);
+      if(u.hostname.replace('.m.wikipedia.org','.wikipedia.org')!==host)continue;
+      const id=u.searchParams.get('curid');
+      if(id&&/^\d{1,16}$/.test(id)&&/[1-9]/.test(id)){numbers.add(id.replace(/^0+(?=\d)/,''));continue;}
+      let title=u.searchParams.get('title');
+      if(u.pathname.startsWith('/wiki/')){
+        try{title=decodeURIComponent(u.pathname.slice(6));}catch{title=null;}
+      }
+      expect(title&&title.length<=255&&!/[\u0000-\u001f|]/u.test(title),'У статьи нет проверяемого номера или названия. Проверьте карту.',409);
+      titles.add(title);
+    }
+  }else{
+    expect(keys.every(url=>url.length<=488&&!/[$|*^]/u.test(url)),'В карте есть адрес, который нельзя точно выразить в Goggles. Запрос не отправлен.',409);
+  }
+  expect(!source.invalid,'В карте есть нечитаемые адреса. Запрос не отправлен.',409);
+  const ids=[...numbers].sort(),names=[...titles].sort();
+  const payload=wiki?[...(ids.length?['-pageid:'+ids.join('|')]:[]),...names].join('\n'):
+    keys.map(url=>'|'+url+'|$discard').join('\n');
+  const digest=crypto.createHash('sha256').update(JSON.stringify([target,host,q,payload])).digest('hex');
+  return {target,host,payload,ids,names,count:wiki?ids.length+names.length:keys.length,digest,bytes:Buffer.byteLength(payload)};
+}
+function verifyFilter(plan,approval,area){
+  if(!plan.count||plan.digest===approval)return;
+  const fixed=join(area,'Разрешено-передать.goggles');
+  expect(plan.target==='brave'&&exists(fixed)&&!fs.lstatSync(fixed).isSymbolicLink()&&
+    utf(fixed).replace(/\r\n/g,'\n').trim()===plan.payload,'Изменился набор исключений. Проверьте список и подтвердите передачу повторно.',409);
+}
 async function configureSearch(p){
   const action=String(p.action||'status');
+  if(action==='filter'){
+    const q=String(p.text||'').trim(),provider=String(p.provider||'');
+    expect(A.prefs.web.includes(provider)&&q&&q.length<=1800,'Проверьте запрос и провайдера.');
+    const {count,host,bytes,digest,payload}=providerFilter(provider,q,localMap());
+    return {count,host,bytes,digest,payload};
+  }
   expect(['status','connect','prepare','set','forget'].includes(action),'Неизвестное действие.');
   if(action==='set'||action==='forget'){
     const service=String(p.service||'');
@@ -164,7 +205,7 @@ async function configureSearch(p){
     fail('Не удалось проверить мост. Проверьте установку поискового плагина.',503);
   }
 }
-async function providerRows(target,q,source,dir,job,progress,group){
+async function providerRows(target,q,source,dir,job,progress,group,approval){
   const route=A.webRoutes[target];
   const {parseFeed,parseDocument,DomUtils}=A.html;
   const plainHtml=raw=>DomUtils.textContent(parseDocument(raw||''));
@@ -230,11 +271,42 @@ async function providerRows(target,q,source,dir,job,progress,group){
     if(!rows.length&&!byClass(doc,'no-results').length)fail('DuckDuckGo не передал читаемую выдачу.',503);
     return rows;
   }
-  if(target==='wikipedia'){
-    const host=/[а-яё]/i.test(q)?'ru':'en';
-    const u='https://'+host+'.wikipedia.org/w/api.php?action=query&list=search&format=json&srlimit=10&srsearch='+encodeURIComponent(q);
-    const r=await get(u,{'User-Agent':'MemoryAtlas/0.5 (https://github.com/Efnatii/ai-agent-marketplace)'}),v=await r.json();
-    return v.query.search.map(x=>({url:'https://'+host+'.wikipedia.org/?curid='+x.pageid,title:x.title,snippet:plainHtml(x.snippet)}));
+  if(target==='wikipedia'||target==='wikipedia-new'){
+    const plan=target==='wikipedia-new'?providerFilter(target,q,source):null;
+    if(plan)verifyFilter(plan,approval,source.area);
+    const host=plan?.host||((/[а-яё]/iu.test(q)?'ru':'en')+'.wikipedia.org');
+    const request=async data=>{
+      const u=new A.URL('https://'+host+'/w/api.php');
+      for(const [k,v]of Object.entries({action:'query',format:'json',...data}))u.searchParams.set(k,v);
+      const response=await get(u,{'User-Agent':'MemoryAtlas/0.7 (https://github.com/Efnatii/ai-agent-marketplace)'});
+      const v=await response.json();
+      expect(!v.error&&!v.warnings&&v.query,'Википедия не приняла запрос целиком. Сократите запрос или проверьте карту.',502);
+      return v.query;
+    };
+    const ids=new Set(plan?.ids||[]);
+    for(let i=0;i<(plan?.names.length||0);i+=35){
+      const selected=plan.names.slice(i,i+35);
+      const response=await request({titles:selected.join('|'),redirects:1});
+      const name=t=>String(t||'').normalize('NFC').replace(/_/g,' ').trim();
+      const pages=new Map(Object.values(response.pages||{}).map(p=>[name(p.title),p.pageid]));
+      const aliases=new Map([...(response.normalized||[]),...(response.converted||[]),...(response.redirects||[])]
+        .map(p=>[name(p.from),name(p.to)]));
+      for(const entry of selected){
+        let title=name(entry);const seen=new Set();
+        while(aliases.has(title)&&!seen.has(title)){seen.add(title);title=aliases.get(title);}
+        const id=pages.get(title);
+        expect(Number.isSafeInteger(id)&&id>0,'Не определён номер одной из запрещённых статей. Поиск остановлен.',409);
+        ids.add(String(id));
+      }
+    }
+    const srsearch=q+(ids.size?' -pageid:' + [...ids].join('|'):'');
+    const data=await request({list:'search',srlimit:10,srsearch});
+    expect(Array.isArray(data.search),'Википедия не вернула список статей.',502);
+    if(plan){
+      expect(data.search.every(r=>Number.isSafeInteger(r.pageid)&&r.pageid>0&&!ids.has(String(r.pageid))),'Провайдер вернул исключённую статью или не указал номер. Выдача отклонена.',502);
+      group.filter={type:'CirrusSearch',count:ids.size,digest:plan.digest,remote:true,conflicts:0};
+    }
+    return data.search.map(x=>({url:'https://'+host+'/?curid='+x.pageid,title:x.title,snippet:plainHtml(x.snippet)}));
   }
   if(route.service){
     const {key,folder}=searchAccount(route.service);
@@ -282,16 +354,25 @@ async function providerRows(target,q,source,dir,job,progress,group){
     }
   }
   if(route.service==='brave'){
-    const strict=target==='brave';
-    const urls=strict?[...source.rules].filter(x=>x[1]!=='revisit').map(x=>x[0]).sort():[];
-    expect((!strict||!source.invalid)&&urls.every(v=>v.length<=488&&!/[$|*^]/.test(v)),'Список исключений нельзя передать целиком. Запрос не отправлен.');
-    const goggles=urls.map(v=>'|'+v+'|$discard').join('\n');
-    expect(Buffer.byteLength(goggles)<=3000&&q.length<=route.limit,'Весь список или запрос не помещается у провайдера. Запрос не отправлен.');
-    const approved=join(source.area,'Разрешено-передать.goggles');
-    if(goggles)expect(exists(approved)&&utf(approved).replace(/\r\n/g,'\n').trim()===goggles,'Список исключений ещё не согласован для передачи провайдеру.');
-    const u=new A.URL('https://api.search.brave.com/res/v1/web/search');
-    u.searchParams.set('q',q);u.searchParams.set('count','20');if(goggles)u.searchParams.set('goggles',goggles);
-    const v=await (await get(u,{'X-Subscription-Token':searchAccount('brave').key,Accept:'application/json'})).json();
+    const plan=target==='brave'?providerFilter(target,q,source):null;
+    if(plan)verifyFilter(plan,approval,source.area);
+    expect(q.length<=600&&q.trim().split(/\s+/u).length<=75,'Brave принимает до 600 знаков и 75 слов.');
+    const body={q,count:20,...(plan?.payload?{goggles:plan.payload}:{})};
+    const r=await A.fetch('https://api.search.brave.com/res/v1/web/search',{
+      method:'POST',redirect:'error',signal:A.AbortSignal.any([job.controller.signal,A.AbortSignal.timeout(24000)]),
+      headers:{'Content-Type':'application/json','X-Subscription-Token':searchAccount('brave').key,Accept:'application/json'},
+      body:JSON.stringify(body)});
+    expect(r.ok,r.status===401||r.status===403?'Brave не подтвердил доступ. Проверьте ключ и тариф.':
+      'Brave отклонил запрос целиком · HTTP '+r.status+'. Поиск без фильтра не запускался.',502);
+    const v=await r.json();
+    if(plan){
+      const conflicts=(v.web?.results||[]).filter(x=>{
+        const url=normalizeUrl(x.url),canonical=source.aliases?.get(url)||url;
+        return !url||['skip','block'].includes(source.rules.get(canonical))||['skip','block'].includes(source.rules.get(url));
+      }).length;
+      group.filter={type:'Goggles',count:plan.count,digest:plan.digest,remote:true,conflicts};
+      expect(!conflicts,'Brave вернул исключённый адрес. Выдача отклонена. Проверьте поддержку Goggles в тарифе.',502);
+    }
     return (v.web?.results||[]).map(x=>({url:x.url,title:x.title,snippet:plainHtml(x.description)}));
   }
   const folder=searchPlugin(route.plugin);
@@ -345,7 +426,7 @@ async function lookup(links,dir,job,progress){
   const groups=[];
   for(const l of links.filter(t=>t.to.startsWith('web:'))){
     const provider=l.to==='web:strict'?'brave':l.to==='web:selection'?A.prefs.defaultProvider:l.to.slice(4);
-    const item={provider,query:l.value,rows:[],excluded:0,strict:provider==='brave'};
+    const item={provider,query:l.value,rows:[],excluded:0,strict:A.webRoutes[provider]?.kind==='strict'};
     try{
       expect(A.prefs.web.includes(provider)&&Object.hasOwn(A.webRoutes,provider),'Этот провайдер отключён.');
       const source=localMap();
@@ -354,7 +435,7 @@ async function lookup(links,dir,job,progress){
       expect(l.value.length<=(route.limit||1800),'Сократите текст для провайдера.');
       const rows=await A.runner.limited(provider==='chatgpt'?'gpt':'web',job,async()=>{
         progress('Ищу в интернете · '+brand);
-        return providerRows(provider,l.value,source,dir,job,progress,item);
+        return providerRows(provider,l.value,source,dir,job,progress,item,l.approval);
       },()=>progress('В очереди · '+brand));
       if(job.cancelled)throw Error('cancelled');
       const current=localMap(),seen=new Set();

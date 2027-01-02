@@ -40,6 +40,8 @@ export function moduleIntent(label){
   const rendered=/скриншот|снимок экран|верстк|адаптивн|отрисов|отрендер|рендеринг|после выполнени\p{L}* (?:js|javascript)|\b(?:responsive|render(?:ed|ing)?|screenshot|layout|viewport)\b/u.test(q);
   const dimension=bounds||/высот|ширин|размер\p{L}*.{0,32}пиксел|\b(?:width|height|pixel size)\b/u.test(q);
   const markup=/\b(?:html|dom)\b/u.test(q);
+  if(markup&&/\bpdf\b/u.test(q)&&!/\b(?:weasyprint|wkhtmltopdf|pdfkit|jspdf|firefox|webkit)\b/u.test(q)&&
+      /(?:\bhtml?\b.{0,60}(?:в|как|to|as|into|->|→)\s+(?:формат\p{L}* )?\.?pdf\b|\bpdf\b.{0,32}(?:из|from)\s+\.?html?\b)/u.test(q))return 'playwright';
   if(!engine&&!markup&&!bounds&&/\b(?:pdf|docx?|pptx?|xlsx?|svg|png|jpeg|webgl)\b/u.test(q))return;
   if(!engine&&!bounds&&/(?:разобра|прочит|извлеч|изуч|парс)\p{L}*.{0,26}(?:исходн|размет|атрибут|стил|тег|css)|\b(?:parse|inspect|extract)\b.{0,22}\b(?:markup|style|attribute|css|tag|source)/u.test(q))return;
   if((bounds||engine&&(rendered||dimension||markup&&/провер|откро|откры|check|open/u.test(q))||
@@ -48,6 +50,23 @@ export function moduleIntent(label){
 }
 // Detect an explicit package constraint, including a module that was added
 // after the release. Do not infer a library from every file type or acronym.
+// Shared limits for free catalog searches and specialized source checks.
+export const blocked=/(?:никаких|без) (?:(?:внешн|дополнительн)\p{L}* (?:библиотек|пакет|модул|зависимост)|сторонн|библиотек|зависимост|пакет|модул)|(?:только|чист\p{L}*) (?:стандартн|встроенн)|\bstdlib(?: only)?|(?:using |only )?(?:the )?built[ -]?in (?:functions?|libraries|methods?)|standard library only|no (?:third.party|dependencies)|without (?:dependencies|packages|libraries|external|third.party)/u;
+export function excludedTools(q){
+  const negated=/\b(?:without|except|do not use|avoid|not using)\b|(?:^|\s)(?:без|кроме|исключая|не (?:используя|используй|использовать|применяя|применять))\s/u;
+  const exclude=new Set();
+  for(const token of q.split(negated).slice(1)){
+    const group=token.trim().replace(/^(?:(?:использовани[яе]|применени[яе]|using|the|библиотек\p{L}*|модул\p{L}*|пакет\p{L}*|library|module|package)\s+){1,4}/u,'');
+    const ids=group.match(/^[@a-z0-9_][@a-z0-9_./-]*(?:(?:\s*,\s*|\s+(?:и|или|and|or)\s+)[@a-z0-9_][@a-z0-9_./-]*)*/u)?.[0];
+    for(const id of ids?.split(/\s*,\s*|\s+(?:и|или|and|or)\s+/u)??[])exclude.add(id.replace(/\.+$/u,''));
+  }
+  // Backend and distribution names can differ. Carry exclusions across the
+  // alias as well. Keep identifiers in scripts, CLI and install commands literal.
+  if(exclude.has('or-tools')||exclude.has('cp-sat'))exclude.add('ortools');
+  if(exclude.has('tesseract')){exclude.add('tesserocr');exclude.add('pytesseract')}
+  return exclude;
+}
+
 export function requestedTools(label){
   const q=label.normalize('NFKC').toLowerCase().replaceAll('ё','е');
   const ask=/(?:^|[\s,(])(?:с помощью|при помощи|использу[йя]|средствами|через|using|via|with the help of)\s+(?:(?:библиотек\p{L}*|модул\p{L}*|пакет\p{L}*|library|package|module)\s+)?[«"']?(@?[a-z][a-z0-9_-]*(?:[./][a-z0-9_-]+)*)(?![\p{L}\p{N}+#_-])/gu;
@@ -61,6 +80,7 @@ export function requestedTools(label){
        (/^(?:xpath|xslt|xsd)$/u.test(n)&&/\bxml\b|пространств\p{L}* имен|\bnamespaces?\b/u.test(q)||
         n==='com'&&/\b(?:excel|word|powerpoint|outlook|comobject)\b/u.test(q)||
         n==='cim'&&/\bwin32_\w+|powershell/u.test(q)||
+        n==='chromium'&&/\b(?:html|pdf|browser|website|screenshot|layout|viewport)\b|скриншот|рендер|верстк|браузер|страниц/u.test(q)||
         /^(?:opencascade|occt|occ)$/u.test(n)&&/\b(?:step|iges|igs|stp|brep)\b/u.test(q)))continue;
     names.add(n);
   }

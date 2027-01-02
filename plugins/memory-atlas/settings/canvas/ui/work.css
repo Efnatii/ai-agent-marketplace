@@ -333,7 +333,6 @@
  #atlas .sv .surface .captions .caption{max-width:min(146px,38cqw);font-size:12px}
  #atlas .sv .surface .captions .caption.detail{max-width:min(178px,54cqw)}
  #atlas .sv .surface .captions .caption.hub{font-size:13px}
- #atlas .sv .surface .compose .panel{width:min(286px,calc(100cqw - 60px))}
  #atlas .sv .step{top:-37px}
 }
 @container atlas (max-width:405px){
@@ -420,30 +419,11 @@
 @media (prefers-reduced-motion:reduce){
  #atlas .sv .captions .edition,#atlas .sv .captions .edition *{transition:none!important}
 }
-/* Один набор средств на обоих полях ввода. */
-#atlas .sv .surface .compose .panel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 6px;bottom:calc(100% + 17px);top:auto;transform:none;width:min(456px,100%);border-radius:19px;padding:14px;max-height:calc(100dvh - var(--height) - var(--gap) - 104px);max-width:92cqw;scrollbar-width:thin;overflow:auto;overscroll-behavior:contain;animation:openAtlasMenu .33s var(--ease)}
-#atlas .sv .surface .compose .panel button{padding:0 10px;gap:12px;line-height:1.26;min-width:0;height:44px;font-size:14px;justify-content:flex-start;letter-spacing:-.01em}
-#atlas .sv .surface .compose .panel svg{height:17px;width:17px;color:var(--spot)}
-#atlas .sv .surface .compose .panel [data-add=queue]{grid-column:1/-1;color:var(--spot);min-height:48px;margin-top:8px;padding-top:6px;border-radius:0 0 11px 11px}
-#atlas .sv .surface .compose .panel [data-add=queue] svg:last-child{margin-left:auto}
-#atlas .sv .surface .compose .add[aria-expanded=true]{transform:rotate(45deg);background:var(--soft);border-radius:50%;color:var(--spot)}
-#atlas .sv .surface.blank .compose:has(.panel:not([hidden])){top:min(calc(100% - var(--gap) - var(--height)*.5),calc(50% + 190px));transition:top .42s var(--ease),height .36s var(--ease)}
-#atlas .sv .surface.blank.changing .compose:has(.panel:not([hidden])){top:min(calc(100% - var(--gap) - var(--height)*.5),calc(50% + 96px))}
-#atlas .print .surface .compose .panel{border-radius:12px;box-shadow:0 17px 38px #2319090d,0 2px 4px #23190906}
-#atlas .print .surface .compose .panel button{border-radius:5px}
-#atlas .sky .surface .compose .panel{background:linear-gradient(137deg,#21283d,#171c29 77%)}
-#atlas .sv .surface:has(.panel:not([hidden])) :is(.results,.atlasMap){opacity:.62;transition:opacity .32s ease-out}
+/* Панель дополнений задаётся в controls.css. */
+#atlas .sv .surface .compose .add[aria-expanded=true]{transform:rotate(45deg);background:var(--soft);border-radius:50%;color:var(--pencil)}
+#atlas .sv .surface:not(.blank):has(.panel:not([hidden])) :is(.results,.atlasMap){opacity:.62;transition:opacity .32s ease-out}
 #atlas .sv .surface .compose:has(.panel:not([hidden])) :is(.search,.edit){opacity:.53}
 @keyframes openAtlasMenu{0%{opacity:0;transform:translateY(12px) scale(.965)}100%{opacity:1;transform:translateY(0) scale(1)}}
-@container atlas (max-width:560px){
- #atlas .sv .surface .compose .panel{width:calc(100cqw - 43px);max-width:none;gap:3px 4px;padding:9px}
- #atlas .sv .surface .compose .panel button{font-size:13px;gap:9px;height:47px;padding:0 6px}
- #atlas .sv .surface .compose .panel svg{width:16px;height:16px}
-}
-@media (max-height:600px){
- #atlas .sv .surface .compose .panel{bottom:calc(100% + 10px);max-height:max(128px,calc(100dvh - var(--height) - var(--gap) - 71px));padding:10px}
- #atlas .sv .surface .compose .panel button{height:40px}
-}
 @media (prefers-reduced-motion:reduce){#atlas .sv .surface .compose .panel,#atlas .sv .surface .compose:has(.panel:not([hidden])){animation:none!important;transition:none!important}}
 /* Внутренние развороты: отправка, ограничения и квитанции. */
 #atlas .sv .overlay .spread .bookPair .changeName{margin:0 0 15px;font-weight:510;color:var(--ink);font-size:clamp(17px,1.66cqw,22px);line-height:1.35;overflow-wrap:anywhere}

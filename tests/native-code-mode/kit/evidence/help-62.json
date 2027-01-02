@@ -1,0 +1,239 @@
+{
+  "source": "synthetic",
+  "ordinary": [
+    {
+      "id": 1,
+      "choices": [
+        "openpyxl",
+        "openpyxl",
+        "openpyxl"
+      ],
+      "good": true
+    },
+    {
+      "id": 2,
+      "choices": [
+        "networkx",
+        "networkx",
+        "networkx"
+      ],
+      "good": true
+    },
+    {
+      "id": 3,
+      "choices": [
+        "scipy",
+        "scipy",
+        "scipy"
+      ],
+      "good": true
+    },
+    {
+      "id": 4,
+      "choices": [
+        "h5py",
+        "h5py",
+        "h5py"
+      ],
+      "good": true
+    },
+    {
+      "id": 5,
+      "choices": [
+        "python",
+        "python",
+        "python"
+      ],
+      "good": true
+    },
+    {
+      "id": 6,
+      "choices": [
+        "powershell",
+        "powershell",
+        "powershell"
+      ],
+      "good": true
+    },
+    {
+      "id": 7,
+      "choices": [
+        "node",
+        "node",
+        "node"
+      ],
+      "good": true
+    },
+    {
+      "id": 8,
+      "choices": [
+        "playwright",
+        "playwright",
+        "playwright"
+      ],
+      "good": true
+    },
+    {
+      "id": 9,
+      "choices": [
+        "table.check",
+        "table.check"
+      ],
+      "good": true
+    },
+    {
+      "id": 10,
+      "choices": [
+        "table.diff",
+        "table.diff"
+      ],
+      "good": true
+    },
+    {
+      "id": 11,
+      "choices": [
+        "document.read",
+        "document.read"
+      ],
+      "good": true
+    },
+    {
+      "id": 12,
+      "choices": [
+        "edit",
+        "edit"
+      ],
+      "good": true
+    },
+    {
+      "id": 13,
+      "choices": [
+        "bun",
+        "bun"
+      ],
+      "good": true
+    },
+    {
+      "id": 14,
+      "choices": [
+        "PSScriptAnalyzer",
+        "PSScriptAnalyzer"
+      ],
+      "good": true
+    },
+    {
+      "id": 15,
+      "choices": [
+        "script_path",
+        "script_path"
+      ],
+      "good": true
+    },
+    {
+      "id": 16,
+      "choices": [
+        "edit",
+        "edit"
+      ],
+      "good": true
+    },
+    {
+      "id": 17,
+      "choices": [
+        "networkx",
+        "networkx"
+      ],
+      "good": true
+    }
+  ],
+  "negative": [
+    {
+      "id": 1,
+      "choices": [
+        "document.read",
+        "document.read"
+      ],
+      "good": true
+    },
+    {
+      "id": 2,
+      "choices": [
+        "code",
+        "code"
+      ],
+      "good": true
+    },
+    {
+      "id": 3,
+      "choices": [
+        "code",
+        "code"
+      ],
+      "good": true
+    },
+    {
+      "id": 4,
+      "choices": [
+        "profile",
+        "profile"
+      ],
+      "good": true
+    },
+    {
+      "id": 5,
+      "choices": [
+        "papaparse",
+        "papaparse"
+      ],
+      "good": true
+    },
+    {
+      "id": 6,
+      "choices": [
+        "document.diff",
+        "document.diff"
+      ],
+      "good": true
+    },
+    {
+      "id": 7,
+      "choices": [
+        "snapshot.load",
+        "snapshot.load"
+      ],
+      "good": true
+    },
+    {
+      "id": 8,
+      "choices": [
+        "catalog",
+        "catalog"
+      ],
+      "good": true
+    },
+    {
+      "id": 9,
+      "choices": [
+        "answer",
+        "answer"
+      ],
+      "good": true
+    },
+    {
+      "id": 10,
+      "choices": [
+        "code",
+        "code"
+      ],
+      "good": true
+    },
+    {
+      "id": 11,
+      "choices": [
+        "beautifulsoup4",
+        "beautifulsoup4"
+      ],
+      "good": true
+    }
+  ]
+}

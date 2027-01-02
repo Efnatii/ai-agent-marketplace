@@ -1,0 +1,70 @@
+{
+  "version": "1.0.62",
+  "inventory": "4a94348f6fb6b64e5cea10c7f0ed4c547d81b08d6f9c9a3eeb8e81f3abcf2fb3",
+  "tests": [
+    "ParseInput",
+    "PSScriptAnalyzer",
+    "Python",
+    "SQL",
+    "tree-sitter-c",
+    "tree-sitter-cpp",
+    "tree-sitter-c_sharp",
+    "tree-sitter-rust",
+    "tree-sitter-javascript",
+    "JSON",
+    "JSON schema",
+    "TOML",
+    "YAML",
+    "XML",
+    "HTML",
+    "CSV",
+    "MAT v5",
+    "HDF5 layout",
+    "JS",
+    "JSX",
+    "CSS",
+    "YAML Node",
+    "JSONC",
+    "TS",
+    "TSX",
+    "Prettier",
+    "WAT"
+  ],
+  "catalog": [
+    [
+      "powershell",
+      "powershell",
+      "PSScriptAnalyzer",
+      "project"
+    ],
+    [
+      "python",
+      "python",
+      null,
+      null
+    ],
+    [
+      "javascript",
+      "node",
+      "@babel/parser",
+      "project"
+    ],
+    [
+      "typescript",
+      "bun",
+      "@babel/parser",
+      "project"
+    ],
+    [
+      "wasm",
+      "node",
+      null,
+      null
+    ]
+  ],
+  "external_requests": 0,
+  "active": {
+    "version": "1.0.62",
+    "engine": "native-713901f68924c602"
+  }
+}

@@ -25,9 +25,14 @@ const AtlasPrint = {
   excerpt(s){
     return this.compact(s).replace(/(?:^|\s)#{1,6}\s+/g,' ').replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replace(/[*_]{2}|`{1,3}/g,'').replace(/^\s*[-•]\s+/,'').trim();
   },
+  site(value){
+    try{const u=new URL(value);return /^https?:$/.test(u.protocol)&&!u.username&&!u.password?u:null;}
+    catch{return null;}
+  },
+  hostname(value){return this.site(value)?.hostname.replace(/^www\./,'')||'';},
   // Обозначение читается и без титульного листа. Роль узла важнее расширения служебной копии.
   format(x){
-    if(['web','query','answer','gap','section','part','change','basis','tag'].includes(x.role))return '';
+    if(x.kind==='web'||['web','query','answer','gap','section','part','change','basis','tag'].includes(x.role))return '';
     const ext=String(x.ext||String(x.title||'').match(/\.([\p{L}0-9_]{1,12})(?:\s+[·—]|$)/u)?.[1]||
       String(x.name||'').match(/\.([\p{L}0-9_]{1,12})$/u)?.[1]||'').replace(/^\./,'').toLowerCase();
     return ext==='atlas'||ext==='md'&&x.kind&&x.kind!=='knowledge'?'':ext;
@@ -73,7 +78,7 @@ const AtlasPrint = {
     const token=x.cover||x.sample?.cover;
     const hints=[label];
     if(ext)hints.push(ext);
-    if(x.role==='web'&&x.url){try{hints.push(new URL(x.url).hostname);}catch{}}
+    if(x.role==='web'||x.kind==='web'){const site=this.hostname(x.url||x.name);if(site)hints.push(site);}
     else if(x.pages)hints.push(x.pages+' стр.');
     else if(x.edition)hints.push('№ '+x.edition);
     else if(x.line)hints.push('строка '+x.line);
@@ -165,7 +170,7 @@ const AtlasPrint = {
       const typed=category?'section':family;
       el.className='mini typePlate '+typed;
       const badge=category?(this.cut(x.title||label,19)):typed==='part'?String(x.index||i+1).padStart(2,'0'):
-        ['history','book'].includes(symbol)?label:format||label;
+        symbol==='world'?this.hostname(x.url||x.name)||label:['history','book'].includes(symbol)?label:format||label;
       const art=add('span','plateArt');art.innerHTML=icon(symbol);
       add('b','plateKind',badge);
       if(category)el.dataset.category=x.kind||'note';else delete el.dataset.category;
@@ -241,18 +246,6 @@ Object.assign(icons,{
 const modes=['sky','print','desk'];
 const clamp=(x,a,b)=>Math.max(a,Math.min(x,b));
 const NS='http://www.w3.org/2000/svg';
-function track(svg,d,color,alpha,width,gap,play){
- const path=document.createElementNS(NS,'path');
- for(const [k,v] of Object.entries({d,fill:'none',stroke:color,opacity:alpha,'stroke-linecap':'round','stroke-width':width}))path.setAttribute(k,v);
- if(gap)path.setAttribute('stroke-dasharray',gap);
- else if(play&&!reduce.matches){path.setAttribute('pathLength',1);path.setAttribute('stroke-dasharray','1');path.style.animation='svTrace .78s cubic-bezier(.25,.68,.26,1) both'}
- svg.append(path);
-}
-function center(item,base){
- const a=item.getBoundingClientRect(),b=base.getBoundingClientRect();
- const style=getComputedStyle(base),sx=b.width/parseFloat(style.width)||1,sy=b.height/parseFloat(style.height)||1;
- return [(a.x+a.width/2-b.x)/sx,(a.y+a.height/2-b.y)/sy];
-}
 function makeTide(surface){
  const canvas=document.createElement('canvas');canvas.className='tide';canvas.setAttribute('aria-hidden','true');surface.prepend(canvas);
  const ctx=canvas.getContext('2d');let frame=0,previous=0,on=false,inside=false;
@@ -281,9 +274,8 @@ function makeTide(surface){
  new IntersectionObserver(items=>{inside=items[0].isIntersecting;show(on)}).observe(surface);
  document.addEventListener('visibilitychange',()=>show(on));return {show};
 }
-function makeOrb(canvas){
- const ctx=canvas.getContext('2d');
- let width=0,height=0,frame=0,last=0,visible=false,power=.85,mouseX=0,mouseY=0,lastX=0,lastY=0;
+// Орбита на выбранном узле общего полотна и в обзоре. Подготавливается при первом наведении.
+AtlasPrint.orbit=function(...args){
  let seed=76211;
  const rand=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
  const pi=Math.PI,tau=pi*2;
@@ -292,23 +284,7 @@ function makeOrb(canvas){
   let a=v*tau,b=u;
   return [a,b,.85+rand()*.32,scat,rand(),rand()*tau];
  });
- const stars=Array.from({length:165},()=>[rand(),rand(),rand(),rand()*tau]);
  const colors=['#6c63ff','#645fff','#6d69ff','#a480ff','#5b89ff','#51acff','#5accff','#86beff','#c6bdff','#def0ff'];
- function pause(){if(frame)cancelAnimationFrame(frame);frame=0}
- function tick(now){
-  frame=0;if(!visible||document.hidden)return;
-  if(now-last>42)paint(now);if(!reduce.matches)frame=requestAnimationFrame(tick);
- }
- function paint(now){
-  last=now;let dpr=Math.min(window.devicePixelRatio||1,2),w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
-  if(width!==w||height!==h||canvas.width!==Math.round(w*dpr)){width=w;height=h;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr)}
-  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
-  const t=reduce.matches?0:now*.00018,cx=w*.5,cy=h*.5,r=Math.min(h*.352,w*.305);
-  lastX+=.06*(mouseX-lastX);lastY+=.06*(mouseY-lastY);
-  ctx.globalCompositeOperation='source-over';ctx.fillStyle='#b9dafd';
-  for(const [x,y,a,p] of stars){ctx.globalAlpha=(.2+.22*Math.sin(t*3+p))*a+.09;let k=a*1.3+.28;ctx.fillRect(x*w,y*h,k,k)}
-  orbit(ctx,t,cx,cy,r,power,lastX,lastY,1);
- }
  function orbit(ctx,t,cx,cy,r,power,dx=0,dy=0,density=.65){
   if(!(r>0)||power<=0)return;
   ctx.save();ctx.globalCompositeOperation='source-over';
@@ -355,9 +331,5 @@ function makeOrb(canvas){
   ctx.restore();
  }
  AtlasPrint.orbit=orbit;
- function draw(){if(!canvas.clientWidth||!visible)return;paint(performance.now());if(!reduce.matches&&!frame)frame=requestAnimationFrame(tick)}
- canvas.parentElement.addEventListener('pointermove',ev=>{let b=canvas.getBoundingClientRect();if(!b.width||!b.height)return;mouseX=2*(ev.clientX-b.x)/b.width-1;mouseY=2*(ev.clientY-b.y)/b.height-1});
- canvas.parentElement.addEventListener('pointerleave',()=>{mouseX=0;mouseY=0});
- document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();else draw()});
- return {draw,pause,intensity:x=>{power=x},visible:x=>{visible=x;if(!x)pause()}};
-}
+ return orbit(...args);
+};

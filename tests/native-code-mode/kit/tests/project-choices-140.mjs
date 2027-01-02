@@ -59,7 +59,13 @@ try {
   assert.equal(probes.length,invalid);
   ctx.auth.cwd='C:\\';
   const misses=(await find({queries:[q(true),q('..'),q(b)]})).structuredContent.results;
-  assert(misses[0].projectError&&misses[1].projectError);
+  // At a drive root, project:true is a shared-only lookup. An explicit
+  // relative path still fails. The drive itself must never be scanned.
+  assert(!misses[0].projectError&&misses[1].projectError);
+  assert.deepEqual(misses[0].selection,{kind:'runtime',language:'node',launch:{language:'node'}});
+  assert(!probes.some(([path])=>/^[a-z]:[\\/]?$/i.test(path)));
+  const [strictRoot]= (await find({queries:[{project:true,query:'Только в проекте найти '+pack}]})).structuredContent.results;
+  assert(strictRoot.projectError&&!strictRoot.selection);
   assert.equal(misses[2].selection.version,'7.0.3');
   ctx.auth.cwd=a;
   const flow=createFlow({mcp__native_js__js:invoke});

@@ -5,7 +5,11 @@ BEGIN IMMEDIATE;
 CREATE TEMP TABLE checks(ok INT NOT NULL CHECK(ok=1));
 CREATE TEMP TABLE proposed AS SELECT seq, trim(replace(CAST(readfile('result-'||seq||'.txt') AS TEXT),'[end of text]',''),char(13)||char(10)||' ') answer
  FROM fragments WHERE receipt=(SELECT n FROM job) AND selected;
-UPDATE fragments SET proposal=(SELECT CASE WHEN json_valid(answer) THEN answer END FROM proposed p WHERE p.seq=fragments.seq)
+UPDATE fragments SET proposal=(SELECT CASE WHEN json_valid(answer) THEN
+  CASE WHEN json_type(answer,'$.facts')='text' AND length(trim(answer->>'$.facts')) BETWEEN 1 AND 152
+        AND json_type(answer,'$.structure')='text' AND length(answer->>'$.structure')<=98
+        AND json_type(answer,'$.review')='text' AND length(answer->>'$.review')<=84 THEN answer END END
+  FROM proposed p WHERE p.seq=fragments.seq)
  WHERE receipt=(SELECT n FROM job) AND selected;
 UPDATE receipts SET
  processed=strftime('%Y-%m-%dT%H:%M:%fZ','now'),
@@ -56,7 +60,8 @@ INSERT INTO checks SELECT writefile(library||'Разметка/Роли '||token
  '## Структура'||char(10)||char(10)||
  CASE WHEN length(readfile('structure.md'))>0 THEN CAST(readfile('structure.md') AS TEXT) ELSE 'Внутренние части автоматически не определены. Нужна разметка в исходном редакторе.' END||char(10)||char(10)||
  CASE WHEN length(readfile('objects.md'))>3 AND route='office' THEN trim(cast(readfile('objects.md') AS TEXT),char(65279))||char(10) ELSE '' END||
- '## Правила повторного использования'||char(10)||char(10)||
+ CASE WHEN length(readfile('handling.md'))>0 THEN CAST(readfile('handling.md') AS TEXT)||char(10) ELSE '' END||
+ '## Проверка результата'||char(10)||char(10)||
  CASE ext
  WHEN 'docx' THEN 'Сопоставьте текст в word/document.xml со стилями, таблицами, нумерацией, связями и колонтитулами. Проверьте разделы, переносы, поля и итоговую пагинацию в Word.'
  WHEN 'xlsx' THEN 'Сопоставьте имена листов с workbook.xml и связями. Проверьте форматы, общие строки, формулы, скрытие, диапазоны печати и контрольные суммы в Excel.'
@@ -66,5 +71,12 @@ INSERT INTO checks SELECT writefile(library||'Разметка/Роли '||token
  ELSE 'Укажите смысловые части, зависимости, неизменные и заменяемые поля. Проверьте открытие изменённой копии в родном редакторе.' END||
  char(10)||char(10)||'Уточните для каждой части адрес, функцию, допустимую замену, зависимые элементы, контроль и основание разрешения.'||
  CASE WHEN length(summary)>0 THEN char(10)||char(10)||'Дополнительные подсказки [[Черновики/Разбор '||token||']].' ELSE '' END)>0
- FROM entries WHERE id=(SELECT n FROM job) AND status IN ('indexed','ai-error') AND (kind IN ('образец','навык') OR route IN ('office','pdf','image') OR ext='svg');
+ FROM entries WHERE id=(SELECT n FROM job) AND status IN ('indexed','ai-error');
+WITH generated(path) AS (
+ SELECT 'Вложения/Текст '||token||'.md' FROM entries WHERE id=(SELECT n FROM job) AND status IN ('indexed','ai-error')
+ UNION ALL SELECT 'Разметка/Роли '||token||'.md' FROM entries WHERE id=(SELECT n FROM job) AND status IN ('indexed','ai-error')
+ UNION ALL SELECT 'Черновики/Разбор '||token||'.md' FROM entries WHERE id=(SELECT n FROM job) AND length(summary)>0
+ AND status IN ('indexed','ai-error','review'))
+INSERT OR REPLACE INTO projections
+ SELECT path,hex(sha3(readfile(root||'/Библиотека/'||path),256)) FROM generated CROSS JOIN options;
 COMMIT;

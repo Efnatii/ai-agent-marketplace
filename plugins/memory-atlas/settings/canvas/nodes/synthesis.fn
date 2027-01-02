@@ -1,7 +1,27 @@
+// Один и тот же фрагмент может отвечать на сотни вопросов. Собираем сводный указатель без потери их адресов.
+function digestParts(questions){
+  if(questions.length<4)return [];
+  const clusters=new Map();
+  for(const q of questions){
+    const first=q.facts?.[0];if(!first||q.missing?.length&&!q.hits?.length)continue;
+    const text=compact(first.text||first.excerpt);
+    const key=JSON.stringify([first.card,first.line,first.through,text]);
+    if(!clusters.has(key))clusters.set(key,{card:first.card,line:first.line,through:first.through,text,indices:[]});
+    clusters.get(key).indices.push(q.id);
+  }
+  return [...clusters.values()].map(({indices,...x})=>{
+    const ranges=[];
+    for(const n of indices){
+      if(ranges.length&&ranges.at(-1)[1]===n-1)ranges.at(-1)[1]=n;else ranges.push([n,n]);
+    }
+    return {...x,count:indices.length,sections:ranges.map(([a,b])=>a===b?String(a):a+'–'+b).join(', ')};
+  });
+}
 // Извлекающая часть формирует проверяемую основу независимо от доступности локальной модели.
 function compose(answer,dir,opts,assets,web,notes,ai){
   const {questions,sources,summary,scope}=answer;
-  const hits=sources.filter(x=>x.role==='hit'),similar=sources.filter(x=>x.role==='possible');
+  const context=answer.context||[],unresolved=answer.unresolved||[];
+  const hits=sources.filter(x=>x.role==='hit'),similar=sources.filter(x=>x.role==='possible'&&!x.context);
   const gaps=questions.filter(q=>!q.hits.length||q.missing.length);
   const title=x=>tidy(x).replace(/[\\*_\x60\[\]#!|]/g,'\\$&');
   const badge=x=>'['+x.card+']';
@@ -14,6 +34,11 @@ function compose(answer,dir,opts,assets,web,notes,ai){
     ' из '+scope.all+'. Источников — '+hits.length+'. Различных частей — '+summary.distinct_texts+'.';
   const cards=hits.map(s=>({card:s.card,text:excerpt(s),title:s.title,line:s.line,through:s.through}));
   const steps=hits.flatMap(x=>(x.guidance||[]).map(g=>({...g,card:x.card,source:x})));
+  const digest=summary.mode==='каталог'?[]:digestParts(questions);
+  if(digest.length){
+    summary.distinctAnswers=digest.length;
+    summary.coveredQuestions=digest.reduce((n,x)=>n+x.count,0);
+  }
   const brief=[],addresses=[];
   const selected=new Set();
   for(const item of steps.filter(g=>g.card===hits[0]?.card)){
@@ -83,7 +108,9 @@ function compose(answer,dir,opts,assets,web,notes,ai){
         if(leadParts.length>=3)break;
       }
     }else if(questions.length>1){
-      for(const q of answer.previewQuestions||questions){
+      const list=answer.previewQuestions||questions;
+      const ordered=list.length>4?[list[0],list[Math.floor(list.length/2)],list.at(-1),...list]:list;
+      for(const q of ordered){
         const best=q.facts?.[0];if(!best)continue;
         const x=sourceById.get(best.card);
         add(x,best,scope.begin||scope.history,q.title);
@@ -97,6 +124,12 @@ function compose(answer,dir,opts,assets,web,notes,ai){
     }else if(hits[0].sentence)add(hits[0],hits[0],false,questions[0]?.title);
     else if(hits[0].kind==='evidence'&&hits[0].focus&&hits[0].focus.length>=6&&lead===cards[0].text){
       add(hits[0],{...hits[0],text:lead},false,questions[0]?.title);
+    }
+    for(const linked of context){
+      if(leadParts.some(t=>t.card===linked.card)||!leadParts.some(t=>t.card===linked.from))continue;
+      const count=leadParts.length;
+      add(sourceById.get(linked.card),{...linked,excerpt:linked.text});
+      if(leadParts.length>count)leadParts.at(-1).related=true;
     }
     if(leadParts.length)lead=leadParts.map(x=>x.text).join(' ');
     else if(answer.previewQuestions&&answer.previewQuestions.length<questions.length&&!answer.previewQuestions.some(q=>q.hits.length)){
@@ -119,6 +152,14 @@ function compose(answer,dir,opts,assets,web,notes,ai){
     if(summary.tableRows>leadParts.length)write('- В полную подборку вошло строк — '+summary.tableRows+'. См. раздел «Строки таблиц».');
     write('');
   }
+  if(digest.length){
+    write('## Сводка по всем частям','',
+      'Сводка объединяет одинаковые фрагменты. Вопросы с разными условиями проверьте отдельно. Ниже перечислены все части и дополнительные основания.','');
+    for(const row of digest){
+      write('- № '+row.sections+' · '+title(row.text)+' '+badge(row)+' · строка '+row.line);
+    }
+    write('');
+  }
   if(opts.parent)write('Продолжение ['+(opts.parentKind==='answer'?'ответа '+opts.parentPass:opts.parentKind==='change'?'правки':'запроса')+' · '+
     title(opts.parentTitle||opts.parent)+']('+A.origin+'/#'+(opts.parentKind==='change'?'edit-':'')+opts.parent+').','');
   // Черновик доступен отдельно в личном отчёте. Даже валидный номер ссылки не доказывает пересказ.
@@ -136,6 +177,17 @@ function compose(answer,dir,opts,assets,web,notes,ai){
       for(const row of group)write('- '+title(row.text)+' '+badge(row.source)+' · строка '+row.line);
       write('');
     }
+  }
+  if(context.length||unresolved.length){
+    write('## Адреса в исходных материалах','',
+      'Проверьте совместное действие условий, область применения и дату. Ссылка не устанавливает приоритет. Выбор при расхождении требует основания.','');
+    for(const item of context){
+      const target=sourceById.get(item.card);if(!target)continue;
+      write('- '+badge({card:item.from})+' → '+ref(target)+' · '+title(item.kind)+' · '+title(item.reason),
+        '','    > '+title(item.text),'');
+    }
+    for(const u of unresolved)write('- '+badge(u)+' · нет однозначного источника в выбранном срезе для «'+title(u.label)+'».');
+    write('');
   }
   write('## Основания по запросу','');
   if(!hits.length)write(lead,'');
@@ -214,13 +266,30 @@ function compose(answer,dir,opts,assets,web,notes,ai){
   }
   write('[Открыть зафиксированный запрос на этом устройстве]('+A.origin+'/#'+basename(dir)+')','');
   const exported=file.join('\n').replace(/\n{3,}/g,'\n\n');
+  if(context.length||exists(join(dir,'context.json')))save(join(dir,'context.json'),context);
+  // Ограничения страницы интерфейса не должны отрезать основания для проверки больших ответов.
+  const proofFile=join(dir,'grounds.json');
+  if(summary.conditions||summary.segments>3||context.length>4||sources.length>180||exists(proofFile)){
+    const map=new Map();
+    for(const q of questions)for(const f of q.facts||[]){
+      const text=f.text||f.excerpt;
+      if(!text)continue;
+      const key=JSON.stringify([f.card,f.line,f.through,text]);
+      if(!map.has(key))map.set(key,{card:f.card,line:f.line,through:f.through,text});
+    }
+    for(const f of [...leadParts,...context])map.set(JSON.stringify([f.card,f.line,f.through,f.text]),f);
+    save(proofFile,{facts:[...map.values()],sources:sources.filter(x=>x.role==='hit'||x.context)
+      .map(({card,role,context,title,line,through,excerpt})=>({card,role,context,title,line,through,excerpt}))});
+  }
   save(join(dir,'subAGENTS.md'),exported);
   return {engine:opts.engine,lead,leadParts,summary,audit,scope,notes:[...notes],attachments:assets,web,ai,
+    digest:digest.slice(0,16).map(x=>({...x,text:cap(x.text,260),sections:cap(x.sections,220)})),
+    context:context.slice(0,50),unresolved:unresolved.slice(0,50),
     questions:questions.slice(0,80).map(({facts,...q})=>({...q,hits:q.hits.slice(0,180)})),gaps:gaps.length,missing:gaps.slice(0,16).map(({facts,...q})=>q),cards:cards.slice(0,30),
     sources:sources.slice(0,180).map(({guidance,columns,sentence,focus,...x})=>({...x,parts:x.parts.slice(0,20)})),sourceCount:sources.length,
     graph:graph.nodes.length<=220?graph:null,graphCount:graph.nodes.length,
     files:['answer','parts','trace','basis','input','matches','request','graph','sources',
-      ...(exists(join(dir,'Ответ.md'))?opts.engine==='chatgpt'?['summary']:['summary','details']:[]),...(web.length?['web']:[])]};
+      ...(ai?.valid&&exists(join(dir,'Ответ.md'))?opts.engine==='chatgpt'?['summary']:['summary','details']:[]),...(web.length?['web']:[])]};
 }
 function modelDraft(dir,answer){
   const db=readyDB(dir);
@@ -230,7 +299,7 @@ function modelDraft(dir,answer){
     let text=x?.body||'';
     text=text.replace(/<think>[\s\S]*?<\/think>/g,'').trim();
     const ids=Array.from(text.matchAll(/\[(\d+)\]/g),m=>Number(m[1]));
-    const hits=new Set(answer.sources.filter(s=>s.role==='hit').map(s=>s.card));
+    const hits=new Set(answer.sources.filter(s=>s.role==='hit'||s.context).map(s=>s.card));
     const valid=!!text&&!unfinished&&ids.length>0&&ids.every(s=>hits.has(s))&&!/<think>|<\||⟨\|/.test(text);
     return {valid,text:valid?text:'',unfinished,linked:new Set(ids).size};
   }finally{db.close();}

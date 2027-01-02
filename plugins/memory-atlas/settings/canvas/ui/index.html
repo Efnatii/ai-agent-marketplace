@@ -61,44 +61,34 @@
         </div>
       </header>
       <div class="results">
-        <div class="graph" aria-label="Связанные материалы">
-          <div class="scene">
-            <canvas class="nebula" aria-hidden="true"></canvas>
-            <svg class="threads" aria-hidden="true"></svg>
-            <button class="nucleus" data-key="map" aria-label="Открыть граф"><i data-icon="axis"></i></button>
-            <button class="object master" data-node="1" hidden>
-              <span class="mini art" aria-hidden="true"><span class="folio"></span><b></b><small></small></span>
-              <span class="name"><b></b><span></span></span><span class="vertex"></span>
-            </button>
-            <button class="object guide" data-node="2" hidden>
-              <span class="mini manual" aria-hidden="true"><span class="folio"></span><b></b><small></small></span>
-              <span class="name"><b></b><span></span></span><span class="vertex"></span>
-            </button>
-            <button class="object old" data-node="3" hidden>
-              <span class="mini past" aria-hidden="true"><span class="folio"></span><b></b><small></small></span>
-              <span class="name"><b></b><span></span></span><span class="vertex"></span>
-            </button>
-          </div>
-        </div>
         <article class="result" aria-live="polite">
-          <div class="answer">
-            <div class="fromAnswer" hidden></div>
-            <div class="rubric"><span class="dot"></span><span class="rubricText"></span><span class="passNav" hidden></span></div>
-            <h2></h2>
-            <div class="prose"></div>
-            <div class="webRibbon" hidden></div>
+          <div class="answer" id="atlas-answer">
+            <div class="answerReading">
+              <div class="fromAnswer" hidden></div>
+              <div class="rubric"><span class="dot"></span><span class="rubricText"></span><span class="passNav" hidden></span></div>
+              <h2></h2>
+              <div class="prose"></div>
+              <div class="webRibbon" hidden></div>
+              <div class="answerMeta" hidden></div>
+            </div>
             <div class="actions">
-              <button class="more" data-key="open"><i data-icon="document"></i><span>subAGENTS.md</span><i data-icon="out"></i></button>
+              <button class="more" data-key="open" aria-label="Открыть subAGENTS.md"><i data-icon="document"></i></button>
               <button class="expand" data-key="proof" aria-label="Источники"><i data-icon="layers"></i></button>
-              <button class="expand" data-key="rows" aria-label="Строки таблиц" hidden><i data-icon="cellGrid"></i></button>
-              <button class="expand" data-key="how" aria-label="Как найден ответ" data-hint="Ход поиска" hidden><i data-icon="signal"></i></button>
-              <button class="expand" data-key="passes" aria-label="Ещё ответ" hidden><i data-icon="repeat"></i></button>
+              <button class="expand glyph" data-key="rows" aria-label="Строки таблиц" hidden><i data-icon="cellGrid"></i></button>
+              <button class="expand glyph" data-key="how" aria-label="Как найден ответ" data-hint="Ход поиска" hidden><i data-icon="signal"></i></button>
+              <button class="expand glyph" data-key="passes" aria-label="Ещё ответ" hidden><i data-icon="repeat"></i></button>
               <button class="expand" data-key="map" aria-label="Граф проекта"><i data-icon="network"></i></button>
+              <button class="expand glyph" data-key="copyUrl" aria-label="Скопировать адрес" hidden><i data-icon="copy"></i></button>
             </div>
           </div>
-          <span class="joint" aria-hidden="true"></span>
         </article>
-        <svg class="bridges" aria-hidden="true"></svg>
+        <aside class="sourceShelf" aria-label="Источники запроса" hidden>
+          <div class="sourceTools" hidden></div>
+          <div class="sourceFlow" role="list" aria-label="Результаты"></div>
+          <p class="sourceEmpty" role="status" hidden></p>
+        </aside>
+        <svg class="sourceWires" aria-hidden="true"></svg>
+        <button class="sourceHub" data-key="answerMap" aria-label="Результат на графе проекта" data-hint="Результат на графе проекта" hidden><i data-icon="axis"></i></button>
       </div>
       <div class="atlasMap" hidden>
         <canvas class="dust" aria-hidden="true"></canvas>
@@ -120,23 +110,30 @@
         <textarea rows="1" spellcheck="false" aria-label="Запрос в Markdown" placeholder="Что найти в памяти?"></textarea>
         <textarea class="changeText" rows="1" spellcheck="false" aria-label="Изменение памяти в Markdown" placeholder="Что запомнить или изменить?" hidden></textarea>
         <button class="binding" data-key="binding" hidden></button>
-        <button class="add" data-key="menu" aria-label="Добавить в запрос" aria-expanded="false"><i data-icon="plus"></i></button>
+        <button class="add" data-key="menu" aria-label="Дополнить запрос" aria-expanded="false" aria-controls="composeTools"><i data-icon="plus"></i></button>
         <button class="edit" data-key="editor" title="Раскрыть редактор" aria-label="Раскрыть редактор"><i data-icon="enlarge"></i></button>
         <button class="search" data-key="search" aria-label="Выполнить запрос" title="Выполнить · Ctrl + Enter"><i data-icon="search"></i></button>
-        <div class="panel" hidden>
-          <button data-add="file" class="fast" aria-label="Файл или фото" data-hint="Файл или фото"><i data-icon="photo"></i></button>
-          <button data-add="url" class="fast" aria-label="Ссылка" data-hint="Ссылка"><i data-icon="link"></i></button>
-          <button data-add="query" class="fast" aria-label="Длинное задание из файла" data-hint="Длинное задание из файла"><i data-icon="document"></i></button>
-          <button data-add="web" class="fast" aria-label="Интернет" data-hint="Поиск в интернете"><i data-icon="world"></i></button>
-          <button data-add="tags" class="fast" aria-label="Метки" data-hint="Метки"><i data-icon="tag"></i></button>
-          <button data-add="access" class="fast" aria-label="Доступ" data-hint="Доступ"><i data-icon="lock"></i></button>
-          <button data-add="scope"><i data-icon="file"></i>Область</button>
-          <button data-add="date"><i data-icon="calendar"></i>Срез по дате</button>
-          <button data-add="exact"><i data-icon="exact"></i>Строка или .*</button>
-          <button data-add="follow"><i data-icon="branch"></i>Уточнить вопрос</button>
-          <button data-add="target"><i data-icon="pencil"></i>Указать запись</button>
-          <button data-add="link"><i data-icon="network"></i>Связи</button>
-          <button data-add="queue"><i data-icon="tray"></i>В очередь на разбор<i data-icon="forward"></i></button>
+        <div class="panel" id="composeTools" role="group" aria-label="Дополнить запрос" hidden>
+          <div role="group" aria-labelledby="toolsContext">
+            <div class="toolsHeading" id="toolsContext">К вопросу</div>
+            <button data-add="file"><i data-icon="photo"></i><span><strong>Файл или фото</strong><small>Использовать как источник</small></span></button>
+            <button data-add="query"><i data-icon="document"></i><span><strong>Задание из файла</strong><small>Прочитать текст как запрос</small></span></button>
+            <button data-add="url"><i data-icon="link"></i><span><strong>Ссылка</strong><small>Найти упоминания адреса</small></span></button>
+            <button data-add="follow"><i data-icon="branch"></i><span><strong>Уточнить вопрос</strong><small>Продолжить выбранную ветку</small></span></button>
+            <button data-add="tags"><i data-icon="tag"></i><span><strong>Метки</strong><small>Помочь найти запись позже</small></span></button>
+            <button data-add="link"><i data-icon="network"></i><span><strong>Связать записи</strong><small>Выбрать соседей на графе</small></span></button>
+          </div>
+          <div role="group" aria-labelledby="toolsAction">
+            <div class="toolsHeading" id="toolsAction">Как искать</div>
+            <button data-add="scope"><i data-icon="file"></i><span><strong>Область поиска</strong><small>Задать проект, метку или раздел</small></span></button>
+            <button data-add="date"><i data-icon="calendar"></i><span><strong>По дате</strong><small>Взять срез или сравнить даты</small></span></button>
+            <button data-add="exact"><i data-icon="exact"></i><span><strong>Точный поиск</strong><small>Фраза или регулярное выражение</small></span></button>
+            <button data-add="web"><i data-icon="world"></i><span><strong>В интернете</strong><small>Выбрать поисковик или ИИ</small></span></button>
+            <button data-add="target"><i data-icon="pencil"></i><span><strong>Выбрать запись</strong><small>Указать, что именно изменится</small></span></button>
+            <button data-add="access"><i data-icon="lock"></i><span><strong>Дальнейшие правки</strong><small>Разрешены с сохранением версий</small></span></button>
+            <button data-add="batch" hidden><i data-icon="branch"></i><span><strong>Правка всей ветки</strong><small>Метка или замена в группе записей</small></span></button>
+          </div>
+          <button data-add="queue"><i data-icon="tray"></i><span><strong>В очередь хранилища</strong><small>Разобрать и сохранить файлы или заметку</small></span><i data-icon="forward"></i></button>
         </div>
       </div>
       <div class="drop" hidden>Добавить файлы к запросу</div>

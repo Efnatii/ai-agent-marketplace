@@ -86,22 +86,41 @@ def publication():
     keys = ('items', 'indexed', 'pending', 'review', 'damaged', 'ai_error', 'ai_sections',
             'office_pending', 'preview_pending', 'vector_pending', 'vector_links', 'objects', 'edges')
     if isinstance(data, dict) and isinstance(data.get('utc'), str):
-        return dict(utc=data['utc'], **{k: data[k] for k in keys if type(data.get(k)) is int})
+        result = dict(utc=data['utc'], **{k: data[k] for k in keys if type(data.get(k)) is int})
+        if isinstance(data.get('catalog'), str) and re.fullmatch(r'[a-f0-9]{64}', data['catalog']):
+            result['catalog'] = data['catalog']
+        return result
+
+
+def publish(db):
+    step('publish')
+    # Отдельная отметка для открытых результатов, только после фиксации каталога.
+    with db:
+        db.execute("""INSERT INTO ticket_events(request,event,at)
+                      SELECT t.request,'published',? FROM tickets t
+                      WHERE t.stage IN ('done','review') AND t.kind<>'sealed'
+                      AND NOT EXISTS(SELECT 1 FROM ticket_events x WHERE x.request=t.request AND x.event='published')""", (now(),))
+    report(db)
+
 
 
 def report(db):
     # Только квитанции. Тексты, внутренние пути и содержимое входящих здесь отсутствуют.
     out = VAULT / 'Библиотека/Тикеты.json'
     items = {r['request']: dict(id=r['request'], stamp=r['stamp'], priority=LEVEL[r['priority']],
-                                stage=r['stage'], updated=r['updated'], history=[])
+                                stage=r['stage'], updated=r['updated'], sealed=r['kind']=='sealed', history=[])
              for r in db.execute('SELECT * FROM tickets ORDER BY rowid')}
     for req, at, reason in db.execute("SELECT request,at,detail FROM ticket_events WHERE event='invalid' AND request IS NOT NULL ORDER BY id"):
         items.setdefault(req, dict(id=req, stage='invalid', updated=at, reason=reason, history=[]))
     for req, event, at in db.execute('SELECT request,event,at FROM ticket_events WHERE request IS NOT NULL ORDER BY id'):
         if req in items:
             items[req]['history'].append(dict(event=event, at=at))
-    raw = json.dumps(dict(v=1, enabled=True, **CFG, workers=capacity(), publication=publication(),
-                          items=list(items.values())),
+    # Ошибки без распознаваемого номера тоже попадают в журнал. Пароли и имена не передаются.
+    rejects = [dict(at=at, reason=detail) for at, detail in db.execute(
+        "SELECT at,detail FROM ticket_events WHERE request IS NULL AND event='invalid' ORDER BY id")]
+    raw = json.dumps(dict(v=1, enabled=True, sealed=True, batch=POLICY.get('changes', {}).get('batch', True) is True,
+                          **CFG, workers=capacity(), publication=publication(),
+                          items=list(items.values()), rejected=rejects),
                      ensure_ascii=False, separators=(',', ':')).encode()
     if out.is_file() and out.read_bytes() == raw:
         return
@@ -165,16 +184,37 @@ def verify(archive, req, priority, tmp):
         check(z.getinfo('ticket.json').file_size <= MAX_MANIFEST, 'manifest')
         doc = json.loads(z.read('ticket.json').decode('utf-8-sig'), object_pairs_hook=unique)
         check(isinstance(doc, dict) and doc.get('v') == 1 and doc.get('id') == req and
-              doc.get('priority') == LEVEL[priority] and doc.get('kind') in ('intake', 'change'), 'header')
+              doc.get('priority') == LEVEL[priority] and doc.get('kind') in ('intake', 'change', 'batch', 'sealed'), 'header')
         items = doc.get('entries')
+        if doc['kind'] == 'sealed':
+            # Не разрешаем добавлять открытые имена, подписи или метки в закрытую заявку.
+            check(names == {'ticket.json', 'sealed.age'} and len(infos) == 2 and
+                  isinstance(items, list) and len(items) == 1 and isinstance(items[0], dict) and
+                  set(doc) == {'v', 'id', 'kind', 'priority', 'created', 'entries'} and
+                  isinstance(doc['created'], str) and re.fullmatch(r'\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{1,6})?Z', doc['created']),
+                  'sealed')
+            entry = items[0]
+            size = z.getinfo('sealed.age').file_size
+            check(set(entry) == {'path', 'sha256', 'bytes'} and entry['path'] == 'sealed.age', 'sealed')
+            check(type(entry['bytes']) is int and 100 < size == entry['bytes'] <= CFG['maxBytes'], 'size')
+            dest = tmp / '0'
+            with z.open('sealed.age') as src:
+                check(copy_part(src, dest, size) == entry['sha256'], 'digest')
+            with dest.open('rb') as src:
+                check(src.readline(64) == b'age-encryption.org/v1\n' and src.read(3) == b'-> ', 'sealed')
+            # Ключа получателя на сервере нет. Проверены только контейнер и целостность переданных байтов.
+            return doc
         change = doc['kind'] == 'change'
-        check(isinstance(items, list) and len(items) + 1 == len(names) and (change or len(items) == 1), 'count')
+        group = doc['kind'] == 'batch'
+        children, objects = set(), set()
+        check(not group or POLICY.get('changes', {}).get('batch', True) is True, 'batch-disabled')
+        check(isinstance(items, list) and len(items) + 1 == len(names) and (change or group or len(items) == 1), 'count')
         names.remove('ticket.json')
         total, labels, assets = 0, set(), set()
         for i, item in enumerate(items):
             check(isinstance(item, dict))
-            body = change and i == len(items) - 1
-            path = 'change.atlas' if body else f'file-{i+1:04d}.dat'
+            body = group or change and i == len(items) - 1
+            path = f'change-{i+1:04d}.atlas' if group else 'change.atlas' if body else f'file-{i+1:04d}.dat'
             check(item.get('path') == path and path in names, 'path')
             names.remove(path)
             label = item.get('label')
@@ -192,11 +232,18 @@ def verify(archive, req, priority, tmp):
                 sha = copy_part(src, dest, size)
             check(sha == item.get('sha256'), 'digest')
             if body:
-                check(tag == req and size <= min(POLICY.get('changes', {}).get('maxBytes', 16777216), POLICY['maxExtractionBytes']), 'change')
+                check((group or tag == req) and size <= min(POLICY.get('changes', {}).get('maxBytes', 16777216), POLICY['maxExtractionBytes']), 'change')
                 data = json.loads(dest.read_text('utf-8-sig'), object_pairs_hook=unique)
-                check(isinstance(data, dict) and data.get('id') == req and data.get('scope') == scope and
+                check(isinstance(data, dict) and data.get('id') == tag and data.get('scope') == scope and
                       data.get('object') == key and data.get('v') == 1 and
                       data.get('op') in ('add', 'edit', 'delete') and isinstance(data.get('assets'), list), 'change')
+                if group:
+                    check(re.fullmatch('[a-f0-9]{32}', tag) and tag not in children and tag != req and
+                          key.casefold() not in objects and scope == items[0]['label'].split('__')[1] and
+                          data['op'] == 'edit' and data.get('batch') == req and isinstance(data.get('base'), str),
+                          'batch')
+                    children.add(tag)
+                    objects.add(key.casefold())
                 check(isinstance(data.get('title'), str) and 0 < len(data['title'].strip()) <= 160 and
                       not any(c in data['title'] for c in '\n\r\0') and isinstance(data.get('markdown'), str)
                       and '\0' not in data['markdown'] and isinstance(data.get('tags', []), list)
@@ -206,7 +253,7 @@ def verify(archive, req, priority, tmp):
                 declared = set(data['assets'])
                 check(assets.issubset(declared) and (data['op'] == 'edit' or assets == declared)
                       and (data['op'] != 'delete' or not assets)
-                      and all(t['label'].split('__')[1] == scope for t in items[:-1]), 'assets')
+                      and (group or all(t['label'].split('__')[1] == scope for t in items[:-1])), 'assets')
             elif change:
                 check(kind == 'данные' and tag == req and key == 'файл-' + sha[:18] and sha not in assets, 'assets')
                 assets.add(sha)
@@ -215,8 +262,10 @@ def verify(archive, req, priority, tmp):
 
 
 def install(source, dest, sha):
+    if dest.parent.resolve() != dest.parent or dest.resolve() != dest:
+        raise OSError('Путь установки выходит за пределы хранилища')
     if dest.exists():
-        if not dest.is_file() or digest(dest) != sha:
+        if not dest.is_file() or dest.lstat().st_file_attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT or digest(dest) != sha:
             raise OSError('Несовпадение контрольной суммы сохранённой версии')
     else:
         source.rename(dest)
@@ -224,7 +273,8 @@ def install(source, dest, sha):
 
 
 def register(db, archive, sha, req, priority, stamp, tmp, doc):
-    names = [stamp + '__' + item['sha256'] + '__' + item['label'] for item in doc['entries']]
+    sealed = doc['kind'] == 'sealed'
+    names = [] if sealed else [stamp + '__' + item['sha256'] + '__' + item['label'] for item in doc['entries']]
     saved = ARCHIVES / f'{stamp}__{LEVEL[priority]}__{req}__{sha}.ticket'
     if not db.execute('SELECT 1 FROM tickets WHERE request=?', (req,)).fetchone():
         install(archive, saved, sha)
@@ -233,6 +283,16 @@ def register(db, archive, sha, req, priority, stamp, tmp, doc):
                        (req, sha, stamp, priority, doc['kind'], now()))
             db.executemany('INSERT INTO ticket_files VALUES(?,?,?)', [(name, req, i) for i, name in enumerate(names)])
             journal(db, req, 'verified')
+    if sealed:
+        content = doc['entries'][0]
+        directory = FILES / 'Закрыто'
+        directory.mkdir(exist_ok=True)
+        install(tmp / '0', directory / (content['sha256'] + '.age'), content['sha256'])
+        with db:
+            db.execute('INSERT OR IGNORE INTO sealed_payloads VALUES(?,?,?)',
+                       (req, content['sha256'], content['bytes']))
+        mark(db, req, 'done')
+        return
     for i, name in enumerate(names):
         install(tmp / str(i), ORIGINALS / name, doc['entries'][i]['sha256'])
     mark(db, req, 'queued')
@@ -266,6 +326,19 @@ def consume(db, original):
         original.rename(file)
     if file.lstat().st_file_attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT or not file.is_file():
         raise OSError('Ссылка в очереди')
+    if file.stat().st_size > CFG['maxBytes'] + 2 * CHUNK:
+        # Исключаем лишнюю копию на томе архива. Оригинал остаётся для разбора на томе очереди.
+        rejected = INBOX / 'На проверку'
+        rejected.mkdir(exist_ok=True)
+        if rejected.resolve() != rejected or rejected.lstat().st_file_attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT:
+            raise OSError('Проверьте папку для отклонённых файлов')
+        sha = digest(file)
+        with db:
+            db.execute('INSERT OR IGNORE INTO ticket_errors VALUES(?,?,?,?)', (sha, req, now(), 'size'))
+            journal(db, req, 'invalid', detail='size')
+        name = sha + '__' + datetime.now(UTC).strftime(STAMP) + '.oversize'
+        file.rename(rejected / name)
+        return False
     accepted = False
     with tempfile.TemporaryDirectory(dir=ARCHIVES) as folder:
         tmp = Path(folder)
@@ -393,7 +466,11 @@ def process(db, tasks, failed):
                         pump(db, True)
                     if req in failed:
                         continue
-                step('complete' if parallel else 'receive', n, priority, req)
+                group = req and db.execute("SELECT 1 FROM tickets WHERE request=? AND kind='batch'", (req,)).fetchone()
+                if group:
+                    step('branch', n, priority, req)
+                else:
+                    step('complete' if parallel else 'receive', n, priority, req)
                 if db.execute('SELECT status FROM receipts WHERE id=?', (n,)).fetchone()[0] == 'queued':
                     raise RuntimeError('Задание не завершено')
             except (subprocess.CalledProcessError, RuntimeError):
@@ -417,8 +494,7 @@ def pump(db, urgent_only=False):
         if urgent and (not job or job['priority'] != 3):
             # Срочное решение публикуется до возобновления обычного расчёта.
             step('corpus')
-            step('publish')
-            report(db)
+            publish(db)
             urgent = False
             continue
         if not job:
@@ -476,6 +552,11 @@ def verify_inventory():
         if db.execute("SELECT 1 FROM sqlite_schema WHERE type='table' AND name='tickets'").fetchone():
             for req, sha, stamp, level in db.execute('SELECT request,digest,stamp,priority FROM tickets'):
                 expected[f'{stamp}__{LEVEL[level]}__{req}__{sha}.ticket'] = sha
+        if db.execute("SELECT 1 FROM sqlite_schema WHERE name='sealed_payloads'").fetchone():
+            for sha, size in db.execute('SELECT digest,bytes FROM sealed_payloads'):
+                item = FILES / 'Закрыто' / (sha + '.age')
+                if (item.resolve() != item or not item.is_file() or item.stat().st_size != size or digest(item) != sha):
+                    raise RuntimeError('Нарушена целостность закрытого пакета')
         files = {p.name: p for p in ARCHIVES.glob('*.ticket')}
         extra = files.keys() - expected.keys()
         missing = expected.keys() - files.keys()
@@ -502,6 +583,7 @@ def execute(db, action):
         report(db)
         return
     ARCHIVES.mkdir(exist_ok=True)
+    step('guard')
     recover(db)
     step('register')
     finish(db)
@@ -519,14 +601,19 @@ def execute(db, action):
         for phase in ('graph', 'editions', 'office-proof', 'versions', 'publish'):
             if pending(True):
                 pump(db, True)
-            step(phase)
-        report(db)
+            if phase == 'publish':
+                publish(db)
+            else:
+                step(phase)
         if db.execute('SELECT max(id) FROM receipts').fetchone()[0] == latest:
             break
+    step('guard')
     for phase in ('snapshots', 'refresh', 'health'):
         if pending(True):
             pump(db, True)
         step(phase)
+    if db.execute("SELECT 1 FROM receipts WHERE status='queued' LIMIT 1").fetchone():
+        raise RuntimeError('Есть незавершённые разборы. Сохранены для повторной попытки.')
 
 
 def main(action, *args):

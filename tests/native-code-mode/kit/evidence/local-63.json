@@ -1,0 +1,66 @@
+{
+  "inventory": "61bfb0adc3a9c590aa1a3a3d2dc3c4b65b94489acca376864c461db57f664634",
+  "shared": {
+    "sqlparse": "0.6.1",
+    "av": "19.1.0",
+    "segno": "1.6.6",
+    "zxing-cpp": "3.2.2",
+    "ruff": "0.17.8",
+    "sqlglot": "30.41.0"
+  },
+  "active": {
+    "version": "1.0.63",
+    "engine": "native-692b17e01bdfeec8"
+  },
+  "system": {
+    "self": true,
+    "services": true,
+    "eventQuery": true
+  },
+  "sql": {
+    "statements": 2,
+    "transpiled": true
+  },
+  "video": {
+    "seconds": 2.0,
+    "fps": 12.0,
+    "size": [
+      96,
+      64
+    ]
+  },
+  "html": {
+    "pdf": true,
+    "bytes": 13202
+  },
+  "ocr": {
+    "without": 0,
+    "with": 2,
+    "digits": "4262",
+    "locations": true,
+    "unchanged": true
+  },
+  "png": {
+    "digits": "4262",
+    "locations": true,
+    "unchanged": true
+  },
+  "qr": {
+    "generated": "segno",
+    "verified": [
+      "zxing-cpp",
+      "jsqr"
+    ],
+    "unchanged": true
+  },
+  "lint": {
+    "rule": "F841",
+    "line": 2
+  },
+  "dialect": {
+    "candidates": [
+      "duckdb",
+      "postgres"
+    ]
+  }
+}

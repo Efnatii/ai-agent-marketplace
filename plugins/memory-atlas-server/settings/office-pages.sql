@@ -18,4 +18,9 @@ INSERT INTO checks SELECT writefile(library||'Структуры/'||token||'-л�
 UPDATE receipts SET detected=json_set(json_remove(detected,'$.renderPending'),
  '$.pages',CAST(substr(CAST(readfile('pdfinfo.txt') AS TEXT),13) AS INTEGER),'$.renderer','LibreOffice',
  '$.images',json((SELECT json_group_array(p ORDER BY p) FROM expected))) WHERE id=(SELECT n FROM job);
+WITH generated(path) AS (
+ SELECT 'Структуры/'||token||'-листы.snapshot' FROM src
+ UNION ALL SELECT 'Просмотр/'||token||'-'||p||'.page' FROM src CROSS JOIN preview JOIN expected USING(p))
+INSERT OR REPLACE INTO projections
+ SELECT path,hex(sha3(readfile(root||'/Библиотека/'||path),256)) FROM generated CROSS JOIN options;
 COMMIT;

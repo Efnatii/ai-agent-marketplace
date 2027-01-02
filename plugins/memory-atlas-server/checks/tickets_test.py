@@ -129,6 +129,60 @@ class TicketTests(unittest.TestCase):
         self.assertEqual(m.pending(), [high, low])
         self.assertEqual(m.pending(True), [high])
 
+    def test_oversize_never_copied_to_storage(self):
+        m, d = self.mod, self.db
+        f = self.write(24, 'high')
+        with f.open('r+b') as stream:
+            stream.truncate(m.CFG['maxBytes'] + 2 * m.CHUNK + 1)
+        digest = m.digest(f)
+        with patch.object(m, 'copy_part', side_effect=AssertionError('лишнее копирование')):
+            self.assertFalse(m.consume(d, f))
+        held = list((m.INBOX / 'На проверку').glob('*.oversize'))
+        self.assertEqual(len(held), 1)
+        self.assertEqual(m.digest(held[0]), digest)
+        self.assertEqual(list(m.ARCHIVES.iterdir()), [])
+        self.assertEqual(d.execute('select reason from ticket_errors').fetchone()[0], 'size')
+
+    def test_sealed_transport_is_separate(self):
+        m, d = self.mod, self.db
+        def deliver(number, payload, **fields):
+            key = f'{number:032x}'
+            file = m.INBOX / f'urgent__{key}.ticket'
+            item = dict(path='sealed.age', bytes=len(payload), sha256=hashlib.sha256(payload).hexdigest(), **fields)
+            manifest = dict(v=1, id=key, kind='sealed', priority='urgent', created='2027-01-01T11:00:00Z', entries=[item])
+            with zipfile.ZipFile(file, 'x') as archive:
+                archive.writestr('ticket.json', json.dumps(manifest))
+                archive.writestr('sealed.age', payload)
+            return m.consume(d, file)
+        # Проверяется только договор транспорта. Криптографию проверяют живым запуском age.
+        raw = b'age-encryption.org/v1\n-> ' + b'.' * 300
+        self.assertFalse(deliver(41, raw, label='clear.md'))
+        self.assertFalse(deliver(42, b'clear text' * 25))
+        self.assertTrue(deliver(43, raw))
+        self.assertTrue(deliver(44, raw))
+        self.assertEqual(d.execute("SELECT count(*) FROM tickets WHERE kind='sealed' AND stage='done'").fetchone()[0], 2)
+        self.assertFalse(d.execute("SELECT * FROM ticket_files").fetchone())
+        self.assertEqual(len(list((m.FILES / 'Закрыто').glob('*.age'))), 1)
+        self.assertFalse(list(m.ORIGINALS.iterdir()))
+        m.verify_inventory()
+        with self.assertRaises(sqlite3.IntegrityError):
+            d.execute('DELETE FROM sealed_payloads')
+
+    def test_publication_is_logged_once_for_completed_work(self):
+        m, d = self.mod, self.db
+        self.assertTrue(m.consume(d, self.write(52)))
+        self.assertTrue(m.consume(d, self.write(53)))
+        m.mark(d, f'{52:032x}', 'done')
+        with patch.object(m, 'step', side_effect=RuntimeError('отмена')):
+            with self.assertRaises(RuntimeError):
+                m.publish(d)
+        self.assertFalse(d.execute("SELECT * FROM ticket_events WHERE event='published'").fetchone())
+        with patch.object(m, 'step'), patch.object(m, 'capacity', return_value=1):
+            m.publish(d)
+            m.publish(d)
+        self.assertEqual([r[0] for r in d.execute("SELECT request FROM ticket_events WHERE event='published'")], [f'{52:032x}'])
+
+
     def test_reject_invalid_policy(self):
         self.mod.CFG['maxWorkers'] = 0
         with self.assertRaises(ValueError):

@@ -1,6 +1,8 @@
 // Optional, local lookup. Imported only by op:help. Recommendations are inert data.
 // Names and parameter summaries always come from the same table as the dispatcher.
 import {needsBlenderModule,requestedTools,lookupNoise,moduleIntent,protocolBrowserTest} from './native-search-language.mjs';
+import {inspectSource} from './native-source-inspection.mjs';
+import {localTask} from './native-local-task.mjs';
 const groups={
   table:'таблиц xls csv ведомост table spreadsheet parquet строк столбц',
   document:'документ редакци страниц pdf docx word текст скан извлечен ocr document page',
@@ -119,7 +121,7 @@ const directHint=name=>({name,hint:directFields.find(([id])=>id===name)[2]});
 // and "content" outrank the interpreter. Do not treat indexed text as a command.
 const shellRequest=/(?:^|[\s;|])(?:[\x60"'& ]*)(?:[\w.]+\\)?(?:get|set|write|read|where|select|measure|sort|group|test|resolve|import|export|convertfrom|convertto|join|split|new|invoke|start|stop|wait|find|foreach|format|out|compare)-[a-z][a-z0-9]*(?![\w-])/u;
 const explicitShell=/(?:^|\s)(?:powershell|pwsh)(?:\.exe)?[\s:]+(?:\$[\w]+\s*=\s*)?[\x60"']?(?:[\w.]+\\)?[a-z]+-[a-z][a-z0-9]*(?![\w-])/u;
-const maskScriptNames=(q,replacement=' ')=>q.includes('.')?q.replace(/[\p{L}\p{N}_-]+(?:\.[\p{L}\p{N}_-]+)*\.(?:sql|r|jl|rs|lua|csx|c(?:c|pp|xx)?|m|wat|pyw?|ps1|[cm]?[tj]s|tsx)(?![\p{L}\p{N}_/\\-]|\.[\p{L}\p{N}_-]|[?#]\S)/gu,replacement):q;
+const maskScriptNames=(q,replacement=' ')=>q.includes('.')?q.replace(/[\p{L}\p{N}_-]+(?:\.[\p{L}\p{N}_-]+)*\.(?:sql|r|jl|rs|lua|csx?|c(?:c|pp|xx)?|m|wat|pyw?|ps1|psm1|psd1|[cm]?[tj]s|[jt]sx)(?![\p{L}\p{N}_/\\-]|\.[\p{L}\p{N}_-]|[?#]\S)/gu,replacement):q;
 const targetScript=q=>/(?:^|[\s,])(?:сделай|напиши(?:те)?|созда(?:й|ть)|сгенерируй|create|generate|write)\s+(?:(?:нов\p{L}*|файл|скрипт|утилиту|new|an?|the|file|script|python|powershell|typescript|javascript)\s+){0,4}\S*<script>/u.test(q);
 const editWords=directFields.find(([k])=>k==='edit')[1];
 // Ignore only negated edit verbs. A positive correction elsewhere still takes precedence.
@@ -175,8 +177,11 @@ export function findField(query){
 }
 function fieldHint(q,words){
   // A name such as edit.rs or job_id.lua is one file, not a tool argument.
-  const prose=maskScriptNames(q);
-  if(prose!==q)words=terms(prose);
+  // In "read QR using Node.js" the last word selects a runtime. Keep a
+  // literal path like ./node.js or a quoted filename as a source instead.
+  const subject=q.replace(/(?<![\p{L}\p{N}_])((?:на|в|через|для|при помощи|с помощью|using|with|via|in|on|for)\s+)node\.js(?=$|[,.:;!?\s])/gu,'$1nodejs');
+  const prose=maskScriptNames(subject);
+  if(prose!==subject)words=terms(prose);
   const has=list=>matches(grammar(list),words)>0;
   if(words.has('job_id')&&jobCount.test(prose)&&!/(?:^|\s)(?:по одному|по очереди|кажд\p{L}* отдельно)(?=$|[\s,;])/u.test(prose))return directHint('job_ids');
   // Resolve a field by its exact name first. «Пакет» can mean a batch or a library.
@@ -190,8 +195,8 @@ function fieldHint(q,words){
   const calculate=has('вычисли посчитай рассчита сгенериру compute calculate evaluate')||
     /(?:после|при)\s+(?:запуска|исполнения|выполнения)|\bafter\s+(?:running|execution)\b/u.test(prose);
   const create=has('напиш напис создай создать сделай сгенерир create generate write');
-  const marked=prose===q?q:maskScriptNames(q,'<script>');
-  const isPath=prose!==q&&!/(?:^|\s)node\.js(?=$|[,.!?\s])/u.test(q);
+  const marked=prose===subject?subject:maskScriptNames(subject,'<script>');
+  const isPath=prose!==subject&&!/(?:^|\s)node\.js(?=$|[,.!?\s])/u.test(subject);
   const existing=has('существующ имеющ готов сохраненн существу existing already saved');
   const resultCode=/(?:^|[\s,])код(?:а)?\s+(?:выхода|завершения|возврата|ошибки)|\b(?:exit|return|error)\s+code\b/u;
   const keep=!resultCode.test(prose)&&/(?:^|\s)(?:с сохранением|(?:сохрани(?:ть)?|остав(?:ь|ить)) (?:его |ее )?(?:исходник|код|файл|скрипт)|save (?:its )?(?:source|code)|keep (?:its )?source)(?:[\s,.]|$)/u.test(q);
@@ -218,7 +223,7 @@ function fieldHint(q,words){
   if(edit==='file')return null;
   // A request to inspect a script is never an execution hint. Do this
   // before the "script" field and before broad SQL and package matches.
-  if(prose!==q){
+  if(prose!==subject){
     const forbid=/(?:запуск|исполнение|выполнение) (?:исключен|запрещен|не допуска)|(?:^|[\s,;])(?:не (?:запус|выполн|испол|компил)|без (?:запуска|выполнения|исполнения|компиляции)|как текст)|\b(?:without (?:running|executing|compiling)|(?:never|not|don't) (?:run|execute|compile)|as text)\b/u.test(q)||
       /\bwithout\b[^;\n]{0,150}\bor (?:executing|running|compiling)\b/u.test(q);
     const read=has('чита чтени исходный прочт прочит просмотреть посмотри покажи вывести открой read inspect display show')&&!runNew&&
@@ -369,6 +374,9 @@ function analysisTarget(topics,q,words){
       return {intent:'object.trace'};
   }
   if(!has('файл документ проект индекс исходник чертеж file document project index source drawing'))return;
+  if(has('индекс index')&&has('слово словосочетание фразу литерал термин literal word phrase')&&
+      has('найт найд поищ ищи найти find search')&&Object.hasOwn(topics,'index.search'))
+    return {intent:'index.search'};
   if(has('рецепт ячейк библиотек пакет модул recipe package library module cell')&&!has('индекс index'))return;
   const change=has('измен правк замен редакт обновл корректировк change edit revision modifi replac');
   const impact=has('влиян влияе последств затрон завис завися связан повлия downstream impact affect depend consequence');
@@ -399,7 +407,7 @@ function auditRequested(q,words){
 const noAction={route:'answer',input:'Ответьте по предоставленным данным. Пользователь исключил действие. Не запускайте инструмент.'};
 const ambiguous={route:'clarify',input:'Уточните путь или разделите разные исходники по средам. Не запускайте код по предположению.'};
 const onlyNegative=/^(?:(?:пожалуйста,\s*)?(?:ничего\s+)?не\s+(?:ищи|меня|восстан|запуск|запус|выполн|испол|откат|включ|отключ|созда|запис|прав|редакт|удал|замен|перезап|вызыв|обнов|став|сохран|устан|извлек|отправ|компил)|(?:do not|don't|never)\s+(?:run|compile|call|invoke|execute|install|edit|create|update|delete|write|save)\b)/u;
-const laterAction=/(?:[,;.!?]|(?:^|\s)(?:а|но|только|лишь|лучше|вместо этого|зато|but|just|only|instead|then)\s)\s*(?:(?:а|но|только|лишь|лучше|просто|just|only)\s+)?(?:покаж|проч|най|провер|проверь|зап|сдел|исправ|созд|сохран|откро|выве|посмотр|использ|дай|объясн|подбер|получ|рассчи|посчи|уточни|определи|измени|верни|сравн|выпол|предлож|свер|состав|run|read|print|show|check|inspect|edit|save|find|use|test)/u;
+const laterAction=/(?:[,;.!?]|(?:^|\s)(?:а|но|только|лишь|лучше|вместо этого|зато|but|just|only|instead|then)\s)\s*(?:(?:а|но|только|лишь|лучше|просто|just|only)\s+)?(?:покаж|проч|най|провер|проверь|зап|сдел|исправ|созд|сохран|откро|выве|посмотр|использ|дай|объясн|подбер|проведи|проанализ|разбер|распознай|получ|рассчи|посчи|уточни|определи|измени|верни|сравн|выпол|предлож|свер|состав|analy[sz]e|run|read|print|show|check|inspect|edit|save|find|use|test)/u;
 // Split the kind of answer requested from operations mentioned in the question.
 // A later explicit command ("объясни, затем запусти") still needs a tool.
 const question=/^(?:(?:please|пожалуйста),?\s+)?(?:(?:только|лишь|просто|just|only)\s+)?(?:объясни(?:те)?|поясни(?:те)?|расскажи(?:те)?|опиши(?:те)?|чем (?:отлич|различ)|как (?:запуст|выполн|установ|работа|устро|исправ)|зачем |почему |что (?:означает|такое)|нужна (?:только )?консультаци|explain\b|describe\b|what is\b|how (?:do|can|to|does)\b)/u;
@@ -481,6 +489,37 @@ function lifecycle(q,words) {
       if(has('сохраненн shared saved'))return field('load_values','В режиме session используйте load_values с уже сохранёнными именами. Прочитайте их в среде назначения.');
     }
   }
+}
+// A filename can identify an earlier job rather than a new program to run.
+// Match verbs in the prose, never in names such as restart.rs or job_id.lua.
+function existingFileJob(q){
+  const priorTool=/\b(?:powershell|pwsh|python|node|bun|typescript|rust|julia|octave|lua|wasm)\b/u.test(q)&&
+    /(?:предыдущ|прошл|завершенн|последн)\p{L}* (?:фонов\p{L}* )?(?:запуск|вызов|исполнени)|\b(?:previous|last|completed) (?:run|invocation|execution)\b/u.test(q);
+  if(!priorTool&&!q.includes('.'))return;
+  const prose=maskScriptNames(q);
+  if(!priorTool&&prose===q||requestsRun(prose)||/исходник|исходн\p{L}* (?:текст|код)|код (?:файл|скрипт)|\b(?:source code|source text)\b/u.test(prose))return;
+  const words=terms(prose),has=s=>matches(grammar(s),words)>0;
+  if(has('job_id job_ids stdout stderr')){
+    const state=lifecycle(prose,words);
+    if(state)return state;
+  }
+  const wait=has('дожд подожд жди ожид wait')&&has('запуск завершен работ фонов результат job execution finish run');
+  const read=has('покаж прочит верни дочит откр получ проверь проверить найди покажи выведи show read get fetch open check inspect tail')||
+    /продолж\p{L}* чтени|\bcontinue reading\b/u.test(prose);
+  const earlier=has('прошл предыдущ завершенн последн существующ старый existing previous last completed failed prior')||
+    /(?:без (?:повторн|перезапуск)|не (?:запускай заново|перезапуск)|\bwithout (?:running|rerunning)\b)/u.test(prose);
+  // "Show syntax errors without running" describes the input, not a job.
+  // A negated verb must not supply the missing evidence of a previous run.
+  const affirmative=prose.replace(negativeRun,'$1');
+  const event=/(?:^|[^\p{L}\p{N}_])(?:(?:пере)?запуск(?:а|е|у|ом|и|ов|ах)?|вызов(?:а|е|у|ом|ы|ов|ах)?|(?:испо|выпо)лнени[яеюий]|выполненн\p{L}*|задани\p{L}+|фонов\p{L}*|jobs?|invocations?|executions?|runs?)(?=$|[^\p{L}\p{N}_])/u.test(affirmative);
+  const output=has('вывод stderr stdout лог журнал результат статус ошибк причину завершен output log result status error');
+  const report=has('отчет report')&&event&&!/\.(?:md|txt|csv|log|pdf|xlsx|docx|html?)\b/u.test(prose);
+  const concretePast=event||has('прошл предыдущ завершенн последн старый previous last completed failed prior');
+  if(!wait&&!(read&&(has('stderr stdout job_id job_ids')||report||
+     output&&(concretePast||earlier&&!has('ошибк error')))))return;
+  const multiple=words.has('job_ids')||jobCount.test(prose);
+  const field=directHint(multiple?'job_ids':'job_id');
+  return {field:{...field,hint:'Найдите идентификатор исходного запуска в этом чате. Если его нет, уточните запуск. Не выполняйте файл повторно. '+field.hint}};
 }
 function controlHint(q,words){
   // Cheap scope check. A file named "session.py" is not a session.
@@ -580,6 +619,7 @@ function controlHint(q,words){
     return {field:{name:'save_as',hint:'В исходной ячейке задайте save_as. Отправьте значение через nativeSend, native_send или $NativeExport. Проверьте transfer.saved, затем используйте load_versions.'}};
 }
 function restriction(q,words){
+  if(/(?:^|[.?!,]\s*)(?:только (?:объясни|расскажи|поясни|опиши)|(?:just|only) explain)[.!?,\s]*$/u.test(q))return noAction;
   if(!nextCommand.test(q)&&(
     /^(?:(?:кратко|коротко|только|просто|вкратце|briefly|just|only)\s+)+(?:опиши|поясни|расскажи|объясни|подскажи|explain|describe)(?=$|[\s,.!?])/u.test(q)||
     /(?:^|[\s,.])(?:посчита\p{L}*|вычисл\p{L}*)\s+[\d()., *+×:/−–-]+\s+устно(?:$|[,.!?\s])|(?:^|\s)(?:только (?:подсказку|словами)|ничего не выполняй)(?=$|[\s,.!?])/u.test(q)&&
@@ -593,7 +633,7 @@ function restriction(q,words){
      /минимум|максимум|реши\p{L}* (?:уравнен|неравен)|\b(?:solve|minimum|maximum)\b/u.test(q)&&
      !/\b(?:excel|calc|gui|solver|wolfram|matlab)\b|таблиц|интерфейс|надстройк|готов\p{L}* (?:средств|инструмент)/u.test(q))return noAction;
   if(/\b(?:do not|don't|never) (?:install or )?(?:use|invoke|call) (?:any )?tools\b/u.test(q)||
-     /никаких (?:вызовов|запусков|инструментов)|ничего не (?:вызывай|делай)|без (?:инструментов|вызовов|вызова инструментов)|\b(?:no tool calls|without (?:any )?tools)\b/u.test(q)||
+     /никаких (?:вызовов|запусков|инструментов)|ничего не (?:вызывай|делай)|без (?:инструментов|вызовов(?! (?:базы|субд|бд|sql\b))|вызова инструментов)|\b(?:no tool calls|without (?:any )?tools)\b/u.test(q)||
      /^(?:только\s+)?(?:опиши|объясни|поясни|расскажи)(?=[\s,.:!?]|$)/u.test(q)&&/(?:только|словами|на словах|без (?:вызова|запуска|выполнения|создания))/u.test(q)||
      onlyNegative.test(q)&&/(?:[,;.]\s*|\s+а\s+)(?:просто |лишь |только )?(?:опиши|объясни|поясни|расскажи)(?=[\s,.:!?]|$)/u.test(q)&&
        !laterAction.test(q.replace(/(?:опиши|объясни|поясни|расскажи)/gu,'пояснение'))||
@@ -733,10 +773,13 @@ function domainHint(q,p) {
     if(lang==='powershell'||!lang&&/\b(?:powershell|pwsh|windows)\b/u.test(q))return target('powershell',undefined,advice);
     return {field:{name:'catalog',hint:advice},control:true,operations:{}};
   }
-  const files=/\b(?:whosmat|loadmat|savemat)\b|\bmat(?:-файл|\s+v[457])|(?:файл|формат)\p{L}*\s+\.?mat\b|\.mat\b/u;
-  if(files.test(q)&&(/\b(?:scipy|python|whosmat|loadmat|savemat|h5py)\b/u.test(q)||lang==='python')){
-    if(/\b(?:v?7\.3|hdf5|h5py)\b/u.test(q))return target('python','h5py','Для MAT 7.3 проверьте HDF5 и совместимость типов.');
-    return target('python','scipy','Для классического MAT проверьте scipy.io.whosmat и считывайте выбранные переменные через loadmat.');
+  const files=/\b(?:whosmat|loadmat|savemat)\b|\bmat(?:-файл|\s+v?[457]\b|[ -]files?\b)|(?:файл|формат)\p{L}*\s+\.?mat\b|\.mat(?![a-z0-9_.\\/])/u;
+  const matRead=/прочит|прочт|считат|извле|переменн|размерност|метаданн|структур|покаж|список|\b(?:read|list|extract|inspect|metadata|fields|dimensions|variables)\b/u;
+  if(files.test(q)&&!/(?:без|кроме|не использ\p{L}*|without|avoid)\s+(?:python|scipy|h5py)\b/u.test(q)&&
+     (/\b(?:scipy|python|whosmat|loadmat|savemat|h5py)\b/u.test(q)||lang==='python'||
+      !lang&&matRead.test(q)&&!/(?:через|в|на|using|in|via|with)\s+(?:matlab|octave)\b|\b(?:mat73|hdf5storage|pymatreader)\b/u.test(q))){
+    if(/\b(?:v?7\.3|hdf5|h5py)\b/u.test(q))return target('python','h5py','Для MAT 7.3 проверьте HDF5 и совместимость типов. Для списка используйте имена и shape без чтения массивов.');
+    return target('python','scipy','Для классического MAT используйте scipy.io.whosmat и читайте выбранные переменные через loadmat. Для HDF5 (7.3) проверьте h5py.');
   }
   if(/\bexceljs\b/u.test(q)&&/\b(?:xlsx|excel|streaming|workbook|writer)\b|запис|выгруз|таблиц/u.test(q))
     return target(lang==='bun'?'bun':'node','exceljs','Сверьте установленную версию ExcelJS и режим потоковой записи.');
@@ -756,6 +799,11 @@ export function recommend(topics,p){
     }
     const guard=restriction(q,words);
     if(guard)return {route:guard,operations:{}};
+    if(/^(?:как (?:можно )?проверить|how (?:do i|can i|to) (?:check|validate))\s/u.test(q)&&
+        /синтакс|\bsyntax\b/u.test(q)&&!nextCommand.test(q))
+      return {route:{route:'answer',input:'Объясните способ статической проверки. Для вопроса о способе запуск не требуется.'},operations:{}};
+    const observed=existingFileJob(q);
+    if(observed)return {...observed,control:true,operations:{}};
     if(/сохраненн\p{L}*\s+(?:верси|ревизи)|\bsaved (?:version|revision)\b/u.test(q)&&
        /строк|\blines?\b/u.test(q)&&/замен|исправ|правк|\b(?:replace|edit)\b/u.test(q)&&
        /запус|выполни|перезапус|\b(?:run|rerun|execute)\b/u.test(q)&&
@@ -763,23 +811,21 @@ export function recommend(topics,p){
       return {...cellHint('apply',!/(?:не|без)\s+(?:запус|выполн|перезапус)|\b(?:without|never|do not) (?:run|rerun|execute)/u.test(q)),control:true,operations:{}};
     const domain=domainHint(q,p);
     if(domain)return domain;
+    const local=localTask(q,p,topics);
+    if(local)return local;
     const control=controlHint(q,words);
     if(control&&(!control.intent||Object.hasOwn(topics,control.intent)))
       return {...control,control:true,operations:control.intent?{[control.intent]:topics[control.intent]}:{}};
+    const inspection=inspectSource(q,p,{run:requestsRun(q),editing:()=>editContext(words,q)||targetScript(maskScriptNames(q,'<script>'))});
+    if(inspection)return inspection;
     // Two distinct explicit tools are a plan, not a popularity contest.
     if(requestedTools(q).size>1)
       return {route:{route:'code_mode',input:'Разделите задачи по явно заданным инструментам. Сверьте их за один help с inputs.queries, затем передайте результат зависимому шагу. Не заменяйте обе операции одним пакетом.'},operations:{}};
     if(Object.hasOwn(topics,'catalog')&&(q==='catalog'||/^(?:показать|покажи|открой|справка по) каталог(?:у)?(?: |$)/u.test(q)&&
        matches(grammar('установлен библиотек программ пакет модул'),words)))return {operations:{catalog:topics.catalog}};
-    if(/\.ps1(?=$|[\s'"».,;!?])|\bpowershell\b/u.test(q)&&
-       /статическ|линтер|псевдоним|алиас|\b(?:psscriptanalyzer|lint|aliases|static analysis)\b/u.test(q)&&
-       /(?:провер|проанализ|разбер|отчет|найди|найти|(?:^|\s)(?:check|inspect|audit|lint|analy[sz]e)\b)/u.test(maskScriptNames(q))&&
-       !/(?:без|не использ\p{L}*|without|avoid)\s+(?:модуля\s+)?psscriptanalyzer\b/u.test(q)&&
-       (!requestsRun(q)||/выполн\p{L}*\s+(?:статическ|проверк|анализ)/u.test(q))){
-      return {staticPS:true,field:{name:'code',sourceText:true,hint:'Проверьте исходник без исполнения файла. Используйте Invoke-ScriptAnalyzer -Path с проверенным модулем PSScriptAnalyzer.'},operations:{}};
-    }
-    if(moduleIntent(q)&&!/\bmcp\b|подключенн\p{L}* окн|открыт\p{L}* вкладк/u.test(q)&&!requestedTools(q).size)
-      return {field:{name:'catalog',hint:'Проверьте наличие в выбранной среде, версию и режим. Запрос поиска не разрешает установку.'},operations:{}};
+    const mod=moduleIntent(q);
+    if(mod&&!/\bmcp\b|подключенн\p{L}* окн|открыт\p{L}* вкладк/u.test(q)&&!requestedTools(q).size)
+      return {field:{name:'catalog',hint:'Проверьте наличие '+mod+' в выбранной среде, версию и режим. Запрос поиска не разрешает установку.'},operations:{}};
     const analysis=analysisTarget(topics,q,words);
     if(analysis&&Object.hasOwn(topics,analysis.intent))
       return {...analysis,operations:{[analysis.intent]:topics[analysis.intent]}};

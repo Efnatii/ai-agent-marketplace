@@ -25,6 +25,40 @@ CREATE TABLE IF NOT EXISTS changes(
  writable INTEGER NOT NULL, refs TEXT NOT NULL CHECK(json_valid(refs)), assets TEXT NOT NULL CHECK(json_valid(assets)));
 CREATE INDEX IF NOT EXISTS change_request ON changes(request);
 CREATE TABLE IF NOT EXISTS edit_tags(receipt INTEGER NOT NULL REFERENCES receipts(id),label TEXT NOT NULL,PRIMARY KEY(receipt,label)) WITHOUT ROWID;
+CREATE TRIGGER IF NOT EXISTS preserve_identity BEFORE UPDATE OF file,received,sha256,kind,family,item,tag,ext ON receipts
+ BEGIN SELECT RAISE(ABORT,'immutable receipt'); END;
+CREATE TRIGGER IF NOT EXISTS preserve_size BEFORE UPDATE OF bytes ON receipts WHEN old.bytes>=0 AND new.bytes<>old.bytes
+ BEGIN SELECT RAISE(ABORT,'immutable length'); END;
+CREATE TRIGGER IF NOT EXISTS keep_version BEFORE DELETE ON receipts
+ BEGIN SELECT RAISE(ABORT,'immutable revision'); END;
+CREATE TRIGGER IF NOT EXISTS keep_edit BEFORE DELETE ON changes
+ BEGIN SELECT RAISE(ABORT,'immutable decision'); END;
+CREATE TRIGGER IF NOT EXISTS keep_decision BEFORE UPDATE ON changes
+ BEGIN SELECT RAISE(ABORT,'immutable decision'); END;
+CREATE TABLE IF NOT EXISTS part_maps(
+ receipt INTEGER PRIMARY KEY REFERENCES receipts(id), detail TEXT NOT NULL CHECK(json_valid(detail)));
+CREATE TABLE IF NOT EXISTS table_values(
+ receipt INTEGER NOT NULL REFERENCES receipts(id), identity TEXT NOT NULL, sheet TEXT NOT NULL, line INTEGER NOT NULL,
+ sku TEXT NOT NULL, fields TEXT NOT NULL CHECK(json_valid(fields)), original TEXT NOT NULL CHECK(json_valid(original)),
+ ambiguous INTEGER NOT NULL CHECK(ambiguous IN (0,1)), PRIMARY KEY(receipt,sheet,line)) WITHOUT ROWID;
+CREATE INDEX IF NOT EXISTS by_key_value ON table_values(receipt,identity);
+CREATE INDEX IF NOT EXISTS stock_code ON table_values(sku,receipt);
+CREATE VIEW IF NOT EXISTS table_sequence AS
+ SELECT r.id,lag(r.id) OVER(PARTITION BY r.family,r.item,r.kind ORDER BY r.received,r.id) previous
+ FROM receipts r JOIN part_maps p ON p.receipt=r.id WHERE r.status IN ('indexed','ai-error')
+ AND EXISTS(SELECT 1 FROM json_each(p.detail,'$.mapping'));
+-- Повтор одного ключа исключает строку из автоматической сверки обеих редакций.
+CREATE VIEW IF NOT EXISTS table_changes AS
+ WITH pairs AS (
+ SELECT s.id,s.previous,a.sku,a.sheet,a.line,b.line old_line,a.identity,a.fields current,b.fields prior
+ FROM table_sequence s JOIN table_values a ON a.receipt=s.id
+ LEFT JOIN table_values b ON b.receipt=s.previous AND b.identity=a.identity
+ WHERE a.ambiguous=0 AND coalesce(b.ambiguous,0)=0 AND s.previous IS NOT NULL AND a.fields IS NOT b.fields
+ UNION ALL
+ SELECT s.id,s.previous,b.sku,b.sheet,NULL,b.line,b.identity,NULL,b.fields
+ FROM table_sequence s JOIN table_values b ON b.receipt=s.previous
+ WHERE b.ambiguous=0 AND NOT EXISTS(SELECT 1 FROM table_values a WHERE a.receipt=s.id AND a.identity=b.identity))
+ SELECT *,CASE WHEN line IS NULL THEN 'removed' WHEN old_line IS NULL THEN 'added' ELSE 'changed' END operation FROM pairs;
 CREATE TEMP TABLE incoming AS
  SELECT substr(name,length(root)+length('/Файлы/Версии/')+1) alias,-1 bytes
  FROM options,fsdir(root||'/Файлы/Версии') WHERE (mode & 61440)=32768;

@@ -237,13 +237,14 @@ const nativeInstructions = [
   'До стороннего импорта, сложного разбора или выбора метода → op:"help",inputs:{query:"задача",project:true} без code. Вне cwd задай путь. Используй selection.launch целиком. Для повторов сразу code_ref и inputs или args. Храни source_revision.ref. Логика → edit.changes, данные → rerun.',
   'Сверка двух таблиц CSV, Excel или массивов с аудитом ключей → op:"table.diff",inputs:{before,after,key,audit:true},yield_after_ms:15000. Проверь ok,issues. Обычно опусти audit. Дубли одной → table.check {source,key,duplicate_columns}. PDF, DOCX → document.read {path}. SQL → query {sql,tables}.',
   'До 12 задач → help {queries:["задача",{query,language}]}. Проверь готовые пакеты перед установкой через $native-install с разрешением. Метаданные не исполняй.',
+  'Синтаксис, импорты и подпись → help с именем файла. При selection.analysis.execute=false запусти только анализатор. Исходник передай как данные. Прежний вывод → исходный job_id.',
   'Источники → engineering.check. Итог → calc.total, пересчёт → calc.update. Индекс → index.search (inputs.name, inputs.query), index.impact. Рецепт → recipe.search, recipe.resume. catalog:{query:"OCR"}. Версия → op:"profile".',
   'Ответ известен → без запуска. Новый код → code, файл на выходе → save_source. Готовый файл → script_path и args. Правка файла → apply_patch. Сервис → его MCP. В Code Mode независимые чтения → Promise.allSettled. Проверь каждую ветку, isError, exit_code, stderr, блоки и нужные страницы. running → жди тот же job_id. До повтора проверь эффект.',
   languageChoice,
   'До пакета проверь общие параметры. При ошибке проверь ok, issues, полноту и native_view.show_error. Потерял ref → edit:{action:"history",query:"слова задачи"} без ref. Часто читаемый JSON в Node REPL → nativeJSON(path,select).',
 ].join(' ');
 
-const routeHint = 'Native · native_js.js · mcp__native_js__js. Выбери точное имя и language напрямую. Известный op сразу. До стороннего импорта → op:"help",inputs:{project:true,query:"задача"}. Сохрани selection.launch. Повтор → code_ref и inputs/args. Логика → edit.changes без load + replace, данные → rerun. Новый код → code + save_source по нужде, готовый → script_path. running → жди job_id. Сверка ключей → table.diff с audit:true.';
+const routeHint = 'Native · native_js.js · mcp__native_js__js. Известный op сразу. До импорта → op:"help",inputs:{project:true,query:"задача"}. Сверь selection.launch. Анализ без запуска → analysis.execute=false. Повтор → code_ref и inputs/args. Логика → edit.changes, данные → rerun. Новый код → code + save_source, файл → script_path. running → жди job_id. Сверка ключей → table.diff с audit:true.';
 
 export function inlineServerInstructions(instructions, languageTools) {
   if (!languages.every(name => languageTools.some(tool => tool.name === name))) return instructions;

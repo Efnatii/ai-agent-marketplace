@@ -6,7 +6,7 @@ try{
   let out;
   if(verb==='info'){
     const url=String(A.prefs.memoryUrl||'');
-    out={version:'0.6.10',...published(),mode:A.prefs.mode,web:A.prefs.web,projects:projects({}),
+    out={version:'0.7.1',...published(),mode:A.prefs.mode,web:A.prefs.web,projects:projects({}),
       vision:!!A.prefs.vision,semantic:!!A.prefs.semantic,assistant:!!A.prefs.assistant,retention:A.prefs.autoCleanHours,
       defaultProvider:A.prefs.defaultProvider,parallel:A.runner.readLimit(),mpnet:hasMPNet(),
       strictProvider:searchReady('brave'),search:searchServices(),
@@ -62,7 +62,7 @@ try{
       }
       offer.finish(p.action==='accept');out={accepted:p.action==='accept'};
     }else out={id:p.id,task:offer.task,choice:offer.choice,purpose:offer.purpose,image:offer.image,prompt:offer.prompt,digest:offer.digest,
-      count:offer.count,omitted:offer.omitted,pass:state.pass,batchPosition:state.batchPosition,batchSize:state.batchSize,expires:offer.expires};
+      count:offer.count,calls:offer.calls||1,omitted:offer.omitted,pass:state.pass,batchPosition:state.batchPosition,batchSize:state.batchSize,expires:offer.expires};
   }else if(verb==='projects'){
     out=projects(p);
   }else if(verb==='webmap'){
@@ -82,6 +82,8 @@ try{
       expect(rec,'Карточка уже изменилась или недоступна.',409);
       out={...rec,markdown:rec.managed?branchText(rec):''};
     }else out={items:records};
+  }else if(verb==='branch'){
+    out=await changeBranch(p);
   }else if(verb==='change'){
     if(!p.op)p.edits=clientRoute(p.edits,!!A.prefs.assistant);
     out=p.op?await change(p):await sketch(p);
@@ -177,6 +179,13 @@ try{
       const key=l.to==='web:strict'?'brave':l.to.slice(4), route=Object.hasOwn(A.webRoutes,key)?A.webRoutes[key]:null;
       expect(l.value&&route&&A.prefs.web.includes(key),'Укажите выделенный текст и доступный источник.');
       expect(!(route.ai||route.kind==='browser'||route.service)||(msg.req.headers['x-atlas-output']!=='agent'&&msg.req.headers.origin==='http://'+msg.req.headers.host),'Подтвердите внешний сервис в браузере этого устройства.',403);
+      if(route.kind==='strict'){
+        expect(msg.req.headers['x-atlas-output']!=='agent'&&msg.req.headers.origin==='http://'+msg.req.headers.host,'Исключения подтверждает пользователь в интерфейсе.',403);
+        const source=localMap(),plan=providerFilter(key,l.value,source);
+        const approved=Array.isArray(p.exclusions)&&p.exclusions.includes(plan.digest);
+        verifyFilter(plan,approved?plan.digest:null,source.area);
+        l.approval=plan.digest;
+      }
       if(route.tab)expect(p.browserTab===true,'Подтвердите открытие вкладки в браузере.',403);
       expect(l.value.length<=(route.limit||1800),'Для '+route.name+' укажите не более '+(route.limit||1800)+' знаков.');
       expect(p.external===true,'Подтвердите отправку только выделенного текста в интернет.',403);
@@ -217,6 +226,8 @@ try{
     if((p.compact||msg.req.headers['x-atlas-output']==='agent')&&out.result){
       const r=out.result;
       out.result={lead:r.lead,coverage:r.summary,gaps:r.gaps,notes:r.notes,files:r.files,
+        ...(r.digest?.length?{digest:r.digest.slice(0,8)}:{}),
+        ...(r.context?.length?{linked:r.context.slice(0,8)}:{}),...(r.unresolved?.length?{unresolved:r.unresolved.slice(0,8)}:{}),
         ...(r.web?.length?{web:r.web.map(g=>({provider:g.provider,excluded:g.excluded,error:g.error,links:g.rows.length,rows:g.rows.slice(0,6).map(x=>({title:x.title,url:x.url,opened:x.opened}))}))}:{}),
         ...(r.iteration?{iteration:r.iteration}:{}),...(r.ai?.valid?{draft:r.ai.text,draftCitations:r.ai.evidence?.slice(0,24).map((u,i)=>({paragraph:i+1,refs:u.refs}))}:{}),
         sources:r.sources.slice(0,8).map(x=>({card:x.card,name:x.name,line:x.line,through:x.through,role:x.role})),
@@ -263,6 +274,12 @@ try{
       input:'input.md',details:'Подробности.md',sources:'sources.md',graph:'graph.json',matches:'matches.md',web:'web.json'};
     expect(Object.hasOwn(names,p.key),'Неизвестный материал.');
     const dir=['input','request','trace','matches','web','sources','parts','basis'].includes(p.key)?questionDir(p.id):safeDir(A.requests,p.id);
+    if(p.key==='summary'||p.key==='details'){
+      const f=join(dir,'result.json');
+      const checked=exists(f)&&projectAnswer(dir,read(f));
+      expect(checked?.ai?.valid&&checked.files?.includes(p.key),
+        'Нет проверенного черновика. Откройте сводку с подтверждёнными выдержками.',409);
+    }
     const agent=msg.req.headers['x-atlas-output']==='agent';
     const web=['answer','graph'].includes(p.key)&&!getJob(p.id).webOnly?legacyWeb(dir):null;
     const substitute=web?p.key==='answer'?webMemo(web):JSON.stringify(web.graph):null;
@@ -297,7 +314,7 @@ try{
     const dir=safeDir(A.requests,id,false);
     try{
       if(plan.transport==='ticket'){
-        await postTicket(id,'intake',plan.priority,[{label,file:f?.file,sha256:f?.sha256,body:p.note}]);
+        await postTicket(id,sealed?'sealed':'intake',plan.priority,[{label,file:f?.file,sha256:f?.sha256,body:p.note}]);
       }else{
         fs.mkdirSync(dir,{mode:0o700});
         const dest=join(dir,'payload');

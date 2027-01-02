@@ -10,6 +10,10 @@ const context={packages:{root}};
 const output={rows:[],groups:{}};
 function key(r) {
   const s=r.selection;
+  if(s?.file&&r.field?.name==='script_path'){
+    assert(s.launch?.language&&s.launch.language===s.language);
+    return r.field.name;
+  }
   return String(s?.name??s?.op??s?.language??r.field?.name??r.hostTool?.name??r.hostTool??r.route??r.proposal?.kind??'none').toLowerCase();
 }
 for (const [group,list] of Object.entries({workflows,languages,controls})) {
@@ -23,6 +27,10 @@ for (const [group,list] of Object.entries({workflows,languages,controls})) {
     for (const [i,[expected,query,language]] of rows.entries()) {
       const answer=batch.results[i], got=key(answer), wanted=expected.toLowerCase();
       const single=await lookup({query,...(language&&{language})});
+      if(expected==='script_path'){
+        const target=query.endsWith('.ps1')?'powershell':'python';
+        for(const row of [answer,single])assert(row.selection?.file&&row.selection.launch?.language===target);
+      }
       const ok=(wanted.startsWith('!')?got!==wanted.slice(1):wanted.split(' ').includes(got))&&got===key(single);
       const entry={group,expected,query,language,got,ok,...(got!==key(single)&&{single:key(single)})};
       if(!ok)entry.alternatives=Object.keys(answer.operations??{});

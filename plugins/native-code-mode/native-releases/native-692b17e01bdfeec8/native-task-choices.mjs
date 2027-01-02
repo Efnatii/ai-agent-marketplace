@@ -1,8 +1,9 @@
 // Task interpretation is local and deterministic. A rule can only nominate a
 // package, never assert that it is installed or run its code. The catalog
 // intersects these preferences with the current environment before ranking.
-import {normalizeTask,addDomains,lookupNoise as noise,requestedTools,moduleIntent} from './native-search-language.mjs';
+import {normalizeTask,addDomains,lookupNoise as noise,requestedTools,moduleIntent,blocked,excludedTools} from './native-search-language.mjs';
 import {querySignals} from './native-package-signals.mjs';
+import {versionedAnalysis} from './native-source-inspection.mjs';
 import {extraLanguages,nativeScriptLanguage,guestLanguage} from './native-inline-routing.mjs';
 const words=s=>s.normalize('NFKC').toLowerCase().replaceAll('ё','е').match(/[a-zа-я0-9]+/gu)||[];
 const langPatterns=[
@@ -104,7 +105,6 @@ const actions={
   docRead:/извле|прочит|разобра|распозна|откры|разбор|получи|text|extract|read|ocr/u,
 };
 const essential=/\b(?:dwg|dwf|rvt|sldprt|cdw|m3d|dgn|max|psd|xlsb|xls|xlsx|xlsm|ods|docx|pptx|step|pdf|ifc|dxf|parquet|kicad|png|webp|jpg|jsonl?|yaml|toml|csv|xml|xlsx|stl|sqlite)\b/u;
-const blocked=/(?:никаких|без) (?:(?:внешн|дополнительн)\p{L}* (?:библиотек|пакет|модул|зависимост)|сторонн|библиотек|зависимост|пакет|модул)|(?:только|чист\p{L}*) (?:стандартн|встроенн)|\bstdlib(?: only)?|(?:using |only )?(?:the )?built[ -]?in (?:functions?|libraries|methods?)|standard library only|no (?:third.party|dependencies)|without (?:dependencies|packages|libraries|external|third.party)/u;
 // Search aliases are resolved only in help and catalog. Execution still uses
 // the explicit Native runtime names and source_type advertised by the bridge.
 export const packageRuntime=s=>s==='typescript'||s==='ts'?'bun':s==='javascript'||s==='js'?'node':s;
@@ -226,7 +226,7 @@ export function runtimeAdvice(pick){
 // A file format alone does not identify an operation. Distinguish validating
 // against a schema from deriving a schema from an existing model.
 const schemaInput=q=>/\bjson(?:[- ]?schema)?\b/u.test(q)&&
-  /(?:\bjson[ -]?schema\b|\bschema\b|по (?:заданной |готовой |предоставленной )?схеме|draft[- ]?(?:0[467]|2019|2020)|against (?:a |the )?schema)/u.test(q)&&
+  /(?:\bjson[ -]?schema\b|\bschema\b|по (?:заданной |готовой |предоставленной )?схеме|провер\p{L}*\s+(?:саму\s+)?схему|draft[- ]?(?:0[467]|2019|2020)|against (?:a |the )?schema)/u.test(q)&&
   !/(?:созда|генер|состав)\p{L}*\s+(?:json\s+)?схем|(?:generate|derive|export)\s+(?:a |the )?(?:json[ -])?schema\b|\bpydantic\b/u.test(q);
 const leastSquares=q=>/наименьш\p{L}*\s+квадрат|(?:^|[^\p{L}\p{N}])мнк(?![\p{L}\p{N}])|\b(?:nnls|lsq_linear|least[ -]squares?)\b|неотрицательн\p{L}*.{0,50}регресс|регресс.{0,50}неотрицательн/u.test(q);
 const boundedFit=q=>/\b(?:nnls|lsq_linear|bound(?:s|ed)?|constrain\w*|non[ -]?negative)\b|неотрицательн|ограничени|границ/u.test(q);
@@ -267,17 +267,7 @@ export function taskPlan(label,filter){
     }
   };
   const plain=words(q);
-  const negated=/\b(?:without|except|do not use|avoid|not using)\b|(?:^|\s)(?:без|кроме|исключая|не (?:используя|используй|использовать|применяя|применять))\s/u;
-  const exclude=new Set();
-  for(const token of q.split(negated).slice(1)){
-    const group=token.trim().replace(/^(?:(?:использовани[яе]|применени[яе]|using|the|библиотек\p{L}*|модул\p{L}*|пакет\p{L}*|library|module|package)\s+){1,4}/u,'');
-    const ids=group.match(/^[@a-z0-9_][@a-z0-9_./-]*(?:(?:\s*,\s*|\s+(?:и|или|and|or)\s+)[@a-z0-9_][@a-z0-9_./-]*)*/u)?.[0];
-    for(const id of ids?.split(/\s*,\s*|\s+(?:и|или|and|or)\s+/u)??[])exclude.add(id.replace(/\.+$/u,''));
-  }
-  // Backend and distribution names can differ. Carry exclusions across the
-  // alias as well. Keep identifiers in scripts, CLI and install commands literal.
-  if(exclude.has('or-tools')||exclude.has('cp-sat'))exclude.add('ortools');
-  if(exclude.has('tesseract')){exclude.add('tesserocr');exclude.add('pytesseract')}
+  const exclude=excludedTools(q);
   const multi=plain.length>1;
   const disable=blocked.test(q);
   const unsupported=/\b(?:dwg|dwf|rvt|sldprt|cdw|m3d|dgn|psd)\b/u.test(q);
@@ -291,9 +281,12 @@ export function taskPlan(label,filter){
       else if(/постро|нарис|созда|сформир|сгенерир|векторн|\b(?:draw|creat\w*|generat\w*|export|write)\b/u.test(q)&&
               !/анализ|разобра|измер|длин|крив|пут[ьи]|\b(?:analy[sz]\w*|paths?|length|parse)\b/u.test(q))add('svgwrite',2150);
     }
-    if(/\b(?:qr|qrcode)\b/u.test(q)&&!/распозна|проч[иет]|декод|извлеч|decode|считат|читат|скан|\bread\b/u.test(q)&&
-       /созда|сгенери|сдела|постро|получи|маркиров|\b(?:generate|make|create|encode|render)\b/u.test(q))
-      add('qrcode segno',2170);
+    if(/\b(?:qr|qrcode)\b/u.test(q)){
+      const decode=/распозна|проч[иет]|декод|извле[кч]|считат|читат|скан|\b(?:read|decode|scan|extract)\b/u.test(q);
+      if(decode)add('zxing-cpp jsqr',2320);
+      else if(/созда|сгенери|сдела|постро|получи|маркиров|\b(?:generate|make|create|encode|render)\b/u.test(q))
+        add('qrcode segno',2170);
+    }
     // A format name in a path, a ZIP code, or an OS version alone is not a task.
     // Respect the existing language filter, package exclusions and installed inventory.
     if(!lang||lang==='node'||lang==='bun'){
@@ -513,11 +506,31 @@ export function preferNative(t,field,ops){
 // The result is advice, not a code generator. A caller with an existing
 // source still supplies that source, its session and any output budget.
 function planAdvice(root,p,match,topics){
-  if(root&&match.staticPS&&(!p.language||p.language==='powershell')){
-    const task=taskPlan('PSScriptAnalyzer','powershell');
-    return {lookup:{query:'PSScriptAnalyzer',language:'powershell'},resolve:candidate=>
-      candidate&&candidate.kind!=='install'&&candidate.name?.toLowerCase()==='psscriptanalyzer'
-        ?finishAdvice(task,match,null,candidate):undefined};
+  if(match.inspection){
+    if(p.language!==undefined&&!validSearchRuntime(p.language))throw Error('Неизвестная среда для подбора. Сверьте language и список op:"doctor".');
+    const {name,language,analysis,advice,fallback,check,preflight,source_type,builtinOnly}=match.inspection;
+    const requested=packageRuntime(p.language);
+    if(requested&&requested!==language&&requested!==analysis.target){
+      match.field.hint='Уточните среду для статического разбора. Не исполняйте файл.';
+      return;
+    }
+    const runtime=note=>({kind:'runtime',language,analysis,advice:note,...(check&&{check,preflight:preflight||{op:'doctor',language}})});
+    if(!name)return runtime(advice);
+    const unavailable=(probe=false)=>{
+      // Keep a precise lookup on a catalog miss. A project may already have
+      // the parser, but a near-name or a package for another host won't do.
+      const desired=probe?{name,language,analysis,advice,...(source_type&&{source_type})}:undefined;
+      if(fallback)return {...runtime(fallback),...(desired&&{projectCandidate:desired})};
+      if(desired)match.field.projectCandidate=desired;
+      match.field.hint='Доступность совместимого анализатора не подтверждена. Прочитайте исходник как текст без запуска.';
+    };
+    if(!root||builtinOnly)return unavailable();
+    const task=taskPlan(name,language);
+    return {lookup:{query:name,language},resolve:candidate=>{
+      if(!candidate||candidate.kind==='install'||candidate.language!==language||
+         candidate.name?.toLowerCase()!==name.toLowerCase())return unavailable(true);
+      return versionedAnalysis({...finishAdvice(task,match,null,candidate),analysis,advice,...(source_type&&{source_type})});
+    }};
   }
   if(!root||p.topic!=null||match.hostTool||match.route||match.field?.sourceText||match.field?.pathRequired||Object.hasOwn(topics,p.query))return;
   if(p.language!==undefined&&!validSearchRuntime(p.language))throw Error('Неизвестная среда для подбора. Сверьте language и список op:"doctor".');
@@ -530,11 +543,15 @@ function planAdvice(root,p,match,topics){
     return {lookup:{query:name,language},resolve:candidate=>{
       if(candidate?.name?.toLowerCase()===name&&candidate.kind!=='install'&&candidate.language===language)
         return {...finishAdvice(task,match,null,candidate),advice};
+      // The project can have the requested tool even if the shared catalog
+      // lacks it. Keep its exact distribution and host through the probe.
+      match.field.projectCandidate={name,language,advice};
       if(name==='exceljs')return {...runtime,missing:name,advice:'ExcelJS не подтверждён в этой среде. Проверьте проект. Для обычной записи таблицы доступна table.write.'};
       return;
     }};
   }
-  if(match.control)return match.intent?{kind:'operation',op:match.intent,...(match.shadow&&{shadow:true}),...(match.versionOnly&&{versionOnly:true})}:undefined;
+  if(match.control)return match.intent?{kind:'operation',op:match.intent,...(match.shadow&&{shadow:true}),
+    ...(match.versionOnly&&{versionOnly:true}),...(match.ocr&&{ocr:match.ocr})}:undefined;
   if(match.runtime)return match.runtime;
   // A mention of a script is not sufficient to choose a language.
   const inlineScript=match.field?.name==='script_path'&&
@@ -574,6 +591,13 @@ function planAdvice(root,p,match,topics){
   }
   if(match.explicit&&!p.language)return {kind:'operation',op:match.intent};
   const task=taskPlan(p.query,p.language);
+  // A literal grammar name cannot be satisfied by a prefix match. In
+  // particular, the JavaScript grammar does not parse Java.
+  if(/^tree[-_]sitter[-_][a-z0-9_-]+$/iu.test(p.query.trim())){
+    const name=p.query.trim().toLowerCase().replaceAll('_','-');
+    return {lookup:{query:name,language:task.lang},resolve:candidate=>
+      candidate?.name?.toLowerCase().replaceAll('_','-')===name?finishAdvice(task,match,null,candidate):undefined};
+  }
   if(match.field?.name==='script_path'&&!task.unsupported&&!task.named&&
      /(?:^|\s)(?:выполн|запуст|запуск|исполни|run\b|execute\b)/iu.test(p.query)&&
      !/(?:не |без )(?:выполн|запус|испол)|\b(?:without(?!\s+(?:saving|writing|modifying|changing|editing|overwriting)\b)|never|not|don't)\b|(?:^|\s)(?:из|с(?! сохранением )|from) .{1,40} (?:на|в|to|into) /iu.test(p.query)){
@@ -630,6 +654,7 @@ function finishAdvice(task,match,decision,candidate){
 function withLaunch(pick){
   if(!pick||pick.check)return pick;
   if(pick.kind==='operation'){
+    if(pick.op==='document.read'&&['always','auto'].includes(pick.ocr))return {...pick,launch:{op:pick.op,inputs:{ocr:pick.ocr}}};
     if(pick.op==='table.diff'&&pick.audit)return {...pick,launch:{op:pick.op,inputs:{audit:true},yield_after_ms:15000}};
     if(pick.op==='profile'&&pick.versionOnly)return {...pick,launch:{op:'profile',inputs:{limit:0}}};
     if(pick.op==='doctor'&&pick.shadow)return {...pick,launch:{op:pick.op,inputs:{language:'python'}}};
@@ -654,7 +679,8 @@ export async function chooseTasks(root,items,topics,onLibrary){
     return result;
   });
   if(!pending.size)return plans.map(withLaunch);
-  onLibrary?.();
+  const exact=x=>x.match.inspection||x.match.domain?.name;
+  onLibrary?.(items.some(exact)?items.map((x,i)=>exact(x)&&plans[i]?.lookup||x.p):undefined);
   const {lookupTasks}=await import('./native-package-catalog.mjs');
   const matches=await lookupTasks(root,[...pending.values()].map(v=>v.request));
   return plans.map((entry,i)=>withLaunch(entry?.lookup?entry.resolve(matches[indices[i]]):entry));
@@ -686,6 +712,7 @@ export function usageAdvice(pick) {
 }
 
 export function choiceText(x,topics) {
+  if(x.kind==='operation'&&x.op==='document.read'&&x.ocr)return 'document.read — добавьте path и нужные страницы к selection.launch.inputs. Сохраните ocr="'+x.ocr+'". Сверьте issues, координаты и уверенность распознавания. Строки OCR не задают структуру таблицы.';
   if(x.kind==='install')return 'В каталоге совпадений нет. Есть кандидат в описи · '+x.language+' · '+x.name+' '+x.version+
     '. Если установка разрешена, проверьте менеджер. В следующем вызове передайте title и поле catalog (query="'+x.name+'", language="'+x.language+'", manager=true) без op и code.';
   if(x.kind==='operation'&&x.shadow)return 'doctor — сохраните inputs.language="python". Проверьте languages.python.local_files без импорта файлов проекта.';

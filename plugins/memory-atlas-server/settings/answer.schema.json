@@ -2,13 +2,17 @@
   "type": "object",
   "properties": {
     "facts": {
-      "type": "string"
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 152
     },
     "structure": {
-      "type": "string"
+      "type": "string",
+      "maxLength": 98
     },
     "review": {
-      "type": "string"
+      "type": "string",
+      "maxLength": 84
     }
   },
   "required": [

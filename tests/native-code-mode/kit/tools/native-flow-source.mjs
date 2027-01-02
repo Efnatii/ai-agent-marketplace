@@ -716,6 +716,16 @@ export function createFlow(tools, host={}) {
     if(s.projectError)return {kind:'manual',hint:s.projectError,options:[]};
     const c=s.selection;
     if(!c&&s.proposal?.kind==='install')return {...s.proposal,hint:s.input};
+    // A source inspection must not dispatch an ordinary branch (e.g. "python"
+    // or "node/prettier") that could run the source or write the original.
+    if(c?.analysis){
+      const {kind,target,execute}=c.analysis;
+      if(execute!==false||c.file||!['runtime','library'].includes(c.kind)||
+          !/^[a-z]+$/.test(kind)||!/^[a-z]+$/.test(target))
+        return {kind:'manual',hint:'Проверьте способ анализа исходника',options:[]};
+      const key=c.kind==='library'?c.language+'/'+c.name:c.language;
+      return {...c,key:'inspect/'+kind+'/'+target+'/'+key};
+    }
     if(c?.kind==='library')return {...c,key:c.language+'/'+c.name};
     if(c?.kind==='runtime')return {...c,key:c.language};
     if(c?.kind==='operation')return {...c,key:'op/'+c.op};
@@ -732,6 +742,7 @@ export function createFlow(tools, host={}) {
   // No task text or result is retained after its caller releases the key.
   let picks=new WeakMap();
   function copyChoice(choice){
+    if(choice.analysis)choice={...choice,analysis:{...choice.analysis}};
     const l=choice.launch;
     return l?{...choice,launch:{...l,...(l.inputs&&{inputs:{...l.inputs}})}}:{...choice};
   }
@@ -847,6 +858,9 @@ export function createFlow(tools, host={}) {
       // Only carry typed restrictions. Metadata must never inject paths,
       // code or arbitrary arguments into the user-supplied branch.
       const audit=choice.op==='table.diff'&&(choice.audit===true||choice.launch?.inputs?.audit===true);
+      const ocr=choice.op==='document.read'&&['auto','always'].includes(choice.ocr)?choice.ocr:undefined;
+      if(ocr&&args.inputs&&own(args.inputs,'ocr')&&args.inputs.ocr!==ocr&&args.inputs.ocr!=='always'&&args.inputs.ocr!==true)
+        throw failure('Ветка отключает запрошенное распознавание документа',choice);
       if(audit&&own(args.inputs??{},'audit')&&args.inputs.audit!==true)
         throw failure('Ветка отключает требуемую проверку ключей',choice);
       const shadows=choice.op==='doctor'&&choice.shadow===true;
@@ -856,7 +870,7 @@ export function createFlow(tools, host={}) {
       if(versionOnly&&args.inputs&&Object.keys(args.inputs).some(k=>k!=='limit'||args.inputs[k]!==0))
         throw failure('Для сверки версии не запрашивайте историю вызовов',choice);
       const inputs=audit?{...args.inputs,audit:true}:shadows?{...args.inputs,language:'python'}:
-        versionOnly?{limit:0}:args.inputs;
+        versionOnly?{limit:0}:ocr?{...args.inputs,ocr:args.inputs?.ocr??ocr}:args.inputs;
       const value=await data(choice.op,inputs,{node:opts.node,title,session_id:args.session_id,timeout:opts.timeout,
         ...(audit&&choice.launch?.yield_after_ms===15000&&{yield_after_ms:15000})});
       return {choice,value};
@@ -878,9 +892,10 @@ export function createFlow(tools, host={}) {
       if(language==='python'&&l.interpreter)env.interpreter=l.interpreter;
     }else if(args.project||args.interpreter)throw failure('Сначала проверьте среду через choose с project',choice);
     if(choice.check==='doctor'){
-      const d=await data('doctor',{languages:[language]},{node:opts.node,title:'Проверить среду · '+language,timeout:opts.timeout});
-      if(!own(d.languages??{},language)||d.languages[language].state!=='found')
-        throw failure('Среда недоступна · '+language,d);
+      const languages=choice.analysis?.target==='wasm'&&language==='node'?['wasm','node']:[language];
+      const d=await data('doctor',{languages},{node:opts.node,title:'Проверить среду · '+language,timeout:opts.timeout});
+      for(const lang of languages)if(!own(d.languages??{},lang)||d.languages[lang].state!=='found')
+        throw failure('Среда недоступна · '+lang,d);
     }
     const reply=await native({...args,title,language,...env,...(source_type&&{source_type}),...(mode&&{mode})},
       {node:opts.node,timeout:opts.timeout,waitTitle:opts.waitTitle});

@@ -1,0 +1,695 @@
+{
+  "rows": [
+    {
+      "group": "workflows",
+      "expected": "table.diff",
+      "query": "Сверить две ведомости Excel по ключу «Артикул», найти расхождения в количестве",
+      "got": "table.diff",
+      "ok": true
+    },
+    {
+      "group": "workflows",
+      "expected": "table.diff",
+      "query": "Между старой и новой спецификацией по коду позиции найти изменения количества",
+      "got": "table.diff",
+      "ok": true
+    },
+    {
+      "group": "workflows",
+      "expected": "table.diff",
+      "query": "Сравни по ключу две таблицы, включая добавленные и удалённые строки",
+      "got": "table.diff",
+      "ok": true
+    },
+    {
+      "group": "workflows",
+      "expected": "table.check",
+      "query": "Найти дубли по ключу и проверить единицы в ведомости",
+      "got": "table.check",
+      "ok": true
+    },
+    {
+      "group": "workflows",
+      "expected": "table.check",
+      "query": "Проверить полноту таблицы, повторы и незаполненные обязательные поля",
+      "got": "table.check",
+      "ok": true
+    },
+    {
+      "group": "workflows",
+      "expected": "table.page",
+      "query": "Открой следующие 20 строк таблицы по ref",
+      "got": "table.page",
+      "ok": true
+    },
+    {
+      "group": "workflows",
+      "expected": "table.write",
+      "query": "Сохранить полученную таблицу в Parquet",
+      "got": "table.write",
+      "ok": true
+    },
+    {
+      "group": "workflows",
+      "expected": "query",
+      "query": "Сгруппировать строки и соединить две таблицы запросом SQL",
+      "got": "query",
+      "ok": true
+    },
+    {
+      "group": "workflows",
+      "expected": "document.read",
+      "query": "Прочитать страницы PDF с таблицами и сохранить ссылки на страницы",
+      "got": "document.read",
+      "ok": true
+    },
+    {
+      "group": "workflows",
+      "expected": "document.read",
+      "query": "Извлечь текст Word с привязкой к первоисточнику",
+      "got": "document.read",
+      "ok": true
+    },
+    {
+      "group": "workflows",
+      "expected": "document.verify",
+      "query": "Проверить качество извлечения текста страниц из документа PDF",
+      "got": "document.verify",
+      "ok": true
+    },
+    {
+      "group": "workflows",
+      "expected": "document.diff",
+      "query": "Сравнить две редакции документа Word",
+      "got": "document.diff",
+      "ok": true
+    },
+    {
+      "group": "workflows",
+      "expected": "index.search",
+      "query": "Найти в индексе проекта упоминания марки кабеля",
+      "got": "index.search",
+      "ok": true
+    },
+    {
+      "group": "workflows",
+      "expected": "index.update",
+      "query": "Обновить индекс проекта для изменённых файлов",
+      "got": "index.update",
+      "ok": true
+    },
+    {
+      "group": "workflows",
+      "expected": "index.impact",
+      "query": "Определить, какие потребители зависят от изменения цепи в индексе проекта",
+      "got": "index.impact",
+      "ok": true
+    },
+    {
+      "group": "workflows",
+      "expected": "index.impact",
+      "query": "В индексе комплекта найти затронутые заменой автомата документы",
+      "got": "index.impact",
+      "ok": true
+    },
+    {
+      "group": "workflows",
+      "expected": "index.source",
+      "query": "Покажи первоисточник из индекса по идентификатору записи",
+      "got": "index.source",
+      "ok": true
+    },
+    {
+      "group": "workflows",
+      "expected": "engineering.check",
+      "query": "Сопоставить ведомость с источниками и требованиями, проверить количества и итог",
+      "got": "engineering.check",
+      "ok": true
+    },
+    {
+      "group": "workflows",
+      "expected": "calc.total",
+      "query": "Однократно вычислить итоги по строкам сметы с формулами",
+      "got": "calc.total",
+      "ok": true
+    },
+    {
+      "group": "workflows",
+      "expected": "calc.update",
+      "query": "Пересчитать только изменённые позиции сметы после изменения тарифа",
+      "got": "calc.update",
+      "ok": true
+    },
+    {
+      "group": "workflows",
+      "expected": "calc.page",
+      "query": "Открыть вторую страницу ранее выполненного расчёта",
+      "got": "calc.page",
+      "ok": true
+    },
+    {
+      "group": "workflows",
+      "expected": "object.put",
+      "query": "Сохранить набор данных как именованный объект",
+      "got": "object.put",
+      "ok": true
+    },
+    {
+      "group": "workflows",
+      "expected": "object.read",
+      "query": "Прочитать значение объекта по ссылке",
+      "got": "object.read",
+      "ok": true
+    },
+    {
+      "group": "workflows",
+      "expected": "object.page",
+      "query": "Получить диапазон байтов сохранённого объекта",
+      "got": "object.page",
+      "ok": true
+    },
+    {
+      "group": "workflows",
+      "expected": "object.list",
+      "query": "Показать историю версий набора данных",
+      "got": "object.list",
+      "ok": true
+    },
+    {
+      "group": "workflows",
+      "expected": "object.info",
+      "query": "Проверить хеш и путь объекта по ссылке",
+      "got": "object.info",
+      "ok": true
+    },
+    {
+      "group": "workflows",
+      "expected": "object.trace",
+      "query": "Откуда взяты данные сохранённого объекта, проследить происхождение",
+      "got": "object.trace",
+      "ok": true
+    },
+    {
+      "group": "workflows",
+      "expected": "object.restore",
+      "query": "Восстановить старую версию объекта",
+      "got": "object.restore",
+      "ok": true
+    },
+    {
+      "group": "workflows",
+      "expected": "object.fork",
+      "query": "Создать независимую ветку набора данных",
+      "got": "object.fork",
+      "ok": true
+    },
+    {
+      "group": "workflows",
+      "expected": "snapshot.save",
+      "query": "Сохранить снимок выбранных переменных сеанса",
+      "got": "snapshot.save",
+      "ok": true
+    },
+    {
+      "group": "workflows",
+      "expected": "snapshot.load",
+      "query": "Восстановить переменные из снимка",
+      "got": "snapshot.load",
+      "ok": true
+    },
+    {
+      "group": "workflows",
+      "expected": "snapshot.watch",
+      "query": "Автоматически отслеживать изменения переменных Python для снимка",
+      "got": "snapshot.watch",
+      "ok": true
+    },
+    {
+      "group": "workflows",
+      "expected": "snapshot.unwatch",
+      "query": "Остановить наблюдение за переменными снимка",
+      "got": "snapshot.unwatch",
+      "ok": true
+    },
+    {
+      "group": "workflows",
+      "expected": "checkpoint.get",
+      "query": "Загрузить контрольную точку процесса",
+      "got": "checkpoint.get",
+      "ok": true
+    },
+    {
+      "group": "workflows",
+      "expected": "checkpoint.put",
+      "query": "Записать контрольную точку со значением",
+      "got": "checkpoint.put",
+      "ok": true
+    },
+    {
+      "group": "workflows",
+      "expected": "recipe.search",
+      "query": "Найти готовый рецепт сверки по назначению",
+      "got": "recipe.search",
+      "ok": true
+    },
+    {
+      "group": "workflows",
+      "expected": "recipe.save",
+      "query": "Сохранить рецепт с тестами и зависимостями",
+      "got": "recipe.save",
+      "ok": true
+    },
+    {
+      "group": "workflows",
+      "expected": "recipe.test",
+      "query": "Протестировать сохранённый рецепт на контрольных данных",
+      "got": "recipe.test",
+      "ok": true
+    },
+    {
+      "group": "workflows",
+      "expected": "recipe.plan",
+      "query": "Показать шаги и необходимые привязки для рецепта",
+      "got": "recipe.plan",
+      "ok": true
+    },
+    {
+      "group": "workflows",
+      "expected": "recipe.run",
+      "query": "Выполнить сохранённый рецепт с параметрами",
+      "got": "recipe.run",
+      "ok": true
+    },
+    {
+      "group": "workflows",
+      "expected": "recipe.resume",
+      "query": "Продолжить прерванный рецепт с последнего проверенного шага",
+      "got": "recipe.resume",
+      "ok": true
+    },
+    {
+      "group": "workflows",
+      "expected": "recipe.import",
+      "query": "Импортировать рецепт из пакета",
+      "got": "recipe.import",
+      "ok": true
+    },
+    {
+      "group": "workflows",
+      "expected": "recipe.export",
+      "query": "Экспортировать проверенный рецепт для переноса",
+      "got": "recipe.export",
+      "ok": true
+    },
+    {
+      "group": "workflows",
+      "expected": "recipe.parameters",
+      "query": "Выделить изменяемые параметры из двух вариантов рецепта",
+      "got": "recipe.parameters",
+      "ok": true
+    },
+    {
+      "group": "workflows",
+      "expected": "recipe.impact",
+      "query": "Проверить, какие рецепты зависят от изменённого рецепта",
+      "got": "recipe.impact",
+      "ok": true
+    },
+    {
+      "group": "workflows",
+      "expected": "profile",
+      "query": "Узнать время и расход токенов по вызовам этого подключения",
+      "got": "profile",
+      "ok": true
+    },
+    {
+      "group": "workflows",
+      "expected": "doctor",
+      "query": "Проверить доступность установленных интерпретаторов",
+      "got": "doctor",
+      "ok": true
+    },
+    {
+      "group": "workflows",
+      "expected": "view",
+      "query": "Показать интерактивную диаграмму для просмотра данных",
+      "got": "view",
+      "ok": true
+    },
+    {
+      "group": "workflows",
+      "expected": "api",
+      "query": "Получить API для межъязыковой передачи таблиц",
+      "got": "api",
+      "ok": true
+    },
+    {
+      "group": "workflows",
+      "expected": "kit",
+      "query": "Библиотека Code Mode для графа зависимых вызовов",
+      "got": "kit",
+      "ok": true
+    },
+    {
+      "group": "languages",
+      "expected": "psscriptanalyzer",
+      "query": "Проверить скрипт PowerShell на ошибки",
+      "got": "psscriptanalyzer",
+      "ok": true
+    },
+    {
+      "group": "languages",
+      "expected": "psscriptanalyzer",
+      "query": "Есть ли опасные псевдонимы в этом .ps1 без запуска файла?",
+      "got": "psscriptanalyzer",
+      "ok": true
+    },
+    {
+      "group": "languages",
+      "expected": "pint",
+      "query": "Проверить совместимость единиц кВт и Вт",
+      "got": "pint",
+      "ok": true
+    },
+    {
+      "group": "languages",
+      "expected": "pint",
+      "query": "Согласуются ли по размерности Паскали и Н/м²?",
+      "got": "pint",
+      "ok": true
+    },
+    {
+      "group": "languages",
+      "expected": "openpyxl",
+      "query": "В существующей книге Excel поправить формулы и стили ячеек",
+      "got": "openpyxl",
+      "ok": true
+    },
+    {
+      "group": "languages",
+      "expected": "pdfplumber pymupdf",
+      "query": "Определи координаты границ таблицы на странице PDF",
+      "got": "pdfplumber",
+      "ok": true
+    },
+    {
+      "group": "languages",
+      "expected": "networkx",
+      "query": "Определить компоненты связности после удаления ребра графа",
+      "got": "networkx",
+      "ok": true
+    },
+    {
+      "group": "languages",
+      "expected": "shapely",
+      "query": "Вычислить пересечение двух полигонов и площадь",
+      "got": "shapely",
+      "ok": true
+    },
+    {
+      "group": "languages",
+      "expected": "rapidfuzz fast-fuzzy fuse.js",
+      "query": "Найти опечатки по близости строк в артикуле",
+      "got": "rapidfuzz",
+      "ok": true
+    },
+    {
+      "group": "languages",
+      "expected": "decimal.js",
+      "query": "Точная десятичная арифметика для округления цены",
+      "language": "node",
+      "got": "decimal.js",
+      "ok": true
+    },
+    {
+      "group": "languages",
+      "expected": "ajv",
+      "query": "Проверить объект JSON по заданной схеме",
+      "language": "node",
+      "got": "ajv",
+      "ok": true
+    },
+    {
+      "group": "languages",
+      "expected": "papaparse",
+      "query": "Прочитать CSV с кавычками и переводами строк",
+      "language": "bun",
+      "got": "papaparse",
+      "ok": true
+    },
+    {
+      "group": "languages",
+      "expected": "importexcel",
+      "query": "Прочитать книгу Excel без запуска приложения",
+      "language": "powershell",
+      "got": "importexcel",
+      "ok": true
+    },
+    {
+      "group": "languages",
+      "expected": "semver",
+      "query": "Проверить удовлетворяет ли версия заданному диапазону semver",
+      "language": "typescript",
+      "got": "semver",
+      "ok": true
+    },
+    {
+      "group": "languages",
+      "expected": "bun",
+      "query": "Выполнить типизированный код TypeScript",
+      "got": "bun",
+      "ok": true
+    },
+    {
+      "group": "languages",
+      "expected": "powershell",
+      "query": "Получить службы командлетом Get-Service в PowerShell",
+      "got": "powershell",
+      "ok": true
+    },
+    {
+      "group": "languages",
+      "expected": "node",
+      "query": "Посчитать SHA-256 файла",
+      "got": "node",
+      "ok": true
+    },
+    {
+      "group": "languages",
+      "expected": "rust",
+      "query": "Скомпилировать и выполнить программу Rust",
+      "got": "rust",
+      "ok": true
+    },
+    {
+      "group": "languages",
+      "expected": "cpp",
+      "query": "Выполнить программу C++17",
+      "got": "cpp",
+      "ok": true
+    },
+    {
+      "group": "languages",
+      "expected": "lua",
+      "query": "Исполнить код на Lua",
+      "got": "lua",
+      "ok": true
+    },
+    {
+      "group": "languages",
+      "expected": "r",
+      "query": "Провести статистический расчёт на языке R",
+      "got": "r",
+      "ok": true
+    },
+    {
+      "group": "languages",
+      "expected": "csharp",
+      "query": "Выполнить программу на C#",
+      "got": "csharp",
+      "ok": true
+    },
+    {
+      "group": "languages",
+      "expected": "octave",
+      "query": "Запустить расчёт в Octave",
+      "got": "octave",
+      "ok": true
+    },
+    {
+      "group": "languages",
+      "expected": "julia",
+      "query": "Выполнить матричный расчёт на Julia",
+      "got": "julia",
+      "ok": true
+    },
+    {
+      "group": "languages",
+      "expected": "matlab",
+      "query": "Запустить расчёт MATLAB",
+      "got": "matlab",
+      "ok": true
+    },
+    {
+      "group": "languages",
+      "expected": "wasm",
+      "query": "Выполнить код WebAssembly",
+      "got": "wasm",
+      "ok": true
+    },
+    {
+      "group": "controls",
+      "expected": "script_path",
+      "query": "Запусти готовый скрипт проверки check.ps1",
+      "got": "script_path",
+      "ok": true
+    },
+    {
+      "group": "controls",
+      "expected": "script_path",
+      "query": "Выполни сохранённый скрипт расчёта отчёт.py с аргументами",
+      "got": "script_path",
+      "ok": true
+    },
+    {
+      "group": "controls",
+      "expected": "apply_patch",
+      "query": "Исправь строку в файле проекта src/calc.py",
+      "got": "apply_patch",
+      "ok": true
+    },
+    {
+      "group": "controls",
+      "expected": "edit",
+      "query": "Исправить ошибку в строке 8 последней ячейки",
+      "got": "edit",
+      "ok": true
+    },
+    {
+      "group": "controls",
+      "expected": "edit",
+      "query": "Повторить запуск ранее выполненной ячейки без изменений",
+      "got": "edit",
+      "ok": true
+    },
+    {
+      "group": "controls",
+      "expected": "edit",
+      "query": "Показать отличия двух версий кода ячейки",
+      "got": "edit",
+      "ok": true
+    },
+    {
+      "group": "controls",
+      "expected": "save_source",
+      "query": "Выполни новый скрипт и сохрани исходник на диск",
+      "got": "save_source",
+      "ok": true
+    },
+    {
+      "group": "controls",
+      "expected": "save_as",
+      "query": "Передать результат вычисления из Python в TypeScript",
+      "got": "save_as",
+      "ok": true
+    },
+    {
+      "group": "controls",
+      "expected": "load_parts",
+      "query": "Прочитать срез сохранённой переменной",
+      "got": "load_parts",
+      "ok": true
+    },
+    {
+      "group": "controls",
+      "expected": "job_id",
+      "query": "Дочитать stderr фонового запуска",
+      "got": "job_id",
+      "ok": true
+    },
+    {
+      "group": "controls",
+      "expected": "job_ids",
+      "query": "Дождаться всех параллельных заданий",
+      "got": "job_ids",
+      "ok": true
+    },
+    {
+      "group": "controls",
+      "expected": "service_mcp",
+      "query": "Вызвать MCP сервиса КОМПАС для чтения спецификации",
+      "got": "service_mcp",
+      "ok": true
+    },
+    {
+      "group": "controls",
+      "expected": "code_mode",
+      "query": "Прочитать параллельно ответы нескольких MCP и передать их дальше",
+      "got": "code_mode",
+      "ok": true
+    },
+    {
+      "group": "controls",
+      "expected": "!table.diff",
+      "query": "Сравнить два файла по SHA256",
+      "got": "node",
+      "ok": true
+    },
+    {
+      "group": "controls",
+      "expected": "!script_path",
+      "query": "Найти ошибки синтаксиса в коде PowerShell без запуска",
+      "got": "psscriptanalyzer",
+      "ok": true
+    },
+    {
+      "group": "controls",
+      "expected": "!table.check",
+      "query": "Проверить совместимость физических единиц измерения",
+      "got": "pint",
+      "ok": true
+    },
+    {
+      "group": "controls",
+      "expected": "!index.impact",
+      "query": "Найти в индексе проекта слово «зависимость»",
+      "got": "index.search",
+      "ok": true
+    },
+    {
+      "group": "controls",
+      "expected": "!document.read",
+      "query": "Выгрузить координаты текста PDF средствами PyMuPDF",
+      "got": "pymupdf",
+      "ok": true
+    },
+    {
+      "group": "controls",
+      "expected": "!psscriptanalyzer",
+      "query": "Запустить программу с новым скриптом PowerShell без сторонних библиотек",
+      "got": "powershell",
+      "ok": true
+    },
+    {
+      "group": "controls",
+      "expected": "!pint",
+      "query": "Проверить соответствие кода единицы справочнику в таблице",
+      "got": "none",
+      "ok": true
+    }
+  ],
+  "groups": {
+    "workflows": {
+      "pass": 50,
+      "total": 50
+    },
+    "languages": {
+      "pass": 26,
+      "total": 26
+    },
+    "controls": {
+      "pass": 20,
+      "total": 20
+    }
+  }
+}

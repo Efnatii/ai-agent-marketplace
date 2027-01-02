@@ -12,6 +12,7 @@ window.AtlasPreferences=function({body,view,root,controls,show,close,api,stored,
   const detail={
     catalog:'Не удалось прочитать каталог клиента.',empty:'В каталоге ещё нет документов.',
     drift:'Файлы и индекс различаются.',publication:'Каталог редакций пока не читается.',
+    catalogVersion:'Редакция в поиске ещё не совпала с публикацией. Можно продолжить работу по предыдущему индексу.',
     newer:'Публикация новее отметки индекса.',stamp:'Нет актуальной отметки индексации.',
     fts:'В полнотекстовом индексе Basic Memory есть пропуски.',
     encoder:'Не найдены файлы MiniLM или локальная среда запуска. Поиск по словам остаётся доступен.',
@@ -147,6 +148,7 @@ window.AtlasPreferences=function({body,view,root,controls,show,close,api,stored,
       panel.append(healthLine,chip('Обработано версий',number(data.indexed)+' из '+number(data.items)),
         chip('Проверить · повреждено',number(data.review)+' · '+number(data.damaged)),
         chip('Незавершённых заявок',number(h.tickets.pending)));
+      if(data.search)panel.append(chip('Каталог в поиске',data.search.current?'Редакция совпадает':'Ожидает обновления'));
       if(data.pending||data.ai_error||data.office_pending||data.preview_pending||data.vector_pending)panel.append(note('В обработке '+number(data.pending)+' · ошибки ИИ '+number(data.ai_error)+
         ' · ожидают векторов '+number(data.vector_pending)+' · ожидают представлений '+number((data.office_pending||0)+(data.preview_pending||0))));
       panel.append(chip('Разобрано ИИ · фрагментов',number(data.ai_sections)),

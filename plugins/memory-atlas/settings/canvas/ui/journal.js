@@ -6,6 +6,7 @@ function AtlasJournal({body,node,btn,act,spanIcon,api,copy,notice,statuses,provi
     engines:{extract:'Выдержки',local:'Локальная модель',chatgpt:'ChatGPT'},providers:providerNames,
     stages:{...statuses,created:'Создано',indexed:'В индексе',sent:'Передано',sealed:'Зашифровано',waiting:'В очереди',
       processing:'Обработка',paused:'Уступил срочной заявке',resumed:'Обработка продолжена',retry:'Ожидает повтора',
+      published:'Обновлён каталог', 'ai-error':'Неполный разбор модели',
       prepared:'Файл разобран',verified:'Архив проверен',processed:'Обработка завершена',duplicate:'Повтор без изменений',collision:'Повтор с другим содержимым отклонён',
       search:'Поиск',web:'Интернет',read:'Чтение',prepare:'Подготовка',consent:'Ожидание решения',verify:'Проверка',
       preview:'Первые данные',skipped:'Без GPT',gpt_wait:'Очередь GPT',web_wait:'Очередь поиска',

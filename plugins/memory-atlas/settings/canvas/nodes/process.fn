@@ -182,9 +182,18 @@ async function execute(id){
         const titles=new Set(parts.map(t=>norm(t.text)));
         return scope.paths.some(x=>titles.has(norm(basename(x).replace(/\.md$/i,''))));
       })();
+    if(parts.length>32)await new Promise(r=>setTimeout(r,0));
     state.fullText=await textIndex(dir,job,simple,scope);
     if(exact)await literalHits(dir,patterns);
-    else if(!simple){boost(dir,opts,assets);await rank(dir);}
+    else if(!simple){
+      set('ranking','Перепроверяю обозначения и связи · '+parts.length+' ч.',23);
+      boost(dir,opts,assets);
+      if(job.cancelled)fail('Запрос остановлен.',409);
+      set('ranking','Упорядочиваю результаты по частям',27);
+      await rank(dir,job);
+    }
+    set('collect','Собираю выдержки и адреса строк',31);
+    await new Promise(r=>setTimeout(r,0));
     answer=collect(dir,scope,exact);
     if(!scope.paths.length)notes.push('В выбранном срезе нет публикаций. Снимите ограничение по дате или области.');
     preview();
@@ -198,7 +207,7 @@ async function execute(id){
       for(const g of web)if(g.error)notes.push(g.provider+' · '+g.error);
       preview();
     }
-    if(opts.semantic&&!exact&&scope.paths.length&&(!remote.length||localQuestion)){
+    if(opts.semantic&&!exact&&scope.paths.length&&(!remote.length||localQuestion)&&answer.summary.requiredCodes!==answer.summary.distinct_texts){
       if(A.prefs.semantic){
         try{
           await meaning(id,dir,job,set);
@@ -222,7 +231,7 @@ async function execute(id){
         preview();
       }
     }
-    if((!exact||opts.engine==='chatgpt'&&answer.summary.mode!=='каталог')&&answer.summary.matched&&opts.assistant&&
+    if(answer.summary.mode!=='каталог'&&answer.summary.matched&&opts.assistant&&
        (!remote.length||localQuestion)&&!opts.links.some(x=>x.to==='atlas:extract')){
       try{
         if(opts.engine==='chatgpt'){
@@ -232,7 +241,7 @@ async function execute(id){
         }else{
           prepareFacts(dir,packet);
           await localDraft(dir,opts,job,set);
-          ai=checkDraft(modelDraft(dir,answer),packet);
+          ai=checkDraft(modelDraft(dir,answer),verificationEvidence(dir,packet));
         }
         state.generated=!!ai;
         if(ai&&!ai.valid)notes.push(draftWarning(ai));
@@ -265,6 +274,12 @@ function release(id){
     if(!A.jobs.has(next.id)||A.active.has(next.id))continue;
     A.active.add(next.id);A.reading.add(next.id);
     execute(next.id).catch(e=>{
+      const pending=A.jobs.get(next.id);
+      try{
+        const dir=safeDir(A.requests,next.id),file=join(dir,'status.json'),last=getJob(next.id);
+        if(!last.done)save(file,{...last,stage:'error',stageAt:now(),note:'Не удалось открыть данные запроса. Повторите его из истории.',done:true});
+        if(pending?.next)stopChain(pending.next);
+      }catch(failure){node.warn('Не удалось обновить журнал · '+failure.name);}
       A.active.delete(next.id);A.jobs.delete(next.id);release(next.id);
       node.warn('Обработка прервана · '+(e.code||e.name));
     });

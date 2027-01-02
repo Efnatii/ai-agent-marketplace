@@ -470,3 +470,353 @@ window.AtlasOverview=function({host,data,request,node,act,btn,spanIcon,plural,fm
     }
   };
 };
+
+// Список в status может быть усечён. Продолжение берём из того же снимка,
+// сохраняя порядок и номера, по которым уже проставлены сноски в ответе.
+window.AtlasResultSnapshot=function(d,graph=d.graph){
+  const sources=d.sources||[];
+  if(!(d.sourceCount>sources.length)||!graph?.nodes)return graph===d.graph?d:{...d,graph};
+  const seen=new Set(sources.map(s=>s.card)),all=sources.slice();
+  for(const n of graph.nodes){
+    if(all.length>=d.sourceCount)break;
+    if(n.card==null||seen.has(n.card)||!['hit','possible','related','web'].includes(n.role))continue;
+    seen.add(n.card);
+    all.push({...n,name:n.name||n.url||n.title,via:n.via||'по графу запроса'});
+  }
+  return {...d,graph,sources:all};
+};
+
+// Один снимок запроса для трёх оформлений. Номер источника сохраняется при
+// фильтрации и совпадает с номером сноски. У веб-результата в смешанной
+// выдаче может не быть карточки, а у двух разных ссылок бывает один домен.
+window.AtlasResultData=function(d){
+  const groups=d?.web||[],sources=d?.sources||[];
+  const urlKey=x=>x.url||x.name;
+  const webSource=x=>x.kind==='web'||x.role==='web';
+  const entries=[],online=new Map(),graphByCard=new Map(),graphByUrl=new Map();
+  const queue=(map,k,item)=>{if(!map.has(k))map.set(k,[]);map.get(k).push(item);};
+  const byCard=new Map(),direct=new Map(),nodes=d?.graph?.nodes||[];
+  const root=nodes.find(n=>n.role==='answer')?.id;
+  if(root)for(const e of d.graph.edges||[])if(e.from===root)direct.set(e.to,e.kind);
+  // Через узел вопроса или раздела проходит отдельный путь. Соседний
+  // документ сам по себе не получает прямой связи с ответом.
+  const mid=new Map(),via=new Map();
+  for(const n of nodes)if(direct.has(n.id)&&(n.role==='part'||n.role==='section')){
+    mid.set(n.id,{id:n.id,role:n.role,title:n.title,number:mid.size+1,edge:direct.get(n.id)});
+  }
+  if(mid.size)for(const e of d.graph.edges||[]){
+    const step=mid.get(e.from);
+    if(step)queue(via,e.to,{step,kind:e.kind});
+  }
+  for(const n of nodes){
+    if(webSource(n))queue(graphByUrl,n.url,n);
+    else if(n.card!=null)graphByCard.set(n.card,n);
+  }
+  const parts=new Map();
+  for(const p of d?.leadParts||[])if(!parts.has(p.card))parts.set(p.card,p);
+  const cited=new Set((d?.ai?.valid?d.ai.evidence||[]:[]).flatMap(unit=>(unit.refs||[]).map(r=>r.card)));
+  if(d?.ai?.valid&&!d.ai.evidence?.length){
+    for(const mark of String(d.ai.text||'').matchAll(/\[(\d+)\]/gu))cited.add(+mark[1]);
+  }
+  function add(src,i,group=null,row=null){
+    const web=webSource(src),num=i+1,card=src.card;
+    const url=web?urlKey(src):null,u=web?AtlasPrint.site(url):null;
+    const graph=web?graphByUrl.get(url)?.shift():graphByCard.get(card);
+    const title=String(row?.title||src.title||src.name||url||'Материал '+num);
+    const raw=String(row?.snippet??src.excerpt??'').trim();
+    const excerpt=raw===title||raw===url?'':raw;
+    const entry={src,group,row,web,num,card,title,excerpt,part:card!=null?parts.get(card):null,cited:card!=null&&cited.has(card),
+      href:u?.href,host:u?.hostname.replace(/^www\./,'')||'',target:graph?.id,via:via.get(graph?.id)||[],edge:direct.get(graph?.id)};
+    entries.push(entry);
+    if(card!=null)byCard.set(card,entry);
+  }
+  for(const [i,s] of sources.entries()){
+    if(webSource(s))queue(online,urlKey(s),{src:s,i});
+    else add(s,i);
+  }
+  let extra=sources.length;
+  for(const g of groups)for(const row of g.rows||[]){
+    const known=online.get(row.url)?.shift();
+    add(known?.src||{...row,kind:'web',role:'web',name:row.url},known?.i??extra++,g,row);
+  }
+  for(const values of online.values())for(const {src,i} of values)add(src,i);
+  const sites=new Set(entries.map(x=>x.host).filter(Boolean));
+  const web=entries.filter(x=>x.web).length,local=entries.length-web;
+  const only=!local&&(!!d?.webOnly||d?.summary?.mode==='интернет'||!!groups.length&&!d?.summary?.documents&&!d?.leadParts?.length&&!d?.lead);
+  const summaries=groups.filter(g=>g.summary?.trim()&&!g.error);
+  const warnings=[...new Set(groups.flatMap(g=>[g.error,g.warning]).filter(Boolean))];
+  const plain=only&&web>0&&!d?.ai?.valid&&!summaries.length;
+  return {entries,byCard,root,steps:[...mid.values()],groups,web,only,plain,summaries,warnings,sites:sites.size,local};
+};
+
+// Ранжированный список и видимая часть связей снимка. Дуги существуют
+// только для рёбер сохранённого графа с видимыми конечными точками.
+window.AtlasResultView=function({host,view,node,act,btn,spanIcon,fmt,kind,caption,provider,change,read,mode}){
+  const shelf=host.querySelector('.sourceShelf'),flow=shelf.querySelector('.sourceFlow');
+  const tools=shelf.querySelector('.sourceTools'),nothing=shelf.querySelector('.sourceEmpty');
+  const wires=host.querySelector('.sourceWires'),hub=host.querySelector('.sourceHub');
+  let current=null,packet=null,request=null,rows=[],visible=[],active=null,scope='',alphabetic=false;
+  let frame=0,animateNext=false,hover=null,focus=null,cited=null,paths=new Map();
+  const field=node('input'),box=node('label',null,'sourceFilter'),counter=node('span',null,'sourceCount');
+  field.type='search';field.placeholder='По источникам';field.autocomplete='off';field.setAttribute('aria-label','Найти среди результатов');
+  counter.setAttribute('aria-live','polite');box.append(spanIcon('search'),field,counter);
+  const order=act('sort','По названию',()=>{alphabetic=!alphabetic;filter();},'sourceSort');
+  const tabs=node('div',null,'sourceScope');
+  const branch=node('select',null,'sourcePart');
+  branch.setAttribute('aria-label','Показывать источники по части запроса или разделу');
+  branch.onchange=()=>{scope='';filter();};
+  const pins=new Map();
+  function chooseStep(step){
+    branch.value=branch.value===step.id?'':step.id;scope='';filter();
+  }
+  function buildSteps(keep){
+    const prior=keep&&branch.value;
+    branch.replaceChildren();
+    if(!current.steps.length)return;
+    const role=current.steps[0].role==='part'?'Все части':'Все разделы';
+    const option=(id,label)=>{const o=node('option',label);o.value=id;branch.append(o);};
+    option('',role+' · '+current.steps.length);
+    for(const s of current.steps)option(s.id,fmt(s.number)+' · '+s.title);
+    if(prior&&current.steps.some(s=>s.id===prior))branch.value=prior;
+  }
+  const collator=new Intl.Collator('ru',{numeric:true,sensitivity:'base'});
+  field.oninput=()=>filter();
+  field.onkeydown=e=>{
+    if(e.key==='Escape'&&field.value){e.preventDefault();e.stopPropagation();field.value='';filter();}
+  };
+  let restoreScroll=0;
+  function pin(e){
+    if(!active&&view.clientWidth<761)restoreScroll=host.scrollTop;
+    if(!active||active.num!==e.num)setActive(e);
+    else setActive(null);
+  }
+  function setActive(e,notify=true){
+    if(active===e)return;
+    const prior=active;active=e;
+    for(const r of rows)if(r.item===prior||r.item===e){
+      const on=r.item===e;
+      r.pick.setAttribute('aria-pressed',String(on));
+      r.el.classList.toggle('chosen',on);
+    }
+    light();
+    if(notify){
+      change(e);
+      if(view.clientWidth<761){
+        const position=e?0:restoreScroll;
+        host.scrollTo({top:position,behavior:reduce.matches?'instant':'smooth'});
+      }
+    }
+  }
+  function makeRow(item){
+    const {web,src,card,num,host:domain,href,title,part}=item;
+    const el=node('div',null,'sourceEntry');el.setAttribute('role','listitem');
+    el.dataset.rank=num;el.dataset.kind=web?'web':src.kind||'note';
+    if(card!=null)el.dataset.card=card;
+    if(item.edge||item.via.length)el.dataset.edge=item.edge||'через раздел';
+    const pick=btn('',()=>pin(item),'sourcePick');
+    pick.setAttribute('aria-pressed','false');pick.setAttribute('aria-controls','atlas-answer');
+    const mark=node('span',null,'sourcePin'),serial=node('span',String(num).padStart(2,'0'),'sourceNumber');
+    mark.setAttribute('aria-hidden','true');serial.setAttribute('aria-hidden','true');
+    const head=node('span',null,'sourceLabel'),name=node('strong',title),meta=node('span',null,'sourceBy');
+    if(item.cited)el.dataset.cited='true';
+    const byline=web?[domain||'Адрес недоступен',current.groups.length>1?provider(item.group):null]:
+      [kind(src),part?.place?.label||caption(src)];
+    if(item.via.length)byline.push((item.via[0].step.role==='part'?'§ ':'№ ')+item.via.map(v=>v.step.number).join(', '));
+    if(item.cited)byline.push('В ответе');
+    const label=byline.filter(Boolean).join(' · ');
+    if(web&&domain){
+      const letter=node('span',Array.from(domain)[0].toLocaleUpperCase('ru'),'siteInitial');
+      letter.setAttribute('aria-hidden','true');
+      const color=Array.from(domain).reduce((n,c)=>(31*n+c.codePointAt(0))%360,0);
+      letter.style.setProperty('--tone',String(color));meta.append(letter);
+    }else meta.append(spanIcon(web?'world':AtlasPrint.symbol(src)));
+    meta.append(node('span',label));
+    pick.setAttribute('aria-label','Просмотреть '+num+' · '+title+' · '+label);
+    head.append(meta,name);
+    const snippet=web?item.excerpt:AtlasPrint.excerpt(item.excerpt);
+    if(snippet&&snippet!==AtlasPrint.compact(title))head.append(node('span',AtlasPrint.cut(snippet,176),'sourceQuote'));
+    pick.append(mark,serial,head);el.append(pick);
+    if(web&&href){
+      const link=node('a',null,'sourceJump');link.href=href;link.rel='noopener noreferrer';link.target='_blank';
+      link.setAttribute('aria-label','Открыть сайт · '+title+' · '+domain);link.append(spanIcon('out'));el.append(link);
+    }else if(!web&&card!=null){
+      el.append(act('out','Читать · '+title,()=>read(item),'sourceJump'));
+    }
+    const match=[title,src.name,domain,href,label,snippet,src.object,item.group?.query,provider(item.group)].join(' ').toLocaleLowerCase('ru');
+    rowsByElement.set(el,item);
+    return {item,el,pick,mark,match};
+  }
+  function buildTabs(){
+    tabs.replaceChildren();
+    if(!current.web||!current.local)return;
+    for(const [key,name,icon,total] of [['','Все','',rows.length],['memory','Память','document',current.local],['web','Интернет','world',current.web]]){
+      const b=btn('',()=>{scope=key;branch.value='';filter()});
+      b.dataset.scope=key;b.setAttribute('aria-label',name+' · '+total);b.dataset.hint=name+' · '+total;
+      b.append(icon?spanIcon(icon):name,node('span',fmt(total)));tabs.append(b);
+    }
+  }
+  function filter(reset=true){
+    const query=field.value.trim().toLocaleLowerCase('ru');
+    for(const el of tabs.children)el.setAttribute('aria-pressed',String(el.dataset.scope===scope));
+    order.setAttribute('aria-pressed',String(alphabetic));
+    order.dataset.hint=alphabetic?'В порядке выдачи':'По названию';order.setAttribute('aria-label',order.dataset.hint);
+    visible=rows.filter(r=>(!branch.value||r.item.via.some(v=>v.step.id===branch.value))&&(!scope||(scope==='web')===r.item.web)&&(!query||r.match.includes(query)));
+    if(alphabetic)visible.sort((a,b)=>collator.compare(a.item.title,b.item.title)||a.item.num-b.item.num);
+    const n=visible.length;
+    counter.textContent=(query||scope||branch.value?fmt(n)+' / ':'')+fmt(rows.length);
+    nothing.hidden=!!n;
+    if(!n)nothing.textContent='В этом списке совпадений нет';
+    flow.classList.toggle('oneSource',n===1);
+    flow.classList.toggle('shortList',n>0&&n<=6);
+    flow.classList.toggle('titlesOnly',!visible.some(r=>r.item.excerpt));
+    for(const [i,r] of visible.entries()){
+      const off=n>1&&n<=7?Math.sin(Math.PI*i/(n-1)):0;
+      r.el.style.setProperty('--orbit',off.toFixed(3));
+    }
+    hover=focus=null;
+    if(!reset)clearLinks();
+    flow.replaceChildren(...visible.map(r=>r.el));
+    if(reset)flow.scrollTop=0;
+    if(active&&!visible.some(r=>r.item===active))setActive(null,reset);
+    if(reset&&paths.size){cancelAnimationFrame(frame);draw();}else schedule();
+  }
+  function update(context,id){
+    if(request===id&&packet===context)return current;
+    const same=request===id,prev=same?active:null,scroll=same?flow.scrollTop:0;
+    if(!same){field.value='';scope='';alphabetic=false;restoreScroll=0;host.scrollTop=0;}
+    packet=context;request=id;active=null;hover=focus=cited=null;
+    current=AtlasResultData(context);
+    rows=current.entries.map(makeRow);
+    if(!current.web||!current.local)scope='';
+    shelf.hidden=!rows.length;
+    host.classList.toggle('hasSources',!!rows.length);
+    host.classList.toggle('singleSource',rows.length===1);
+    tools.hidden=rows.length<=6&&(!current.local||!current.web)&&!field.value&&!current.steps.length;
+    buildTabs();buildSteps(same);
+    tools.replaceChildren(...(tabs.childElementCount?[tabs]:[]),...(current.steps.length?[branch]:[]),box,order);
+    filter(false);flow.scrollTop=scroll;
+    if(prev)setActive(visible.find(r=>prev.web?r.item.href===prev.href&&r.item.num===prev.num:r.item.card===prev.card)?.item||null,false);
+    schedule(true);
+    return current;
+  }
+  let quoted=null,revealTimer=0;
+  function light(){
+    const hot=cited||hover||focus||active;
+    for(const {path,items} of paths.values()){
+      path.classList.toggle('isHot',items.includes(hot));
+      path.classList.toggle('isDim',!!hot&&!items.includes(hot));
+    }
+    for(const [step,pin] of pins)pin.classList.toggle('isHot',!!hot?.via.some(v=>v.step===step));
+    const next=cited&&rows.find(r=>r.item===cited)?.el;
+    if(quoted!==next){
+      clearTimeout(revealTimer);
+      quoted?.classList.remove('quoted');quoted=next;quoted?.classList.add('quoted');
+      if(next&&view.clientWidth>=761)revealTimer=setTimeout(()=>{
+        if(quoted!==next||!next.isConnected||view.clientWidth<761)return;
+        const rect=next.getBoundingClientRect(),box=flow.getBoundingClientRect();
+        if(rect.top<box.top||rect.bottom>box.bottom){
+          flow.scrollBy({top:rect.top-box.top-(box.height-rect.height)/2,behavior:reduce.matches?'instant':'smooth'});
+        }
+      },150);
+    }
+  }
+  function point(e,over,keyboard){
+    const target=over?e.target:e.relatedTarget;
+    const entry=target?.closest?.('.sourceEntry');
+    const item=entry&&rowsByElement.get(entry)||null;
+    const cite=target?.closest?.('.answer [data-cite]');
+    if(keyboard)focus=item;else hover=item;
+    cited=cite?current?.byCard.get(+cite.dataset.cite):null;
+    light();
+  }
+  const rowsByElement=new WeakMap();
+  for(const event of ['pointerover','pointerout','focusin','focusout'])host.addEventListener(event,e=>point(e,event==='focusin'||event==='pointerover',event.startsWith('focus')));
+  function schedule(play=false){
+    animateNext||=play;
+    if(!frame)frame=requestAnimationFrame(draw);
+  }
+  function clearLinks(){
+    for(const {path} of paths.values())path.remove();
+    for(const pin of pins.values())pin.remove();
+    paths.clear();pins.clear();
+    hub.hidden=true;host.classList.remove('withHub');
+  }
+  function draw(){
+    frame=0;
+    const play=animateNext;animateNext=false;
+    const show=!host.hidden&&!host.classList.contains('isOverview')&&!shelf.hidden&&mode()===0&&view.clientWidth>=761;
+    const dots=[];
+    if(show){
+      const {top,bottom}=flow.getBoundingClientRect();
+      for(const r of visible){
+        if(!r.item.edge&&!r.item.via.length)continue;
+        const box=r.mark.getBoundingClientRect(),y=box.y+box.height/2;
+        if(y>=top&&y<=bottom&&box.width)dots.push({item:r.item,x:box.x+box.width/2,y});
+      }
+    }
+    const screen=dots.length&&wires.getScreenCTM();
+    if(!screen||!screen.a||!screen.d){clearLinks();return;}
+    hub.hidden=false;host.classList.add('withHub');
+    // На входе ответ меняет масштаб. Сохраняем координаты линий и кнопок в его системе.
+    const local=screen.inverse(),at=(x,y)=>new DOMPoint(x,y).matrixTransform(local);
+    const b=hub.getBoundingClientRect(),{x,y}=at(b.x+b.width/2,b.y+b.height/2);
+    for(const dot of dots){
+      const pt=at(dot.x,dot.y);dot.x=pt.x;dot.y=pt.y;
+    }
+    const steps=new Map(),segments=new Map();
+    const routeOf=item=>item.via.filter(v=>!branch.value||v.step.id===branch.value);
+    for(const d of dots)for(const v of routeOf(d.item)){
+      if(!steps.has(v.step))steps.set(v.step,[]);
+      steps.get(v.step).push(d);
+    }
+    const ordered=[...steps.keys()].sort((a,b)=>a.number-b.number);
+    const stepX=x+(at(flow.getBoundingClientRect().left,b.top).x-x)*.52;
+    const gap=Math.min(72,(host.clientHeight-18)/Math.max(1,ordered.length));
+    const compact=gap<29;
+    function connect(key,from,to,kind,items,ax,ay,bx,by){
+      segments.set(key,{from,to,kind,items,ax,ay,bx,by});
+    }
+    for(const [step,pin] of pins)if(!steps.has(step)){pin.remove();pins.delete(step);}
+    for(const [i,step] of ordered.entries()){
+      const targets=steps.get(step),sy=y+(i-(ordered.length-1)/2)*gap;
+      let pin=pins.get(step);
+      if(!pin){
+        pin=btn(String(step.number),()=>chooseStep(step),'sourceStep');
+        pin.dataset.hint=step.title;
+        pin.setAttribute('aria-label',(step.role==='part'?'Часть ':'Раздел ')+step.number+' · '+step.title);
+        pin.dataset.step=step.id;host.append(pin);pins.set(step,pin);
+      }
+      pin.classList.toggle('dense',compact);
+      pin.setAttribute('aria-pressed',String(branch.value===step.id));
+      pin.style.left=stepX+'px';pin.style.top=sy+'px';
+      connect(step, current.root,step.id,step.edge,targets.map(d=>d.item),x,y,stepX,sy);
+      for(const target of targets){
+        const item=target.item,link=item.via.find(v=>v.step===step);
+        connect(link,step.id,item.target,link.kind,[item],stepX,sy,target.x,target.y);
+      }
+    }
+    for(const d of dots)if(d.item.edge&&!branch.value){
+      connect(d.item,current.root,d.item.target,d.item.edge,[d.item],x,y,d.x,d.y);
+    }
+    for(const [key,line] of paths)if(!segments.has(key)){line.path.remove();paths.delete(key);}
+    for(const [key,segment] of segments){
+      const {from,to,kind,items,ax,ay,bx,by}=segment;
+      let path=paths.get(key)?.path;
+      if(!path){
+        path=document.createElementNS(NS,'path');
+        path.dataset.origin=from;path.dataset.target=to;path.dataset.edge=kind;
+        path.setAttribute('pathLength','1');wires.append(path);
+      }
+      paths.set(key,{path,items});
+      const dx=bx-ax;
+      const curve='M'+ax+' '+ay+' C'+(ax+.37*dx)+' '+ay+' '+(bx-.49*dx)+' '+by+' '+bx+' '+by;
+      if(path.getAttribute('d')!==curve)path.setAttribute('d',curve);
+      if(play&&!reduce.matches)path.animate([{strokeDasharray:'1',strokeDashoffset:'1'},{strokeDasharray:'1',strokeDashoffset:'0'}],{duration:510,easing:'cubic-bezier(.25,.72,.2,1)'});
+    }
+    light();
+  }
+  flow.addEventListener('scroll',()=>schedule(),{passive:true});
+  const resize=new ResizeObserver(()=>schedule());
+  for(const el of [flow,host,shelf])resize.observe(el);
+  return {update,schedule,clear:()=>setActive(null),get active(){return active;},get current(){return current;}};
+};
