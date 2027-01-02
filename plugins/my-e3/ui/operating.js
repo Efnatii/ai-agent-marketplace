@@ -1236,7 +1236,16 @@ const serviceBoard=(()=>{
        'Сверка номинальных задержек. Допуск получателя проверяется отдельно.',
        [['Задержки',s.chains.total],['Совпало',s.chains.matched],['Нет данных',s.chains.unknown]]);
    }
-   const rows=data.orders.filter(r=>match([r.duty,r.source,r.trip,r.permit,r.violations,r.missing]));
+   const trialLabel=r=>{
+     const id=/^link\.(\d+)$/.exec(r.period||'');
+     const path=id&&D.service_motion?.paths?.[Number(id[1])];
+     if(!path)return r.period||'—';
+     const at=path.source?.at;
+     const phase=path.running_load?.full_request_before_command?'Под нагрузкой':
+       path.running_load?'После замера':'После пуска';
+     return phase+' · '+(Number.isFinite(at)?num(at,2)+' мс':r.period);
+   };
+   const rows=data.orders.filter(r=>match([r.period,trialLabel(r),r.duty,r.source,r.trip,r.permit,r.violations,r.missing]));
    const max=Math.max(1,...data.orders.map(q=>Math.max(q.end_ms||0,q.restore_ms||0)));
    const bar=r=>{
      if(![r.arrival_ms,r.end_ms,r.restore_ms].every(Number.isFinite))return mono('—');
@@ -1245,10 +1254,10 @@ const serviceBoard=(()=>{
        '<rect class="before" y="4" x="'+start+'" width="'+Math.max(0,end-start)+'" height="8"/>'+
        '<path d="M'+back+' 0v16" stroke="currentColor" stroke-width="1.7"/></svg>'
    };
-   return grid(rows,['Источник','Привод','Команда','0 … '+num(max,2)+' мс','Начало, мс','Конец, мс','Допуск','Возврат, мс','Зазор, мс','Положение, мс','Порядок'],
-     r=>tr([name(r.source),mono(r.duty),name(r.trip),bar(r),time(r.arrival_ms),time(r.end_ms),name(r.permit),time(r.restore_ms),
+   return grid(rows,['Опыт · нажатие','Источник','Привод','Команда','0 … '+num(max,2)+' мс','Начало, мс','Конец, мс','Допуск','Возврат, мс','Зазор, мс','Положение, мс','Порядок'],
+     r=>tr([str(trialLabel(r)),name(r.source),mono(r.duty),name(r.trip),bar(r),time(r.arrival_ms),time(r.end_ms),name(r.permit),time(r.restore_ms),
        time(r.gap_ms),r.status==='already'?sub('Уже открыт'):time(r.result_ms),status(r.matched,r.violations)]),
-     'Отсчёт от команды. Полоса показывает сигнал на приводе. Черта отмечает возврат допуска. Времена расчётные.',
+     'Время от нажатия. Полоса — сигнал на приводе. Черта — возврат допуска.',
      [['Команды',s.orders.total],['Совпало',s.orders.matched],['Нет наблюдения',(s.unobserved||[]).join(' · ')||'—']]);
  }
  function paint(){
