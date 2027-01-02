@@ -34,13 +34,14 @@ def lamps(data,parts,stock=None):
     """Use an electrical range, never choose an indication colour for the owner."""
     from .panel_technology import devices
     if stock is None:stock=devices().get('pilot_lights',[])
-    actual={q['signal']:q for q in data.get('circuits',()) if q.get('role')=='indicator' and
+    actual={q['signal']:q for q in data.get('circuits',()) if q.get('role') in ('indicator','alarm') and
             q.get('closed_supply') and q.get('proof')}
     hz=data.get('rated_power',{}).get('frequency_hz')
     result={}
     for uid,part in parts.items():
         q=actual.get(part['signal'])
         if not q or part.get('ma') is not None or part['kind']!='load' or 'allowance_ma'in part:continue
+        if q['role']=='alarm' and part.get('annunciation')!='light':continue
         line=data['supply_map'].get(part['supply'],{})
         if (part['supply']!=q['supply'] or not line.get('found') or
                 [q['source'],q['back']]!=line.get('pair')):continue
@@ -204,6 +205,10 @@ def study(d):
     bulbs=lamps(d,parts)
     ensure(not set(bulbs).intersection(options),'Один потребитель назначен контрольной лампой и катушкой')
     options.update(bulbs)
+    from .panel_annunciation import sound
+    buzzers=sound(d,parts)
+    ensure(not set(buzzers)&set(options),'Повтор звуковой нагрузки')
+    options.update(buzzers)
     from .panel_service_cutoff import bind
     cutoffs=bind(parts,d.get('service_actuators',{}).get('shunts',()))
     profiles=[profile(x,parts,options,stock,rails,cutoffs) for x in scenarios]
@@ -213,7 +218,7 @@ def study(d):
                       not ('allowance_ma'in parts[k] or k in options))
     brief=dict(coils=len(stock),items=len(parts),profiles=len(profiles),sources=len(set(p['supply'] for p in parts.values())),
                eligible=len(options),used=len(seen.intersection(options)),lamps=len(bulbs),lit=len(seen.intersection(bulbs)),
-               energized=len(stock&seen),
+               energized=len(stock&seen),audible=len(buzzers),sounding=len(seen.intersection(buzzers)),
                active=len(seen),interrupted=cut,unknown=len(unresolved),allowances=sum('allowance_ma'in parts[k] for k in seen),
                applied=False,verified=False)
     roster={k:dict(signal=q['signal'],supply=q['supply'],kind=q['kind'],ma=q.get('ma'),reserve=q.get('allowance_ma'),

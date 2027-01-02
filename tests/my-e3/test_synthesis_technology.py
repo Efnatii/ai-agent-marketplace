@@ -43,6 +43,24 @@ class Technology(unittest.TestCase):
         m['logic']['MATCH']['critical']=True
         self.assertFalse(eligible())
 
+    def test_nested_position_condition_requires_live_reference(self):
+        from engine.panel_technology import feedback_origins
+        m=dict(settings={},logic={'POS':dict(expr='ON & ~OFF',role='monitor'),
+                                  'READY':dict(expr='POS & AUX',role='monitor')},
+               inputs={k:dict(kind='feedback',feedback_supply='MEASURE') for k in ('ON','OFF')})
+        m['inputs']['AUX']=dict(kind='feedback',domain='DRY',sensing='CB')
+        feed={k:dict(pair=[k+'a',k+'b'],domain='DC24',found=True) for k in ('MEASURE','USE')}
+        def pick():
+            return feedback_origins(m,feed,{'READY':'USE'},cascade=True)
+        self.assertFalse(feedback_origins(m,feed,{'READY':'USE'}))
+        self.assertEqual(pick()['READY']['power'],'MEASURE')
+        self.assertEqual(pick()['READY']['passive'],['AUX'])
+        m['logic']['READY']['expr']='POS | AUX'
+        self.assertFalse(pick())
+        m['logic']['READY']['expr']='POS & AUX'
+        m['logic']['POS']['critical']=True
+        self.assertFalse(pick())
+
     def test_supply_is_a_gate_only_for_its_own_path(self):
         for text in ['L & A','(L & B) | (~L & C)','L | (B & C)','L & ~L','A & B']:
             notes=[]

@@ -306,6 +306,19 @@ def replay(m,d):
         equivalent_cases=sum(q['same_at_all_events'] for q in cases),physical_approval=False)
     links=m['settings'].get('synthesis',{}).get('service_links',())
     paths=[joined(m,d,link,stock,ports) for link in links]
+    if links and d.get('service_load',{}).get('delayed_trace'):
+        from .panel_service_cycle import extend,audit
+        extra=[]
+        for link in links:
+            combined=extend(m,d,link)
+            if combined is None:continue
+            cycle=joined(combined,d,link,stock,ports)
+            cycle['running_load']=audit(m,d,cycle)
+            extra.append(cycle)
+        if extra:
+            paths+=extra
+            brief['combined']=len(extra)
+            brief['loaded_before_command']=sum(p['running_load']['full_request_before_command'] for p in extra)
     from .panel_service_gap import attach as compare_release
     brief.update(compare_release(m,d,paths))
     orders=[q for p in paths for q in p['orders']]

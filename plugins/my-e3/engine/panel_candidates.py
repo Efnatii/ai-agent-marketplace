@@ -87,17 +87,18 @@ def screening(m, network, base, run, opts, users, top, baseline, reuse, trials=N
     def placements(row):
         coiled=row.get('factors',{})
         return {k:row.get('sources',{}).get(k,{}).get('power',rail) for k,rail in coiled.items()}
-    def feedback_retry(row,failed):
+    def feedback_retry(row,failed,cascade=False):
         if 'feedback_rail' not in (opts.get('technology') or ()) or row.get('technology'):return
         from .panel_technology import feedback_origins
-        sources=feedback_origins(m,base['supply_map'],row['factors'])
+        sources=feedback_origins(m,base['supply_map'],row['factors'],cascade=cascade)
         if not any((k,t['consumer']) in failed for k,t in sources.items()):return
         remaining={k:v for k,v in row['factors'].items() if
                    (k,sources[k]['power'] if k in sources else v) not in failed}
         sources={k:t for k,t in sources.items() if k in remaining}
         if not sources or any(t.get('factors')==remaining and t['inline']==row['inline']
                 and t.get('sources')==sources for t in agenda):return
-        retry=dict(id=row['id']+'.s',parent=row['id'],inline=row['inline'],technology=['feedback_rail'],
+        methods=['feedback_rail']+(['cascade_feedback'] if cascade else [])
+        retry=dict(id=row['id']+('.c' if cascade else '.s'),parent=row['id'],inline=row['inline'],technology=methods,
                    state='screened',factors=remaining,sources=sources,
                    removed=sorted(set(row['factors'])-set(remaining)))
         agenda.append(retry)
@@ -105,6 +106,7 @@ def screening(m, network, base, run, opts, users, top, baseline, reuse, trials=N
     def refine(row,failed):
         if row.get('technology'):return
         feedback_retry(row,failed)
+        if 'cascade_feedback' in (opts.get('technology') or ()):feedback_retry(row,failed,True)
         # Each descent strictly reduces a placement. Never repeat the same
         # rejected intermediate on the same rail in this placement family.
         remaining={k:v for k,v in row['factors'].items() if (k,v) not in failed}
@@ -149,6 +151,7 @@ def screening(m, network, base, run, opts, users, top, baseline, reuse, trials=N
                 factors={k:v for k,v in parent.get('factors',{}).items() if 'instrument' not in options or k not in native}
                 sources={k:t for k,t in parent.get('sources',{}).items() if k in factors}
                 methods_used=options+(['feedback_rail'] if sources else [])
+                if any(p.get('cascade') for p in sources.values()):methods_used.append('cascade_feedback')
                 key=digest([parent['inline'],factors,methods_used])
                 if key in tried:continue
                 tried.add(key)

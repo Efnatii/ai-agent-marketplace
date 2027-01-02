@@ -194,13 +194,14 @@ def lower(m,b,ctrl,run=None,*,inline=(),reuse=None,factors=None,technology=None,
     # This implementation replaces an abstract memory and therefore must
     # participate in the baseline, the optimization and the full replay.
     seal_enabled='self_hold' in m['settings'].get('synthesis',{}).get('technology',())
+    release_poles={change['ready']:change['after'] for change in m.get('edge_seals',())}
     diverse=[]
     if 'dual_reset' in methods:
         from .panel_dual_reset import targets,synthesize,branches
         diverse=targets(m,prior or ctrl)
         ensure(diverse,'Нет воспроизведённого отказа второго звена сброса')
     devices=instruments(m,feed) if 'instrument' in methods else {}
-    origins=feedback_origins(m,feed,factors) if 'feedback_rail' in methods else {}
+    origins=feedback_origins(m,feed,factors,cascade='cascade_feedback' in methods) if 'feedback_rail' in methods else {}
     ensure(not set(devices)&(set(factors)|injected),'Повторная реализация функции прибора')
     expand=expander_for(m,passive-devices.keys(),factors)
     def select(n,branch,tree):
@@ -305,7 +306,16 @@ def lower(m,b,ctrl,run=None,*,inline=(),reuse=None,factors=None,technology=None,
         for branch,tree,z in legs:
             if tree==line and branch=='SET':
                 continue
-            if seal:
+            if seal and n in release_poles:
+                # Deenergisation before a press must not depend on a delayed
+                # contact of the command itself. The release pole bypasses
+                # only R's own holding path. Never join it to the H supply.
+                original=release_poles[n]
+                gate=('!',parse(original['reset']))
+                if original.get('required'):gate=('&',gate,parse(original['required']))
+                permitted=select(n,'HOLD_PERMIT',replace(gate))
+                t=('|',select(n,'RELEASE',request),('&',permitted,('no',n)))
+            elif seal:
                 t=('&',select(n,'PERMIT',enabled),('|',select(n,'PICKUP',request),('no',n)))
             else:t=select(n,branch,tree)
             if diverse and branch=='RESET':t=synthesize(n,t,diverse)

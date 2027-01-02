@@ -385,6 +385,16 @@ def join(it, *, draft=False):
         prof=it['settings']['synthesis']
         permits=prof['service_load']['permits'] if prof.get('permit_pairs') else ()
         d['dry_port_plan']=isolate(d,modules,owners,permits=permits)
+    if not draft and 'edge_seal' in it['settings'].get('synthesis',{}).get('technology',()):
+        from .panel_edge_seal import prepare as prepare_poles
+        d['edge_seals']=prepare_poles(d,modules,owners,it['settings'])
+    if 'probe_series' in it['settings'].get('synthesis',{}):
+        proposal=it['settings']['synthesis']['probe_series']
+        from .panel_family_screen import estimate_scope
+        d['catalogue_estimate']=estimate_scope(it,proposal)
+    if not draft and 'signal_devices' in it['settings'].get('synthesis',{}):
+        from .panel_annunciation import bind as bind_indicators
+        bind_indicators(d,it['settings']['synthesis']['signal_devices'])
     names=set(d['inputs'])|set(d['logic']);g=nx.DiGraph();unresolved={}
     def declared(kind,label,used,allowed):
         unknown=sorted(used-allowed)

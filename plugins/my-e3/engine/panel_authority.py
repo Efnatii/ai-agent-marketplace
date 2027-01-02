@@ -28,8 +28,13 @@ def pin_policy(before, after):
 
     ensure('permit_pairs' not in after.get('synthesis',{}),
            'Вариант с отдельными разрешениями доступен только в panel_explore')
+    ensure('probe_series' not in after.get('synthesis',{}),
+           'Сопоставление серии не меняет рабочий каталог')
     ensure('open_priority' not in after.get('synthesis',{}),
            'Сравнить порядок коммутации можно через panel_explore')
+    for signal,role in before.get('synthesis',{}).get('signal_devices',{}).items():
+        ensure(after.get('synthesis',{}).get('signal_devices',{}).get(signal)==role,
+               'Сохраните нагрузку сигнализации · '+signal)
     for key in ('catalog', 'relay_series'):
         restrict(before.get(key), after.get(key), key)
     for key in ('roles', 'timers'):

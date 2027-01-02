@@ -120,6 +120,11 @@ def observe(data,idx,orders):
         if circuit['matched'] is False:errors.append('timing')
         if circuit['matched'] is None:missing.append('untraced')
         destination=recipients(row,case,orders,consumers) if row['next_input'] is not None else {}
+        if not errors and not missing:
+            from .panel_permit_recipient import observe as confirm_contact
+            for signal in row['levels']:
+                if signal not in destination and (response:=confirm_contact(data,case,row,signal)):
+                    destination[signal]=response
         if set(destination)!=set(row['levels']):missing.append('recipient')
         evidence.append(dict(**row,route=circuit,recipients=destination,missing=missing,errors=errors,
             matched=False if errors else None if missing else True))

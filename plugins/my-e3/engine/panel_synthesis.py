@@ -19,7 +19,13 @@ ROLES = {'permit', 'interlock', 'monitor', 'state', 'alarm', 'contact'}
 
 
 def validate(opt):
-    fields(opt, (), tuple(DEFAULT)+('service_links','isolated_outputs','service_load','service_messages','service_readings','service_ratings','permit_pairs','open_priority'))
+    fields(opt, (), tuple(DEFAULT)+('service_links','isolated_outputs','service_load','service_messages','service_readings','service_ratings','permit_pairs','open_priority','signal_devices','probe_series'))
+    if 'probe_series' in opt:
+        from .panel_family_screen import check_probe
+        check_probe(opt['probe_series'])
+    if 'signal_devices' in opt:
+        from .panel_annunciation import validate as check_signals
+        check_signals(opt['signal_devices'])
     if 'open_priority' in opt:
         from .panel_open_order import validate as check_order
         check_order(opt['open_priority'])
@@ -82,7 +88,7 @@ def expander(logic, hidden, *, include_supply=False):
 
 def choose_nodes(m, base, opt):
     logic = m['logic']
-    excluded = set()
+    excluded = set(m.get('signal_devices',{}))
     for item in m['external'].values():
         if item.get('expression'):
             excluded.update(F.names(parse(item['expression'])))

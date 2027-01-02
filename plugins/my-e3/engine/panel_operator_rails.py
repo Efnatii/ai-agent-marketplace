@@ -33,11 +33,20 @@ def split(model,lines,key,spec,origin,assigned,indirect,gate,*,circuits=None,con
         return assigned,indirect,{}
     additional={}
     for use in indirect:
-        if use['kind']!='no' or use['supply']==origin or use.get('branch')!='RESET':continue
+        if use['supply']==origin:continue
         output=use['load']
         rule=model['logic'].get(output,{})
         power=lines.get(use['supply'],{})
-        if (rule.get('behavior')!='hold' or rule.get('role')!='state'
+        abstract=(rule.get('behavior')=='hold' and use['kind']=='no' and use.get('branch')=='RESET')
+        sealed=(rule.get('behavior')=='latch' and use.get('branch')=='SET'
+                and _interrupts_latch(key,use,use['supply'],circuits,contacts))
+        if sealed:
+            # A prequalified holding circuit has a derived admission
+            # contact. Use its traced source, never a signal-name heuristic.
+            source=next((r['before'] for r in model.get('edge_seals',())
+                         if r['signal']==output and r['proof']['inductive'] and r['after']==rule),None)
+            if source:rule=source
+        if (not (abstract or sealed) or rule.get('role')!='state'
                 or not rule.get('critical') or rule.get('target')
                 or rule.get('supply')!=use['supply'] or not power.get('found')
                 or power.get('measurement') or not power.get('pair')

@@ -13,7 +13,7 @@ from .common import ROOT,digest,ensure
 from . import formula as F,formal
 from .panel_control import parse,query
 
-PASSES=('rail_gate','instrument','annunciator','feedback_rail','integral','distribution','side_indication','partition','dual_reset','self_hold','timer_poles','motor_contacts','ready_gate','share_ready','changeover_reset','changeover_feedback','common_monitor','rail_budget')
+PASSES=('rail_gate','instrument','annunciator','feedback_rail','integral','distribution','side_indication','partition','dual_reset','self_hold','timer_poles','motor_contacts','ready_gate','share_ready','changeover_reset','changeover_feedback','common_monitor','rail_budget','edge_seal','admission_contact','cascade_feedback')
 
 
 @lru_cache(None)
@@ -29,6 +29,9 @@ def validate(passes):
            and len(passes)==len(set(passes)),
            'Неизвестный или повторный способ реализации')
     ensure('share_ready' not in passes or 'ready_gate' in passes,'Общему разрешению нужна проверка фронта')
+    ensure('cascade_feedback' not in passes or 'feedback_rail' in passes,'Общему контролю нужно подтверждённое питание обратной связи')
+    ensure('edge_seal' not in passes or 'self_hold' in passes,'Для взвода нужны собственные контакты подхвата')
+    ensure('admission_contact' not in passes or 'edge_seal' in passes,'Общий допуск нужен для двух групп взвода')
     ensure('changeover_feedback' not in passes or 'changeover_reset' in passes,
            'Вторичная группа требует проверки установки и сброса')
     ensure('distribution' not in passes or 'integral' in passes,'Для распределения нужен профиль аппарата')
@@ -135,7 +138,7 @@ def instruments(m,feed,bank=None):
     return proposed
 
 
-def feedback_origins(m,feed,factors):
+def feedback_origins(m,feed,factors,*,cascade=False):
     """Retry a predicate on the declared measurement supply of *all* its inputs.
 
     This does not reassign an input, invent a source, or bridge rails.
@@ -143,14 +146,31 @@ def feedback_origins(m,feed,factors):
     All source combinations, including simultaneous loss, are still proved.
     """
     from .panel_ir import independent
-    from .panel_synthesis import plain
+    from .panel_synthesis import plain,expander
+    reusable=frozenset(k for k,q in m['logic'].items() if cascade and q.get('role')=='monitor'
+        and not q.get('supply') and q.get('behavior','comb')=='comb' and independent(m,k)
+        and not {'required','reset','load_ma','admit'}&set(q))
+    unfold=expander(m['logic'],reusable)
     result={}
     for name,use in sorted(factors.items()):
         q=m['logic'][name]
         if not independent(m,name) or q.get('supply') or q.get('behavior','comb')!='comb':continue
-        keys=sorted(F.names(plain(name,q)))
+        original=plain(name,q)
+        tree=unfold(original)
+        keys=sorted(F.names(tree))
         if not keys or any(m['inputs'].get(k,{}).get('kind')!='feedback' for k in keys):continue
         rails={m['inputs'][k].get('feedback_supply') for k in keys}
+        passive=[k for k in keys if not m['inputs'][k].get('feedback_supply')]
+        if cascade and passive and tree!=original:
+            # A mechanically linked aux contact can qualify the powered
+            # indication, but may never be its only assertion. Require every
+            # such input to be dry. Its physical route is checked by compare().
+            if any(m['inputs'][k].get('domain')!='DRY' or not m['inputs'][k].get('sensing')
+                   for k in passive):continue
+            off={k:z3.Bool(k) if k in passive else z3.BoolVal(False) for k in keys}
+            status,_=query(formal.expr(tree,off),off)
+            if status!='unsat':continue
+            rails.discard(None)
         if len(rails)!=1:continue
         source=next(iter(rails))
         if not source or source==use or not all(feed.get(t,{}).get('found') for t in (source,use)):continue
@@ -158,6 +178,9 @@ def feedback_origins(m,feed,factors):
         if set(feed[source]['pair']) & set(feed[use]['pair']):continue
         result[name]=dict(power=source,consumer=use,inputs=keys,
             requires=['isolation','response_time','common_loss'],confirmed=False)
+        if tree!=original:
+            result[name].update(cascade=True,passive=passive,
+                                nested=sorted(F.names(original)&reusable))
     return result
 
 

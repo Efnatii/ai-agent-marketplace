@@ -4,7 +4,7 @@ from .common import fields,string,number,ensure,integer
 FINDER='https://cdn.findernet.com/app/uploads/S55EN.pdf'
 EDITION='Finder 55 · IX-2026 · с. 4, 7, 14, 16'
 MIRROR={'no':'nc','nc':'no','co':'co'}
-DEFAULT_FAMILIES=('finder55','finder39','finder48')
+DEFAULT_FAMILIES=('finder55','finder39','finder48','finder7s')
 
 
 def contact_catalog(families):

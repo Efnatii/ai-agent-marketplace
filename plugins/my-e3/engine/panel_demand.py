@@ -31,10 +31,11 @@ def components(m,data):
             if inferred and actual.get('supply')==inferred and feed[inferred].get('found'):
                 rail=inferred
         if not rail:continue
-        if 'load_ma'in q or q.get('target') or q['role']=='indicator':
+        if key in m.get('signal_devices',{}) or 'load_ma'in q or q.get('target') or q['role']=='indicator':
             yield dict(id='LOAD.'+key,signal=key,kind='load',supply=rail,
                        invert=False,ma=q.get('load_ma'),pickup_ma=q.get('pickup_ma'),
                        pickup_ms=q.get('pickup_ms'),basis=q['refs'],verified=False,
+                       **({'annunciation':m['signal_devices'][key]} if key in m.get('signal_devices',{}) else {}),
                        direct_supply=not bool(q.get('supply')))
     for part in list(data.get('phase_monitors',()))+[
             x for x in data.get('shared_monitors',()) if x.get('auxiliary')]:

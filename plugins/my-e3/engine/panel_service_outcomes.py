@@ -37,6 +37,8 @@ def transmission(data):
 
 def measurements(data):
     yield from transmission(data)
+    from .panel_edge_seal import obligations as release_obligations
+    yield from release_obligations(data)
     rules = data.get('service_implications', {})
     motion = data.get('service_motion', {})
     response=data.get('service_response',{})

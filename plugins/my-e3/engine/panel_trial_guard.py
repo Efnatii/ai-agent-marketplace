@@ -109,7 +109,7 @@ def bind(it, answer):
             selected = project(anchor, choice['id'])
             rows.append(receipt(selected['editor']['intent'], selected['results'], choice['id']))
     from .panel_campaign import original
-    raw[STAGE] = dict(version=3, context=context(it), baseline=digest(original(it)), rows=rows)
+    raw[STAGE] = dict(version=4, context=context(it), baseline=digest(original(it)), rows=rows)
     return answer
 
 
@@ -122,6 +122,7 @@ def history(name, item):
     current=engine_hash()
     records = []
     prior_transfer=None
+    prior_holds=None
     available=None
     with st.opened(name) as db:
         for build, key, version in db.execute('SELECT d.build,d.key,b.engine FROM dependency d JOIN build b ON b.id=d.build WHERE d.stage=? ORDER BY d.build', (STAGE,)):
@@ -130,6 +131,7 @@ def history(name, item):
                    'Изменена запись проверенного варианта')
             if value['context'] == basis:
                 prior_transfer=build if value.get('version',0)==2 and value.get('baseline')==snapshot else None
+                prior_holds=build if value.get('version') in (2,3) and value.get('baseline')==snapshot else None
                 if version==current and value.get('baseline')==snapshot:
                     available=build
                 records.extend(dict(r, build=build, same_version=version==current) for r in value['rows'])
@@ -149,6 +151,25 @@ def history(name, item):
                     if result is False:
                         base['issues'][name]=dict(cause=digest([v['definition'],v['category'],v['signals']]),
                                                  witness=v['witness'],score=v['objective'])
+        if prior_holds is not None:
+            # Read only the matching base, not a trial. Recover missing
+            # *negative* observations from the old authenticated subrecords.
+            # No stage is rewritten and no old positive result is inferred.
+            base=next((r for r in reversed(records) if r['build']==prior_holds and r['variant']=='BASE'),None)
+            keys=dict(db.execute("SELECT stage,key FROM dependency WHERE build=? AND stage IN ('logic','cell_plan','service_motion')",(prior_holds,)))
+            if base and len(keys)==3:
+                from .panel_edge_seal import obligations
+                fields={}
+                for stage in ('logic','cell_plan'):
+                    obj=st.cache_get(db,keys[stage],stage)
+                    ensure(obj is not None and digest([PROFILE,stage,obj])==keys[stage],
+                           'Изменена предыдущая запись взвода')
+                    fields[stage]=obj
+                base['issues']=dict(base['issues'])
+                for target,status,v in obligations(fields):
+                    if status is False:
+                        base['issues'][target]=dict(cause=digest([v['definition'],v['category'],v['signals']]),
+                                                    witness=v['witness'],score=v['objective'])
     for r in records:
         r['cached']=r['build']==available and r['variant']!='BASE'
     return records

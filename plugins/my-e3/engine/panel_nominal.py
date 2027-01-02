@@ -6,7 +6,7 @@ replays a scenario nor reclassifies archived work as accepted.
 from .common import ensure
 from .panel_reader import page, header
 
-AREAS=('overview','selection','checks','functions','dependencies','sources','outlets','messages','readings','alarms',
+AREAS=('overview','family_screen','selection','checks','functions','dependencies','sources','outlets','messages','readings','alarms',
        'demand','currents','events','peaks','ratings','actuators','metering','indication','register','review','domain','transformers','ports','implications','overlaps','samples','release_windows','opposed','coil_supply','coil_mismatch','response')
 
 
@@ -49,10 +49,13 @@ def inspect(b,args):
               verification='revision_chain_and_bound_stages',whole_file_integrity=False,
               scope='nominal',manufacturing=False,physical_approval=False,excluded_as_passed=False,
               final_scope=scope.get('final_scope'))
+    if view=='family_screen':
+        from .panel_family_screen import screen
+        return dict(**header(b),**info,forecast=screen(b['editor']['intent'],d))
     if view=='overview':
         blocks=('operating_scope','rated_power','contracts','service_trace',
-                'service_motion','service_conditions','service_effects','service_currents',
-                'service_sources','service_pairs','service_metering','service_startup','service_register','service_domain','service_ct','service_ports','service_implications','service_energy','service_response','basis_queue','service_load','service_messages','service_readings','data_coupling','dial_check')
+                'service_motion','service_conditions','service_effects','service_currents','service_delivery',
+                'service_sources','service_pairs','service_metering','service_startup','service_register','service_domain','service_ct','service_ports','service_implications','service_static','service_energy','service_response','service_arrivals','service_endpoints','basis_queue','service_load','service_messages','service_readings','data_coupling','dial_check')
         return dict(**header(b),**info,source=newest['criterion'],actual=actual,excluded=out_of_scope(scope),
               periods=[{k:q[k] for k in ('id','title','kind','start','duration','counts')}
                        for q in periods(d).values()],observations={k:s[k]for k in blocks if k in s},
@@ -155,6 +158,14 @@ def inspect(b,args):
         ensure('service_implications' in d,'Нет сравнения условий со временем коммутации')
         observations=d['service_implications']
         items=observations['rows' if view=='implications' else 'intervals']
+        if view=='implications' and 'service_static' in d:
+            per_property={e['id']:e for e in d['service_static']['rows']}
+            items=[dict(z,instant=per_property.get(z['id'])) for z in items]
+            info.update(static=d['service_static']['summary'],static_scope=d['service_static']['scope'])
+        if view=='implications' and 'service_delivery' in d:
+            by_rule={e['id']:e for e in d['service_delivery']['rows']}
+            items=[dict(z,receiver=by_rule.get(z['id'])) for z in items]
+            info['delivery']=d['service_delivery']['summary']
         if view=='overlaps':
             items=[z for z in items if (not by_signal or by_signal in z['levels'])
                    and (not at or at==z['period'])]

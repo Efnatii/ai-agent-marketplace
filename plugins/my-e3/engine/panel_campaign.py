@@ -32,10 +32,33 @@ def prepared_ports(spec):
 
 
 def prepare(old,spec,source=None,proof=None):
-    fields(spec,('id','title'),('settings','logic','sensors','recompute','retention','dedicated_release','isolated_outputs','permit_pairs','add_passes','hold_permits','open_priority','position_group'))
+    fields(spec,('id','title'),('settings','logic','sensors','recompute','retention','dedicated_release','isolated_outputs','permit_pairs','add_passes','hold_permits','open_priority','position_group','signal_devices','probe_series'))
     rid(spec['id'])
     ensure(spec['id']!=BASE,'BASE зарезервирован за исходным решением')
     string(spec['title'],140)
+    if 'probe_series' in spec:
+        ensure(not set(spec)&{'settings','logic','sensors','recompute','retention'},
+               'При сравнении каталога сохраняйте условия, цепи и ограничения')
+        from .panel_family_screen import compare_only
+        rest={k:v for k,v in spec.items() if k!='probe_series'}
+        return compare_only(prepare(old,rest,source,proof) if set(rest)-{'id','title'} else original(old),
+                            spec['probe_series'])
+    if 'signal_devices' in spec:
+        ensure(not set(spec)&{'settings','logic','sensors','recompute','retention'},
+               'При подборе устройств сигнализации сохраняйте исходные условия')
+        rest={k:v for k,v in spec.items() if k!='signal_devices'}
+        item=deepcopy(original(old))
+        rules=deepcopy(item['settings'].get('synthesis',{}))
+        prior=rules.get('signal_devices',{})
+        from .panel_annunciation import validate as check_signals
+        check_signals(spec['signal_devices'])
+        ensure(not set(prior)&set(spec['signal_devices']),'У выхода уже есть нагрузка сигнализации')
+        rules['signal_devices']={**prior,**spec['signal_devices']}
+        configure(item,dict(synthesis=rules))
+        if set(rest)-{'id','title'}:return prepare(item,rest,source,proof)
+        from .panel_rules import join
+        join(item)
+        return item
     if 'position_group' in spec:
         ensure(set(spec)<={'id','title','dedicated_release','isolated_outputs','permit_pairs','add_passes','open_priority','position_group'},
                'Комплект положения проверяют отдельно от произвольных поправок')
@@ -247,6 +270,7 @@ def adopt(name,parent,note,impact,build_id,variant,identity,diagnostic=False):
     ensure(diagnostic or chosen['trial']['eligible'],
            'Ветка потеряла подтверждение либо не выполнила условия. Для отдельной доработки укажите diagnostic=true.')
     policy=next(r for r in old['study']['options'] if r['id']==variant)
+    ensure('probe_series' not in policy,'Для перехода к новой серии нужен отдельный допуск владельца')
     ensure('position_group' not in policy,'Альтернативный комплект положения доступен для сравнения')
     ensure('open_priority' not in policy and 'open_priority' not in policy.get('settings',{}).get('synthesis',{}),
            'Порядок возврата допуска проверяется в опытном варианте')
@@ -491,6 +515,10 @@ def compile_study(it,run,previous):
         other=profile(item,computed,key)
         delta=diff(reference,other)
         row.update(state='computed',metrics=metrics(other),**merits(delta,computed[0],request))
+        if 'probe_series' in spec:
+            row['eligible']=False
+            row['blocked_by'].append('catalogue_admission')
+            row['catalogue_estimate']=dict(spec['probe_series'],approved=False,selectable=False)
         if indicator:
             value=hardware_metrics(computed[2])[indicator]
             row['objective']=dict(metric=indicator,before=start_score,after=value)

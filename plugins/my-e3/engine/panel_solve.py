@@ -218,6 +218,11 @@ def _compute(it,run=None,previous=None,*,screen=None,inline=(),reuse=None,prior_
         totals['dry_port_plan']=len(results['dry_port_plan'])
         totals['declared_functions']=totals.get('declared_functions',len(m['logic']))-sum(
             x['derived'] for x in m['dry_port_plan'])
+    if m.get('edge_seals'):
+        results['edge_seals']=m['edge_seals']
+        totals['edge_seals']=len(m['edge_seals'])
+        totals['declared_functions']=totals.get('declared_functions',len(m['logic']))-sum(
+            len(x['derived']) for x in m['edge_seals'])
     if m.get('mechanisms'):
         results['mechanisms']=list(m['mechanisms'].values())
         totals['mechanisms']=dict(count=len(m['mechanisms']),declared_only=True,

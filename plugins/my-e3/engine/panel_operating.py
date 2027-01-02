@@ -308,6 +308,11 @@ def rated(it,m,b,ctrl,pack,run,d,t,proof):
     if obligations:=compare_implications(m,d):
         d['service_implications']=obligations
         t['service_implications']=obligations['summary']
+        from .panel_service_static import analyse as instantaneous
+        if static:=instantaneous(dict(d,logic=m['logic'])):
+            d['service_static']=static
+            t['service_static']=static['summary']
+            if static['summary']['counts'].get('replay_conflict'):t['passed']=False
         if any(q[k] for q in (obligations['summary']['actual'],obligations['summary']['reference'])
                for k in ('unresolved','mismatch')):t['passed']=False
     if d.get('service_energy') and d.get('service_motion'):
@@ -326,6 +331,11 @@ def rated(it,m,b,ctrl,pack,run,d,t,proof):
                 d['service_arrivals']=arrived
                 t['service_arrivals']=observed=arrived['summary']
                 if observed['orders']['failed'] or observed['response']['failed']:t['passed']=False
+        from .panel_service_delivery import analyse as observe_receivers
+        if delivery:=observe_receivers(d):
+            d['service_delivery']=delivery
+            t['service_delivery']=delivery['summary']
+            if delivery['summary']['status'].get('different'):t['passed']=False
     from .panel_service_ports import projection
     if edges:=projection(d):
         d['service_ports']=edges

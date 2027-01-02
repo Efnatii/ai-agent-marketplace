@@ -24,6 +24,11 @@ def inventory(opts,m):
                 voltage=val['rated'],ma=1000*val['current'],basis=r['source'],verified=bool(r.get('verified')))
     from .panel_contact_facts import enrich
     enrich(stock,opts)
+    if probe:=m.get('catalogue_estimate'):
+        ensure(probe.get('selectable') is False and probe.get('approved') is False and
+               opts.get('synthesis',{}).get('probe_series')==dict(family=probe['family'],source=probe['source']),
+               'Нельзя перенести результат прогнозного расчёта в рабочую сборку')
+        enrich(stock,dict(relay_series=[probe['family']]))
     ensure(set(opts.get('catalog',[]))<=set(stock),'В ограничении каталога есть неизвестные коды')
     ensure(set(opts.get('costs',{}))<=set(stock),'В прайс-листе есть неизвестные коды')
     return stock

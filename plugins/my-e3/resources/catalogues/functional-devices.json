@@ -13,6 +13,23 @@
       "scope": "Только гипотеза действия кнопки. Отдельно проверить комплектацию, среду и порядок ручного возврата."
     }
   ],
+  "audible_devices": [
+    {
+      "vendor": "Schneider Electric",
+      "article": "XB5KSB",
+      "type": "Harmony XB5",
+      "mains": ["AC", "DC"],
+      "ac_hz": [50, 60],
+      "rated_v": [21.6, 26.4],
+      "upper_ma": 28,
+      "cutout_mm": 22.5,
+      "dimensions_mm": [29, 29, 55],
+      "modes": ["continuous", "intermittent"],
+      "manual": "https://download.se.com/files?p_Doc_Ref=XB5KSB_DATASHEET_WW_en-WW&p_File_Name=XB5KSB_DATASHEET_WW_en-WW.pdf&p_enDocType=Product+Data+Sheet#page=1",
+      "sha256": "0bec986e11946fb51123efe86e95dae3b59d405411f8a2ba37c47e45be9bed44",
+      "scope": "Верхняя граница рабочего тока. Пусковой ток и исполнение подключения проверяются отдельно."
+    }
+  ],
   "pilot_lights": [
     {
       "vendor": "Eaton",
@@ -420,7 +437,8 @@
       "mount": "left_lower",
       "companions": {
         "left_upper": [
-          "357153"
+          "357153",
+          "357155"
         ],
         "right_lower": [
           "357149"

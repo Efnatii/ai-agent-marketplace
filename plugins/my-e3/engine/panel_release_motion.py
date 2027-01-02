@@ -21,9 +21,12 @@ def catalogue(m,duty,coil):
         for x in m['inputs'].values():
             if x.get('sensing')!=duty['id'] or x.get('observe') not in ('closed','open','tripped'):continue
             cards.add(m['resources'].get(x.get('contact_resource'),{}).get('article'))
-        known={code for slot in part.get('companions',{}).values() for code in slot}
+        slots=part.get('companions',{})
+        known={code for slot in slots.values() for code in slot}
+        chosen={key:sorted(cards.intersection(options)) for key,options in slots.items()}
+        fits=bool(cards) and cards<=known and all(len(options)<=1 for options in chosen.values())
         choices.append(dict(profile=part['article'],pins=part['pins'],slot=part['mount'],
-                fits_declared_aux=bool(cards) and cards<=known,service_v=VOLTAGES[domain],
+                fits_declared_aux=fits,selected_slots=chosen,service_v=VOLTAGES[domain],
                 opening_ms=part.get('opening_ms'),name=part['label'],manual=part['manual'],
                 dropout=part['release_pu'],reset_above=part['reset_above_pu'],
                 max_va_exclusive=part['max_va_exclusive'],approval=False))
