@@ -256,7 +256,10 @@
   letter-spacing:-.015em;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;transition:color .24s
 }
 #atlas .sv .sourceQuote{display:none}
-#atlas .sv .sourceEntry .sourcePick:focus-visible,#atlas .sv .sourceEntry .sourceJump:focus-visible{outline:1px solid var(--spot);outline-offset:2px}
+#atlas .sv .sourceEntry .sourceJump:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
+@media (forced-colors:active){
+  #atlas .sv .sourceEntry :is(.sourcePick,.sourceJump):focus-visible{outline:2px solid Highlight;outline-offset:2px}
+}
 #atlas .sv .sourceEntry .sourcePin{
   display:block;position:absolute;top:50%;left:0;translate:-50% -50%;width:7px;height:7px;flex:none;
   border-radius:50%;background:var(--muted);transition:background .3s,box-shadow .3s
@@ -652,6 +655,27 @@
 }
 @media(prefers-reduced-motion:reduce){
   #atlas .sv .results *{animation:none!important;transition:none!important}
+}
+
+/* У источника и у кнопки открытия разные точки фокуса. */
+@media (forced-colors:none){
+  #atlas .sv .sourceEntry .sourcePick:focus-visible{outline:none}
+  #atlas .sky .sourceFlow .sourceEntry .sourcePick:focus-visible .sourcePin{
+    outline:2px solid #e6f1ff;outline-offset:8px;box-shadow:0 0 0 6px #88adff59,0 0 18px 6px #83a3ff9c
+  }
+  #atlas .sky .sourcePick:focus-visible .sourceLabel strong{
+    text-decoration-line:underline;text-underline-offset:3px;text-decoration-color:#c7dcff
+  }
+  #atlas .print .sourceEntry .sourcePick:focus-visible .sourceNumber{
+    text-decoration:underline 2px;text-underline-offset:5px
+  }
+  #atlas .print .sourceEntry .sourcePick:focus-visible strong{
+    color:#922d12;text-decoration:underline;text-decoration-color:#c95432;text-underline-offset:3px
+  }
+  #atlas .desk .sourceEntry .sourcePick:focus-visible .sourceMini{
+    box-shadow:0 0 0 2px #fff,0 0 0 4px #2258da,0 10px 18px #245fdd21
+  }
+  #atlas .desk .sourcePick:focus-visible .sourceBy{color:#134bcc}
 }
 
 #atlas .sv .inspector .netProvider,#atlas .sv .inspector .netRow{
