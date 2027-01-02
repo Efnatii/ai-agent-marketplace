@@ -65,11 +65,13 @@ def realize(m,b,pack,ctrl,*,joint=None,plan_cache=None):
             verify_motor(data,nominal=m.get('operating_scope',{}).get('profile')=='nominal')
         data['separation']=separation(m,data)
         data.update(catalog(m,data))
+        data.update(report(m,data))
+        from .panel_timer_isolation import assign_inputs
+        assign_inputs(data,m.get('interval_arms',()))
         data.update(accounting(m,data))
         if data.get('diverse_release'):
             from .panel_dual_reset import certify
             certify(data)
-        data.update(report(m,data))
         from .panel_contact_window import evaluate as evaluate_limits
         data.update(evaluate_limits(m,data))
         if timer_poles:
@@ -120,6 +122,9 @@ def realize(m,b,pack,ctrl,*,joint=None,plan_cache=None):
     from .panel_portfolio import optimize,verify
     std=deepcopy(pack)
     complete(std)
+    if 'timer_input_load' in available:
+        ensure(std.get('timer_wiring'),'Нет входов с подтверждённой схемой подключения')
+        joint=dict(joint,timer_input_load=True)
     orders=m['settings'].get('synthesis',{}).get('open_priority')
     if orders:
         from .panel_open_order import links

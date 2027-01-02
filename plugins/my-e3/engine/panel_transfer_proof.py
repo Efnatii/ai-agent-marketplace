@@ -29,6 +29,7 @@ def prove(model,records):
     rows=[]
     known={}
     children={n:set()for n in model['logic']}
+    interval={r['signal']:r for r in model.get('interval_arms',())}
     for fr,to in model.get('arcs',[]):
         if fr in children:children[fr].add(to)
     def endpoints(n):
@@ -69,7 +70,20 @@ def prove(model,records):
         if mode!='comb':
             expected.update(cancel=z3.Not(allow),demand=demand)
             if edge:
-                expected['arm']=z3.And(power,z3.Not(raw))
+                if n in interval:
+                    from .panel_interval_arm import proof
+                    arm=interval[n]
+                    name=arm['ready']
+                    # The sole released level at the instrument is START.
+                    # Reprove that its rising edges encode the raw request
+                    # before applying this relation to the actual conductors.
+                    terms={k:model['logic'][k] for k in arm.get('permission',{})}
+                    result=proof(arm['before'],model['logic'][name],spec,name,terms)
+                    ensure(result['inductive'] and arm['after']==spec and arm['release']==model['logic'][name],
+                           'Схема взвода расходится с логикой команды '+n)
+                    expected['arm']=z3.And(power,z3.Not(demand))
+                else:
+                    expected['arm']=z3.And(power,z3.Not(raw))
             if mode in ('ton','qualify','watchdog'):
                 expected['value']=z3.And(demand,elapsed)
             elif mode=='tof':
@@ -140,6 +154,7 @@ def prove(model,records):
                 start=z3.And(actual,z3.Not(off))
                 checked.update(cancel=off,demand=start)
                 if edge:
+                    if n in interval and cell.get('raw')!=cell.get('start'):mismatch.append('interval_start')
                     direct=contact('TRIGGER') if cell.get('raw')!=cell.get('start') else actual
                     checked['arm']=z3.And(energized,z3.Not(direct))
                     start=z3.And(start,direct,ready)

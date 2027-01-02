@@ -1,12 +1,35 @@
 from unittest import TestCase
 import test_mcp
 from engine import formula as F
-from engine.panel_service_delivery import evaluate,literals,episodes
+from engine.panel_service_delivery import evaluate,literals,episodes,branch_value
 from engine.panel_service_cycle import audit
 from engine.panel_release_motion import catalogue
 
 
 class Delivery(TestCase):
+    def test_inline_path_is_not_a_lamp_and_another_path_can_feed_it(self):
+        probe=dict(rail='R',paths=[dict(owner='D',closes_on=False)],response=[])
+        load=dict(periods=[dict(period='V',start=2,until=5,conducting=True)])
+        for t,rail,lever,want in [(0,0,0,True),(1,1,0,True),(2,1,0,True),(3,1,1,False),(4,0,1,False)]:
+            self.assertIs(branch_value(probe,{'R':rail},{'D':lever},load,'V',t),want)
+        self.assertEqual([x['status'] for x in probe['response']],
+                         ['unpowered','lost','received','other_branch','backfeed'])
+        self.assertIsNone(branch_value(probe,{}, {},load,'V',8))
+
+    def test_pin_levels_do_not_prove_a_remote_response(self):
+        probe={'B':dict(kind='contact',status=None,continuity=True,points=['s','t'],
+                        destinations=[],issues=['recipient'])}
+        desired={'B':True}
+        frames=[(0,1,dict(B=False)),(1,3,dict(B=True))]
+        result=evaluate(frames,desired,probe)
+        self.assertTrue(result['terminal'])
+        self.assertEqual(result['terminal_at'],1)
+        self.assertIsNone(result['held'])
+        self.assertIsNone(result['arrived'])
+        self.assertFalse(evaluate(frames+[(3,4,dict(B=False))],desired,probe)['terminal'])
+        probe['B']['points'][1]='s'
+        self.assertIsNone(evaluate(frames,desired,probe)['terminal'])
+
     def test_zero_is_one_recipient_and_loss_before_end_is_reported(self):
         requirement=literals(F.parse('~A & B'))
         self.assertEqual(requirement,{'A':False,'B':True})

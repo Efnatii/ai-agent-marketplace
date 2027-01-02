@@ -99,6 +99,52 @@ def envelope(q,fragments,widths):
                 longest_free_mm=max((b-a for _,a,b in fragments),default=0)/1000)
 
 
+def fill_fragments(sizes,counts,rails,gap):
+    """Look for one exact certificate using bounded subset sums.
+
+    Prefer a balanced mix of sizes in each row. Preserve variety for later
+    rows by drawing pieces in order of the fraction already consumed.
+    Failure to find a witness is inconclusive and falls back to HiGHS.
+    """
+    from math import gcd
+    unit=gcd(*(s+gap for s in sizes))
+    free=[(r+gap)//unit for r in rails]
+    edges=[(s+gap)//unit for s in sizes]
+    volume=sum(w*n for w,n in zip(edges,counts))
+    if volume>sum(free):return False
+    if sum(counts)>2500 or max(free)>60000 or sum(free)*sum(counts)>120000000:return
+    for order in (sorted(range(len(rails)),key=free.__getitem__),
+                  sorted(range(len(rails)),key=free.__getitem__,reverse=True)):
+        for offset in (0.5,0.0,1.0):
+            left=counts.copy()
+            slack=sum(free)-volume
+            pattern=[[0]*len(sizes) for r in rails]
+            for row in order:
+                cap=free[row]
+                if not sum(left):return pattern
+                pieces=sorted(((n+offset)/count,i) for i,count in enumerate(left)
+                              for n in range(min(count,cap//edges[i])))
+                mask=(1<<(cap+1))-1
+                possible=1
+                trace=[]
+                for _,i in pieces:
+                    new=(possible<<edges[i])&mask&~possible
+                    if not new:continue
+                    trace.append((i,new))
+                    possible|=new
+                    if possible.bit_length()==cap+1:break
+                k=possible.bit_length()-1
+                slack-=cap-k
+                if slack<0:break
+                for i,reached in reversed(trace):
+                    if (reached>>k)&1:
+                        pattern[row][i]+=1
+                        left[i]-=1
+                        k-=edges[i]
+                ensure(k==0,'Не восстановлена целочисленная раскладка')
+            if not any(left):return pattern
+
+
 def packing(widths,rails,gap):
     """HiGHS count model. Verify every returned integer with exact lengths."""
     import numpy as np
@@ -122,12 +168,18 @@ def packing(widths,rails,gap):
     matrix=vstack([kron(csr_matrix(np.ones((1,n))),eye(d)),kron(eye(n),csr_matrix(lengths[None,:]))],format='csc')
     low=np.r_[quantities,np.zeros(n)]
     high=np.r_[quantities,[k+gap for k in rails]]
-    fit=milp(np.zeros(n*d),integrality=1,bounds=Bounds(0,np.tile(quantities,n)),
-             constraints=LinearConstraint(matrix,low,high),options={'node_limit':25000})
-    if fit.status==2:
-        return dict(fit=False,reason='Сумма укладывается, но разбивка по рядам невозможна',rows=[])
-    if fit.x is None:return dict(fit=None,reason='Поиск прерван без доказанного результата',rows=[])
-    array=fit.x.reshape(n,d)
+    array=fill_fragments(sizes,[widths[s] for s in sizes],rails,gap)
+    method='subset_sum'
+    if array is False:
+        return dict(fit=False,reason='Свободные остатки короче минимального шага раскладки',rows=[])
+    if array is None:
+        method='HiGHS'
+        fit=milp(np.zeros(n*d),integrality=1,bounds=Bounds(0,np.tile(quantities,n)),
+                 constraints=LinearConstraint(matrix,low,high),options={'node_limit':25000})
+        if fit.status==2:
+            return dict(fit=False,reason='Сумма укладывается, но разбивка по рядам невозможна',rows=[])
+        if fit.x is None:return dict(fit=None,reason='Поиск прерван без доказанного результата',rows=[])
+        array=fit.x.reshape(n,d)
     layout=[]
     used=Counter()
     for num,(limit,vec) in enumerate(zip(rails,array),1):
@@ -140,7 +192,7 @@ def packing(widths,rails,gap):
                            free_mm=(limit-occupied)/1000,
                            pieces=[dict(mm=s/1000,count=c)for s,c in counts.items()]))
     ensure(used==widths,'Количество аппаратов после распределения изменилось')
-    return dict(fit=True,reason='Известные габариты размещаются по длине',rows=layout)
+    return dict(fit=True,reason='Известные габариты размещаются по длине',method=method,rows=layout)
 
 
 def read(q,data):

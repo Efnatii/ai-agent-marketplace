@@ -195,6 +195,11 @@ def lower(m,b,ctrl,run=None,*,inline=(),reuse=None,factors=None,technology=None,
     # participate in the baseline, the optimization and the full replay.
     seal_enabled='self_hold' in m['settings'].get('synthesis',{}).get('technology',())
     release_poles={change['ready']:change['after'] for change in m.get('edge_seals',())}
+    # The interval start includes R. Reuse the upstream permission in
+    # the retention branch without consuming a second R pole.
+    release_poles.update({c['ready']:c['before'] for c in m.get('interval_arms',())})
+    held_by={c['ready']:next(iter(c['permission'])) for c in m.get('interval_arms',()) if c.get('permission')}
+    interval_inputs={c['signal'] for c in m.get('interval_arms',()) if c['proof']['inductive']}
     diverse=[]
     if 'dual_reset' in methods:
         from .panel_dual_reset import targets,synthesize,branches
@@ -299,7 +304,7 @@ def lower(m,b,ctrl,run=None,*,inline=(),reuse=None,factors=None,technology=None,
             final=('&',enabled,('|',request,n))
         legs=[('SET',final,'A.'+n)]
         raw_edge=replace(parse(q['expr'])) if q.get('behavior','comb')in ('hold','edge') else None
-        separate_edge=raw_edge is not None and raw_edge!=final
+        separate_edge=raw_edge is not None and raw_edge!=final and n not in interval_inputs
         if separate_edge:legs.append(('TRIGGER',raw_edge,'EDGE.'+n))
         if 'reset'in q and not seal:legs.append(('RESET',replace(parse(q['reset'])),'RESET.'+n))
         ok=True;start=len(points)
@@ -313,6 +318,7 @@ def lower(m,b,ctrl,run=None,*,inline=(),reuse=None,factors=None,technology=None,
                 original=release_poles[n]
                 gate=('!',parse(original['reset']))
                 if original.get('required'):gate=('&',gate,parse(original['required']))
+                if n in held_by:gate=held_by[n]
                 permitted=select(n,'HOLD_PERMIT',replace(gate))
                 t=('|',select(n,'RELEASE',request),('&',permitted,('no',n)))
             elif seal:
@@ -339,6 +345,8 @@ def lower(m,b,ctrl,run=None,*,inline=(),reuse=None,factors=None,technology=None,
     from .panel_edge_projection import pressed_taps
     pressed=pressed_taps(m,batch)
     selectors={}
+    from .panel_timer_isolation import input_candidates
+    local_inputs=input_candidates(m)
     if compact:
         selectors=compile_cells(m,batch,qualifiers,pressed,select,prove_network,byname,points,valid,
                                feedback='changeover_feedback' in methods)
@@ -347,7 +355,7 @@ def lower(m,b,ctrl,run=None,*,inline=(),reuse=None,factors=None,technology=None,
         if record['signal'] in selectors and record['branch'] in ('SET','RESET'):continue
         q=m['logic'][record['signal']]
         rail=record['supply']
-        allowed=record['signal'] not in sealed and rail!='DRY' and 'prefix'in m['settings']['passes'] and not (q.get('critical') or q.get('target')or
+        allowed=record['signal'] not in local_inputs and record['signal'] not in sealed and rail!='DRY' and 'prefix'in m['settings']['passes'] and not (q.get('critical') or q.get('target')or
                  q.get('group') or any(record['signal'] in x for x in m['settings'].get('separate',[])) or q.get('role')in ('command','trip','interlock','dry'))
         key=(rail,record['branch'],module_lookup.get(record['signal'],record['signal']) if allowed else record['signal'])
         if allowed:key=key+(q['role'],)

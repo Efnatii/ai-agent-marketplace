@@ -204,6 +204,13 @@ def rated(it,m,b,ctrl,pack,run,d,t,proof):
             from .panel_service_motion import replay
             d['service_motion']=replay(m,d)
             t['service_motion']=motion=d['service_motion']['summary']
+            from .panel_service_aperture import analyse as windows
+            if aperture:=windows(d):
+                d['service_aperture']=aperture
+                t['service_aperture']=aperture['summary']
+                from .panel_service_cause import analyse as early
+                d['service_cause']=early(m,d)
+                t['service_cause']=d['service_cause']['summary']
             if (motion['failed_checks'] or motion['unpaired'] or motion['missing_outputs']
                     or motion['linked_misses'] or motion['uncertain_movements'] or motion['order_issues']):t['passed']=False
             if not progress_trace['signals_missing']:
@@ -293,6 +300,11 @@ def rated(it,m,b,ctrl,pack,run,d,t,proof):
             if paths:=trace_origins(d):
                 t['service_sources']['paths']=paths
                 if paths['conflicts']:t['passed']=False
+        from .panel_service_poles import assemble as auxiliary_poles
+        if resolved:=auxiliary_poles(d):
+            d['service_poles']=resolved
+            t['service_poles']=resolved['summary']
+            if resolved['summary']['different']:t['passed']=False
         from .panel_service_domain import inspect as domain
         if boundary:=domain(d):
             d['service_domain']=boundary
@@ -335,7 +347,9 @@ def rated(it,m,b,ctrl,pack,run,d,t,proof):
         if delivery:=observe_receivers(d):
             d['service_delivery']=delivery
             t['service_delivery']=delivery['summary']
-            if delivery['summary']['status'].get('different'):t['passed']=False
+            if (delivery['summary']['status'].get('different') or delivery['summary']['response_errors']
+                    or delivery['summary']['terminal'].get('different')):
+                t['passed']=False
     from .panel_service_ports import projection
     if edges:=projection(d):
         d['service_ports']=edges

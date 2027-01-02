@@ -123,6 +123,10 @@ def topology(spec,stock,pack,*,blacklist=()):
     columns=[]
     jobs=[]
     denied=[]
+    input_contacts={}
+    if spec.get('timer_input_load'):
+        from .panel_timer_isolation import limits as input_limit
+        input_contacts={q['signal']:q for q in pack['timer_wiring']['rows']}
     def eligibility(group):
         any_approved=bool(group['options'] and group['options'][0].get('verified'))
         for row in group['considered']:
@@ -130,6 +134,10 @@ def topology(spec,stock,pack,*,blacklist=()):
             if row['denied'] or (group['key'],code) in blocked:continue
             c=stock[code]
             if any_approved and not c.get('verified'):continue
+            if input_contacts and any(input_limit(input_contacts[n],c)=='below'
+                   for n in group['consumers'] if n in input_contacts):
+                denied.append([group['key'],code])
+                continue
             w=pitch(bases,c)
             if w is None or c['ma'] is None:
                 denied.append([group['key'],code])

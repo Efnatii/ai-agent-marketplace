@@ -6,7 +6,7 @@ replays a scenario nor reclassifies archived work as accepted.
 from .common import ensure
 from .panel_reader import page, header
 
-AREAS=('overview','family_screen','selection','checks','functions','dependencies','sources','outlets','messages','readings','alarms',
+AREAS=('overview','family_screen','cause','selection','checks','functions','dependencies','sources','outlets','messages','readings','alarms',
        'demand','currents','events','peaks','ratings','actuators','metering','indication','register','review','domain','transformers','ports','implications','overlaps','samples','release_windows','opposed','coil_supply','coil_mismatch','response')
 
 
@@ -49,6 +49,9 @@ def inspect(b,args):
               verification='revision_chain_and_bound_stages',whole_file_integrity=False,
               scope='nominal',manufacturing=False,physical_approval=False,excluded_as_passed=False,
               final_scope=scope.get('final_scope'))
+    if view=='cause':
+        from .panel_service_cause import diagnostic
+        return dict(header(b),**info,diagnostic=diagnostic(b))
     if view=='family_screen':
         from .panel_family_screen import screen
         return dict(**header(b),**info,forecast=screen(b['editor']['intent'],d))

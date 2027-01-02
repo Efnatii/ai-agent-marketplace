@@ -13,7 +13,8 @@ from .common import ROOT,digest,ensure
 from . import formula as F,formal
 from .panel_control import parse,query
 
-PASSES=('rail_gate','instrument','annunciator','feedback_rail','integral','distribution','side_indication','partition','dual_reset','self_hold','timer_poles','motor_contacts','ready_gate','share_ready','changeover_reset','changeover_feedback','common_monitor','rail_budget','edge_seal','admission_contact','cascade_feedback')
+PASSES=('rail_gate','instrument','annunciator','feedback_rail','integral','distribution','side_indication','partition','dual_reset','self_hold','timer_poles','motor_contacts','ready_gate','share_ready','changeover_reset','changeover_feedback','common_monitor','rail_budget','edge_seal','admission_contact','cascade_feedback','timer_input_load','interval_arm')
+PASSES+=('interval_permit',)
 
 
 @lru_cache(None)
@@ -31,6 +32,8 @@ def validate(passes):
     ensure('share_ready' not in passes or 'ready_gate' in passes,'Общему разрешению нужна проверка фронта')
     ensure('cascade_feedback' not in passes or 'feedback_rail' in passes,'Общему контролю нужно подтверждённое питание обратной связи')
     ensure('edge_seal' not in passes or 'self_hold' in passes,'Для взвода нужны собственные контакты подхвата')
+    ensure('interval_arm' not in passes or 'self_hold' in passes,'Таймеру нужен физический контакт взвода')
+    ensure('interval_permit' not in passes or 'interval_arm' in passes,'Общий допуск требует независимого взвода таймера')
     ensure('admission_contact' not in passes or 'edge_seal' in passes,'Общий допуск нужен для двух групп взвода')
     ensure('changeover_feedback' not in passes or 'changeover_reset' in passes,
            'Вторичная группа требует проверки установки и сброса')

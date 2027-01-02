@@ -223,6 +223,10 @@ def _compute(it,run=None,previous=None,*,screen=None,inline=(),reuse=None,prior_
         totals['edge_seals']=len(m['edge_seals'])
         totals['declared_functions']=totals.get('declared_functions',len(m['logic']))-sum(
             len(x['derived']) for x in m['edge_seals'])
+    if m.get('interval_arms'):
+        results['interval_arms']=m['interval_arms']
+        totals['interval_arms']=len(m['interval_arms'])
+        totals['declared_functions']=totals.get('declared_functions',len(m['logic']))-len(m['interval_arms'])
     if m.get('mechanisms'):
         results['mechanisms']=list(m['mechanisms'].values())
         totals['mechanisms']=dict(count=len(m['mechanisms']),declared_only=True,
@@ -279,6 +283,12 @@ def _compute(it,run=None,previous=None,*,screen=None,inline=(),reuse=None,prior_
             totals['passed']=bool(totals['passed'] and not pack['allocation']['unmatched']
                                   and all(a['passed'] is True for a in pack['rail_choices']+pack['separation']))
             totals['contact_window']=pack['contact_window']
+            if 'timer_wiring' in pack:
+                io=totals['timer_wiring']=pack['timer_wiring']['summary']
+                if (not io['isolated'] or io['unresolved_output'] or io['missing_pin'] or io['thresholds'].get('below')
+                        or io['thresholds'].get('above') or io['thresholds'].get('reference')
+                        or io['thresholds'].get('unknown') or io['release_guard_required']):
+                    totals['passed']=False
             if pack.get('timer_switching'):
                 switches=pack['timer_switching']
                 totals['timer_switching']=dict(outputs=len(switches),

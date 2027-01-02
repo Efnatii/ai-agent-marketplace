@@ -1,5 +1,59 @@
 {
   "version": 1,
+  "signal_contact_data": [
+    {
+      "articles": ["7S.16.9.024.5420T","7S.16.8.230.5420T"],
+      "source": "https://cdn.findernet.com/app/uploads/T7S12_14_16TEN.pdf#page=3",
+      "sha256": "508ef5ced8a62e17e918b5d10161b7dbe2715f3704d353c9fb84c4887d330405",
+      "minimum_v": 5, "minimum_ma": 5, "minimum_mw": 60
+    },
+    {
+      "articles": ["2903330"],
+      "source": "https://www.phoenixcontact.com/en-us/products/relay-module-rif-1-rpt-ldp-24dc2x21au-2903330?type=pdf#page=5",
+      "test_points_v_ma": [[0.1,10],[24,1]],
+      "coating": "Au", "upper_dc_v": 36, "upper_ma": 50, "peak_ma": 50
+    },
+    {
+      "articles": ["2900306"],
+      "source": "https://www.phoenixcontact.com/en-gb/products/relay-module-plc-rpt-24dc21au-2900306?type=pdf#page=3",
+      "test_points_v_ma": [[0.1,10],[24,1]],
+      "coating": "Au", "upper_dc_v": 36, "upper_ma": 50, "peak_ma": 50
+    },
+    {
+      "articles": ["2908332"],
+      "source": "https://www.phoenixcontact.com/en-gb/products/relay-module-rif-2-rpt-ldp-24dc4x21-au-2908332?type=pdf#page=5",
+      "minimum_v": 0.012, "minimum_ma": 1
+    },
+    {
+      "articles": ["3SU1400-1AA10-1BA0","3SU1400-1AA10-1CA0","3SU1400-1AA10-1DA0","3SU1400-1AA10-1EA0"],
+      "source": "https://cache.industry.siemens.com/dl/files/462/107542462/att_859682/v1/manual_SIRIUS_ACT_3SU1_en-US.pdf#page=406",
+      "sha256": "6d67f675510a600aaa7cddcab2499cd45936bc0f9e4b80794762efebb65c0640",
+      "test_points_v_ma": [[5,1],[17,5]], "qualification": "switching_reliability"
+    }
+  ],
+  "timer_inputs": [
+    {
+      "articles": ["H5CC-A", "H5CC-AD", "H5CC-AS", "H5CC-ASD"],
+      "mode": "contact_npn",
+      "supply": {"negative": "1", "positive": "2"},
+      "common": "6",
+      "reset": "7",
+      "start": "8",
+      "unused_gate": "9",
+      "contact_output": {"common": "3", "no": "4", "nc": "5"},
+      "sink_output": {"emitter": "3", "collector": "4", "clamp": "5"},
+      "sink_articles": ["H5CC-AS", "H5CC-ASD"],
+      "approx_v": 14,
+      "approx_ma": 12,
+      "on_max_ohm": 1000,
+      "off_min_ohm": 100000,
+      "max_drop_v": 3,
+      "isolation": "basic",
+      "source": "https://assets.omron.eu/downloads/latest/datasheet/en/l220_h5cc_digital_timer_datasheet_en.pdf?v=1#page=9",
+      "sha256": "f61bbb2ade6bd3ea000f2a562bb800dee7327d61144c72c7b143a0edb2819063",
+      "pages": [5, 7, 9, 10, 22]
+    }
+  ],
   "maintained_trials": [
     {
       "family": "3SU1",

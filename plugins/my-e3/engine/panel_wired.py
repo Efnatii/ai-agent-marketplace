@@ -142,6 +142,10 @@ def conductor_check(m,pack,watch,compiled):
     timed=Counter()
     terminal_frames={}
     evaluated=set()
+    from .panel_timer_isolation import power_checked
+    for key,cell in time_outputs.items():
+        if ends[key].get('input_mode') and not power_checked(ends[key],cell,power[cell['supply']]):
+            mismatch('timer_pins',id=key,error='Назначение питания или клемм управления')
     for c in coils.values():
         src=power[c['supply']]
         if c['kind']=='timer_buffer':
@@ -156,7 +160,7 @@ def conductor_check(m,pack,watch,compiled):
             ok=p['supply']==src[0] and p['return_path']==src[1]and p['signal']==c['driver']and (p['gate']=='nc')==c['invert']
         elif c['kind']=='output':
             q=ends[c['driver']]
-            ok=q['source']==src[0] and c['start']==('MEM.'+q['signal'] if c['timed'] and q['signal'] not in sealed else q['request'])
+            ok=power_checked(q,time_outputs.get(q['signal'],{}),src) and c['start']==('MEM.'+q['signal'] if c['timed'] and q['signal'] not in sealed else q['request'])
         else:ok=c['start']==src[0]and c['supply']==c['driver']
         if not ok or c['back']!=src[1]or c['start']==c['back']:
             mismatch('return',id=c['id'],error='Цепь питания или возврат')
@@ -200,7 +204,8 @@ def conductor_check(m,pack,watch,compiled):
         for k,pos in anchors.items():
             if signal[k]:driven[get(pos)].add(pos)
         for q in ends.values():
-            if q['supply']=='DRY' and not q.get('supply_unassigned'):
+            if ((q['supply']=='DRY' and not q.get('supply_unassigned')) or
+                    (q.get('input_mode') and signal[q['supply']])):
                 driven[get(q['source'])].add(q['source'])
         for root,origins in driven.items():
             if len(origins)>1:mix[' + '.join(sorted(origins))]+=1

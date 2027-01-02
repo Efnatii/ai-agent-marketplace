@@ -388,6 +388,9 @@ def join(it, *, draft=False):
     if not draft and 'edge_seal' in it['settings'].get('synthesis',{}).get('technology',()):
         from .panel_edge_seal import prepare as prepare_poles
         d['edge_seals']=prepare_poles(d,modules,owners,it['settings'])
+    if not draft and 'interval_arm' in it['settings'].get('synthesis',{}).get('technology',()):
+        from .panel_interval_arm import prepare as qualify_interval
+        d['interval_arms']=qualify_interval(d,modules,owners,it['settings'])
     if 'probe_series' in it['settings'].get('synthesis',{}):
         proposal=it['settings']['synthesis']['probe_series']
         from .panel_family_screen import estimate_scope

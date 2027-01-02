@@ -96,12 +96,17 @@ class ReceiverScan:
         n=sum(c['steps'] for c in cases)
         for p in records:
             p['seen_both']=0<p['on']<p['frames']
-            p['consistent']=(False if p['ambiguous'] or p['different'] else
-                 None if p['issues'] or not n or p['frames']!=n else True)
+            # A bare pair can be probed at the two internal limits of the
+            # assembly. This says nothing about the remote receiver.
+            p['continuity']=(False if p['ambiguous'] or p['different'] else
+                 None if set(p['issues'])-{'recipient'} or not n or p['frames']!=n else True)
+            p['consistent']=None if p['issues'] and p['continuity'] is True else p['continuity']
         counts=Counter(r['consistent'] for r in records)
         stats=dict(points=len(records),loads=sum(r['type']=='supply' for r in records),
               dry=sum(r['type']=='contact' for r in records),frames=n,periods=len(cases),
               comparisons=sum(r['frames'] for r in records),both=sum(r['seen_both'] for r in records),
+              traceable=sum(r['continuity'] is True for r in records),
+              open_pairs=[r['signal'] for r in records if r['issues']==['recipient'] and r['type']=='contact'],
               matched=counts[True],failed=counts[False],missing=counts[None],
               different=sum(r['different'] for r in records),ambiguous=sum(r['ambiguous'] for r in records),
               protected=sum(r['protected'] for r in records),approval=False)
