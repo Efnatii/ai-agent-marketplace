@@ -1157,7 +1157,9 @@ const serviceBoard=(()=>{
  function receiverBoard(){
    const data=D.service_response,links=D.service_links?.rows||[],s=data.summary;
    const modes=[['commands','Открытие и возврат'],['edges','Смена уровня'],['points','Реакция получателя'],
-     ...(links.length?[['poles','Контакт в цепи']]:[])];
+     ...(links.length?[['poles','Контакт в цепи']]:[]),
+     ...(D.service_endpoints?[['ends','Нагрузка и контакты'],['openEnds','Нет получателя']]:[]),
+     ...(D.service_arrivals?[['atDevice','На аппарате'],['atChange','После задержки']]:[])];
    const filter=modes.find(([k])=>k===opts.ratedEvent)?.[0]||modes[0][0];
    setbar(modeBar()+combo('ratedEvent',modes,filter,'Ход команды')+spacer+
      chip(M.operating.criterion,'basis',M.operating.criterion)+inp('Команда, контакт, аппарат'));
@@ -1167,6 +1169,47 @@ const serviceBoard=(()=>{
    const status=(v,why)=>v==null?sub('Нет данных'):v?pill('Совпало','info'):pill('Проверить','bad')+(why?.length?' '+str(why.join(' · ')):'');
    const grid=(rows,cols,item,note,counts=[])=>sheet(div(stats([['Режим','Номинальный'],...counts])+
      page(rows,cols,item,40),'ratedRows ratedResponse'),note);
+   if(filter==='ends'||filter==='openEnds'){
+     const points=D.service_endpoints,q=points.summary;
+     const rows=points.rows.filter(r=>(filter!=='openEnds'||r.issues.includes('recipient'))&&
+       match([r.signal,r.supply,r.supply_node,r.end,r.loads,r.refs,r.issues]));
+     const trace=r=>{
+       const tracks=points.cases||[],max=Math.max(1,...tracks.map(t=>t.duration));
+       return '<svg role="img" class="delayTime" viewBox="0 0 220 24" aria-label="Активные участки по опытам">'+
+        tracks.map((a,i)=>{
+          const y=i*24/tracks.length,h=Math.max(1,19/tracks.length);
+          return '<rect class="base" y="'+y+'" width="'+(220*a.duration/max)+'" height="'+h+'"/>'+
+             r.periods.filter(t=>t.period===a.period&&t.conducting).map(t=>'<rect class="before" y="'+y+'" height="'+h+
+             '" x="'+(220*t.start/max)+'" width="'+Math.max(.9,220*(t.until-t.start)/max)+'"><title>'+
+             str(t.period+' · '+t.start+'–'+t.until+' мс')+'</title></rect>').join('');
+        }).join('')+'</svg>';
+     };
+     return grid(rows,['Функция','Источник','Выход','Возврат','Получатель','Активные интервалы','Уровни','Сверка'],
+       r=>tr([name(r.signal),mono(r.supply_node||'—'),mono(r.end||'—'),r.type==='contact'?sub('Сухой контакт'):mono(r.back||'—'),
+         r.loads.length?mono(r.loads.join(' · ')):pill('Нет получателя','warn'),trace(r),
+         mono(!r.frames?'—':r.seen_both?'0 ↔ 1':r.on?'1':'0'),status(r.consistent)]),
+       'Для нагрузки проверены питание и возврат. Для сухой пары проверена проводимость. Полосы показывают включённое состояние по каждому опыту.',
+       [['Нагрузки',q.loads],['Сухие пары',q.dry],['Оба уровня',q.both],['Без подтверждения',q.missing],['Расхождения',q.failed]]);
+   }
+   if(filter==='atDevice'){
+     const a=D.service_arrivals,stat=a.summary.orders;
+     const rows=a.orders.filter(q=>match([q.trip,q.permit,q.duty,q.witness?.contact,q.witness?.interlock]));
+     return grid(rows,['Привод','Команда','Контакт','Зажимы','Начало, мс','Конец, мс','Катушка','Возврат, мс','Зазор, мс','Сверка'],
+       r=>{const w=r.witness;return tr([mono(r.duty),name(r.trip),mono(w?.contact||'—'),mono(w?w.ref+' → '+w.output:'—'),
+         time(w?.start),time(w?.end),name(r.permit),time(w?.restore),time(w?.delta),status(r.matched)])},
+       'Время от начала опыта. До снятия команды цепь катушки должна оставаться разомкнутой. Использованы расчётные времена.',
+       [['Проверено',stat.total],['Совпало',stat.matched],['Нет данных',stat.unknown],['Расхождения',stat.failed]]);
+   }
+   if(filter==='atChange'){
+     const a=D.service_arrivals,stat=a.summary.response;
+     const rows=a.rows.filter(q=>match([q.properties,q.period,q.recipients,q.peers,q.windows.map(w=>w.signal)]));
+     return grid(rows,['Условие','Опыт','Начало, мс','Реакция, мс','Задержка, мс','Выход','Получатель','Сверка'],
+       r=>tr([mono(r.properties[0]+(r.properties.length>1?' +'+(r.properties.length-1):'')),mono(r.period),
+         time(r.at),time(r.settled),time(r.settled==null?null:r.settled-r.at),r.windows.map(q=>name(q.signal)).join(' ')||mono('—'),
+         mono(r.recipients.join(' · ')||'—'),status(r.matched)]),
+       'Задержка от воздействия до смены уровня на выходе щита. Время реакции внешнего аппарата сюда не входит.',
+       [['Группы',stat.total],['Совпало',stat.matched],['Нет данных',stat.unknown],['Расхождения',stat.failed]]);
+   }
    if(filter==='poles'){
      const rows=links.flatMap(r=>(r.circuit.poles||[]).map(p=>({r,p}))).filter(({r,p})=>match([r.source,r.sink,p.owner,p.contact,p.pins,r.power,r.circuit.source_net,r.circuit.receiver_net]));
      return grid(rows,['Условие','Питание','Сеть','Аппарат','Выводы','Контакт','Сеть приёмника','Получатель','Время, мс','До, мс'],

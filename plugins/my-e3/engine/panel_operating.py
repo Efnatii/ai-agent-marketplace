@@ -321,6 +321,11 @@ def rated(it,m,b,ctrl,pack,run,d,t,proof):
             t['service_response']=response['summary']
             if response['summary']['order_matched'] is False or response['summary']['chains']['failed']:
                 t['passed']=False
+            from .panel_service_endpoints import timing
+            if arrived:=timing(d):
+                d['service_arrivals']=arrived
+                t['service_arrivals']=observed=arrived['summary']
+                if observed['orders']['failed'] or observed['response']['failed']:t['passed']=False
     from .panel_service_ports import projection
     if edges:=projection(d):
         d['service_ports']=edges

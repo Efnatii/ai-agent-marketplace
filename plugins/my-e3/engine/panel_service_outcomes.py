@@ -10,8 +10,10 @@ from .common import digest
 
 def transmission(data):
     """A stable witness for a single terminal obligation (independent of page or equipment tag)."""
-    for row in data.get('transfer_proof',{}).get('rows',()):
-        if row.get('kind') in ('analog','inline'):continue
+    rows=data.get('transfer_proof',{}).get('rows',())
+    proven={r['signal'] for r in rows if r.get('closed') is True and r.get('passed') is True}
+    for row in rows:
+        if row.get('kind')=='analog':continue
         n=row['signal']
         terms=(row.get('when') or {}).get('terms',())
         parents={v[k] for v in terms for k in ('input','supply')}
@@ -20,6 +22,13 @@ def transmission(data):
                      false_rails=sorted(p['supply'] for p in terms if env.get(p['supply']) is False),
                      conditions=list(terms),status=row['status'])
         result=None if row['status']=='unknown' else row['passed']
+        if row.get('kind')=='inline':
+            # No standalone pole is expected for an expression substituted into
+            # all its consumers. Proof is per retained endpoint, never by name.
+            ends=sorted(set(row.get('consumers',())))
+            witness['destinations']=ends
+            result=(True if ends and n not in ends and row.get('uses_proved') is True
+                    and all(q in proven for q in ends) else None)
         yield 'nominal.transfer.'+n,result,dict(first=witness,category='hardware',
             signals=[n]+sorted(parents-{n}),refs=data.get('logic',{}).get(n,{}).get('refs',[]),
             witness=digest([n,witness]),definition=digest(['local-transfer',n]),

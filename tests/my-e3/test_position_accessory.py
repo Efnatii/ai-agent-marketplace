@@ -8,6 +8,18 @@ from engine.panel_campaign import module_edits,restore_modules,checked_edits
 
 
 class SavedTrial(TestCase):
+    def test_mapped_expression_requires_every_consumer(self):
+        root=dict(kind='inline',signal='S',consumers=['A','B'],status='inline',passed=None,uses_proved=True)
+        a=dict(kind='poles',signal='A',closed=True,status='unsat',passed=True)
+        b=dict(a,signal='B')
+        def proved(*rows):
+            return next(measurements(dict(transfer_proof=dict(rows=list(rows)))))[1]
+        self.assertIs(proved(root,a,b),True)
+        self.assertIsNone(proved(root,a))
+        self.assertIsNone(proved(root,a,dict(b,closed=False)))
+        self.assertIsNone(proved(dict(root,consumers=[]),a,b))
+        self.assertIsNone(proved(dict(root,uses_proved=False),a,b))
+
     def test_reopen_device_and_its_groups(self):
         old=dict(modules=[dict(logic={'CMD':{'expr':'P0'}},inputs={},
                                resources=[dict(id='C0',article='A'),dict(id='C1',article='A')])])
