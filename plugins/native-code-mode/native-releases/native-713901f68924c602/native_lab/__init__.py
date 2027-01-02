@@ -3,7 +3,7 @@ import atexit,base64,contextlib,hashlib,importlib.metadata,json,os,sys,tempfile,
 from pathlib import Path
 from .store import Vault,clean,text,jsonbytes,integer,digest,name
 from .objects import object_op,table_op
-VERSION='1.0.61'
+VERSION='1.0.62'
 _INSTALL_GROUPS={
     'tables':frozenset(('duckdb','numpy','pyarrow','openpyxl','et_xmlfile')),
     'readers':frozenset(('PIL','pymupdf','pypdf','docx','bs4','lxml','pymupdf4llm','onnxruntime')),

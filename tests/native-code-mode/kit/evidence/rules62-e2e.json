@@ -1,0 +1,96 @@
+{
+  "version": "1.0.62",
+  "inventory": "4a94348f6fb6b64e5cea10c7f0ed4c547d81b08d6f9c9a3eeb8e81f3abcf2fb3",
+  "steps": [
+    {
+      "action": "install",
+      "version": "1.0.62",
+      "advice": "add",
+      "registered": 1,
+      "unchanged": true,
+      "alreadyInstalled": false
+    },
+    {
+      "action": "rollback",
+      "version": null,
+      "advice": null,
+      "registered": null,
+      "unchanged": true,
+      "alreadyInstalled": false
+    },
+    {
+      "action": "install",
+      "version": "1.0.61",
+      "advice": "add",
+      "registered": 1,
+      "unchanged": true,
+      "alreadyInstalled": false
+    },
+    {
+      "action": "install",
+      "version": "1.0.62",
+      "advice": "current",
+      "registered": 1,
+      "unchanged": true,
+      "alreadyInstalled": false
+    },
+    {
+      "action": "install",
+      "version": "1.0.62",
+      "advice": "current",
+      "registered": 1,
+      "unchanged": true,
+      "alreadyInstalled": true
+    },
+    {
+      "action": "verify",
+      "version": "1.0.62",
+      "advice": null,
+      "registered": 1,
+      "unchanged": true,
+      "alreadyInstalled": false
+    },
+    {
+      "action": "rollback",
+      "version": null,
+      "advice": null,
+      "registered": null,
+      "unchanged": true,
+      "alreadyInstalled": false
+    },
+    {
+      "action": "verify",
+      "version": "1.0.61",
+      "advice": null,
+      "registered": 1,
+      "unchanged": true,
+      "alreadyInstalled": false
+    }
+  ],
+  "provider": "loopback fixture",
+  "external_requests": 0,
+  "panel": "current",
+  "active": "native-713901f68924c602",
+  "op_count": 47,
+  "edits": 9,
+  "missing": [],
+  "instructions_received": true,
+  "selection_ok": true,
+  "versions_ok": true,
+  "parsed": true,
+  "inspection": true,
+  "wrong_branch_refused": true,
+  "unchanged_source": true,
+  "tool_calls": 7,
+  "terminal": false,
+  "selection": "table.diff",
+  "corrected": [
+    10,
+    15,
+    21
+  ],
+  "live_model": false,
+  "errors": 0,
+  "rollback": true,
+  "passed": true
+}

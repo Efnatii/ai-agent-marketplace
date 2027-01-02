@@ -1,0 +1,502 @@
+{
+  "tag": "native-713901f68924c602",
+  "mode": "batch",
+  "digest": "49ff4a06763c4c7eb7e83f9d85ab73a67a625de8e2860186f630343b6ea83af0",
+  "rows": [
+    {
+      "id": "E01",
+      "actual": "edit.apply:yes",
+      "ok": true,
+      "groupMs": 86.687
+    },
+    {
+      "id": "E02",
+      "actual": "edit.apply:yes",
+      "ok": true
+    },
+    {
+      "id": "E03",
+      "actual": "edit.apply:no",
+      "ok": true
+    },
+    {
+      "id": "E04",
+      "actual": "edit.apply:no",
+      "ok": true
+    },
+    {
+      "id": "E05",
+      "actual": "edit.apply:no",
+      "ok": true
+    },
+    {
+      "id": "E06",
+      "actual": "edit.apply:yes",
+      "ok": true
+    },
+    {
+      "id": "E07",
+      "actual": "edit.rerun:yes",
+      "ok": true
+    },
+    {
+      "id": "E08",
+      "actual": "edit.rerun:yes",
+      "ok": true
+    },
+    {
+      "id": "E09",
+      "actual": "edit.history:no",
+      "ok": true
+    },
+    {
+      "id": "E10",
+      "actual": "edit.find:no",
+      "ok": true
+    },
+    {
+      "id": "E11",
+      "actual": "edit.show:no",
+      "ok": true
+    },
+    {
+      "id": "E12",
+      "actual": "edit.diff:no",
+      "ok": true
+    },
+    {
+      "id": "E13",
+      "actual": "edit.fork:no",
+      "ok": true,
+      "groupMs": 136.934
+    },
+    {
+      "id": "E14",
+      "actual": "edit.rollback:no",
+      "ok": true
+    },
+    {
+      "id": "E15",
+      "actual": "edit.export:no",
+      "ok": true
+    },
+    {
+      "id": "E16",
+      "actual": "edit.export:no",
+      "ok": true
+    },
+    {
+      "id": "E17",
+      "actual": "save_source",
+      "ok": true
+    },
+    {
+      "id": "E18",
+      "actual": "save_source",
+      "ok": true
+    },
+    {
+      "id": "E19",
+      "actual": "sourceText",
+      "ok": true
+    },
+    {
+      "id": "E20",
+      "actual": "apply_patch",
+      "ok": true
+    },
+    {
+      "id": "E21",
+      "actual": "script_path",
+      "ok": true
+    },
+    {
+      "id": "E22",
+      "actual": "mode.isolated",
+      "ok": true
+    },
+    {
+      "id": "E23",
+      "actual": "mode.detached",
+      "ok": true
+    },
+    {
+      "id": "E24",
+      "actual": "session_id",
+      "ok": true
+    },
+    {
+      "id": "J01",
+      "actual": "job_id",
+      "ok": true,
+      "groupMs": 2.976
+    },
+    {
+      "id": "J02",
+      "actual": "job_ids",
+      "ok": true
+    },
+    {
+      "id": "J03",
+      "actual": "job_ids",
+      "ok": true
+    },
+    {
+      "id": "J04",
+      "actual": "exec_job",
+      "ok": true
+    },
+    {
+      "id": "J05",
+      "actual": "exec_wait",
+      "ok": true
+    },
+    {
+      "id": "J06",
+      "actual": "job_id",
+      "ok": true
+    },
+    {
+      "id": "J07",
+      "actual": "job_id",
+      "ok": true
+    },
+    {
+      "id": "J08",
+      "actual": "job_id",
+      "ok": true
+    },
+    {
+      "id": "J09",
+      "actual": "job_id",
+      "ok": true
+    },
+    {
+      "id": "J10",
+      "actual": "values.capture",
+      "ok": true
+    },
+    {
+      "id": "J11",
+      "actual": "values.capture",
+      "ok": true
+    },
+    {
+      "id": "J12",
+      "actual": "clarify",
+      "ok": true
+    },
+    {
+      "id": "V01",
+      "actual": "values.list",
+      "ok": true,
+      "groupMs": 24.428
+    },
+    {
+      "id": "V02",
+      "actual": "values.put",
+      "ok": true
+    },
+    {
+      "id": "V03",
+      "actual": "values.read",
+      "ok": true
+    },
+    {
+      "id": "V04",
+      "actual": "values.drop",
+      "ok": true
+    },
+    {
+      "id": "V05",
+      "actual": "load_parts",
+      "ok": true
+    },
+    {
+      "id": "V06",
+      "actual": "load_versions",
+      "ok": true
+    },
+    {
+      "id": "V07",
+      "actual": "load_values",
+      "ok": true
+    },
+    {
+      "id": "V08",
+      "actual": "save_as",
+      "ok": true
+    },
+    {
+      "id": "V09",
+      "actual": "if_version",
+      "ok": true
+    },
+    {
+      "id": "V10",
+      "actual": "session_id",
+      "ok": true
+    },
+    {
+      "id": "V11",
+      "actual": "snapshot.save",
+      "ok": true
+    },
+    {
+      "id": "V12",
+      "actual": "snapshot.load",
+      "ok": true
+    },
+    {
+      "id": "V13",
+      "actual": "snapshot.watch",
+      "ok": true,
+      "groupMs": 46.004
+    },
+    {
+      "id": "V14",
+      "actual": "snapshot.unwatch",
+      "ok": true
+    },
+    {
+      "id": "D01",
+      "actual": "object.info",
+      "ok": true
+    },
+    {
+      "id": "D02",
+      "actual": "object.list",
+      "ok": true
+    },
+    {
+      "id": "D03",
+      "actual": "object.page",
+      "ok": true
+    },
+    {
+      "id": "D04",
+      "actual": "object.trace",
+      "ok": true
+    },
+    {
+      "id": "D05",
+      "actual": "object.fork",
+      "ok": true
+    },
+    {
+      "id": "D06",
+      "actual": "object.restore",
+      "ok": true
+    },
+    {
+      "id": "D07",
+      "actual": "table.page",
+      "ok": true
+    },
+    {
+      "id": "D08",
+      "actual": "table.diff",
+      "ok": true
+    },
+    {
+      "id": "D09",
+      "actual": "table.check",
+      "ok": true
+    },
+    {
+      "id": "D10",
+      "actual": "query",
+      "ok": true
+    },
+    {
+      "id": "D11",
+      "actual": "calc.total",
+      "ok": true,
+      "groupMs": 26.984
+    },
+    {
+      "id": "D12",
+      "actual": "calc.update",
+      "ok": true
+    },
+    {
+      "id": "D13",
+      "actual": "calc.page",
+      "ok": true
+    },
+    {
+      "id": "D14",
+      "actual": "engineering.check",
+      "ok": true
+    },
+    {
+      "id": "R01",
+      "actual": "recipe.search",
+      "ok": true
+    },
+    {
+      "id": "R02",
+      "actual": "recipe.plan",
+      "ok": true
+    },
+    {
+      "id": "R03",
+      "actual": "recipe.parameters",
+      "ok": true
+    },
+    {
+      "id": "R04",
+      "actual": "recipe.impact",
+      "ok": true
+    },
+    {
+      "id": "R05",
+      "actual": "recipe.test",
+      "ok": true
+    },
+    {
+      "id": "R06",
+      "actual": "recipe.resume",
+      "ok": true
+    },
+    {
+      "id": "R07",
+      "actual": "recipe.export",
+      "ok": true
+    },
+    {
+      "id": "R08",
+      "actual": "recipe.import",
+      "ok": true
+    },
+    {
+      "id": "R09",
+      "actual": "checkpoint.get",
+      "ok": true,
+      "groupMs": 108.375
+    },
+    {
+      "id": "R10",
+      "actual": "checkpoint.put",
+      "ok": true
+    },
+    {
+      "id": "I01",
+      "actual": "document.read",
+      "ok": true
+    },
+    {
+      "id": "I02",
+      "actual": "document.verify",
+      "ok": true
+    },
+    {
+      "id": "I03",
+      "actual": "document.diff",
+      "ok": true
+    },
+    {
+      "id": "I04",
+      "actual": "index.search",
+      "ok": true
+    },
+    {
+      "id": "I05",
+      "actual": "index.source",
+      "ok": true
+    },
+    {
+      "id": "I06",
+      "actual": "index.impact",
+      "ok": true
+    },
+    {
+      "id": "I07",
+      "actual": "index.update",
+      "ok": true
+    },
+    {
+      "id": "B01",
+      "actual": "node/playwright/isolated",
+      "ok": true
+    },
+    {
+      "id": "B02",
+      "actual": "node/playwright/isolated",
+      "ok": true
+    },
+    {
+      "id": "B03",
+      "actual": "node/playwright/isolated",
+      "ok": true
+    },
+    {
+      "id": "B04",
+      "actual": "node/playwright/isolated",
+      "ok": true,
+      "groupMs": 58.375
+    },
+    {
+      "id": "B05",
+      "actual": "node/acorn",
+      "ok": true
+    },
+    {
+      "id": "B06",
+      "actual": "sourceText",
+      "ok": true
+    },
+    {
+      "id": "B07",
+      "actual": "answer",
+      "ok": true
+    },
+    {
+      "id": "B08",
+      "actual": "code_mode",
+      "ok": true
+    },
+    {
+      "id": "B09",
+      "actual": "service_mcp",
+      "ok": true
+    },
+    {
+      "id": "B10",
+      "actual": "clarify",
+      "ok": true
+    },
+    {
+      "id": "B11",
+      "actual": "doctor",
+      "ok": true
+    },
+    {
+      "id": "B12",
+      "actual": "profile",
+      "ok": true
+    },
+    {
+      "id": "B13",
+      "actual": "js_reset",
+      "ok": true
+    },
+    {
+      "id": "B14",
+      "actual": "exec_session_reset",
+      "ok": true
+    },
+    {
+      "id": "B15",
+      "actual": "view",
+      "ok": true
+    },
+    {
+      "id": "B16",
+      "actual": "native_settings",
+      "ok": true,
+      "groupMs": 0.51
+    }
+  ],
+  "passed": 97
+}

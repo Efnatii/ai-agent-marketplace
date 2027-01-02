@@ -1,7 +1,7 @@
 // A project is an explicit dependency root. Its path grants no authority and is
 // never interpreted as activation code. Do not read .env, rc files or scripts.
 import path from 'node:path';
-import {nativeScriptLanguage} from './native-inline-routing.mjs';
+import {nativeScriptLanguage,extraLanguages} from './native-inline-routing.mjs';
 const p=path.win32;
 const own=(o,k)=>Object.hasOwn(o,k);
 export function sharedDriveSearch(value,cwd,request) {
@@ -87,7 +87,8 @@ export function readProjectRequest(input,auth){
     const item=typeof row==='string'?{query:row}:row;
     if(!item||typeof item!=='object'||Object.keys(item).some(k=>k!=='query'&&k!=='language')||
        typeof item.query!=='string'||!item.query.trim()||item.query.length>256||/[\p{C}\u2028\u2029]/u.test(item.query)||
-       item.language!==undefined&&!['node','js','javascript','powershell','python','bun','ts','typescript'].includes(item.language))
+       item.language!==undefined&&!['node','js','javascript','powershell','python','bun','ts','typescript'].includes(item.language)&&
+         !extraLanguages.includes(item.language))
       throw Error('Укажите задачу до 256 знаков и, если нужно, одну из сред проекта.');
     return {query:item.query,language:item.language};
   });
@@ -95,7 +96,16 @@ export function readProjectRequest(input,auth){
 }
 // A local package cannot replace a direct command, a host tool or a Native
 // operation. Use this same rule before probing and when merging a mixed batch.
-export const projectCannotOverride=row=>!!(row.hostTool||row.route||row.selection?.kind==='operation'||
+function exactCandidate(row) {
+  return row.field?.projectCandidate??row.selection?.projectCandidate??
+    (row.selection?.kind==='library'&&row.selection.name&&row.selection.advice?row.selection:undefined);
+}
+export function projectQuery(request,row) {
+  const tool=row&&exactCandidate(row);
+  return tool?{query:tool.name,language:tool.language}:request;
+}
+export const projectCannotOverride=row=>!exactCandidate(row)&&!!(row.hostTool||row.route||row.selection?.kind==='operation'||
+  row.selection?.advice&&row.selection.kind==='runtime'||
   row.selection?.kind==='program'||row.selection?.check==='doctor'||row.selection?.file===true||
   row.field&&!row.selection&&(row.field.sourceText||row.field.pathRequired||row.field.ambiguousScript||
     !(row.field.name==='project'&&row.field.packageLookup)&&
@@ -128,10 +138,11 @@ export function useProjectReply(data,probe,inputs) {
     if(projectCannotOverride(row))continue;
     // A name or a known capability in the shared catalog beats an
     // unrelated fuzzy match from a local README or package description.
-    const selected=row.selection;
+    const exact=exactCandidate(row);
+    const selected=exact??row.selection;
     const weaker=hit?.signal&&selected&&!selected.signal&&
       selected.name?.toLowerCase()!==hit.name.toLowerCase();
-    if(!hit||weaker){
+    if(!hit||weaker||exact&&(exact.language!==hit.language||exact.name.toLowerCase()!==hit.name.toLowerCase())){
       if(row.selection?.kind==='library')row.selection.environment='native';
       continue;
     }
@@ -143,13 +154,14 @@ export function useProjectReply(data,probe,inputs) {
       (language!=='python'||!hit.interpreter||e.interpreter===hit.interpreter));
     if(!env||language==='python'&&!env.interpreter)continue;
     const launch={language,project:root,...(language==='python'&&{interpreter:env.interpreter}),
-      ...(mode&&{mode}),...(language==='bun'&&(hit.source_type==='typescript'||row.selection?.source_type==='typescript')&&{source_type:'typescript'})};
+      ...(mode&&{mode}),...(language==='bun'&&(hit.source_type==='typescript'||selected?.source_type==='typescript')&&{source_type:'typescript'})};
     row.selection={kind:'library',language,name,usage,version,environment:'project',launch,...(mode&&{mode}),
+      ...(selected?.analysis&&{analysis:selected.analysis}),...(exact?.advice&&{advice:exact.advice}),
       ...(purpose&&{purpose}),...(signal&&{signal}),...(launch.source_type&&{source_type:launch.source_type})};
     delete row.proposal;
     if(row.operations)row.operations={};
     delete row.field;
-    if(!data.results)row.input='Передайте selection.launch и собственный code. Проверьте импорт и путь в проекте.';
+    if(!data.results)row.input=exact?.advice||'Передайте selection.launch и собственный code. Проверьте импорт и путь в проекте.';
   }
   return data;
 }

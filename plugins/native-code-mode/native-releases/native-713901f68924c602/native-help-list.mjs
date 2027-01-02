@@ -95,11 +95,12 @@ export async function hostBrowser(args,context,requests,topics,lookup) {
           const item=useProjectReply({}, {...probe,matches:[hit]}, {query:key}).selection;
           if(!item)continue;
           const row=rows[i];
+          const hint=row.field?.hint;
           delete row.proposal;
           delete row.field;
           delete row.found;
           if(row.operations)row.operations={};
-          row.selection={...item,source:'codex-runtime'};
+          row.selection={...item,source:'codex-runtime',...(hint?.includes('page.pdf')&&{advice:hint})};
           row.input='Сохраните project и mode из selection.launch при первом запуске. Для edit достаточно ref и изменений.';
           if(key==='playwright'){
             const {revision,expected}=probe.browser??{};
@@ -164,7 +165,7 @@ export async function helpList(root,p,topics,version,raw,onLibrary) {
 // import a dependency, and never silently substitute a different project.
 export async function projectList(root,rows,fallback,topics,version,raw,{auth,inspectEnvironment}){
   if(!rows.length||rows.length>12)throw Error('Для поиска укажите от 1 до 12 задач.');
-  const {projectRoot,readProjectRequest,useProjectReply,projectCannotOverride,bindProjectFile,sharedDriveSearch}=await import('./native-project.mjs');
+  const {projectRoot,readProjectRequest,useProjectReply,projectCannotOverride,projectQuery,bindProjectFile,sharedDriveSearch}=await import('./native-project.mjs');
   const auto=typeof inspectEnvironment==='function'&&auth?.state?.permissionProfile?.type==='disabled'&&
     /^[a-z]:[\\/][^\\/]/iu.test(auth.cwd);
   const groups=new Map(), errors=new Map();
@@ -191,7 +192,7 @@ export async function projectList(root,rows,fallback,topics,version,raw,{auth,in
   const results=index.results;
   for(const [i,message] of errors)results[i]={projectError:message};
   const pending=[...groups].map(([path,items])=>[path,
-    items.filter(x=>!projectCannotOverride(results[x.i])),
+    items.filter(x=>!projectCannotOverride(results[x.i])).map(x=>({...x,query:projectQuery(x.query,results[x.i])})),
     items.filter(x=>x.explicit&&results[x.i].selection?.file&&results[x.i].selection?.launch)
   ]).filter(([,rows,files])=>rows.length||files.length);
   let byRoot;

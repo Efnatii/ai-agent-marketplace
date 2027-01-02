@@ -19,6 +19,7 @@ description: >-
 1. Известное действие выполни сразу. Две таблицы с проверкой ключей → `op:"table.diff",inputs:{before,after,key:"Артикул",audit:true}`. Проверь `ok`, `key_audit` и `issues`. Для обычного сравнения опусти `audit`. Дубли одной таблицы → `op:"table.check",inputs:{source,key:"Артикул",duplicate_columns:["Количество"]}`. [Сверка](../native-compare/SKILL.md).
 2. До первого стороннего импорта, сложного разбора или выбора [среды проекта](../native-find/SKILL.md) → `op:"help",inputs:{project:true,query:"задача"}` без кода. Вне рабочей папки укажи путь. Сначала проверь готовую операцию, установленный пакет и рецепт. Для нового кода сохрани `selection.launch` с `project`, `interpreter` и `mode`. Проверь импорт и версию. Для Playwright проверь `selection.browser`.
 3. Выбор метода → `op:"help",inputs:{query:"цель и формат"}`. До 12 задач → `inputs.queries`. Сверь `results[i]`, `selection`, `field.action`, `field.hint`, `hostTool`, `route`. Для `selection.file` нужен `script_path`. Для других языков сверь `selection.preflight`. Нет пакета → проверь `proposal`, версию и разрешение на [установку](../native-install/SKILL.md). Метаданные не исполняй.
+4. Синтаксис, импорты, подпись и форматирование исходника → укажи действие и формат в `help`. При `selection.analysis.execute:false` выполняй только собственную проверку. Проверяемый файл передавай анализатору как данные. Для обычного просмотра достаточно `field.sourceText`. За прежним выводом обращайся по исходному `job_id`.
 
 ## Работа
 

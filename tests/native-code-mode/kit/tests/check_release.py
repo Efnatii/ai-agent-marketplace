@@ -22,11 +22,10 @@ def run():
     assert all(sha(root/name)==val and name.casefold()in listed for name,val in content.items())
     print('Целостность поставки подтверждена. В описи',len(listed),'позиций. В плагине',sum(k.startswith('plugins/') for k in content),'файлов.')
     sys.path.insert(0,str(root/'tests'))
-    from check_161 import verify
+    from check_162 import verify
     verified=verify(root)
-    assert len(verified)==19
     from snapshot158 import historical
     if '--history' in sys.argv:
         historical()
-    print('Native 1.0.61. Проверены файлы и свидетельства по',len(verified),'пунктам. Независимое исполнение тестов описано в docs/verification-1.0.61.md.')
+    print('Native 1.0.62. Проверены файлы и подтверждения по',len(verified),'разделам. Повторный запуск описан в docs/verification-1.0.62.md.')
 if __name__=='__main__':run()

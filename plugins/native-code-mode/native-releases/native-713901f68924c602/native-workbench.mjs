@@ -5,7 +5,7 @@ import {diskBudget} from './native-activity.mjs';
 import {fileURLToPath} from 'node:url';
 import {createHash,randomBytes,randomUUID} from 'node:crypto';
 import {extraLanguages as languages,topics,helpTopics} from './native-inline-routing.mjs';
-const VERSION='1.0.61';
+const VERSION='1.0.62';
 // A renderer can request a different window of exactly one immutable reference.
 const windows=new Map();
 function grantLocations(p,auth,opts,session,view){
@@ -236,7 +236,7 @@ async function selectHelp(args,context,readOnlyPage){
   // A drive is not a project. An automatic package lookup can still use
   // the shared installation. Never probe a drive or accept a literal root.
   if(project===false)return selectedOperation(plain,context,readOnlyPage);
-  const {readProjectRequest,useProjectReply,describeProject,projectCannotOverride,bindProjectFile,sharedDriveSearch}=await import('./native-project.mjs');
+  const {readProjectRequest,useProjectReply,describeProject,projectCannotOverride,projectQuery,bindProjectFile,sharedDriveSearch}=await import('./native-project.mjs');
   if(sharedDriveSearch(project,auth?.cwd,inputs))return selectedOperation(plain,context,readOnlyPage);
   // Only overlap independent work after the planner confirms a library lookup.
   // A plain operation never scans a project. A miss cannot mask the main reply.
@@ -250,7 +250,7 @@ async function selectHelp(args,context,readOnlyPage){
       if(rows[i]&&projectCannotOverride(rows[i]))return false;
       slots.push(i);
       return true;
-    }):queries;
+    }).map((item,i)=>projectQuery(item,rows[slots[i]])):queries;
     const read=async batch=>{
       const result=await inspectEnvironment(auth,{root,queries:batch});
       if(result?.root!==root||!Array.isArray(result.environments)||
@@ -273,8 +273,8 @@ async function selectHelp(args,context,readOnlyPage){
   }
   let probe, prior, lookup, pending;
   if (implicit) {
-    const start = () => {
-      pending ??= inspectProject().catch(() => undefined);
+    const start = queries => {
+      pending ??= inspectProject(queries?{...requestForProject(),queries}:undefined).catch(() => undefined);
     };
     prior = await selectedOperation(plain, context, readOnlyPage, data => { lookup = data; }, start);
     if (!lookup || lookup.separated || (lookup.results ?? [lookup]).every(projectCannotOverride)) return prior;
@@ -291,8 +291,8 @@ async function selectHelp(args,context,readOnlyPage){
       // Explicit project requests must still validate the root and return
       // the list of environments, even if no catalog is needed. For one
       // library, overlap project and shared discovery, observing both errors.
-      const begin=()=>{
-        pending??=inspectProject(request).then(value=>({value}),error=>({error}));
+      const begin=queries=>{
+        pending??=inspectProject(queries?{...request,queries}:request).then(value=>({value}),error=>({error}));
       };
       const answer=await selectedOperation({...plain,output_format:'raw'},context,readOnlyPage,
         undefined,request.queries.length===1?begin:undefined);
@@ -424,7 +424,7 @@ async function selectedOperation(args,{auth,codexHome,packages,activity,profile,
           const {chooseTask,choiceText,usageAdvice,environmentAdvice,runtimeAdvice}=await import('./native-task-choices.mjs');
           const pick=await chooseTask(packages.root,p,match,topics,
             (input, read) => {
-              onLibrary?.();
+              onLibrary?.(match.inspection||match.domain?.name?[input]:undefined);
               return gather('packages', packages.root, auth, input, read);
             });
           if(pick) {
