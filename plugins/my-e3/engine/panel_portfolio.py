@@ -191,13 +191,7 @@ def optimize(spec,stock,pack,*,blacklist=()):
     # apply only where a lower bound cannot already be proven from ratings.
     gates={}
     caps=[x['ub'] for x in cols]
-    rules=0
-    for terms,demand,mask in relations(pack,cols,stock):
-        if not mask:
-            factor=reduce(gcd,(k for _,k in terms),demand)
-            row([(i,k//factor)for i,k in terms],demand//factor,np.inf)
-            rules+=1
-            continue
+    def active(mask):
         ident=tuple(mask)
         if ident not in gates:
             switch=gates[ident]=len(caps)
@@ -205,7 +199,21 @@ def optimize(spec,stock,pack,*,blacklist=()):
             upper_count=sum(caps[i] for i in mask)
             row([(i,1) for i in mask]+[(switch,-upper_count)],-np.inf,0)
             row([(i,1) for i in mask]+[(switch,-1)],0,np.inf)
-        switch=gates[ident]
+        return gates[ident]
+    if spec.get('open_priority'):
+        from .panel_open_order import conflicts
+        exclusions=conflicts(pack,spec['open_priority'],cols,stock)
+        for i,j in exclusions:
+            row([(active((i,)),1),(active((j,)),1)],-np.inf,1)
+        result['timing_exclusions']=len(exclusions)
+    rules=0
+    for terms,demand,mask in relations(pack,cols,stock):
+        if not mask:
+            factor=reduce(gcd,(k for _,k in terms),demand)
+            row([(i,k//factor)for i,k in terms],demand//factor,np.inf)
+            rules+=1
+            continue
+        switch=active(mask)
         factor=reduce(gcd,(k for _,k in terms),demand)
         row([(i,k//factor)for i,k in terms]+[(switch,-demand//factor)],0,np.inf)
         rules+=1

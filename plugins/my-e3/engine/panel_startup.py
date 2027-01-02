@@ -70,6 +70,43 @@ def transpose(item,a,b):
     return [n,left,right] if left is not None and right is not None else None
 
 
+def ending(data,source,record):
+    """Bind the loss of lamp voltage to the last reported motor movement.
+
+    Only an end caused by the same action can move. A changed start, input
+    level, operator action, travel time or unconfirmed position fails closed.
+    """
+    from .common import digest
+    edges={f'link.{i}':p for i,p in enumerate(data.get('service_motion',{}).get('paths',()))}
+    path=edges.get(record['period'])
+    if not path:return None
+    stop=record['stop']
+    controls=path['source']
+    if source not in {k for e in path['signal_trace'] if e['t']==stop for k,v in e['delta'].items() if not v}:
+        return None
+    if any(e['delta'].get(source) for e in path['signal_trace'] if e['t']>stop):return None
+    arrived=[]
+    for result in path.get('results',()):
+        if result['status']=='already':continue
+        if (result['status']!='arrived' or result.get('level') is not False
+                or not result.get('observed') or result['observed']!=result['expected']
+                or result['time']!=stop or result['command']!=controls['at']+result['from_button']
+                or result['command']+result['motion_ms']!=stop):return None
+        orders=[p for p in path.get('orders',()) if p['duty']==result['duty'] and p['signal']==result['action']]
+        if len(orders)!=1 or not orders[0]['matched'] or orders[0]['arrival_ms']!=result['from_button']:return None
+        if not any(e['t']==stop and e.get('duty')==result['duty'] and e.get('event')=='motion'
+                   and e.get('mechanism')=='motor' for e in path['moves']):return None
+        arrived.append(dict(duty=result['duty'],command=result['action'],motion_ms=result['motion_ms'],
+                            observed=result['observed'],arrival_ms=result['from_button']))
+    return dict(source=source,press=digest(controls),arrivals=arrived) if arrived else None
+
+
+def endings_match(a,b,before,after):
+    if not a or not b or a['source']!=b['source'] or a['press']!=b['press']:return False
+    if not a['arrivals'] or len(a['arrivals'])!=len(b['arrivals']):return False
+    return all(dict(x,arrival_ms=x['arrival_ms']+after-before)==y for x,y in zip(a['arrivals'],b['arrivals']))
+
+
 def choose(m,group,base):
     if not base.get('service_motion') or len(group['order'])!=3 or group['size']!=4:return
     root,a,b=group['order']
@@ -102,6 +139,7 @@ def choose(m,group,base):
         if p!=row['output']:return
     group['startup_order']=dict(previous=group['order'],selected=tied,previous_driver=b,driver=a,
               baseline=misses,stimuli=signatures(samples),before_parts=len(coils),previous_ma=coils[0]['ma'])
+    group['startup_order']['power_ends']=[ending(base,group['source'],s) for s in group['startup_order']['stimuli']]
     group.update(order=tied,tree=proposed)
 
 
@@ -115,12 +153,25 @@ def verify(d):
         valid=(len(parts)==plan['before_parts']==1 and parts[0]['driver']==plan['driver']
                and parts[0]['supply']==g['source'] and not parts[0].get('invert'))
         samples=list(intervals(g,d))
-        same=signatures(samples)==plan['stimuli']
+        seen=signatures(samples)
+        same=seen==plan['stimuli']
+        offsets=[]
+        equivalent=False
+        if not same and len(seen)==len(plan['stimuli'])==len(plan.get('power_ends',[])):
+            for prev,now,prior in zip(plan['stimuli'],seen,plan['power_ends']):
+                if prev==now:continue
+                if dict(prev,stop=now['stop'])!=now:break
+                new=ending(d,g['source'],now)
+                if not endings_match(prior,new,prev['stop'],now['stop']):break
+                offsets.append(dict(period=now['period'],old_ms=prev['stop'],new_ms=now['stop'],
+                                  delta_ms=now['stop']-prev['stop'],feedback=new))
+            else:equivalent=bool(offsets)
         gaps=deviations(samples)
         rows.append(dict(**plan,service=g['id'],outputs=g['names'],source=g['source'],
               proof_rows=len(g['table']),equivalent=g['passed'],same_inputs=same,assigned=valid,
               after_parts=len(parts),after_ma=parts[0]['ma'] if valid else None,observed=gaps,
-              matched=same and valid and not gaps and g['passed'],approval=False))
+              same_events=same or equivalent,power_end_changes=offsets,
+              matched=(same or equivalent) and valid and not gaps and g['passed'],approval=False))
     if rows:
         return dict(rows=rows,summary=dict(groups=len(rows),matched=sum(q['matched'] for q in rows),
             proof_rows=sum(q['proof_rows'] for q in rows),before=sum(len(q['baseline']) for q in rows),

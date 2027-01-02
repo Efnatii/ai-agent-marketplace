@@ -48,6 +48,9 @@ def operation(b):
             row['source']!=row['end']):
             oks.add(k)
         else:pending.add(k)
+    if 'service_implications' in data or 'service_motion' in data:
+        from .panel_service_outcomes import attach
+        attach(data,oks,failed,pending)
     return oks,failed,pending
 
 
@@ -94,6 +97,8 @@ def diff(first,last):
         return dict(earlier=len(g),current=len(h),lost=sorted(g-h),gained=sorted(h-g),kept=len(g&h))
     comparable=first['engine']==last['engine']
     changed=changed_criteria(f,g)
+    for k in fail.keys() & bad.keys():
+        if fail[k].get('definition')!=bad[k].get('definition'):changed.add(k)
     def support(r):
         return {'diagnosis.delay.'+x['source']+'.'+x['sink']:set(x.get('cases',[]))
                 for x in r['results'].get('timing_couplings',[])}
@@ -123,6 +128,11 @@ def changed_criteria(left,right):
             for group in ('properties','scenarios'):
                 for q in m.get(group,[]):
                     items[group+'.'+q['id']]=digest(q)
+                    if group=='properties':
+                        for side in ('reference','actual'):
+                            items['nominal.'+side+'.'+q['id']]=digest(q)
+                    else:
+                        items['nominal.cases.'+q['id']]=digest(q)
         return items
     a,b=identifiers(left),identifiers(right)
     return {key for key in a.keys() & b.keys() if a[key]!=b[key]}
@@ -173,6 +183,12 @@ def inspect_search(name,base,next_item,objective=None):
         return dict(blocked=bool(objective),reason='initial',message='Сначала рассчитайте исходное состояние для сравнения.')
     current_item=b['editor']['intent']
     delta=affected(current_item,next_item)
+    from .panel_trial_guard import gate,history as prior_trials,goal
+    records=prior_trials(name,current_item)
+    verdict=gate(records,next_item,objective)
+    if verdict.get('blocked'):return verdict
+    if goal(objective) and records:
+        return dict(verdict,reason='objective',previous=b['build'],changed=delta)
     drift=set(delta['policy'])
     focus=set(delta['region'])
     report=stalled(name,b)

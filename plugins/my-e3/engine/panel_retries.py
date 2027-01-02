@@ -207,6 +207,14 @@ def plans(it,data,failed):
         contract=contracts.get(key) if family=='contract_results' else None
         topic=found.get(key,{}).get('section',family) if family=='diagnosis' else family
         kind,hint,eligible,details=explain(topic,contract,observations.get(key,{}),v.get('first'),data)
+        if family=='nominal':
+            kind=v['category']
+            hint,eligible=ACTIONS[kind]
+            details.update(definition=v.get('definition'),objective=v.get('objective'))
+            if kind=='time':
+                hint='Проверьте путь до получателя, задержки аппаратов и границу следующего события. Сохраните исходную отметку.'
+            elif kind=='conflict':
+                hint='В один момент требуются противоположные уровни. Сверьте условия и приоритет команд. Перебор аппаратов не устранит противоречие.'
         if family=='diagnosis':
             related=shared_refusal(key,contracts,observations,data)
             if related:
@@ -260,6 +268,10 @@ def plans(it,data,failed):
                 # in the same scenario are not causal dependencies.
                 seeds.add('contracts.'+key)
         if family in ('scenarios','properties'):seeds.add(target)
+        if family=='nominal' and key.startswith(('reference.','actual.')):
+            seeds.add('properties.'+key.partition('.')[2])
+        if family=='nominal' and key.startswith('cases.'):
+            seeds.add('scenarios.'+key.partition('.')[2])
         seen=set(seeds)
         stack=list(seeds)
         while stack:

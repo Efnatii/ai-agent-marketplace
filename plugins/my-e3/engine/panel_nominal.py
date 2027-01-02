@@ -7,7 +7,7 @@ from .common import ensure
 from .panel_reader import page, header
 
 AREAS=('overview','selection','checks','functions','dependencies','sources','outlets','messages','readings','alarms',
-       'demand','currents','events','peaks','ratings','actuators','metering','indication','register','review','domain','transformers','ports','implications','overlaps','samples','release_windows','opposed','coil_supply','coil_mismatch')
+       'demand','currents','events','peaks','ratings','actuators','metering','indication','register','review','domain','transformers','ports','implications','overlaps','samples','release_windows','opposed','coil_supply','coil_mismatch','response')
 
 
 def periods(d):
@@ -41,8 +41,8 @@ def inspect(b,args):
     at=args.get('period')
     supply=args.get('supply')
     if at:
-        ensure(view in ('functions','dependencies','ports','overlaps','samples') and at in periods(d),'Используйте ID из periods')
-    ensure(not by_signal or view in ('functions','dependencies','sources','outlets','messages','readings','alarms','actuators','metering','indication','register','review','domain','ports','coil_supply','coil_mismatch','samples','overlaps'),
+        ensure(view in ('functions','dependencies','ports','overlaps','samples','response') and at in periods(d),'Используйте ID из periods')
+    ensure(not by_signal or view in ('functions','dependencies','sources','outlets','messages','readings','alarms','actuators','metering','indication','register','review','domain','ports','coil_supply','coil_mismatch','samples','overlaps','response'),
            'Укажите раздел с сигналами')
     ensure(not supply or view in ('currents','events','peaks','ratings'),'Укажите раздел с линиями питания')
     info=dict(section=view,criterion=scope['criterion'],selection=scope['selection'],
@@ -52,7 +52,7 @@ def inspect(b,args):
     if view=='overview':
         blocks=('operating_scope','rated_power','contracts','service_trace',
                 'service_motion','service_conditions','service_effects','service_currents',
-                'service_sources','service_pairs','service_metering','service_startup','service_register','service_domain','service_ct','service_ports','service_implications','service_energy','basis_queue','service_load','service_messages','service_readings','data_coupling','dial_check')
+                'service_sources','service_pairs','service_metering','service_startup','service_register','service_domain','service_ct','service_ports','service_implications','service_energy','service_response','basis_queue','service_load','service_messages','service_readings','data_coupling','dial_check')
         return dict(**header(b),**info,source=newest['criterion'],actual=actual,excluded=out_of_scope(scope),
               periods=[{k:q[k] for k in ('id','title','kind','start','duration','counts')}
                        for q in periods(d).values()],observations={k:s[k]for k in blocks if k in s},
@@ -122,6 +122,20 @@ def inspect(b,args):
         items=[dict(q,model=side,conditions=[{k:rules[key][k]for k in ('id','title','given','must','refs')}
                     for key in sorted(set(q['zero']+q['one']))])
                for side,conflicts in source['conflicts'].items() for q in conflicts]
+    if view=='response':
+        response=d.get('service_response')
+        ensure(response,'Нет сверки временны́х цепочек. Нужен расчёт с питанием и движением.')
+        info.update(totals=response['summary'],receipt=response['receipt'],scope_of_proof='catalogue_nominal')
+        items=[]
+        for section in ('orders','spans'):
+            for q in response[section]:
+                if at and q['period']!=at:continue
+                names={q.get('permit'),q.get('trip'),q.get('source'),q.get('duty')}
+                names.update(q.get('properties',()))
+                for edge in q.get('edges',()):
+                    names.add(edge['signal'])
+                    names.update(x['signal'] for x in edge['stages'])
+                if not by_signal or by_signal in names:items.append(dict(q,kind=section))
     if view=='release_windows':
         info['mechanical_approval']=False
         ensure('releases_compared' in d.get('service_motion',{}).get('summary',{}),

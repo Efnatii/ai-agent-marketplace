@@ -27,6 +27,17 @@ class MotorPorts(TestCase):
         self.assertTrue(any(x['double']for x in q['faults']))
         self.assertFalse(q['verified'])
 
+    def test_nominal_does_not_inject_faults_inside_port(self):
+        from engine.panel_regime import audit_results
+        q=bind(self.pack,nominal=True)[0]
+        self.assertFalse(q['faults'])
+        self.assertNotIn('weld',q['pending'])
+        self.assertEqual(len(q['tests']),4)
+        audit_results(self.pack)
+        bind(self.pack)
+        with self.assertRaisesRegex(ValueError,'motor_interfaces'):
+            audit_results(self.pack)
+
     def test_pins_cannot_be_substituted_or_shared(self):
         r=self.pack['motor_contacts'][0]
         r['pins'][1]='12'

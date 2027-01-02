@@ -19,7 +19,12 @@ ROLES = {'permit', 'interlock', 'monitor', 'state', 'alarm', 'contact'}
 
 
 def validate(opt):
-    fields(opt, (), tuple(DEFAULT)+('service_links','isolated_outputs','service_load','service_messages','service_readings','service_ratings','permit_pairs'))
+    fields(opt, (), tuple(DEFAULT)+('service_links','isolated_outputs','service_load','service_messages','service_readings','service_ratings','permit_pairs','open_priority'))
+    if 'open_priority' in opt:
+        from .panel_open_order import validate as check_order
+        check_order(opt['open_priority'])
+        ensure(opt.get('joint') and 'motor_contacts' in opt.get('technology',()),
+               'Нужен совместный подбор контактов привода')
     if 'permit_pairs' in opt:
         ensure(opt['permit_pairs'] is True and opt.get('isolated_outputs') is True and opt.get('service_load'),
                'Для сопоставления требуется отделение выходов и штатная нагрузка')
@@ -46,7 +51,7 @@ def validate(opt):
     if 'technology' in opt:
         from .panel_technology import validate as check_passes
         check_passes(opt['technology'])
-        ensure(not {'distribution','side_indication','dual_reset','timer_poles','motor_contacts'}.intersection(opt['technology']) or bool(opt.get('joint')),
+        ensure(not {'distribution','side_indication','dual_reset','timer_poles','motor_contacts','changeover_reset'}.intersection(opt['technology']) or bool(opt.get('joint')),
                'Назначение общих групп требует совместного подбора и проверки нагрузки')
     if 'joint' in opt:
         from .panel_portfolio import validate as check_joint

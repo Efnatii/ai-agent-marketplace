@@ -13,7 +13,7 @@ from .common import ROOT,digest,ensure
 from . import formula as F,formal
 from .panel_control import parse,query
 
-PASSES=('rail_gate','instrument','annunciator','feedback_rail','integral','distribution','side_indication','partition','dual_reset','self_hold','timer_poles','motor_contacts','ready_gate','share_ready')
+PASSES=('rail_gate','instrument','annunciator','feedback_rail','integral','distribution','side_indication','partition','dual_reset','self_hold','timer_poles','motor_contacts','ready_gate','share_ready','changeover_reset')
 
 
 @lru_cache(None)

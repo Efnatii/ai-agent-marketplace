@@ -173,6 +173,7 @@ def audit_results(d, *, complete=False):
         foreign.append('secondary_stress')
     if any(t.get('faults') for t in d.get('trial_sources',())):foreign.append('trial_sources')
     if any(t.get('release_faults') for t in d.get('mappings',())):foreign.append('mappings')
+    if any(r.get('faults') for r in d.get('motor_interfaces',())):foreign.append('motor_interfaces.faults')
     ensure(not foreign,'Дополнительные опыты вне штатной области · '+', '.join(foreign))
     if not complete:return
     op=d['operating_scope']

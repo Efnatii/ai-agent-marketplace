@@ -186,6 +186,11 @@ def lower(m,b,ctrl,run=None,*,inline=(),reuse=None,factors=None,technology=None,
     ready_proofs=[]
     early='ready_gate' in m['settings'].get('synthesis',{}).get('technology',())
     methods=technology or ()
+    qualifiers={}
+    compact='changeover_reset' in methods
+    if compact:
+        from .panel_reset_selector import request as pickup_request,compile_cells
+        ensure('dual_reset' not in methods,'Независимый сброс требует собственных групп')
     # This implementation replaces an abstract memory and therefore must
     # participate in the baseline, the optimization and the full replay.
     seal_enabled='self_hold' in m['settings'].get('synthesis',{}).get('technology',())
@@ -278,6 +283,9 @@ def lower(m,b,ctrl,run=None,*,inline=(),reuse=None,factors=None,technology=None,
             from .panel_prearmed import prepare
             raw=prepare(m,n,feed,ready_proofs)
         final=replace(raw)
+        if compact and powered and q.get('behavior')=='hold' and q.get('reset'):
+            pickup=pickup_request(raw)
+            if pickup is not None:qualifiers[n]=replace(pickup)
         if 'rail_gate' in methods:
             final=simplify_rail(n,q,line,final,feed,rail_proofs)
         seal=bool(seal_enabled and q.get('behavior')=='latch' and line and q.get('reset')
@@ -317,7 +325,15 @@ def lower(m,b,ctrl,run=None,*,inline=(),reuse=None,factors=None,technology=None,
     bundles=defaultdict(list);folded=[]
     module_lookup={s:code for code,d in m['modules'].items()for s in d['functions']}
     sealed={r['signal'] for r in rows if r.get('self_hold')}
+    byname={t['signal']:t for t in rows}
+    from .panel_edge_projection import pressed_taps
+    pressed=pressed_taps(m,batch)
+    selectors={}
+    if compact:
+        selectors=compile_cells(m,batch,qualifiers,pressed,select,prove_network,byname,points,valid)
+        ensure(selectors,'Нет подходящих групп сброса')
     for record in batch:
+        if record['signal'] in selectors and record['branch'] in ('SET','RESET'):continue
         q=m['logic'][record['signal']]
         rail=record['supply']
         allowed=record['signal'] not in sealed and rail!='DRY' and 'prefix'in m['settings']['passes'] and not (q.get('critical') or q.get('target')or
@@ -325,9 +341,6 @@ def lower(m,b,ctrl,run=None,*,inline=(),reuse=None,factors=None,technology=None,
         key=(rail,record['branch'],module_lookup.get(record['signal'],record['signal']) if allowed else record['signal'])
         if allowed:key=key+(q['role'],)
         bundles[key].append(record)
-    byname={t['signal']:t for t in rows}
-    from .panel_edge_projection import pressed_taps
-    pressed=pressed_taps(m,batch)
     def make(items,origin,prev,rail,branch):
         left=list(items)
         # Split recursively by useful common series terms. Every load keeps a private suffix.
@@ -393,6 +406,7 @@ def lower(m,b,ctrl,run=None,*,inline=(),reuse=None,factors=None,technology=None,
         own[0]['self_hold']=True
         byname[name]['holding_contact']=own[0]['id']
     return dict(**({'prepared_conditions':ready_proofs}if ready_proofs else {}),
+                **({'reset_selectors':selectors} if selectors else {}),
                 **({'diverse_release':diverse} if diverse else {}),
                 **({'side_indication':extensions} if extensions else {}),
                 **({'request_distribution':True} if 'distribution' in methods else {}),

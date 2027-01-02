@@ -5,10 +5,12 @@ from .panel_jobs import stage,mark,experiment_signature
 from contextlib import nullcontext
 from copy import deepcopy
 def solve(it,run=None,previous=None):
+    from .panel_trial_guard import bind
     if it.get('study'):
         from .panel_campaign import compile_study
-        return compile_study(it,run,previous)
-    return solve_single(it,run,previous)
+        answer=compile_study(it,run,previous)
+    else:answer=solve_single(it,run,previous)
+    return bind(it,answer)
 def solve_single(it,run=None,previous=None,*,screen=None):
     if it.get('space_studies') and not screen:
         from .common import digest

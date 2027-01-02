@@ -32,10 +32,17 @@ def prepared_ports(spec):
 
 
 def prepare(old,spec,source=None,proof=None):
-    fields(spec,('id','title'),('settings','logic','sensors','recompute','retention','dedicated_release','isolated_outputs','permit_pairs','add_passes','hold_permits'))
+    fields(spec,('id','title'),('settings','logic','sensors','recompute','retention','dedicated_release','isolated_outputs','permit_pairs','add_passes','hold_permits','open_priority'))
     rid(spec['id'])
     ensure(spec['id']!=BASE,'BASE зарезервирован за исходным решением')
     string(spec['title'],140)
+    if 'open_priority' in spec:
+        ensure(set(spec)<={'id','title','dedicated_release','isolated_outputs','permit_pairs','add_passes','open_priority'},
+               'Порядок отключения проверяют отдельно от иных изменений формул')
+        rest={k:v for k,v in spec.items() if k!='open_priority'}
+        base=prepare(old,rest,source) if set(rest)-{'id','title'} else original(old)
+        from .panel_open_order import proposal
+        return proposal(base,spec['open_priority'],proof)
     if 'hold_permits' in spec:
         ensure(set(spec)<={'id','title','dedicated_release','isolated_outputs','permit_pairs','add_passes','hold_permits'},
                'Проверка приоритета использует исходные условия без правки логики и наблюдений')
@@ -129,11 +136,15 @@ def stamp(it):
 
 def explore(name,parent,note,impact,options=None,grid=None,target=None,max_trials=None,preview=False):
     old,tag,_=base(name,parent,note,impact)
+    from .panel_trial_guard import history,gate
     ensure(old.get('embedded') and old['kind']=='assembly','Требуется единая сборка в одном проекте')
     it=original(old)
     if target is not None:string(target,256)
     specs=expand(options,grid)
     limit=len(specs) if max_trials is None else integer(max_trials,1,BATCH)
+    prior=history(name,it)
+    skipped={}
+    references={}
     ids=set()
     seen={stamp(it):BASE}
     listing=[]
@@ -151,12 +162,28 @@ def explore(name,parent,note,impact,options=None,grid=None,target=None,max_trial
         ids.add(k)
         token=stamp(trial)
         a=affected(it,trial)
+        if token not in seen:
+            decision=gate(prior,trial,target,allow_reuse=True)
+            if decision.get('reuse'):
+                references[k]=dict(existing=decision['existing'],variant=decision['variant'])
+            if decision.get('blocked'):
+                if decision['reason'] in ('target_required','missing_target'):
+                    return dict(decision,preview=preview,parent=parent,written=False)
+                skipped[k]=decision
         listing.append(dict(id=k,duplicate=seen.get(token),policy=a['policy'],region=a['region'],
                             changed=a['changed'],dependents=len(a['dependent'])))
         seen.setdefault(token,k)
     report=dict(options=listing,distinct=len(seen)-1,max_trials=limit,target=target,baseline_unchanged=True)
+    if references:report['cached']=references
+    if skipped:
+        report['skipped']=skipped
+    if (skipped or references) and all(row['duplicate'] or row['id'] in skipped or row['id'] in references for row in listing):
+        reason='two_failures' if any(q['reason']=='two_failures' for q in skipped.values()) else 'identical'
+        return dict(report,blocked=True,reason=reason,preview=preview,parent=parent,written=False,
+                    message='Нет нового варианта для расчёта. Сверьте сохранённые результаты.')
     if preview or len(seen)==1:return dict(report,preview=True,**tag)
     request=dict(options=specs,max_trials=limit,target=target)
+    if skipped:request['skipped']=skipped
     ensure(old.get('study')!=request,'Такая серия уже записана. Откройте её сборку.')
     it['study']=request
     return write(name,parent,it,note,save_study=True,**report)
@@ -173,6 +200,8 @@ def adopt(name,parent,note,impact,build_id,variant,identity,diagnostic=False):
     ensure(diagnostic or chosen['trial']['eligible'],
            'Ветка потеряла подтверждение либо не выполнила условия. Для отдельной доработки укажите diagnostic=true.')
     policy=next(r for r in old['study']['options'] if r['id']==variant)
+    ensure('open_priority' not in policy and 'open_priority' not in policy.get('settings',{}).get('synthesis',{}),
+           'Порядок возврата допуска проверяется в опытном варианте')
     ensure('hold_permits' not in policy,'Дополнительную блокировку сравнивают в опытной ветви')
     ensure('recompute' not in policy,'Опыт без удержания доступен только для сравнения')
     ensure('dedicated_release' not in policy,'Опыт разделения защит не переписывает условия исходной модели')
@@ -255,11 +284,8 @@ def unsuitable(hint,spec,change):
 
 
 def method(item,spec):
-    # Numerical exploration knobs do not change the engineering principle.
-    def stripped(s):return {k:v for k,v in s.items()if k not in ('seed','budget','focus')}
-    from .panel_rules import policy
-    return digest([item['modules'],stripped(policy(item['settings'])),
-                   {k:stripped(v)for k,v in item.get('regions',{}).items()if stripped(v)}])
+    from .panel_trial_guard import model
+    return model(item)
 
 
 def merits(delta,summary,request):
@@ -274,7 +300,8 @@ def merits(delta,summary,request):
     if issues['no_longer_observed']:blocked.append('unobserved')
     if issues['changed_test']:blocked.append('coverage')
     target=request.get('target')
-    if target and target not in issues['recovered']:blocked.append('target')
+    from .panel_trial_guard import goal
+    if target and not goal(target) and target not in issues['recovered']:blocked.append('target')
     return dict(eligible=not blocked,blocked_by=blocked,lost=lost,gained=gained,
                 recovered=issues['recovered'],new=issues['new'],repeated=len(issues['persistent']),
                 changed_observation=issues['different_observation'],changed_test=issues['changed_test'],unobserved=issues['no_longer_observed'])
@@ -329,6 +356,11 @@ def compile_study(it,run,previous):
     formal_basis=digest([reference['identity'],base_item['registry'],raw.get('scenarios',[])])
     target=request['target']
     hint=next((p for p in raw.get('retry_options',()) if p['target']==target),None)
+    from .panel_trial_guard import goal
+    from .panel_candidates import metrics as hardware_metrics
+    indicator=goal(target)
+    start_score=hardware_metrics(raw).get(indicator) if indicator else None
+    best={}
     index=dict(target=target,base=metrics(reference),choices=[],guidance=hint)
     full=dict(raw)
     # Store each stage only once across all profiles, including the baseline.
@@ -356,12 +388,16 @@ def compile_study(it,run,previous):
         if key in seen:
             row.update(state='duplicate',same_as=seen[key]);continue
         seen[key]=spec['id']
-        if target and not hint:
+        if refusal:=request.get('skipped',{}).get(spec['id']):
+            row.update(state='stalled',reason=refusal['message'],attempts=refusal.get('attempts',[]));continue
+        if target and not hint and start_score is None:
             row.update(state='unknown_target',reason='Отказ не воспроизведён в исходной модели');continue
         reason=unsuitable(hint,spec,change)
         if reason:
             row.update(state='unrelated',reason=reason);continue
         family=method(item,spec)
+        if indicator and outcomes[family,target]>=2:
+            row.update(state='stalled',reason='Повтор без улучшения выбранной величины.');continue
         if hint and outcomes[family,hint['witness']]>=2:
             row.update(state='stalled',reason='Повтор той же причины. Измените способ решения.');continue
         if count>=request['max_trials']:
@@ -405,6 +441,16 @@ def compile_study(it,run,previous):
         other=profile(item,computed,key)
         delta=diff(reference,other)
         row.update(state='computed',metrics=metrics(other),**merits(delta,computed[0],request))
+        if indicator:
+            value=hardware_metrics(computed[2])[indicator]
+            row['objective']=dict(metric=indicator,before=start_score,after=value)
+            if value is None or value>=start_score:
+                row['eligible']=False
+                row['blocked_by'].append('objective')
+            if value is not None and value<best.get(family,start_score):
+                best[family]=value
+                outcomes[family,target]=0
+            else:outcomes[family,target]+=1
         if strengthened:
             row['eligible']=False
             row['blocked_by'].append('command_review')

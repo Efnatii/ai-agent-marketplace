@@ -56,6 +56,12 @@ def issue(b,metrics=None):
         if s.get('screening',{}).get('blocked'):return 'screening.'+s['screening']['blocked'][0]
         if s.get('passed') is False and data.get('operating_scope'):
             # Check the primary record, not just a count in the summary.
+            service=data.get('service_response',{})
+            for i,r in enumerate(service.get('orders',())):
+                if r.get('required') and r['matched'] is not True:return f'service_response.orders[{i}]'
+            if service.get('summary',{}).get('unobserved'):return 'service_response.summary.unobserved'
+            for i,r in enumerate(service.get('spans',())):
+                if r['matched'] is False:return f'service_response.spans[{i}]'
             sample=next(missed_samples(data),None)
             if sample:return sample['address']
             for i,q in enumerate(data.get('service_implications',{}).get('rows',())):

@@ -68,6 +68,14 @@ def assess(change,settings,hints,stops,target=None):
 def check(name,parent,old,new,change,target=None):
     if target is not None:ensure(isinstance(target,str) and 0<len(target)<=256,'Дайте цель из progress.retries')
     controls=different_options(old,new,change['region'])
+    from .panel_trial_guard import history,gate,goal
+    if target or controls:
+        tracked=history(name,old)
+        verdict=gate(tracked,new,target,search=bool(controls))
+        if verdict.get('blocked'):return verdict
+        if goal(target):
+            if not tracked:return dict(blocked=True,reason='initial',message='Сначала измерьте исходную модель.')
+            return dict(verdict,reason='objective',policy=controls)
     # An authored change of formula is not a request to repeat a seed.
     if not target and (not controls or set(controls)-NUMERIC or not (set(controls)-set(PASSIVE)) or
                        any(not x.startswith('settings.') for x in change['changed'])):

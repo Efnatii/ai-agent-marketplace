@@ -2,7 +2,7 @@
 from itertools import product
 from unittest import TestCase
 import test_mcp
-from engine.panel_startup import choose,verify
+from engine.panel_startup import choose,verify,ending,endings_match
 
 
 def group():
@@ -26,6 +26,20 @@ def group():
 
 
 class LampSequence(TestCase):
+    def test_a_shift_requires_the_same_confirmed_movement(self):
+        def event(arrival=14,t=114,position=True,motion=100):
+            p=dict(source=dict(at=0,button='STOP'),signal_trace=[dict(t=t,delta=dict(V=False))],
+              results=[dict(duty='A',action='OFF',status='arrived',time=t,level=False,command=arrival,
+                    from_button=arrival,motion_ms=motion,expected={'open':True},observed={'open':position})],
+              orders=[dict(duty='A',signal='OFF',matched=True,arrival_ms=arrival)],
+              moves=[dict(duty='A',event='motion',mechanism='motor',t=t)])
+            return ending(dict(service_motion=dict(paths=[p])),'V',dict(period='link.0',stop=t))
+        old=event()
+        self.assertTrue(endings_match(old,event(19,119),114,119))
+        self.assertFalse(endings_match(old,event(14,119,motion=105),114,119))
+        self.assertFalse(endings_match(old,event(19,119,position=False),114,119))
+        self.assertFalse(endings_match(old,event(19,120),114,120))
+
     def test_stable_positions_from_powered_period(self):
         m,g,d=group()
         choose(m,g,d)

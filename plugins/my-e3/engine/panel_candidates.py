@@ -175,13 +175,19 @@ def screening(m, network, base, run, opts, users, top, baseline, reuse, trials=N
                 joint_trial(x)
             joint_trial(dict(id='BASE',inline=[]))
             for ix in range(last,len(agenda)):yield agenda[ix]
+            if 'changeover_reset' in methods:
+                new=len(agenda)
+                eligible=[x for x in finalists if x.get('joint')]
+                for x in sorted(eligible,key=priority)[:2]:
+                    joint_trial(dict(x,technology=[*x.get('technology',[]),'changeover_reset']))
+                for ix in range(new,len(agenda)):yield agenda[ix]
             if 'dual_reset' in methods:
                 from .panel_dual_reset import targets
                 if targets(m,base):
                     # Only extend a viable architecture. A release problem
                     # cannot be fixed by retrying an unrelated allocation.
                     new=len(agenda)
-                    eligible=[x for x in finalists if x.get('joint')]
+                    eligible=[x for x in finalists if x.get('joint') and 'changeover_reset' not in x.get('technology',[])]
                     for x in sorted(eligible,key=priority)[:1]:
                         joint_trial(dict(x,technology=[*x.get('technology',[]),'dual_reset']))
                     for ix in range(new,len(agenda)):yield agenda[ix]
@@ -306,6 +312,9 @@ def outcomes(it,baseline,candidate,row):
         target=[g['id'] for g in candidate[2]['shared_lamps'] if 'startup_order' in g]
         if [row['service'] for row in receipt if row['matched']]!=target:
             reasons.append('start_indication')
+            row['indication_diagnostics']=[{key:value for key,value in r.items() if key in
+                   ('service','same_inputs','same_events','power_end_changes','observed','assigned','equivalent')}
+                   for r in receipt if not r['matched']]
     removed_proof={}
     for flag in ('calculated','complete','ready_for_review'):
         a,b=({q['signal'] for q in v.get('functions',[]) if q.get('chain',{}).get(flag)}
@@ -351,6 +360,16 @@ def select(it, run, compute):
     winner = baseline = compute(it,run,reuse=reuse)
     base = baseline[2]
     score = metrics(base)
+    def rank(result,values):
+        # Eligibility precedes economic cost. A cheaper failing realization is
+        # retained only as a diagnostic alternative to a failing reference.
+        from .panel_compare import operation
+        status,_,data=result
+        positive,failed,pending=operation(dict(results=data))
+        assigned=not opts.get('joint') or data.get('joint_plan',{}).get('validated')
+        return (not bool(assigned),not bool(status['passed']),len(failed),len(pending),-len(positive),
+                values[goal] if values.get(goal) is not None else float('inf'))
+    best=rank(baseline,score)
     trials = []
     users, suppressed = {}, {}
     placement, explored = [],[]
@@ -392,16 +411,21 @@ def select(it, run, compute):
                     from .panel_indication import differential
                     other[2]['indication_comparison']=differential(base,other[2])
                 if outcomes(it,baseline,other,row):
-                    row.update(state='selected')
-                    selected,winner = row['id'],other
-                    break
+                    current=rank(other,actual)
+                    row['disposition']='model' if other[0]['passed'] else 'diagnostic'
+                    row.update(state='compared')
+                    if current<best:
+                        selected,winner,best = row['id'],other,current
+                    continue
                 row.update(state='regression')
         finally:
             if run:
                 run.close()
                 run.branch=previous
     now = metrics(winner[2])
-    if selected!='BASE':stop='best_replayed_in_shortlist'
+    if selected!='BASE':
+        stop='best_replayed_in_shortlist' if winner[0]['passed'] else 'diagnostic_only'
+        next(row for row in trials if row['id']==selected)['state']='selected' if winner[0]['passed'] else 'diagnostic'
     elif opts.get('joint'):stop='joint_unresolved'
     elif not users and not placement:stop='no_admissible_nodes'
     elif any(r['state']=='shortlist' for r in trials):stop='replay_budget'
@@ -423,6 +447,13 @@ def select(it, run, compute):
             winner[0]['passed']=False
             winner[2]['core_summary']['passed']=False
     totals,proof,results = winner
+    brief['model_passed']=bool(totals['passed'])
+    brief['qualified']=selected if totals['passed'] else None
+    brief['diagnostic']=None if totals['passed'] else selected
+    if not totals['passed']:
+        if selected!='BASE':brief['stop']='diagnostic_only'
+        if 'release' in totals:
+            totals['release'].update(model_tests_passed=False,decision='failed')
     if opts.get('technology'):
         brief['technology']=totals.get('technology',dict(passes=[],instruments=0,rail_gates=0))
     totals['mapping']=brief

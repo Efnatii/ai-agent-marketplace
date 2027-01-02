@@ -304,6 +304,13 @@ def rated(it,m,b,ctrl,pack,run,d,t,proof):
         t['service_implications']=obligations['summary']
         if any(q[k] for q in (obligations['summary']['actual'],obligations['summary']['reference'])
                for k in ('unresolved','mismatch')):t['passed']=False
+    if d.get('service_energy') and d.get('service_motion'):
+        from .panel_service_response import analyse as event_check
+        if response:=event_check(d,m.get('settings',{}).get('synthesis',{}).get('open_priority',())):
+            d['service_response']=response
+            t['service_response']=response['summary']
+            if response['summary']['order_matched'] is False or response['summary']['chains']['failed']:
+                t['passed']=False
     from .panel_service_ports import projection
     if edges:=projection(d):
         d['service_ports']=edges
@@ -330,5 +337,11 @@ def rated(it,m,b,ctrl,pack,run,d,t,proof):
     t['release'].update(scope=t['scope'],manufacturing=False,physical_approval=False,
                         complete_project=False,excluded_checks=len(clauses)-len(subset))
     if t['release']['decision']=='model_only':t['release']['decision']='open'
+    # The delayed-motion replay and its predicates must exist before deriving
+    # goals. Otherwise a nominal branch reports only the static contracts.
+    from .panel_service_outcomes import goals
+    goals(it,d,t)
+    t['release']['model_tests_passed']=bool(t['passed'])
+    if not t['passed']:t['release']['decision']='failed'
     d['core_summary']=deepcopy(t)
     return t,proof,d

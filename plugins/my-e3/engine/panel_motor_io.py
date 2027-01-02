@@ -88,7 +88,7 @@ def path(row,legs,close,opened,*,weld=None,broken=None,additional=None):
     return row['close'] in possible,row['open'] in possible
 
 
-def bind(pack):
+def bind(pack,*,nominal=False):
     lookup={r['id']:r for r in pack['motor_contacts']}
     ensure(len(lookup)==len(pack['motor_contacts']) and
            not set(lookup).intersection(v.get('id')for v in pack['wire_contacts']),
@@ -135,7 +135,7 @@ def bind(pack):
             ensure((c,o)==(on and not off,off),'Путь команды не соблюдает приоритет отключения')
             matrix.append(dict(close=on,open=off,to_close=c,to_open=o))
         abnormal=[]
-        for failure in ('weld','broken'):
+        for failure in (() if nominal else ('weld','broken')):
             for q in legs:
                 bad=[]
                 for mode in matrix:
@@ -147,7 +147,7 @@ def bind(pack):
         outputs.append(dict(host,routed=routed,contacts=stages,tests=matrix,faults=abnormal,
              proof=digest([legs,matrix]),approval=False,
              pending=['control_voltage','control_current','minimum_load','open_transition',
-                      'weld','interrupt_rating','supply_continuity','mechanical_result']))
+                      *([] if nominal else ['weld']),'interrupt_rating','supply_continuity','mechanical_result']))
     pack['motor_interfaces']=outputs
     return outputs
 

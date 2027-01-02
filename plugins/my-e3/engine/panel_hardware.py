@@ -52,9 +52,12 @@ def realize(m,b,pack,ctrl,*,joint=None,plan_cache=None):
     if plan_cache is None:plan_cache={}
     def complete(data,chosen=None):
         data.update(assign(m,b,data,ctrl,_chosen=chosen,_plan_cache=plan_cache))
+        if data.get('reset_selectors'):
+            from .panel_reset_selector import verify_assignment
+            verify_assignment(data)
         if data.get('motor_demands'):
             from .panel_motor_io import bind as verify_motor
-            verify_motor(data)
+            verify_motor(data,nominal=m.get('operating_scope',{}).get('profile')=='nominal')
         data['separation']=separation(m,data)
         data.update(catalog(m,data))
         data.update(accounting(m,data))
@@ -112,12 +115,19 @@ def realize(m,b,pack,ctrl,*,joint=None,plan_cache=None):
     from .panel_portfolio import optimize,verify
     std=deepcopy(pack)
     complete(std)
+    orders=m['settings'].get('synthesis',{}).get('open_priority')
+    if orders:
+        from .panel_open_order import links
+        joint=dict(joint,open_priority=list(links(m,orders)))
     selected,solution=optimize(joint,inventory(m['settings'],m),std)
     pack['joint_plan']=solution
     if not solution['optimal']:
         ensure(False,'Совместный подбор · '+solution['status'])
     complete(pack,selected)
     verify(pack,solution,joint['plan'])
+    if orders:
+        from .panel_open_order import evaluate
+        solution['opening_order']=evaluate(pack,joint['open_priority'])
     return pack
 
 
