@@ -2,6 +2,7 @@
 // never interpreted as activation code. Do not read .env, rc files or scripts.
 import path from 'node:path';
 import {nativeScriptLanguage,extraLanguages} from './native-inline-routing.mjs';
+import {versionedAnalysis} from './native-source-inspection.mjs';
 const p=path.win32;
 const own=(o,k)=>Object.hasOwn(o,k);
 export function sharedDriveSearch(value,cwd,request) {
@@ -155,13 +156,13 @@ export function useProjectReply(data,probe,inputs) {
     if(!env||language==='python'&&!env.interpreter)continue;
     const launch={language,project:root,...(language==='python'&&{interpreter:env.interpreter}),
       ...(mode&&{mode}),...(language==='bun'&&(hit.source_type==='typescript'||selected?.source_type==='typescript')&&{source_type:'typescript'})};
-    row.selection={kind:'library',language,name,usage,version,environment:'project',launch,...(mode&&{mode}),
+    row.selection=versionedAnalysis({kind:'library',language,name,usage,version,environment:'project',launch,...(mode&&{mode}),
       ...(selected?.analysis&&{analysis:selected.analysis}),...(exact?.advice&&{advice:exact.advice}),
-      ...(purpose&&{purpose}),...(signal&&{signal}),...(launch.source_type&&{source_type:launch.source_type})};
+      ...(purpose&&{purpose}),...(signal&&{signal}),...(launch.source_type&&{source_type:launch.source_type})});
     delete row.proposal;
     if(row.operations)row.operations={};
     delete row.field;
-    if(!data.results)row.input=exact?.advice||'Передайте selection.launch и собственный code. Проверьте импорт и путь в проекте.';
+    if(!data.results)row.input=row.selection.advice||'Передайте selection.launch и собственный code. Проверьте импорт и путь в проекте.';
   }
   return data;
 }

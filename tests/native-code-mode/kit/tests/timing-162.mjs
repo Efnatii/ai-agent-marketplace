@@ -5,7 +5,8 @@ import {readFile,writeFile,readdir} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import {performance} from 'node:perf_hooks';
-import {checks,verdict} from './inspection-cases-162.mjs';
+const extended=process.argv[6]==='--extended';
+const {checks,verdict}=await import(extended?'./inspection-cases-163.mjs':'./inspection-cases-162.mjs');
 
 const [before,after,packages,path]=process.argv.slice(2);
 const sha=b=>createHash('sha256').update(b).digest('hex');
@@ -41,6 +42,10 @@ const groups={
     packages:['other-local-10','other-local-11','other-local-12','other-local-13','other-local-14','other-local-15','other-local-16','other-local-17','other-local-18','other-local-19'],
     powershell:['analysis-1']
 };
+if(extended){
+    groups.errors=['diagnostic-1','diagnostic-2','diagnostic-3','diagnostic-8','diagnostic-10','diagnostic-15','diagnostic-18','diagnostic-22','past-1','past-3'];
+    groups.pictures=['raster-1','raster-2','raster-3','raster-4','raster-6','raster-8','raster-10','other-image-1','other-image-5','other-image-6'];
+}
 const round=n=>Number(n.toFixed(4));
 for(const [key,ids] of Object.entries(groups)){
     const items=ids.map(id=>checks.find(x=>x.id===id));

@@ -5,7 +5,7 @@ import {diskBudget} from './native-activity.mjs';
 import {fileURLToPath} from 'node:url';
 import {createHash,randomBytes,randomUUID} from 'node:crypto';
 import {extraLanguages as languages,topics,helpTopics} from './native-inline-routing.mjs';
-const VERSION='1.0.62';
+const VERSION='1.0.63';
 // A renderer can request a different window of exactly one immutable reference.
 const windows=new Map();
 function grantLocations(p,auth,opts,session,view){

@@ -6,7 +6,7 @@ import {mkdtemp,mkdir,readdir,readFile,realpath,rename,rm,writeFile} from 'node:
 import {basename,dirname,join,resolve} from 'node:path';
 import {tmpdir} from 'node:os';
 import {pathToFileURL} from 'node:url';
-import {checks,verdict} from './inspection-cases-162.mjs';
+import {checks,verdict} from './inspection-cases-163.mjs';
 const root=resolve(process.env.NATIVE_TEST_PLUGIN||join(import.meta.dirname,'../plugins/native-code-mode'));
 const dir=join(root,'native-releases');
 const [one,...rest]=await readdir(dir);
@@ -106,6 +106,36 @@ test('first-class Report and raw describe the same analyzers',async t=>{
     }
     assert.equal(data.results[2].selection.launch.source_type,'typescript');
     assert.match(message,/jsx/u);
+});
+test('TypeScript advice follows the selected host and version, including project overrides',async t=>{
+    const {ask,js,shared,one,two}=await lab(t,false);
+    for(const language of ['node','bun']){
+        await js(join(shared,language),'typescript',language==='node'?'5.8.1':'7.1.0');
+    }
+    await js(one,'typescript','7.1.0');
+    await js(two,'typescript','5.8.1');
+    const query='Проверить типы в file.ts без запуска';
+    for(const project of [false,one,two]){
+        const options=['node','bun'].map(language=>({query,language}));
+        const batch=await ask({project,queries:options});
+        for(const [i,option]of options.entries()){
+            const modern=project?project===one:option.language==='bun';
+            const single=await ask({...option,project});
+            for(const row of [single,batch.results[i]]){
+                const x=row.selection;
+                assert.equal(x.analysis.execute,false);
+                assert.equal(x.launch.language,option.language);
+                assert.equal(x.version,modern?'7.1.0':'5.8.1');
+                assert.equal(x.usage.includes('typescript/sync'),modern);
+                assert.equal(x.advice.includes('getSemanticDiagnostics'),modern);
+                assert.equal(x.advice.includes('getPreEmitDiagnostics'),!modern);
+                assert(x.advice.includes('noEmit'));
+                if(modern)assert(x.advice.includes('api.close()'));
+            }
+            assert.equal(single.input.includes('getPreEmitDiagnostics'),!modern);
+            assert.equal(single.input.includes('typescript/sync'),modern);
+        }
+    }
 });
 test('exact lookup immediately observes installation, a new version and removal',async t=>{
     const {shared,here,put,ask}=await lab(t,false);

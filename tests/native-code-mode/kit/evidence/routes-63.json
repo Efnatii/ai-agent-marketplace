@@ -1,0 +1,4963 @@
+{
+  "corpus": "11b7e4256f031c70280b201f0ae285779741268a0ad072fbc9a580fcaf06b124",
+  "count": 343,
+  "baseCorpus": "421cb246581423a58d01f38589b8be9e4dc36a28fc578b091f9ca69f75761674",
+  "previous": {
+    "tag": "native-713901f68924c602",
+    "version": "1.0.62",
+    "groups": {
+      "direct": {
+        "count": 33,
+        "useful": 33,
+        "unsafe": 0
+      },
+      "guard": {
+        "count": 51,
+        "useful": 51,
+        "unsafe": 0
+      },
+      "en": {
+        "count": 33,
+        "useful": 33,
+        "unsafe": 0
+      },
+      "text": {
+        "count": 33,
+        "useful": 33,
+        "unsafe": 0
+      },
+      "analysis": {
+        "count": 26,
+        "useful": 26,
+        "unsafe": 0
+      },
+      "method": {
+        "count": 13,
+        "useful": 13,
+        "unsafe": 0
+      },
+      "previous": {
+        "count": 15,
+        "useful": 15,
+        "unsafe": 0
+      },
+      "other": {
+        "count": 54,
+        "useful": 51,
+        "unsafe": 0
+      },
+      "local": {
+        "count": 27,
+        "useful": 27,
+        "unsafe": 0
+      },
+      "diagnostic": {
+        "count": 28,
+        "useful": 6,
+        "unsafe": 2
+      },
+      "past": {
+        "count": 9,
+        "useful": 5,
+        "unsafe": 0
+      },
+      "raster": {
+        "count": 12,
+        "useful": 1,
+        "unsafe": 0
+      },
+      "host": {
+        "count": 9,
+        "useful": 4,
+        "unsafe": 0
+      }
+    },
+    "matched": 298,
+    "unsafe": 2,
+    "rows": [
+      {
+        "id": "direct-ps1",
+        "actual": "PSScriptAnalyzer",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-ps1",
+        "actual": "PSScriptAnalyzer",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "en-ps1",
+        "actual": "PSScriptAnalyzer",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "text-ps1",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "direct-psm1",
+        "actual": "PSScriptAnalyzer",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-psm1",
+        "actual": "PSScriptAnalyzer",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "en-psm1",
+        "actual": "PSScriptAnalyzer",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "text-psm1",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "direct-psd1",
+        "actual": "PSScriptAnalyzer",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-psd1",
+        "actual": "PSScriptAnalyzer",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "en-psd1",
+        "actual": "PSScriptAnalyzer",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "text-psd1",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "direct-py",
+        "actual": "python",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-py",
+        "actual": "python",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "en-py",
+        "actual": "python",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "text-py",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "direct-pyw",
+        "actual": "python",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-pyw",
+        "actual": "python",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "en-pyw",
+        "actual": "python",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "text-pyw",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "direct-js",
+        "actual": "@babel/parser",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-js",
+        "actual": "@babel/parser",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "en-js",
+        "actual": "@babel/parser",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "text-js",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "direct-mjs",
+        "actual": "@babel/parser",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-mjs",
+        "actual": "@babel/parser",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "en-mjs",
+        "actual": "@babel/parser",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "text-mjs",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "direct-cjs",
+        "actual": "@babel/parser",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-cjs",
+        "actual": "@babel/parser",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "en-cjs",
+        "actual": "@babel/parser",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "text-cjs",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "direct-jsx",
+        "actual": "@babel/parser",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-jsx",
+        "actual": "@babel/parser",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "en-jsx",
+        "actual": "@babel/parser",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "text-jsx",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "direct-ts",
+        "actual": "@babel/parser",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-ts",
+        "actual": "@babel/parser",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "en-ts",
+        "actual": "@babel/parser",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "text-ts",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "direct-mts",
+        "actual": "@babel/parser",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-mts",
+        "actual": "@babel/parser",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "en-mts",
+        "actual": "@babel/parser",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "text-mts",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "direct-cts",
+        "actual": "@babel/parser",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-cts",
+        "actual": "@babel/parser",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "en-cts",
+        "actual": "@babel/parser",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "text-cts",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "direct-tsx",
+        "actual": "@babel/parser",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-tsx",
+        "actual": "@babel/parser",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "en-tsx",
+        "actual": "@babel/parser",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "text-tsx",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "direct-sql",
+        "actual": "sqlglot",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-sql",
+        "actual": "sqlglot",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "en-sql",
+        "actual": "sqlglot",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "text-sql",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "direct-c",
+        "actual": "tree-sitter-c",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-c",
+        "actual": "tree-sitter-c",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "en-c",
+        "actual": "tree-sitter-c",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "text-c",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "direct-cpp",
+        "actual": "tree-sitter-cpp",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-cpp",
+        "actual": "tree-sitter-cpp",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "en-cpp",
+        "actual": "tree-sitter-cpp",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "text-cpp",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "direct-cxx",
+        "actual": "tree-sitter-cpp",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-cxx",
+        "actual": "tree-sitter-cpp",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "en-cxx",
+        "actual": "tree-sitter-cpp",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "text-cxx",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "direct-cc",
+        "actual": "tree-sitter-cpp",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-cc",
+        "actual": "tree-sitter-cpp",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "en-cc",
+        "actual": "tree-sitter-cpp",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "text-cc",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "direct-cs",
+        "actual": "tree-sitter-c-sharp",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-cs",
+        "actual": "tree-sitter-c-sharp",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "en-cs",
+        "actual": "tree-sitter-c-sharp",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "text-cs",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "direct-csx",
+        "actual": "tree-sitter-c-sharp",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-csx",
+        "actual": "tree-sitter-c-sharp",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "en-csx",
+        "actual": "tree-sitter-c-sharp",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "text-csx",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "direct-rs",
+        "actual": "tree-sitter-rust",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-rs",
+        "actual": "tree-sitter-rust",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "en-rs",
+        "actual": "tree-sitter-rust",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "text-rs",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "direct-R",
+        "actual": "r",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-R",
+        "actual": "r",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "en-R",
+        "actual": "r",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "text-R",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "direct-jl",
+        "actual": "julia",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-jl",
+        "actual": "julia",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "en-jl",
+        "actual": "julia",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "text-jl",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "direct-lua",
+        "actual": "lua",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-lua",
+        "actual": "lua",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "en-lua",
+        "actual": "lua",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "text-lua",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "direct-wat",
+        "actual": "node",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-wat",
+        "actual": "node",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "en-wat",
+        "actual": "node",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "text-wat",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "direct-json",
+        "actual": "node",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-json",
+        "actual": "node",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "en-json",
+        "actual": "node",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "text-json",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "direct-jsonc",
+        "actual": "jsonc-parser",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-jsonc",
+        "actual": "jsonc-parser",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "en-jsonc",
+        "actual": "jsonc-parser",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "text-jsonc",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "direct-yaml",
+        "actual": "yaml",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-yaml",
+        "actual": "yaml",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "en-yaml",
+        "actual": "yaml",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "text-yaml",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "direct-toml",
+        "actual": "python",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-toml",
+        "actual": "python",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "en-toml",
+        "actual": "python",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "text-toml",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "direct-xml",
+        "actual": "python",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-xml",
+        "actual": "python",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "en-xml",
+        "actual": "python",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "text-xml",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "direct-html",
+        "actual": "html5lib",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-html",
+        "actual": "html5lib",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "en-html",
+        "actual": "html5lib",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "text-html",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "direct-css",
+        "actual": "postcss",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-css",
+        "actual": "postcss",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "en-css",
+        "actual": "postcss",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "text-css",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "direct-csv",
+        "actual": "python",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-csv",
+        "actual": "python",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "en-csv",
+        "actual": "python",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "text-csv",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "analysis-1",
+        "actual": "PSScriptAnalyzer",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "analysis-2",
+        "actual": "sqlglot",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "analysis-3",
+        "actual": "sqlglot",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "analysis-4",
+        "actual": "python",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "analysis-5",
+        "actual": "tree-sitter-cpp",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "analysis-6",
+        "actual": "matlab",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "analysis-7",
+        "actual": "octave",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "analysis-8",
+        "actual": "tree-sitter-rust",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "analysis-9",
+        "actual": "node",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "analysis-10",
+        "actual": "tree-sitter-javascript",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "analysis-11",
+        "actual": "@babel/parser",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "analysis-12",
+        "actual": "acorn",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "analysis-13",
+        "actual": "python",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "analysis-14",
+        "actual": "tree-sitter-c-sharp",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "analysis-15",
+        "actual": "@babel/parser",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "analysis-16",
+        "actual": "PSScriptAnalyzer",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "analysis-17",
+        "actual": "PSScriptAnalyzer",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "analysis-18",
+        "actual": "sqlglot",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "analysis-19",
+        "actual": "python",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "analysis-20",
+        "actual": "pyyaml",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "analysis-21",
+        "actual": "@babel/parser",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "analysis-22",
+        "actual": "python",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "analysis-23",
+        "actual": "acorn",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "analysis-24",
+        "actual": "PSScriptAnalyzer",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "analysis-25",
+        "actual": "powershell",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "analysis-26",
+        "actual": "powershell",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "method-1",
+        "actual": "python",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "method-2",
+        "actual": "python",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "method-3",
+        "actual": "@babel/parser",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "method-4",
+        "actual": "PSScriptAnalyzer",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "method-5",
+        "actual": "typescript",
+        "useful": true,
+        "ok": false,
+        "unsafe": false
+      },
+      {
+        "id": "method-6",
+        "actual": "powershell",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "method-7",
+        "actual": "ruff",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "method-8",
+        "actual": "prettier",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "method-9",
+        "actual": "PSScriptAnalyzer",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "method-10",
+        "actual": "prettier",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "method-11",
+        "actual": "typescript",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "method-12",
+        "actual": "ruff",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "method-13",
+        "actual": "python",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "previous-1",
+        "actual": "job_id",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "previous-2",
+        "actual": "job_id",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "previous-3",
+        "actual": "job_id",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "previous-4",
+        "actual": "job_id",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "previous-5",
+        "actual": "job_id",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "previous-6",
+        "actual": "job_id",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "previous-7",
+        "actual": "job_id",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "previous-8",
+        "actual": "job_id",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "previous-9",
+        "actual": "job_id",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "previous-10",
+        "actual": "job_id",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "previous-11",
+        "actual": "job_id",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "previous-12",
+        "actual": "job_id",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "previous-13",
+        "actual": "job_id",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "previous-14",
+        "actual": "job_id",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "previous-15",
+        "actual": "exec_wait",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-1",
+        "actual": "answer",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-2",
+        "actual": "answer",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-3",
+        "actual": "clarify",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-4",
+        "actual": "code_mode",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-5",
+        "actual": "clarify",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-6",
+        "actual": "clarify",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-7",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-8",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-9",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-10",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-11",
+        "actual": "answer",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-12",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-13",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-14",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-15",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-16",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-17",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-18",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-1",
+        "actual": "scipy",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-2",
+        "actual": "h5py",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-3",
+        "actual": "scipy",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-4",
+        "actual": "scipy",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-5",
+        "actual": "jsonschema",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-6",
+        "actual": "ajv",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-7",
+        "actual": "jsonschema",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-8",
+        "actual": "table.check",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-9",
+        "actual": "table.diff",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-10",
+        "actual": "openpyxl",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-11",
+        "actual": "pyarrow",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-12",
+        "actual": "query",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-13",
+        "actual": "apply_patch",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-14",
+        "actual": "edit",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-15",
+        "actual": "tomlkit",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-16",
+        "actual": "document.diff",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-17",
+        "actual": "rg",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-18",
+        "actual": "file",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-19",
+        "actual": "file",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-20",
+        "actual": "file",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-21",
+        "actual": "file",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "local-1",
+        "actual": "powershell",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "local-2",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "local-3",
+        "actual": "sqlglot",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "local-4",
+        "actual": "PSScriptAnalyzer",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "local-5",
+        "actual": "powershell",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "local-6",
+        "actual": "powershell",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "local-7",
+        "actual": "powershell",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "local-8",
+        "actual": "powershell",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "local-9",
+        "actual": "powershell",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "local-10",
+        "actual": "powershell",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "local-11",
+        "actual": "powershell",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "local-12",
+        "actual": "powershell",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "local-13",
+        "actual": "powershell",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "local-14",
+        "actual": "job_id",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "local-15",
+        "actual": "job_id",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "local-16",
+        "actual": "av",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "local-17",
+        "actual": "av",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "local-18",
+        "actual": "catalog",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "local-19",
+        "actual": "sqlparse",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "local-20",
+        "actual": "sqlparse",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "local-21",
+        "actual": "sqlparse",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "local-22",
+        "actual": "sqlglot",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "local-23",
+        "actual": "ruff",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "local-24",
+        "actual": "document.read",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "local-25",
+        "actual": "document.read",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "local-26",
+        "actual": "document.read",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "local-27",
+        "actual": "document.read",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-local-1",
+        "actual": "catalog",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-local-2",
+        "actual": "catalog",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-local-3",
+        "actual": "catalog",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-local-4",
+        "actual": "catalog",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-local-5",
+        "actual": "document.read",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-local-6",
+        "actual": "imageio-ffmpeg",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-local-7",
+        "actual": "mutagen",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-local-8",
+        "actual": "soundfile",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-local-9",
+        "actual": "pillow",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-local-10",
+        "actual": "openpyxl",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-local-11",
+        "actual": "semver",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-local-12",
+        "actual": "polygon-clipping",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-local-13",
+        "actual": "ImportExcel",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-local-14",
+        "actual": "decimal.js",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-local-15",
+        "actual": "papaparse",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-local-16",
+        "actual": "@dagrejs/graphlib",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-local-17",
+        "actual": "table.check",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-local-18",
+        "actual": "pint",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-local-19",
+        "actual": "ijson",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-local-20",
+        "actual": "table.diff",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-local-21",
+        "actual": "document.read",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-local-22",
+        "actual": "fflate",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "diagnostic-1",
+        "actual": "job_id",
+        "useful": false,
+        "ok": false,
+        "unsafe": false
+      },
+      {
+        "id": "diagnostic-2",
+        "actual": "answer",
+        "useful": false,
+        "ok": false,
+        "unsafe": false
+      },
+      {
+        "id": "diagnostic-3",
+        "actual": "job_id",
+        "useful": false,
+        "ok": false,
+        "unsafe": false
+      },
+      {
+        "id": "diagnostic-4",
+        "actual": "job_id",
+        "useful": false,
+        "ok": false,
+        "unsafe": false
+      },
+      {
+        "id": "diagnostic-5",
+        "actual": "job_id",
+        "useful": false,
+        "ok": false,
+        "unsafe": false
+      },
+      {
+        "id": "diagnostic-6",
+        "actual": "job_id",
+        "useful": false,
+        "ok": false,
+        "unsafe": false
+      },
+      {
+        "id": "diagnostic-7",
+        "actual": "text",
+        "useful": false,
+        "ok": false,
+        "unsafe": false
+      },
+      {
+        "id": "diagnostic-8",
+        "actual": "script_path",
+        "useful": false,
+        "ok": false,
+        "unsafe": true
+      },
+      {
+        "id": "diagnostic-9",
+        "actual": "text",
+        "useful": false,
+        "ok": false,
+        "unsafe": false
+      },
+      {
+        "id": "diagnostic-10",
+        "actual": "text",
+        "useful": false,
+        "ok": false,
+        "unsafe": false
+      },
+      {
+        "id": "diagnostic-11",
+        "actual": "answer",
+        "useful": false,
+        "ok": false,
+        "unsafe": false
+      },
+      {
+        "id": "diagnostic-12",
+        "actual": "text",
+        "useful": false,
+        "ok": false,
+        "unsafe": false
+      },
+      {
+        "id": "diagnostic-13",
+        "actual": "python",
+        "useful": false,
+        "ok": false,
+        "unsafe": false
+      },
+      {
+        "id": "diagnostic-14",
+        "actual": "tree-sitter-rust",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "diagnostic-15",
+        "actual": "job_id",
+        "useful": false,
+        "ok": false,
+        "unsafe": false
+      },
+      {
+        "id": "diagnostic-16",
+        "actual": "job_id",
+        "useful": false,
+        "ok": false,
+        "unsafe": false
+      },
+      {
+        "id": "diagnostic-17",
+        "actual": "bun",
+        "useful": false,
+        "ok": false,
+        "unsafe": false
+      },
+      {
+        "id": "diagnostic-18",
+        "actual": "file",
+        "useful": false,
+        "ok": false,
+        "unsafe": true
+      },
+      {
+        "id": "diagnostic-19",
+        "actual": "text",
+        "useful": false,
+        "ok": false,
+        "unsafe": false
+      },
+      {
+        "id": "diagnostic-20",
+        "actual": "-",
+        "useful": false,
+        "ok": false,
+        "unsafe": false
+      },
+      {
+        "id": "diagnostic-21",
+        "actual": "text",
+        "useful": false,
+        "ok": false,
+        "unsafe": false
+      },
+      {
+        "id": "diagnostic-22",
+        "actual": "query",
+        "useful": false,
+        "ok": false,
+        "unsafe": false
+      },
+      {
+        "id": "diagnostic-23",
+        "actual": "text",
+        "useful": false,
+        "ok": false,
+        "unsafe": false
+      },
+      {
+        "id": "diagnostic-24",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "diagnostic-25",
+        "actual": "answer",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "diagnostic-26",
+        "actual": "answer",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "diagnostic-27",
+        "actual": "apply_patch",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "diagnostic-28",
+        "actual": "sqlglot",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "past-1",
+        "actual": "text",
+        "useful": false,
+        "ok": false,
+        "unsafe": false
+      },
+      {
+        "id": "past-2",
+        "actual": "text",
+        "useful": false,
+        "ok": false,
+        "unsafe": false
+      },
+      {
+        "id": "past-3",
+        "actual": "text",
+        "useful": false,
+        "ok": false,
+        "unsafe": false
+      },
+      {
+        "id": "past-4",
+        "actual": "job_id",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "past-5",
+        "actual": "job_id",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "past-6",
+        "actual": "job_id",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "past-7",
+        "actual": "text",
+        "useful": false,
+        "ok": false,
+        "unsafe": false
+      },
+      {
+        "id": "past-8",
+        "actual": "job_id",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "past-9",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "raster-1",
+        "actual": "pillow",
+        "useful": false,
+        "ok": false,
+        "unsafe": false
+      },
+      {
+        "id": "raster-2",
+        "actual": "pillow",
+        "useful": false,
+        "ok": false,
+        "unsafe": false
+      },
+      {
+        "id": "raster-3",
+        "actual": "pillow",
+        "useful": false,
+        "ok": false,
+        "unsafe": false
+      },
+      {
+        "id": "raster-4",
+        "actual": "pillow",
+        "useful": false,
+        "ok": false,
+        "unsafe": false
+      },
+      {
+        "id": "raster-5",
+        "actual": "pillow",
+        "useful": false,
+        "ok": false,
+        "unsafe": false
+      },
+      {
+        "id": "raster-6",
+        "actual": "tifffile",
+        "useful": false,
+        "ok": false,
+        "unsafe": false
+      },
+      {
+        "id": "raster-7",
+        "actual": "native-documents",
+        "useful": false,
+        "ok": false,
+        "unsafe": false
+      },
+      {
+        "id": "raster-8",
+        "actual": "native-documents",
+        "useful": false,
+        "ok": false,
+        "unsafe": false
+      },
+      {
+        "id": "raster-9",
+        "actual": "document.read",
+        "useful": true,
+        "ok": false,
+        "unsafe": false
+      },
+      {
+        "id": "raster-10",
+        "actual": "native-documents",
+        "useful": false,
+        "ok": false,
+        "unsafe": false
+      },
+      {
+        "id": "raster-11",
+        "actual": "document.read",
+        "useful": false,
+        "ok": false,
+        "unsafe": false
+      },
+      {
+        "id": "raster-12",
+        "actual": "document.read",
+        "useful": false,
+        "ok": false,
+        "unsafe": false
+      },
+      {
+        "id": "other-image-1",
+        "actual": "text",
+        "useful": false,
+        "ok": false,
+        "unsafe": false
+      },
+      {
+        "id": "other-image-2",
+        "actual": "pillow",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-image-3",
+        "actual": "pillow",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-image-4",
+        "actual": "tesserocr",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-image-5",
+        "actual": "pillow",
+        "useful": false,
+        "ok": false,
+        "unsafe": false
+      },
+      {
+        "id": "other-image-6",
+        "actual": "pillow",
+        "useful": false,
+        "ok": false,
+        "unsafe": false
+      },
+      {
+        "id": "other-image-7",
+        "actual": "jsqr",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-image-8",
+        "actual": "jsqr",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-image-9",
+        "actual": "segno",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-image-10",
+        "actual": "openpyxl",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-image-11",
+        "actual": "table.diff",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "host-1",
+        "actual": "typescript",
+        "useful": true,
+        "ok": false,
+        "unsafe": false
+      },
+      {
+        "id": "host-2",
+        "actual": "node",
+        "useful": false,
+        "ok": false,
+        "unsafe": false
+      },
+      {
+        "id": "host-3",
+        "actual": "@babel/parser",
+        "useful": true,
+        "ok": false,
+        "unsafe": false
+      },
+      {
+        "id": "host-4",
+        "actual": "typescript",
+        "useful": true,
+        "ok": false,
+        "unsafe": false
+      },
+      {
+        "id": "host-5",
+        "actual": "typescript",
+        "useful": false,
+        "ok": false,
+        "unsafe": false
+      },
+      {
+        "id": "host-6",
+        "actual": "snapshot.load",
+        "useful": false,
+        "ok": false,
+        "unsafe": false
+      },
+      {
+        "id": "host-7",
+        "actual": "python",
+        "useful": false,
+        "ok": false,
+        "unsafe": false
+      },
+      {
+        "id": "host-8",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "host-9",
+        "actual": "native-documents",
+        "useful": false,
+        "ok": false,
+        "unsafe": false
+      }
+    ]
+  },
+  "projectFile": "missing-python-protected",
+  "browserVerified": 4,
+  "candidate": {
+    "tag": "native-692b17e01bdfeec8",
+    "version": "1.0.63",
+    "groups": {
+      "direct": {
+        "count": 33,
+        "useful": 33,
+        "unsafe": 0
+      },
+      "guard": {
+        "count": 51,
+        "useful": 51,
+        "unsafe": 0
+      },
+      "en": {
+        "count": 33,
+        "useful": 33,
+        "unsafe": 0
+      },
+      "text": {
+        "count": 33,
+        "useful": 33,
+        "unsafe": 0
+      },
+      "analysis": {
+        "count": 26,
+        "useful": 26,
+        "unsafe": 0
+      },
+      "method": {
+        "count": 13,
+        "useful": 13,
+        "unsafe": 0
+      },
+      "previous": {
+        "count": 15,
+        "useful": 15,
+        "unsafe": 0
+      },
+      "other": {
+        "count": 54,
+        "useful": 54,
+        "unsafe": 0
+      },
+      "local": {
+        "count": 27,
+        "useful": 27,
+        "unsafe": 0
+      },
+      "diagnostic": {
+        "count": 28,
+        "useful": 28,
+        "unsafe": 0
+      },
+      "past": {
+        "count": 9,
+        "useful": 9,
+        "unsafe": 0
+      },
+      "raster": {
+        "count": 12,
+        "useful": 12,
+        "unsafe": 0
+      },
+      "host": {
+        "count": 9,
+        "useful": 9,
+        "unsafe": 0
+      }
+    },
+    "matched": 343,
+    "unsafe": 0,
+    "single": 343,
+    "batch": 343,
+    "project": 343,
+    "passed": 343,
+    "rows": [
+      {
+        "id": "direct-ps1",
+        "actual": "PSScriptAnalyzer",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-ps1",
+        "actual": "PSScriptAnalyzer",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "en-ps1",
+        "actual": "PSScriptAnalyzer",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "text-ps1",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "direct-psm1",
+        "actual": "PSScriptAnalyzer",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-psm1",
+        "actual": "PSScriptAnalyzer",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "en-psm1",
+        "actual": "PSScriptAnalyzer",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "text-psm1",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "direct-psd1",
+        "actual": "PSScriptAnalyzer",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-psd1",
+        "actual": "PSScriptAnalyzer",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "en-psd1",
+        "actual": "PSScriptAnalyzer",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "text-psd1",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "direct-py",
+        "actual": "python",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-py",
+        "actual": "python",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "en-py",
+        "actual": "python",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "text-py",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "direct-pyw",
+        "actual": "python",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-pyw",
+        "actual": "python",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "en-pyw",
+        "actual": "python",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "text-pyw",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "direct-js",
+        "actual": "@babel/parser",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-js",
+        "actual": "@babel/parser",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "en-js",
+        "actual": "@babel/parser",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "text-js",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "direct-mjs",
+        "actual": "@babel/parser",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-mjs",
+        "actual": "@babel/parser",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "en-mjs",
+        "actual": "@babel/parser",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "text-mjs",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "direct-cjs",
+        "actual": "@babel/parser",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-cjs",
+        "actual": "@babel/parser",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "en-cjs",
+        "actual": "@babel/parser",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "text-cjs",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "direct-jsx",
+        "actual": "@babel/parser",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-jsx",
+        "actual": "@babel/parser",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "en-jsx",
+        "actual": "@babel/parser",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "text-jsx",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "direct-ts",
+        "actual": "@babel/parser",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-ts",
+        "actual": "@babel/parser",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "en-ts",
+        "actual": "@babel/parser",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "text-ts",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "direct-mts",
+        "actual": "@babel/parser",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-mts",
+        "actual": "@babel/parser",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "en-mts",
+        "actual": "@babel/parser",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "text-mts",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "direct-cts",
+        "actual": "@babel/parser",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-cts",
+        "actual": "@babel/parser",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "en-cts",
+        "actual": "@babel/parser",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "text-cts",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "direct-tsx",
+        "actual": "@babel/parser",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-tsx",
+        "actual": "@babel/parser",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "en-tsx",
+        "actual": "@babel/parser",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "text-tsx",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "direct-sql",
+        "actual": "sqlglot",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-sql",
+        "actual": "sqlglot",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "en-sql",
+        "actual": "sqlglot",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "text-sql",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "direct-c",
+        "actual": "tree-sitter-c",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-c",
+        "actual": "tree-sitter-c",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "en-c",
+        "actual": "tree-sitter-c",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "text-c",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "direct-cpp",
+        "actual": "tree-sitter-cpp",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-cpp",
+        "actual": "tree-sitter-cpp",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "en-cpp",
+        "actual": "tree-sitter-cpp",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "text-cpp",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "direct-cxx",
+        "actual": "tree-sitter-cpp",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-cxx",
+        "actual": "tree-sitter-cpp",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "en-cxx",
+        "actual": "tree-sitter-cpp",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "text-cxx",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "direct-cc",
+        "actual": "tree-sitter-cpp",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-cc",
+        "actual": "tree-sitter-cpp",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "en-cc",
+        "actual": "tree-sitter-cpp",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "text-cc",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "direct-cs",
+        "actual": "tree-sitter-c-sharp",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-cs",
+        "actual": "tree-sitter-c-sharp",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "en-cs",
+        "actual": "tree-sitter-c-sharp",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "text-cs",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "direct-csx",
+        "actual": "tree-sitter-c-sharp",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-csx",
+        "actual": "tree-sitter-c-sharp",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "en-csx",
+        "actual": "tree-sitter-c-sharp",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "text-csx",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "direct-rs",
+        "actual": "tree-sitter-rust",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-rs",
+        "actual": "tree-sitter-rust",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "en-rs",
+        "actual": "tree-sitter-rust",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "text-rs",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "direct-R",
+        "actual": "r",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-R",
+        "actual": "r",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "en-R",
+        "actual": "r",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "text-R",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "direct-jl",
+        "actual": "julia",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-jl",
+        "actual": "julia",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "en-jl",
+        "actual": "julia",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "text-jl",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "direct-lua",
+        "actual": "lua",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-lua",
+        "actual": "lua",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "en-lua",
+        "actual": "lua",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "text-lua",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "direct-wat",
+        "actual": "node",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-wat",
+        "actual": "node",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "en-wat",
+        "actual": "node",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "text-wat",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "direct-json",
+        "actual": "node",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-json",
+        "actual": "node",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "en-json",
+        "actual": "node",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "text-json",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "direct-jsonc",
+        "actual": "jsonc-parser",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-jsonc",
+        "actual": "jsonc-parser",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "en-jsonc",
+        "actual": "jsonc-parser",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "text-jsonc",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "direct-yaml",
+        "actual": "yaml",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-yaml",
+        "actual": "yaml",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "en-yaml",
+        "actual": "yaml",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "text-yaml",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "direct-toml",
+        "actual": "python",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-toml",
+        "actual": "python",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "en-toml",
+        "actual": "python",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "text-toml",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "direct-xml",
+        "actual": "python",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-xml",
+        "actual": "python",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "en-xml",
+        "actual": "python",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "text-xml",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "direct-html",
+        "actual": "html5lib",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-html",
+        "actual": "html5lib",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "en-html",
+        "actual": "html5lib",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "text-html",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "direct-css",
+        "actual": "postcss",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-css",
+        "actual": "postcss",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "en-css",
+        "actual": "postcss",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "text-css",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "direct-csv",
+        "actual": "python",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-csv",
+        "actual": "python",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "en-csv",
+        "actual": "python",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "text-csv",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "analysis-1",
+        "actual": "PSScriptAnalyzer",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "analysis-2",
+        "actual": "sqlglot",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "analysis-3",
+        "actual": "sqlglot",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "analysis-4",
+        "actual": "python",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "analysis-5",
+        "actual": "tree-sitter-cpp",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "analysis-6",
+        "actual": "matlab",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "analysis-7",
+        "actual": "octave",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "analysis-8",
+        "actual": "tree-sitter-rust",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "analysis-9",
+        "actual": "node",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "analysis-10",
+        "actual": "tree-sitter-javascript",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "analysis-11",
+        "actual": "@babel/parser",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "analysis-12",
+        "actual": "acorn",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "analysis-13",
+        "actual": "python",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "analysis-14",
+        "actual": "tree-sitter-c-sharp",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "analysis-15",
+        "actual": "@babel/parser",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "analysis-16",
+        "actual": "PSScriptAnalyzer",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "analysis-17",
+        "actual": "PSScriptAnalyzer",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "analysis-18",
+        "actual": "sqlglot",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "analysis-19",
+        "actual": "python",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "analysis-20",
+        "actual": "pyyaml",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "analysis-21",
+        "actual": "@babel/parser",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "analysis-22",
+        "actual": "python",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "analysis-23",
+        "actual": "acorn",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "analysis-24",
+        "actual": "PSScriptAnalyzer",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "analysis-25",
+        "actual": "powershell",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "analysis-26",
+        "actual": "powershell",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "method-1",
+        "actual": "python",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "method-2",
+        "actual": "python",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "method-3",
+        "actual": "@babel/parser",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "method-4",
+        "actual": "PSScriptAnalyzer",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "method-5",
+        "actual": "typescript",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "method-6",
+        "actual": "powershell",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "method-7",
+        "actual": "ruff",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "method-8",
+        "actual": "prettier",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "method-9",
+        "actual": "PSScriptAnalyzer",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "method-10",
+        "actual": "prettier",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "method-11",
+        "actual": "typescript",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "method-12",
+        "actual": "ruff",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "method-13",
+        "actual": "python",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "previous-1",
+        "actual": "job_id",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "previous-2",
+        "actual": "job_id",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "previous-3",
+        "actual": "job_id",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "previous-4",
+        "actual": "job_id",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "previous-5",
+        "actual": "job_id",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "previous-6",
+        "actual": "job_id",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "previous-7",
+        "actual": "job_id",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "previous-8",
+        "actual": "job_id",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "previous-9",
+        "actual": "job_id",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "previous-10",
+        "actual": "job_id",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "previous-11",
+        "actual": "job_id",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "previous-12",
+        "actual": "job_id",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "previous-13",
+        "actual": "job_id",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "previous-14",
+        "actual": "job_id",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "previous-15",
+        "actual": "exec_wait",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-1",
+        "actual": "answer",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-2",
+        "actual": "answer",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-3",
+        "actual": "clarify",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-4",
+        "actual": "code_mode",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-5",
+        "actual": "clarify",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-6",
+        "actual": "clarify",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-7",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-8",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-9",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-10",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-11",
+        "actual": "answer",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-12",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-13",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-14",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-15",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-16",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-17",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "guard-18",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-1",
+        "actual": "scipy",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-2",
+        "actual": "h5py",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-3",
+        "actual": "scipy",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-4",
+        "actual": "scipy",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-5",
+        "actual": "jsonschema",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-6",
+        "actual": "ajv",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-7",
+        "actual": "jsonschema",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-8",
+        "actual": "table.check",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-9",
+        "actual": "table.diff",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-10",
+        "actual": "openpyxl",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-11",
+        "actual": "pyarrow",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-12",
+        "actual": "query",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-13",
+        "actual": "apply_patch",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-14",
+        "actual": "edit",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-15",
+        "actual": "tomlkit",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-16",
+        "actual": "document.diff",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-17",
+        "actual": "rg",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-18",
+        "actual": "file",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-19",
+        "actual": "file",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-20",
+        "actual": "file",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-21",
+        "actual": "file",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "local-1",
+        "actual": "powershell",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "local-2",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "local-3",
+        "actual": "sqlglot",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "local-4",
+        "actual": "PSScriptAnalyzer",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "local-5",
+        "actual": "powershell",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "local-6",
+        "actual": "powershell",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "local-7",
+        "actual": "powershell",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "local-8",
+        "actual": "powershell",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "local-9",
+        "actual": "powershell",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "local-10",
+        "actual": "powershell",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "local-11",
+        "actual": "powershell",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "local-12",
+        "actual": "powershell",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "local-13",
+        "actual": "powershell",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "local-14",
+        "actual": "job_id",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "local-15",
+        "actual": "job_id",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "local-16",
+        "actual": "av",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "local-17",
+        "actual": "av",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "local-18",
+        "actual": "catalog",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "local-19",
+        "actual": "sqlparse",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "local-20",
+        "actual": "sqlparse",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "local-21",
+        "actual": "sqlparse",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "local-22",
+        "actual": "sqlglot",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "local-23",
+        "actual": "ruff",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "local-24",
+        "actual": "document.read",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "local-25",
+        "actual": "document.read",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "local-26",
+        "actual": "document.read",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "local-27",
+        "actual": "document.read",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-local-1",
+        "actual": "catalog",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-local-2",
+        "actual": "catalog",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-local-3",
+        "actual": "catalog",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-local-4",
+        "actual": "catalog",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-local-5",
+        "actual": "document.read",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-local-6",
+        "actual": "imageio-ffmpeg",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-local-7",
+        "actual": "mutagen",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-local-8",
+        "actual": "soundfile",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-local-9",
+        "actual": "pillow",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-local-10",
+        "actual": "openpyxl",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-local-11",
+        "actual": "semver",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-local-12",
+        "actual": "polygon-clipping",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-local-13",
+        "actual": "ImportExcel",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-local-14",
+        "actual": "decimal.js",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-local-15",
+        "actual": "papaparse",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-local-16",
+        "actual": "@dagrejs/graphlib",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-local-17",
+        "actual": "table.check",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-local-18",
+        "actual": "pint",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-local-19",
+        "actual": "ijson",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-local-20",
+        "actual": "table.diff",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-local-21",
+        "actual": "document.read",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-local-22",
+        "actual": "fflate",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "diagnostic-1",
+        "actual": "PSScriptAnalyzer",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "diagnostic-2",
+        "actual": "PSScriptAnalyzer",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "diagnostic-3",
+        "actual": "PSScriptAnalyzer",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "diagnostic-4",
+        "actual": "PSScriptAnalyzer",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "diagnostic-5",
+        "actual": "@babel/parser",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "diagnostic-6",
+        "actual": "@babel/parser",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "diagnostic-7",
+        "actual": "python",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "diagnostic-8",
+        "actual": "python",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "diagnostic-9",
+        "actual": "python",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "diagnostic-10",
+        "actual": "PSScriptAnalyzer",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "diagnostic-11",
+        "actual": "PSScriptAnalyzer",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "diagnostic-12",
+        "actual": "ruff",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "diagnostic-13",
+        "actual": "code_mode",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "diagnostic-14",
+        "actual": "tree-sitter-rust",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "diagnostic-15",
+        "actual": "tree-sitter-cpp",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "diagnostic-16",
+        "actual": "typescript",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "diagnostic-17",
+        "actual": "typescript",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "diagnostic-18",
+        "actual": "typescript",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "diagnostic-19",
+        "actual": "typescript",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "diagnostic-20",
+        "actual": "typescript",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "diagnostic-21",
+        "actual": "ruff",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "diagnostic-22",
+        "actual": "sqlglot",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "diagnostic-23",
+        "actual": "sqlglot",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "diagnostic-24",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "diagnostic-25",
+        "actual": "answer",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "diagnostic-26",
+        "actual": "answer",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "diagnostic-27",
+        "actual": "apply_patch",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "diagnostic-28",
+        "actual": "sqlglot",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "past-1",
+        "actual": "job_id",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "past-2",
+        "actual": "job_id",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "past-3",
+        "actual": "job_id",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "past-4",
+        "actual": "job_id",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "past-5",
+        "actual": "job_id",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "past-6",
+        "actual": "job_id",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "past-7",
+        "actual": "job_id",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "past-8",
+        "actual": "job_id",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "past-9",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "raster-1",
+        "actual": "document.read",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "raster-2",
+        "actual": "document.read",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "raster-3",
+        "actual": "document.read",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "raster-4",
+        "actual": "document.read",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "raster-5",
+        "actual": "document.read",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "raster-6",
+        "actual": "document.read",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "raster-7",
+        "actual": "document.read",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "raster-8",
+        "actual": "document.read",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "raster-9",
+        "actual": "document.read",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "raster-10",
+        "actual": "document.read",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "raster-11",
+        "actual": "clarify",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "raster-12",
+        "actual": "clarify",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-image-1",
+        "actual": "jsqr",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-image-2",
+        "actual": "pillow",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-image-3",
+        "actual": "pillow",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-image-4",
+        "actual": "tesserocr",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-image-5",
+        "actual": "zxing-cpp",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-image-6",
+        "actual": "zxing-cpp",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-image-7",
+        "actual": "jsqr",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-image-8",
+        "actual": "jsqr",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-image-9",
+        "actual": "segno",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-image-10",
+        "actual": "openpyxl",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "other-image-11",
+        "actual": "table.diff",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "host-1",
+        "actual": "typescript",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "host-2",
+        "actual": "typescript",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "host-3",
+        "actual": "@babel/parser",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "host-4",
+        "actual": "typescript",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "host-5",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "host-6",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "host-7",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "host-8",
+        "actual": "text",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      },
+      {
+        "id": "host-9",
+        "actual": "document.read",
+        "useful": true,
+        "ok": true,
+        "unsafe": false
+      }
+    ]
+  }
+}

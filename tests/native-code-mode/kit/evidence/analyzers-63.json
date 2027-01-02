@@ -1,0 +1,90 @@
+{
+  "version": "1.0.63",
+  "inventory": "61bfb0adc3a9c590aa1a3a3d2dc3c4b65b94489acca376864c461db57f664634",
+  "tests": [
+    "ParseInput",
+    "PSScriptAnalyzer",
+    "Python",
+    "SQL",
+    "tree-sitter-c",
+    "tree-sitter-cpp",
+    "tree-sitter-c_sharp",
+    "tree-sitter-rust",
+    "tree-sitter-javascript",
+    "JSON",
+    "JSON schema",
+    "TOML",
+    "YAML",
+    "XML",
+    "HTML",
+    "CSV",
+    "MAT v5",
+    "HDF5 layout",
+    "JS",
+    "JSX",
+    "CSS",
+    "YAML Node",
+    "JSONC",
+    "TS",
+    "TSX",
+    "Prettier",
+    "TS7 Node",
+    "TS7 Bun",
+    "WAT"
+  ],
+  "catalog": [
+    [
+      "powershell",
+      "powershell",
+      "PSScriptAnalyzer",
+      "project"
+    ],
+    [
+      "python",
+      "python",
+      null,
+      null
+    ],
+    [
+      "javascript",
+      "node",
+      "@babel/parser",
+      "project"
+    ],
+    [
+      "typescript",
+      "bun",
+      "@babel/parser",
+      "project"
+    ],
+    [
+      "typescript",
+      "node",
+      "typescript",
+      "project"
+    ],
+    [
+      "typescript",
+      "bun",
+      "typescript",
+      "project"
+    ],
+    [
+      "wasm",
+      "node",
+      null,
+      null
+    ]
+  ],
+  "external_requests": 0,
+  "active": {
+    "version": "1.0.63",
+    "engine": "native-692b17e01bdfeec8"
+  },
+  "type_check": {
+    "syntax": 0,
+    "type_code": 2322,
+    "emit": false,
+    "unchanged": true
+  }
+}

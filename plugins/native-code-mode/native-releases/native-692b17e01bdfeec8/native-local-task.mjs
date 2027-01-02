@@ -26,8 +26,18 @@ const metadata=/метаданн|длительност|продолжитель
 const pdfFromHtml=/(?:\bhtml?\b|веб-страниц\p{L}*).{0,60}(?:(?:в|как|to|into|as|->|→)\s+(?:формат\p{L}* )?\.?pdf\b)|\bpdf\b.{0,32}(?:из|from)\s+\.?(?:html?\b|веб-страниц)/u;
 const scan=/(?:^|[\s/.-])скан(?:[аоуеы]|ирован|[,.?!\s]|$)|\b(?:ocr|scan(?:ned|s)?)\b|распозна\p{L}* (?:текст|таблиц|надпис|(?:все )?страниц|pdf\b)/u;
 const extraction=/извлек|извлеч|счита|прочит|прочт|разобра|распозна|получи|нужен ocr|таблиц|текст|\b(?:ocr|read|extract|recognize|parse|table|text)\b/u;
+// A bitmap can require pixel operations, text extraction, or code decoding.
+// OCR is only useful for the second case. A file extension is not an action.
+const raster=/\b(?:png|jpe?g|tiff?|bmp|webp|screenshot|photos?|images?|pictures?)\b|скриншот|фотограф|(?:^|\s)фото(?:$|[.,:;\s])|картинк|изображени/u;
+const lettering=/текст|надпис|табличк|таблиц|строк|символ|цифр|номер|\b(?:text|letters?|digits?|numbers?|words?|labels?|writing)\b/u;
+const extractImage=/извле[кч]|достан|прочит|прочт|распозна|счит[аы]|най[тд]|\b(?:extract|read|recognize|recognise|scan|transcribe)\b/u;
+const otherImage=/штрих.?код|баркод|налож|подписать|добав|нанес|напечат|нарис|замен|удал|встав|сгенер|нанеси|размер|цвет|шрифт|метаданн|пиксел|сравн|качеств|пакет|библиотек|установ|кодировк|\b(?:qr|qrcode|barcodes?|ean|data.?matrix|exif|pixels?|metadata|resize|color|fonts?|compare|draw|add|write|overlay|insert|remove|install|tesseract|tesserocr|rapidocr|pillow|opencv|python|node|bun)\b/u;
+const noOCR=/(?:без|не|отключи)\s+(?:(?:использ\p{L}*|примен\p{L}*|нуж\p{L}*|распознавани\p{L}*)\s+)?(?:ocr\b|распозна)|\b(?:without|no|disable|avoid|never|not)\s+(?:using |use )?ocr\b/u;
+const allPages=/принудительн|даже при наличии|все[хм]? страниц|кажд\p{L}* страниц|\b(?:force|always|all pages|every page)\b/u;
+const readScans=(q,topics)=>({intent:'document.read',control:true,ocr:allPages.test(q)?'always':'auto',operations:{'document.read':topics['document.read']}});
 export function localTask(q,p,topics){
-    if(!/\b(?:windows|win32|win10|win11|powershell|pwsh|pid|hklm|hkcu|hkcr|hku|hkcc|hkey_\w+|mp4|m4v|mkv|avi|mov|webm|video|videos|pdf|ocr|authenticode)\b|виндовс|реестр|видео|ролик|подпис/u.test(q))return;
+    const image=raster.test(q)&&!/\b(?:pdf|svg|docx|xlsx|pptx|html|gif|heic|avif|psd)\b/u.test(q);
+    if(!image&&!/\b(?:windows|win32|win10|win11|powershell|pwsh|pid|hklm|hkcu|hkcr|hku|hkcc|hkey_\w+|mp4|m4v|mkv|avi|mov|webm|video|videos|pdf|ocr|authenticode)\b|виндовс|реестр|видео|ролик|подпис/u.test(q))return;
     if(/\b(?:mcp|native|code_ref|job_id|session_id|recipe|profile|snapshot|checkpoint|api|docs)\b|повтор\p{L}* (?:запуск|вызов)|справк\p{L}* по|открыт\p{L}* вкладк|подключенн\p{L}* окн/u.test(q))return;
     const host=({javascript:'node',js:'node',ts:'bun',typescript:'bun'})[p.language]??p.language;
     if(/синтакс|статическ\p{L}* анализ|линтер|псевдоним|\b(?:syntax|lint|ast|psscriptanalyzer|static analysis|aliases)\b/u.test(q))return;
@@ -38,6 +48,12 @@ export function localTask(q,p,topics){
             return field('Сверьте ограничения задачи и доступные средства. Установка не запрошена.');
         return {domain:{language,name,advice},field:{name:name?'catalog':'language',hint:advice},operations:{}};
     };
+    if(image&&topics['document.read']&&!host&&!requested.size&&
+       !otherImage.test(q.replace(/без установки(?: новых)?(?: модулей| пакетов| библиотек)?|without installing(?: new)?(?: packages| libraries| modules)?/gu,''))&&
+       (lettering.test(q)&&extractImage.test(q)||/\bocr\b/u.test(q))){
+        if(noOCR.test(q))return {route:{route:'clarify',input:'Для извлечения текста из растра требуется распознавание. Уточните доступность текстового слоя или исходного документа. Сохраните запрет OCR.'},operations:{}};
+        if(!blocked.test(q)&&!excluded.has('rapidocr'))return readScans(q,topics);
+    }
     if(/\bpdf\b/u.test(q)){
         if(pdfFromHtml.test(q)&&!/\b(?:wkhtmltopdf|weasyprint|firefox|webkit|pdfkit|reportlab|jspdf)\b|без (?:запуска )?браузер|\bwithout (?:a )?browser\b/u.test(q)){
             const lib=moduleIntent(q);
@@ -46,8 +62,7 @@ export function localTask(q,p,topics){
         }
         if(topics['document.read']&&!host&&!requested.size&&scan.test(q)&&extraction.test(q)&&
            !/сравн|сопостав|провер|качест|отчет о|различ|верифиц|пакет|библиотек|установ|без (?:использования )?(?:ocr|распозна)|не (?:распозна|использу)|\b(?:compare|verify|quality|check|without|no|disable|install|tesseract|rapidocr|pdfplumber|pymupdf|python|node|bun)\b/u.test(q)){
-            const ocr=/принудительн|даже при наличии|все страниц|кажд\p{L}* страниц|\b(?:force|always|all pages|every page)\b/u.test(q)?'always':'auto';
-            return {intent:'document.read',control:true,ocr,operations:{'document.read':topics['document.read']}};
+            return readScans(q,topics);
         }
     }
     if(media.test(q)&&metadata.test(q)&&!/\b(?:ffprobe|ffmpeg|opencv|mediainfo|fluent-ffmpeg|javascript|node|bun|powershell|ts|typescript)\b|сравн|монтаж|перекодируй|изменить|размер файла|объем файла/u.test(q))

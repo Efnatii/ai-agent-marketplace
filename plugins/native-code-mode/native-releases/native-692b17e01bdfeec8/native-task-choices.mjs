@@ -3,6 +3,7 @@
 // intersects these preferences with the current environment before ranking.
 import {normalizeTask,addDomains,lookupNoise as noise,requestedTools,moduleIntent,blocked,excludedTools} from './native-search-language.mjs';
 import {querySignals} from './native-package-signals.mjs';
+import {versionedAnalysis} from './native-source-inspection.mjs';
 import {extraLanguages,nativeScriptLanguage,guestLanguage} from './native-inline-routing.mjs';
 const words=s=>s.normalize('NFKC').toLowerCase().replaceAll('ё','е').match(/[a-zа-я0-9]+/gu)||[];
 const langPatterns=[
@@ -280,9 +281,12 @@ export function taskPlan(label,filter){
       else if(/постро|нарис|созда|сформир|сгенерир|векторн|\b(?:draw|creat\w*|generat\w*|export|write)\b/u.test(q)&&
               !/анализ|разобра|измер|длин|крив|пут[ьи]|\b(?:analy[sz]\w*|paths?|length|parse)\b/u.test(q))add('svgwrite',2150);
     }
-    if(/\b(?:qr|qrcode)\b/u.test(q)&&!/распозна|проч[иет]|декод|извлеч|decode|считат|читат|скан|\bread\b/u.test(q)&&
-       /созда|сгенери|сдела|постро|получи|маркиров|\b(?:generate|make|create|encode|render)\b/u.test(q))
-      add('qrcode segno',2170);
+    if(/\b(?:qr|qrcode)\b/u.test(q)){
+      const decode=/распозна|проч[иет]|декод|извле[кч]|считат|читат|скан|\b(?:read|decode|scan|extract)\b/u.test(q);
+      if(decode)add('zxing-cpp jsqr',2320);
+      else if(/созда|сгенери|сдела|постро|получи|маркиров|\b(?:generate|make|create|encode|render)\b/u.test(q))
+        add('qrcode segno',2170);
+    }
     // A format name in a path, a ZIP code, or an OS version alone is not a task.
     // Respect the existing language filter, package exclusions and installed inventory.
     if(!lang||lang==='node'||lang==='bun'){
@@ -525,7 +529,7 @@ function planAdvice(root,p,match,topics){
     return {lookup:{query:name,language},resolve:candidate=>{
       if(!candidate||candidate.kind==='install'||candidate.language!==language||
          candidate.name?.toLowerCase()!==name.toLowerCase())return unavailable(true);
-      return {...finishAdvice(task,match,null,candidate),analysis,advice,...(source_type&&{source_type})};
+      return versionedAnalysis({...finishAdvice(task,match,null,candidate),analysis,advice,...(source_type&&{source_type})});
     }};
   }
   if(!root||p.topic!=null||match.hostTool||match.route||match.field?.sourceText||match.field?.pathRequired||Object.hasOwn(topics,p.query))return;

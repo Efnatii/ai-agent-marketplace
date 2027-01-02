@@ -1,0 +1,99 @@
+{
+  "version": "1.0.63",
+  "inventory": "61bfb0adc3a9c590aa1a3a3d2dc3c4b65b94489acca376864c461db57f664634",
+  "steps": [
+    {
+      "action": "install",
+      "version": "1.0.63",
+      "advice": "add",
+      "registered": 1,
+      "unchanged": true,
+      "alreadyInstalled": false
+    },
+    {
+      "action": "rollback",
+      "version": null,
+      "advice": null,
+      "registered": null,
+      "unchanged": true,
+      "alreadyInstalled": false
+    },
+    {
+      "action": "install",
+      "version": "1.0.62",
+      "advice": "add",
+      "registered": 1,
+      "unchanged": true,
+      "alreadyInstalled": false
+    },
+    {
+      "action": "install",
+      "version": "1.0.63",
+      "advice": "current",
+      "registered": 1,
+      "unchanged": true,
+      "alreadyInstalled": false
+    },
+    {
+      "action": "install",
+      "version": "1.0.63",
+      "advice": "current",
+      "registered": 1,
+      "unchanged": true,
+      "alreadyInstalled": true
+    },
+    {
+      "action": "verify",
+      "version": "1.0.63",
+      "advice": null,
+      "registered": 1,
+      "unchanged": true,
+      "alreadyInstalled": false
+    },
+    {
+      "action": "rollback",
+      "version": null,
+      "advice": null,
+      "registered": null,
+      "unchanged": true,
+      "alreadyInstalled": false
+    },
+    {
+      "action": "verify",
+      "version": "1.0.62",
+      "advice": null,
+      "registered": 1,
+      "unchanged": true,
+      "alreadyInstalled": false
+    }
+  ],
+  "provider": "loopback fixture",
+  "external_requests": 0,
+  "panel": "current",
+  "active": "native-692b17e01bdfeec8",
+  "op_count": 47,
+  "edits": 9,
+  "missing": [],
+  "instructions_received": true,
+  "selection_ok": true,
+  "versions_ok": true,
+  "parsed": true,
+  "inspection": true,
+  "wrong_branch_refused": true,
+  "unchanged_source": true,
+  "source_errors": true,
+  "image_ocr": true,
+  "previous_report": true,
+  "tool_calls": 7,
+  "terminal": false,
+  "selection": "table.diff",
+  "corrected": [
+    10,
+    15,
+    21
+  ],
+  "live_model": false,
+  "errors": 0,
+  "rollback": true,
+  "passed": true
+}

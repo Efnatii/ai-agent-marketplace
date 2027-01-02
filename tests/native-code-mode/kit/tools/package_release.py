@@ -14,7 +14,8 @@ def payload(root=ROOT):
     rel=install.REL
     catalog=install.load(root/'inventory.json')
     install.validate(root,catalog)
-    from check_162 import verify, manifest
+    from check_release import verifier
+    verify, manifest = verifier()
     verify(root)
     expected=manifest(root)
     paths=set(expected)

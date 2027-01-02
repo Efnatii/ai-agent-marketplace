@@ -4,13 +4,16 @@ import {createHash} from 'node:crypto';
 import {readFile,writeFile,readdir} from 'node:fs/promises';
 import {join,resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
-import {checks,verdict} from './inspection-cases-162.mjs';
+const extended=process.argv[7]==='--extended';
+const corpusFile=extended?'./inspection-cases-163.mjs':'./inspection-cases-162.mjs';
+const {checks,verdict}=await import(corpusFile);
 
 const [before,after,packages,output,project]=process.argv.slice(2);
 const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
-const corpus=digest(await readFile(new URL('./inspection-cases-162.mjs',import.meta.url)));
+const corpus=digest(await readFile(new URL(corpusFile,import.meta.url)));
 assert.equal(new Set(checks.map(x=>x.id)).size,checks.length);
 const answer={corpus,count:checks.length};
+if(extended)answer.baseCorpus=digest(await readFile(new URL('./inspection-cases-162.mjs',import.meta.url)));
 for (const [id,root] of [['previous',before],['candidate',after]]){
     const plugin=join(resolve(root),'plugins/native-code-mode');
     const [tag,...rest]=await readdir(join(plugin,'native-releases'));

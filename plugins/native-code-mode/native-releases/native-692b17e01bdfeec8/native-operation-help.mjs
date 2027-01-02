@@ -177,8 +177,11 @@ export function findField(query){
 }
 function fieldHint(q,words){
   // A name such as edit.rs or job_id.lua is one file, not a tool argument.
-  const prose=maskScriptNames(q);
-  if(prose!==q)words=terms(prose);
+  // In "read QR using Node.js" the last word selects a runtime. Keep a
+  // literal path like ./node.js or a quoted filename as a source instead.
+  const subject=q.replace(/(?<![\p{L}\p{N}_])((?:на|в|через|для|при помощи|с помощью|using|with|via|in|on|for)\s+)node\.js(?=$|[,.:;!?\s])/gu,'$1nodejs');
+  const prose=maskScriptNames(subject);
+  if(prose!==subject)words=terms(prose);
   const has=list=>matches(grammar(list),words)>0;
   if(words.has('job_id')&&jobCount.test(prose)&&!/(?:^|\s)(?:по одному|по очереди|кажд\p{L}* отдельно)(?=$|[\s,;])/u.test(prose))return directHint('job_ids');
   // Resolve a field by its exact name first. «Пакет» can mean a batch or a library.
@@ -192,8 +195,8 @@ function fieldHint(q,words){
   const calculate=has('вычисли посчитай рассчита сгенериру compute calculate evaluate')||
     /(?:после|при)\s+(?:запуска|исполнения|выполнения)|\bafter\s+(?:running|execution)\b/u.test(prose);
   const create=has('напиш напис создай создать сделай сгенерир create generate write');
-  const marked=prose===q?q:maskScriptNames(q,'<script>');
-  const isPath=prose!==q&&!/(?:^|\s)node\.js(?=$|[,.!?\s])/u.test(q);
+  const marked=prose===subject?subject:maskScriptNames(subject,'<script>');
+  const isPath=prose!==subject&&!/(?:^|\s)node\.js(?=$|[,.!?\s])/u.test(subject);
   const existing=has('существующ имеющ готов сохраненн существу existing already saved');
   const resultCode=/(?:^|[\s,])код(?:а)?\s+(?:выхода|завершения|возврата|ошибки)|\b(?:exit|return|error)\s+code\b/u;
   const keep=!resultCode.test(prose)&&/(?:^|\s)(?:с сохранением|(?:сохрани(?:ть)?|остав(?:ь|ить)) (?:его |ее )?(?:исходник|код|файл|скрипт)|save (?:its )?(?:source|code)|keep (?:its )?source)(?:[\s,.]|$)/u.test(q);
@@ -220,7 +223,7 @@ function fieldHint(q,words){
   if(edit==='file')return null;
   // A request to inspect a script is never an execution hint. Do this
   // before the "script" field and before broad SQL and package matches.
-  if(prose!==q){
+  if(prose!==subject){
     const forbid=/(?:запуск|исполнение|выполнение) (?:исключен|запрещен|не допуска)|(?:^|[\s,;])(?:не (?:запус|выполн|испол|компил)|без (?:запуска|выполнения|исполнения|компиляции)|как текст)|\b(?:without (?:running|executing|compiling)|(?:never|not|don't) (?:run|execute|compile)|as text)\b/u.test(q)||
       /\bwithout\b[^;\n]{0,150}\bor (?:executing|running|compiling)\b/u.test(q);
     const read=has('чита чтени исходный прочт прочит просмотреть посмотри покажи вывести открой read inspect display show')&&!runNew&&
@@ -404,7 +407,7 @@ function auditRequested(q,words){
 const noAction={route:'answer',input:'Ответьте по предоставленным данным. Пользователь исключил действие. Не запускайте инструмент.'};
 const ambiguous={route:'clarify',input:'Уточните путь или разделите разные исходники по средам. Не запускайте код по предположению.'};
 const onlyNegative=/^(?:(?:пожалуйста,\s*)?(?:ничего\s+)?не\s+(?:ищи|меня|восстан|запуск|запус|выполн|испол|откат|включ|отключ|созда|запис|прав|редакт|удал|замен|перезап|вызыв|обнов|став|сохран|устан|извлек|отправ|компил)|(?:do not|don't|never)\s+(?:run|compile|call|invoke|execute|install|edit|create|update|delete|write|save)\b)/u;
-const laterAction=/(?:[,;.!?]|(?:^|\s)(?:а|но|только|лишь|лучше|вместо этого|зато|but|just|only|instead|then)\s)\s*(?:(?:а|но|только|лишь|лучше|просто|just|only)\s+)?(?:покаж|проч|най|провер|проверь|зап|сдел|исправ|созд|сохран|откро|выве|посмотр|использ|дай|объясн|подбер|получ|рассчи|посчи|уточни|определи|измени|верни|сравн|выпол|предлож|свер|состав|run|read|print|show|check|inspect|edit|save|find|use|test)/u;
+const laterAction=/(?:[,;.!?]|(?:^|\s)(?:а|но|только|лишь|лучше|вместо этого|зато|but|just|only|instead|then)\s)\s*(?:(?:а|но|только|лишь|лучше|просто|just|only)\s+)?(?:покаж|проч|най|провер|проверь|зап|сдел|исправ|созд|сохран|откро|выве|посмотр|использ|дай|объясн|подбер|проведи|проанализ|разбер|распознай|получ|рассчи|посчи|уточни|определи|измени|верни|сравн|выпол|предлож|свер|состав|analy[sz]e|run|read|print|show|check|inspect|edit|save|find|use|test)/u;
 // Split the kind of answer requested from operations mentioned in the question.
 // A later explicit command ("объясни, затем запусти") still needs a tool.
 const question=/^(?:(?:please|пожалуйста),?\s+)?(?:(?:только|лишь|просто|just|only)\s+)?(?:объясни(?:те)?|поясни(?:те)?|расскажи(?:те)?|опиши(?:те)?|чем (?:отлич|различ)|как (?:запуст|выполн|установ|работа|устро|исправ)|зачем |почему |что (?:означает|такое)|нужна (?:только )?консультаци|explain\b|describe\b|what is\b|how (?:do|can|to|does)\b)/u;
@@ -505,9 +508,15 @@ function existingFileJob(q){
     /продолж\p{L}* чтени|\bcontinue reading\b/u.test(prose);
   const earlier=has('прошл предыдущ завершенн последн существующ старый existing previous last completed failed prior')||
     /(?:без (?:повторн|перезапуск)|не (?:запускай заново|перезапуск)|\bwithout (?:running|rerunning)\b)/u.test(prose);
+  // "Show syntax errors without running" describes the input, not a job.
+  // A negated verb must not supply the missing evidence of a previous run.
+  const affirmative=prose.replace(negativeRun,'$1');
+  const event=/(?:^|[^\p{L}\p{N}_])(?:(?:пере)?запуск(?:а|е|у|ом|и|ов|ах)?|вызов(?:а|е|у|ом|ы|ов|ах)?|(?:испо|выпо)лнени[яеюий]|выполненн\p{L}*|задани\p{L}+|фонов\p{L}*|jobs?|invocations?|executions?|runs?)(?=$|[^\p{L}\p{N}_])/u.test(affirmative);
   const output=has('вывод stderr stdout лог журнал результат статус ошибк причину завершен output log result status error');
-  if(!wait&&!(read&&(has('stderr stdout job_id job_ids')||
-     output&&(earlier||has('запуска выполнен выполнени задан job execution run фонов')))))return;
+  const report=has('отчет report')&&event&&!/\.(?:md|txt|csv|log|pdf|xlsx|docx|html?)\b/u.test(prose);
+  const concretePast=event||has('прошл предыдущ завершенн последн старый previous last completed failed prior');
+  if(!wait&&!(read&&(has('stderr stdout job_id job_ids')||report||
+     output&&(concretePast||earlier&&!has('ошибк error')))))return;
   const multiple=words.has('job_ids')||jobCount.test(prose);
   const field=directHint(multiple?'job_ids':'job_id');
   return {field:{...field,hint:'Найдите идентификатор исходного запуска в этом чате. Если его нет, уточните запуск. Не выполняйте файл повторно. '+field.hint}};

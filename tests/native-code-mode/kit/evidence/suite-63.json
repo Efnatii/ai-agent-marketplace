@@ -1,0 +1,127 @@
+{
+  "inventory": "61bfb0adc3a9c590aa1a3a3d2dc3c4b65b94489acca376864c461db57f664634",
+  "node": "24.24.0",
+  "results": [
+    {
+      "name": "agent-rules",
+      "passed": 24,
+      "sha256": "e7311feb92ef6119fc9d66f2fd88cb56c4563dc28b6e9c19cc060eb08878fa20"
+    },
+    {
+      "name": "contract",
+      "passed": 10,
+      "sha256": "9163682bc1a9069748f70a9f7014c1f9659eb29787ccb3697e4473b73c4c7705"
+    },
+    {
+      "name": "flow-contract-153",
+      "passed": 72,
+      "sha256": "3e4d9637ac06d3a6d5f606c107ad7d3af83cb1e24fbb0cc1b9c977819d995fb6"
+    },
+    {
+      "name": "flow",
+      "passed": 8,
+      "sha256": "93ff753dd2c08d0eefe707bac34825b18369222822b4342d2a4e13c4f76afdf8"
+    },
+    {
+      "name": "flow61",
+      "passed": 9,
+      "sha256": "9987188945235bb4ee509e7c35c8d88a6c263ced4a4698231743beaf87ead9ad"
+    },
+    {
+      "name": "guidance-151",
+      "passed": 3,
+      "sha256": "a54494efbbbd9aa5d22c68d919f910a66f9122aee10e49cf89591d405fc5f797"
+    },
+    {
+      "name": "recovery61",
+      "passed": 5,
+      "sha256": "349103517ad5562655fcf1d15ba5281d88c2a70b9d8755080783ab8891c5f46b"
+    },
+    {
+      "name": "retention61",
+      "passed": 4,
+      "sha256": "193d56125e109c841828066f51b00081e4479e2de04b86cace12b036bbf6e488"
+    },
+    {
+      "name": "revision-flow-157",
+      "passed": 7,
+      "sha256": "ead79cb66e305d1523685d002509e0684d9109cd0aad7a53824c14fd2c535568"
+    },
+    {
+      "name": "source-capacity",
+      "passed": 5,
+      "sha256": "92c18e07ba14ced94b57fcf323fa895b7ec60396791ce1cee0d0a1684b851ec2"
+    },
+    {
+      "name": "source-edits",
+      "passed": 12,
+      "sha256": "0a925c3fd6066a6b38398011fc586c6616cb04e609607b398886f791ca281de3"
+    },
+    {
+      "name": "inspection-162",
+      "passed": 12,
+      "sha256": "51d4af41c715201ab2ea2b8cc52acf66b9dc78ebae46a3a8ae18f25fa64785dd"
+    },
+    {
+      "name": "file-project-148",
+      "passed": 13,
+      "sha256": "37ffff316d99212cc3fe7a467c47aeb0bafc53412c688a0be69eefb77d201895"
+    },
+    {
+      "name": "format-choices-136",
+      "passed": 26,
+      "sha256": "84c47eee5d4401f0e907c9294cfb3a8d13f09845f752bee9c189f6dc7fa5bee1"
+    },
+    {
+      "name": "help-list-137",
+      "passed": 12,
+      "sha256": "2a7c87eb3edc54fd7076c5f78f142ea6d640a4cd93b8442ac22a035c2f647826"
+    },
+    {
+      "name": "language-paths-142",
+      "passed": 68,
+      "sha256": "c469f47b162195636b03267f5f4a1d9357df2217abc859d8248027de53934d37"
+    },
+    {
+      "name": "node-diagnostics-147",
+      "passed": 14,
+      "sha256": "82d97d8f9d78782b5859417392572e02401ac3da25df127fdc5dadf0682fa5d1"
+    },
+    {
+      "name": "node-format-147",
+      "passed": 34,
+      "sha256": "7605b4611b650761c00f23618b4b126f799e3d67009e08d25a559810997d2045"
+    },
+    {
+      "name": "node-input",
+      "passed": 27,
+      "sha256": "a6c0fd9246aa13e7028b7f13ed445c228f0089dd1569091a9118d9243c8d0edf"
+    },
+    {
+      "name": "source-intent-148",
+      "passed": 332,
+      "sha256": "1547f4f216d107d80258641bce7f46f7b70adf82d61e0089758ad6df34a2268c"
+    },
+    {
+      "name": "source-selection-138",
+      "passed": 25,
+      "sha256": "04adeec91be45b30f49f1ed71d9069f647c0661ad93ce49179c269489f062879"
+    },
+    {
+      "name": "history-actions-135",
+      "passed": 9,
+      "sha256": "8c144ad30e1a82946b80f07a230086b4bb38ac975880bc3d01d115033f8ca181"
+    },
+    {
+      "name": "package-catalog",
+      "passed": 8,
+      "sha256": "23c5804b212f1c67e7bced9c4e284cb6e5bd2af31b007dfbe26e82772ae4cf86"
+    },
+    {
+      "name": "widget-receipt",
+      "passed": 16,
+      "sha256": "9251293be2a74e6f7e9f79dd0b0ddadf0fb3b33942433a3625a501b403375cdd"
+    }
+  ],
+  "passed": 755
+}

@@ -10,6 +10,22 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 from live61 import Host, accepted, raw_text, ROOT, PLUGIN
 
+TS_CHECK = r'''
+import { API } from 'typescript/sync';
+const target=process.argv.at(-1);
+const api=new API();
+try {
+    const program=api.createProgram([target],{noEmit:true,skipLibCheck:true});
+    try {
+        const syntax=program.getSyntacticDiagnostics();
+        const errors=program.getSemanticDiagnostics();
+        if (syntax.length || errors.length!==1 || errors[0].code!==2322)
+            throw Error('Expected the type mismatch 2322 only');
+        console.log(JSON.stringify([typeof Bun==='undefined'?'TS7 Node':'TS7 Bun']));
+    } finally {program.dispose();}
+} finally {api.close();}
+'''
+
 PYTHON = r'''
 import ast, csv, importlib, json, sys, tomllib
 import xml.etree.ElementTree as xml
@@ -184,13 +200,26 @@ def main(home,packages,out):
             pick=choose('Проверь синтаксис файла '+filename+' без запуска',base/lang)
             assert pick.get('name')=='@babel/parser' and pick['language']==lang and pick['environment']=='project',pick
             cell(lang,code,checks,**{**pick['launch'],'mode':'isolated'})
+        amount=Path(folder)/'amount.ts'
+        contents=b'const amount: number = "forty-two";\nthrow Error("source must not run");\n'
+        amount.write_bytes(contents)
+        for label,lang in [('Node','node'),('Bun','bun')]:
+            host='Node.js' if lang=='node' else 'Bun'
+            pick=choose('Проверь типы файла amount.ts через '+host,base/lang)
+            assert pick['language']==lang and pick['name']=='typescript'
+            assert pick['version'].startswith('7.') and pick['environment']=='project'
+            assert 'typescript/sync' in pick['usage'] and 'getSemanticDiagnostics' in pick['advice']
+            cell('Типы '+label,TS_CHECK,['TS7 '+label],**{**pick['launch'],'mode':'isolated','args':[str(amount)]})
+            assert amount.read_bytes()==contents and not amount.with_suffix('.js').exists()
+            assert not list(Path(folder).glob('*.tsbuildinfo'))
+        summary['type_check']={'syntax':0,'type_code':2322,'emit':False,'unchanged':True}
         wat=choose('Проверить синтаксис report.wat без запуска')
         assert wat['preflight']['inputs']['languages']==['wasm','node']
         packages_dir=base/'analytics/1.0.21'
         assert (packages_dir/'node_modules/wabt/package.json').is_file()
         cell('WAT',WAT,['WAT'],language='node',mode='isolated',project=str(packages_dir))
         assert not (Path(folder)/'estimate.ps1').exists()
-        assert len(set(summary['tests']))==len(summary['tests'])==27
+        assert len(set(summary['tests']))==len(summary['tests'])==29
     with Path(out).open('x',encoding='utf8',newline='\n') as result:
         json.dump(summary,result,indent=2,ensure_ascii=False)
         result.write('\n')

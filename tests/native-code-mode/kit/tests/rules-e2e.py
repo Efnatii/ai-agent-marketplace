@@ -15,12 +15,12 @@ opts=parser.parse_args()
 assert __debug__ and opts.bun.is_absolute() and opts.bun.exists()
 if opts.previous:
     assert opts.previous.resolve()!=root
-    assert install.digest(opts.previous/'inventory.json')=='0ffd1688051b2cbfa119704d05d92284001fb4a6132885c93f4146608553ec0a'
+    assert install.digest(opts.previous/'inventory.json')=='4a94348f6fb6b64e5cea10c7f0ed4c547d81b08d6f9c9a3eeb8e81f3abcf2fb3'
 guide=root/'plugins/native-code-mode/skills/native-execution/references/agents-fragment.md'
 rules=guide.read_text('utf-8-sig').strip()
 version=install.load(root/'plugins/native-code-mode/plugin.json')['version']
 report=dict(version=version,inventory=install.digest(root/'inventory.json'),steps=[],provider='loopback fixture',external_requests=0)
-out=(root/'build'/'recheck62' if (root/'SHA256SUMS.txt').exists() else root/'evidence')/'rules62-e2e.json'
+out=(root/'build'/'recheck63' if (root/'SHA256SUMS.txt').exists() else root/'evidence')/'rules63-e2e.json'
 scratch=root/'build'
 scratch.mkdir(exist_ok=True)
 assert scratch.resolve()==scratch and not scratch.is_symlink()
@@ -104,14 +104,18 @@ const edit=await checked({title:'Изменить вместимость упа�
 const replay=await checked({title:'Посчитать для другой партии',edit:{ref:edit.source_revision.ref,action:'rerun'},args:['7']});
 const numbers=[first,edit,replay].map(v=>Number(v.stdout.text.trim()));
 const kit=await checked({title:'Сверить версию клиента выбора',op:'kit'});
-const flow=eval(kit.script)(tools,{catalog:()=>ALL_TOOLS,scope:'inspect62'});
-const [py,ps,archive,view]=await flow.choose([
+const flow=eval(kit.script)(tools,{catalog:()=>ALL_TOOLS,scope:'inspect63'});
+const [py,ps,archive,view,raster,diagnostic]=await flow.choose([
   'Проверить синтаксис файла forecast.py без запуска',
   'Проверить синтаксис файла estimate.ps1 без запуска',
-  'Открой результат последнего запуска query.sql из архива',
-  'Прочитать текст исходника app.ts без выполнения'
+  'Открой отчёт о прошлом запуске query.sql',
+  'Прочитать текст исходника app.ts без выполнения',
+  'Прочитай текст с изображения stamp.png',
+  'Скрипт не запускай. Только покажи синтаксические ошибки в module.psm1.'
 ]);
-if(kit.version!=='1.0.62'||py.key!=='inspect/syntax/python/python'||py.analysis.execute!==false||
+if(kit.version!=='1.0.63'||py.key!=='inspect/syntax/python/python'||py.analysis.execute!==false||
+   raster.key!=='op/document.read'||raster.launch?.inputs?.ocr!=='auto'||
+   diagnostic.analysis?.target!=='powershell'||diagnostic.analysis.execute!==false||
    ps.analysis?.execute!==false||ps.language!=='powershell'||archive.hint!=='job_id'||view.hint!=='code')
   throw Error('Не совпал маршрут анализа');
 let refused=false;
@@ -119,9 +123,9 @@ try {await flow.auto(py,{python:{code:'raise RuntimeError()'}})}
 catch(e){refused=String(e).includes('Нет разрешённой ветки')}
 if(!refused)throw Error('Отсутствует проверка ветки');
 const proof=await flow.auto(py,{[py.key]:{title:'Разобрать текст, сохранив файл',mode:'isolated',
-  code:'import ast\nfrom pathlib import Path\np = Path("forecast.py")\nassert ast.parse(p.read_text(encoding="utf8"))\nprint("PARSED62")'}});
-if(!proof.reply?.structuredContent?.stdout?.text?.includes('PARSED62'))throw Error('Нет подтверждения парсера');
-text(JSON.stringify({selection:kind.selection?.op,numbers,inspection:'PARSED62',kit:kit.version,refused}));
+  code:'import ast\nfrom pathlib import Path\np = Path("forecast.py")\nassert ast.parse(p.read_text(encoding="utf8"))\nprint("PARSED63")'}});
+if(!proof.reply?.structuredContent?.stdout?.text?.includes('PARSED63'))throw Error('Нет подтверждения парсера');
+text(JSON.stringify({selection:kind.selection?.op,numbers,inspection:'PARSED63',kit:kit.version,refused}));
 '''
         dummy=work/'forecast.py'
         raw=b'raise AssertionError("inspected source must not execute")\n'
@@ -131,8 +135,8 @@ text(JSON.stringify({selection:kind.selection?.op,numbers,inspection:'PARSED62',
         report.update(instructions_received=bool(seen and seen[0]),selection_ok='table.diff' in safe,versions_ok='[10,15,21]' in safe)
         emit()
         assert 'table.diff' in safe and '[10,15,21]' in safe,safe[-480:]
-        assert 'PARSED62' in safe and version in safe and dummy.read_bytes()==raw
-        report.update(parsed=True,inspection=True,wrong_branch_refused=True,unchanged_source=True)
+        assert 'PARSED63' in safe and version in safe and dummy.read_bytes()==raw
+        report.update(parsed=True,inspection=True,wrong_branch_refused=True,unchanged_source=True,source_errors=True,image_ocr=True,previous_report=True)
         assert seen and seen[0],'The packaged rules did not reach the synthetic conversation.'
         calls=[ev for ev in events if ev.get('type')=='mcpToolCall']
         assert len(calls)>=4 and all(ev.get('server')=='native_js' for ev in calls)
@@ -143,7 +147,7 @@ text(JSON.stringify({selection:kind.selection?.op,numbers,inspection:'PARSED62',
     assert client.proc.returncode==0
     assert not (profile/'auth.json').exists()
 
-with tempfile.TemporaryDirectory(prefix='r62-',dir=scratch) as name:
+with tempfile.TemporaryDirectory(prefix='r63-',dir=scratch) as name:
     container=Path(name)
     assert container.parent==scratch and container.resolve()==container
     profile=container/'guest'
@@ -159,7 +163,7 @@ with tempfile.TemporaryDirectory(prefix='r62-',dir=scratch) as name:
         if opts.previous:
             assert execute(root,'rollback')['restored'] and cfg.read_bytes()==baseline
             old=execute(opts.previous,'install')
-            assert old['version']=='1.0.61'
+            assert old['version']=='1.0.62'
             previous=opts.previous/'plugins/native-code-mode/skills/native-execution/references/agents-fragment.md'
             agents.write_text('# Общие инструкции\n\n'+previous.read_text('utf8'),'utf8',newline='\r\n')
             assert execute(root,'install')['agent_rules']['state']=='current'
@@ -172,7 +176,7 @@ with tempfile.TemporaryDirectory(prefix='r62-',dir=scratch) as name:
         exercise()
         assert prior==(cfg.read_bytes(),agents.read_bytes())
         assert execute(root,'rollback')['restored']
-        if opts.previous:assert execute(opts.previous,'verify')['version']=='1.0.61'
+        if opts.previous:assert execute(opts.previous,'verify')['version']=='1.0.62'
         report.update(rollback=True,passed=True)
         emit()
     finally:
