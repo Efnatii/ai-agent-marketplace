@@ -120,23 +120,30 @@
         <textarea rows="1" spellcheck="false" aria-label="Запрос в Markdown" placeholder="Что найти в памяти?"></textarea>
         <textarea class="changeText" rows="1" spellcheck="false" aria-label="Изменение памяти в Markdown" placeholder="Что запомнить или изменить?" hidden></textarea>
         <button class="binding" data-key="binding" hidden></button>
-        <button class="add" data-key="menu" aria-label="Добавить в запрос" aria-expanded="false"><i data-icon="plus"></i></button>
+        <button class="add" data-key="menu" aria-label="Дополнить запрос" aria-expanded="false" aria-controls="composeTools"><i data-icon="plus"></i></button>
         <button class="edit" data-key="editor" title="Раскрыть редактор" aria-label="Раскрыть редактор"><i data-icon="enlarge"></i></button>
         <button class="search" data-key="search" aria-label="Выполнить запрос" title="Выполнить · Ctrl + Enter"><i data-icon="search"></i></button>
-        <div class="panel" hidden>
-          <button data-add="file" class="fast" aria-label="Файл или фото" data-hint="Файл или фото"><i data-icon="photo"></i></button>
-          <button data-add="url" class="fast" aria-label="Ссылка" data-hint="Ссылка"><i data-icon="link"></i></button>
-          <button data-add="query" class="fast" aria-label="Длинное задание из файла" data-hint="Длинное задание из файла"><i data-icon="document"></i></button>
-          <button data-add="web" class="fast" aria-label="Интернет" data-hint="Поиск в интернете"><i data-icon="world"></i></button>
-          <button data-add="tags" class="fast" aria-label="Метки" data-hint="Метки"><i data-icon="tag"></i></button>
-          <button data-add="access" class="fast" aria-label="Доступ" data-hint="Доступ"><i data-icon="lock"></i></button>
-          <button data-add="scope"><i data-icon="file"></i>Область</button>
-          <button data-add="date"><i data-icon="calendar"></i>Срез по дате</button>
-          <button data-add="exact"><i data-icon="exact"></i>Строка или .*</button>
-          <button data-add="follow"><i data-icon="branch"></i>Уточнить вопрос</button>
-          <button data-add="target"><i data-icon="pencil"></i>Указать запись</button>
-          <button data-add="link"><i data-icon="network"></i>Связи</button>
-          <button data-add="queue"><i data-icon="tray"></i>В очередь на разбор<i data-icon="forward"></i></button>
+        <div class="panel" id="composeTools" role="group" aria-label="Дополнить запрос" hidden>
+          <div role="group" aria-labelledby="toolsContext">
+            <div class="toolsHeading" id="toolsContext">К вопросу</div>
+            <button data-add="file"><i data-icon="photo"></i><span><strong>Файл или фото</strong><small>Использовать как источник</small></span></button>
+            <button data-add="query"><i data-icon="document"></i><span><strong>Задание из файла</strong><small>Прочитать текст как запрос</small></span></button>
+            <button data-add="url"><i data-icon="link"></i><span><strong>Ссылка</strong><small>Найти упоминания адреса</small></span></button>
+            <button data-add="follow"><i data-icon="branch"></i><span><strong>Уточнить вопрос</strong><small>Продолжить выбранную ветку</small></span></button>
+            <button data-add="tags"><i data-icon="tag"></i><span><strong>Метки</strong><small>Помочь найти запись позже</small></span></button>
+            <button data-add="link"><i data-icon="network"></i><span><strong>Связать записи</strong><small>Выбрать соседей на графе</small></span></button>
+          </div>
+          <div role="group" aria-labelledby="toolsAction">
+            <div class="toolsHeading" id="toolsAction">Как искать</div>
+            <button data-add="scope"><i data-icon="file"></i><span><strong>Область поиска</strong><small>Задать проект, метку или раздел</small></span></button>
+            <button data-add="date"><i data-icon="calendar"></i><span><strong>По дате</strong><small>Взять срез или сравнить даты</small></span></button>
+            <button data-add="exact"><i data-icon="exact"></i><span><strong>Точный поиск</strong><small>Фраза или регулярное выражение</small></span></button>
+            <button data-add="web"><i data-icon="world"></i><span><strong>В интернете</strong><small>Выбрать поисковик или ИИ</small></span></button>
+            <button data-add="target"><i data-icon="pencil"></i><span><strong>Выбрать запись</strong><small>Указать, что именно изменится</small></span></button>
+            <button data-add="access"><i data-icon="lock"></i><span><strong>Дальнейшие правки</strong><small>Разрешены с сохранением версий</small></span></button>
+            <button data-add="batch" hidden><i data-icon="branch"></i><span><strong>Правка всей ветки</strong><small>Метка или замена в группе записей</small></span></button>
+          </div>
+          <button data-add="queue"><i data-icon="tray"></i><span><strong>В очередь хранилища</strong><small>Разобрать и сохранить файлы или заметку</small></span><i data-icon="forward"></i></button>
         </div>
       </div>
       <div class="drop" hidden>Добавить файлы к запросу</div>

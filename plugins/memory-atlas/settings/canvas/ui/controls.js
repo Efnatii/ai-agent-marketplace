@@ -406,7 +406,7 @@ window.AtlasTools=function({show,returnSheet,body,close,api,insert,escapeLabel,i
     if(!available.length){box.append(text('В настройках клиента нет доступных источников.','mmHelp'));return;}
     const first=available.includes(state.source)?state.source:webDefault(book,prefs.defaultProvider);
     let source=first,ai=!!book[source].ai,bridge,account;
-    const query=field('Только этот текст получит поисковик',state.text??value,'textarea','mmPublic');
+    const query=field('Текст для поисковика',state.text??value,'textarea','mmPublic');
     query.rows=2;
     const modes=make('webMode engineChoice'),listed=make('mmProviders'),ways=make('webWays'),connection=make('webConnection'),connectionNote=text('','mmHelp');
     const again=()=>web(value,{source,text:query.value});
@@ -443,7 +443,7 @@ window.AtlasTools=function({show,returnSheet,body,close,api,insert,escapeLabel,i
       const mode=t.kind==='browser'?'bridge':t.service?'api':null;
       const isGPT=source==='chatgpt',ready=!missing&&bridge?.state==='ready';
       const n=query.value.trim().length;
-      const msg=missing?'Плагин не установлен':need?'Подключите '+webApps[t.service][0]+' API':strict?'Только с согласованными исключениями':
+      const msg=missing?'Плагин не установлен':need?'Подключите '+webApps[t.service][0]+' API':strict?'Перед поиском проверьте список исключений':
         t.service?'Расход квоты '+webApps[t.service][0]:isGPT?(account?.ok?'Расход лимита Codex':account?.note||'Проверяю вход…'):
         t.kind==='browser'?(t.tab?'Откроется вкладка в подключённом браузере':ready?'Без открытия вкладки':'Сначала проверьте мост'):
         t.plugin?'Без аккаунта · сайт может запросить проверку':t.kind==='api'?'API без ключа':t.kind==='feed'?'Публичная лента':'Без аккаунта';
@@ -874,8 +874,15 @@ window.AtlasTools=function({show,returnSheet,body,close,api,insert,escapeLabel,i
     if(model){const pick=modelField('webRoute',model,c=>model=c);pick.classList.add('packetModel');box.append(pick);}
     for(const line of lines){
       box.append(make('mmDisclosure',mark('world'),make('mmWords',text(line.provider,'mmHelp'),text(line.label))));
+      if(line.filter?.count){
+        const list=node('details','mmFilterPreview');
+        const title=node('summary','',line.filter.count+' исключений · '+(line.filter.host||'Brave Goggles'));
+        const note=line.filter.host?'Номера и названия статей передаются этой Википедии.':'Вместе с запросом Brave получит указанные адреса. Нужен тариф с Goggles.';
+        list.append(title,text(note,'mmHelp'),node('pre','',line.filter.payload));
+        box.append(list);
+      }
     }
-    const quota=lines.some(l=>l.tab)?'Откроется вкладка в браузере'+(lines.some(l=>l.gpt||l.service)?' · расход квоты':''):lines.some(l=>l.gpt)?'ChatGPT · расход лимита Codex':lines.some(l=>l.service)?'Поиск расходует квоту API':'Отправить только эти фрагменты';
+    const quota=lines.some(l=>l.tab)?'Откроется вкладка в браузере'+(lines.some(l=>l.gpt||l.service)?' · расход квоты':''):lines.some(l=>l.gpt)?'ChatGPT · расход лимита Codex':lines.some(l=>l.service)?'Поиск расходует квоту API':lines.some(l=>l.filter?.count)?'Передать текст и исключения':'Отправить только эти фрагменты';
     commit(box,'Выполнить поиск',async()=>{close();await perform(model);},quota,'out');
   }
   function storage(value,preset,save,back=null){

@@ -134,8 +134,11 @@ async function planSections(text,dir,origins=new Map()){
       let start=0;
       if(simple)for(const match of segment.matchAll(boundaries)){
         const intro=segment.slice(start,match.index);
-        const depends=/(?:^|\s)(?:проверить|проверь(?:те)?|узнать|убедиться|понять|выяснить|уточнить|расскажи(?:те)?|определить|подскажите|покажи(?:те)?|знать|скажите|объясни(?:те)?|что (?:делать|предпринять|будет|произойдёт|произойдет)|как (?:поступить|быть)|check|tell me|explain|find out|what (?:to do|should I do|happens))\s*$/iu.test(intro);
+        const depends=/(?:^|\s)(?:проверить|проверь(?:те)?|узнать|убедиться|удостовериться|подтвердить|доказать|доказательство|обосновать|установить|выяснить|проследить|запомнить|понять|уточнить|расскажи(?:те)?|определить|подскажите|покажи(?:те)?|знать|скажите|объясни(?:те)?|что (?:делать|предпринять|будет|произойдёт|произойдет)|как (?:поступить|быть)|check|confirm|verify|tell me|explain|find out|what (?:to do|should I do|happens))\s*$/iu.test(intro);
         if(depends&&!match[0].startsWith(';'))continue;
+        // Оборот «...и какими были её параметры» ссылается на предмет предыдущей части.
+        if(!match[0].includes(';')&&/^(?:как\p{L}*|где|когда|почему)\s+(?:\p{L}+\s+)?(?:е[её]|его|него|не[её]|них|ним|ней|н[её]м|он[аои]?|их|это\p{L}*)(?!\p{L})/iu.test(segment.slice(match.index+match[0].length)))continue;
+        if(!match[0].includes(';')&&/^(?:как|чем|где)\s+(?:зафиксировать|проверить|подтвердить|сверить|оценить|перепроверить|обосновать)\s+(?:данные|результат\p{L}*|вывод\p{L}*|ответ\p{L}*|это|сведения)(?!\p{L})/iu.test(segment.slice(match.index+match[0].length)))continue;
         clauses.push(intro);start=match.index+match[0].length;
       }
       clauses.push(segment.slice(start));
@@ -216,6 +219,7 @@ function inventory(links,dir){
       const x={name,ref:ref[1],title,scope,object,tag,when,kind:row?.kind||m[3].trim(),
         ext:row?.ext||body.match(/\[обработка\].+? · (\w+) · разделов/)?.[1]||'',
         sha:row?.sha||body.match(/SHA-256 ([0-9a-f]{64})/)?.[1],original:row?.original||body.match(/^- Оригинал (.+)$/m)?.[1],
+        addresses:Array.isArray(row?.addresses)?row.addresses:[],edges:row?.edges||[],titleText:row?.title,
         state:row?.state,ordinal:row?.index,cover:row?.images?.includes(1)?ref[1]:undefined};
       byVersion.set(ref[1],x);
       const k=[scope,object,x.kind,x.ext].filter(Boolean).join(' · ');

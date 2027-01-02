@@ -81,12 +81,49 @@ test('Ограничение MPNet применяется только к сиг
   assert.equal(run(t,...args).hits.length,1);
   assert.equal(run(t,...args,{reranker:'mpnet'}).hits.length,0);
 });
+test('Словоформы повышают точность. Чужой корень с тем же префиксом не подтверждает тему',t=>{
+  const q=run(t,['География материков океанов','варианта'],['Материалы','Вариант'],
+    "INSERT INTO form_terms VALUES(1,'материков',0),(2,'варианта',1); INSERT INTO form_hits VALUES(2,2,-2,'Вариант');");
+  assert.deepEqual(q.hits.map(h=>h.card),[2]);
+  assert.equal(q.hits[0].form_pos,1);
+});
+test('Словоформа другой карточки сохраняется рядом с буквальным совпадением',t=>{
+  const q=run(t,['таблицы'],['таблицы','нестандартное склонение'],
+    "INSERT INTO form_hits VALUES(1,2,-1,'Изменённая форма'),(1,1,-2,'Таблицы');");
+  assert.deepEqual(q.hits.map(x=>x.card).sort(),[1,2]);
+  assert.equal(q.one("SELECT count(*) n FROM lexical WHERE card=1").n,1);
+});
+test('Для малой доли общих слов проверяется сама фраза и соответствующая ей карточка',t=>{
+  const q=run(t,['образец вывески необычайный изумрудный полумесяц','словарь терминов знакомство нелюбопытное наличник'],
+    ['Образец вывески','Образец пригоден для вывески','Словарь терминов','Терминов много, словарь отдельный']);
+  assert.deepEqual(q.all('SELECT id,card FROM corroborated ORDER BY id,card').map(x=>[x.id,x.card]),[[1,1],[2,3]]);
+  assert.deepEqual(q.hits.map(x=>x.card),[1,3]);
+  assert.deepEqual(q.all('SELECT id,card FROM weak ORDER BY id').map(x=>[x.id,x.card]),[[1,2],[2,4]]);
+});
+test('Независимые сигналы MPNet и MiniLM сохраняют свои ранги и подчиняются точным фильтрам',t=>{
+  const q=run(t,['Порядок оформления','Код WQ5252'],['Инструкция','Памятка'],
+    "CREATE TABLE context_hits(id INTEGER,card INTEGER,similarity REAL,evidence TEXT);"+
+    "INSERT INTO context_hits VALUES(1,2,0.68,'Памятка'),(2,2,0.87,'Памятка');"+
+    "INSERT INTO peer_hits VALUES(1,1,0.61,'Инструкция'),(1,2,0.48,'Памятка'),(2,1,0.98,'Инструкция');",{reranker:'mpnet'});
+  assert.deepEqual(q.hits.map(h=>h.card),[2,1]);
+  assert.equal(q.hits[0].peer,0.48);
+  assert.equal(q.hits[0].context,0.68);
+});
+test('Размерность с дефисом в описании отделена от настоящего кода',()=>{
+  const extract=runInNewContext(load('canvas/nodes/collect.fn')+'\ncompoundIds');
+  const codes=s=>Array.from(extract(s));
+  assert.deepEqual(codes('3D-модели для 2Д-чертежа'),[]);
+  assert.deepEqual(codes('Артикул 3D-MODEL'),['3d-model']);
+  assert.deepEqual(codes('Контроллер GF-456A'),['gf-456a']);
+});
 test('Придаточные предложения, явные вопросы, Markdown и перечисления',async()=>{
   const plan=runInNewContext(load('canvas/nodes/collect.fn')+'\n'+load('canvas/nodes/attachments.fn')+'\nplanSections',
     {A:{now:Date.now},setTimeout,join,expect:assert.ok,save:()=>{}});
   const parts=async text=>Array.from(await plan(text,'.'),p=>p.text.trim());
   const question='Что делать, когда формат отличается от привычного?';
   assert.deepEqual(await parts(question),[question]);
+  const dependent='Как удостовериться, какой компонент включён и какие у него параметры?';
+  assert.deepEqual(await parts(dependent),[dependent]);
   assert.deepEqual(await parts('Как проверить, что файл готов, и где сохранить копию?'),['Как проверить, что файл готов','где сохранить копию?']);
   assert.equal((await parts('Когда выпуск и где отчёт?')).length,2);
   assert.equal((await parts('Цена артикулов АБ-122 и АБ-134?')).length,2);

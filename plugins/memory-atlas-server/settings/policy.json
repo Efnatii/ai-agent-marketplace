@@ -169,6 +169,7 @@
   },
   "mutableBranches": [],
   "changes": {
+    "batch": true,
     "create": true,
     "update": true,
     "archive": true,
@@ -177,6 +178,7 @@
   "semantic": {
     "enabled": true,
     "minSimilarity": 0.64,
+    "templateSimilarity": 0.88,
     "maxNeighbors": 3
   },
   "snapshot": {

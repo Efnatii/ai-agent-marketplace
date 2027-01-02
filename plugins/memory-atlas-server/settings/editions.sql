@@ -39,4 +39,11 @@ INSERT INTO checks SELECT coalesce(detected->>'$.missingPages',0)=0
  AND (route<>'pdf' OR (detected->>'$.pages'>0 AND readfile('preview-pages.txt') IS NOT NULL))
  AND (route='pdf' OR length(readfile(library||'Структуры/'||token||'.snapshot'))>0)
  FROM entries WHERE id=(SELECT n FROM job);
+WITH generated(path) AS (
+ SELECT 'Вложения/Текст '||token||'.md' FROM books
+ UNION ALL SELECT 'Просмотр/'||token||'-'||p||'.page' FROM preview WHERE p>0
+ UNION ALL SELECT 'Структуры/'||token||'.snapshot' FROM entries WHERE id=(SELECT n FROM job)
+ AND route IN ('text','office','pdf') AND length(readfile(library||'Структуры/'||token||'.snapshot'))>0)
+INSERT OR REPLACE INTO projections
+ SELECT path,hex(sha3(readfile(root||'/Библиотека/'||path),256)) FROM generated CROSS JOIN options;
 COMMIT;

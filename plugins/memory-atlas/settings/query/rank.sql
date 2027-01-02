@@ -13,6 +13,9 @@ DROP TABLE IF EXISTS nearby;
 CREATE TABLE IF NOT EXISTS title_hits(id INTEGER,card INTEGER,similarity REAL,evidence TEXT,PRIMARY KEY(id,card));
 CREATE TABLE IF NOT EXISTS context_hits(id INTEGER,card INTEGER,similarity REAL,evidence TEXT,PRIMARY KEY(id,card));
 CREATE TABLE IF NOT EXISTS model_order(id INTEGER,card INTEGER,weight REAL,PRIMARY KEY(id,card));
+CREATE TABLE IF NOT EXISTS peer_hits(id INTEGER,card INTEGER,similarity REAL,evidence TEXT,PRIMARY KEY(id,card));
+CREATE TABLE IF NOT EXISTS form_hits(id INTEGER,card INTEGER,score REAL,evidence TEXT,PRIMARY KEY(id,card));
+CREATE TABLE IF NOT EXISTS form_terms(id INTEGER,term TEXT,found INTEGER,PRIMARY KEY(id,term));
 CREATE TEMP TABLE limits AS
  WITH request AS MATERIALIZED (SELECT coalesce(CAST(readfile('options.json') AS TEXT),'{}') p)
  SELECT CASE WHEN p->>'$.depth' IN (3,5,8) THEN p->>'$.depth' ELSE 5 END depth,
@@ -21,66 +24,105 @@ CREATE TEMP TABLE limits AS
 CREATE TEMP TABLE exact_ids AS SELECT DISTINCT id FROM identifiers;
 CREATE UNIQUE INDEX exact_id ON exact_ids(id);
 CREATE TEMP TABLE lexical AS
- SELECT h.*,row_number() OVER (PARTITION BY h.id ORDER BY score,h.card) pos
- FROM hits h WHERE NOT EXISTS(SELECT 1 FROM exact_ids WHERE id=h.id)
- OR EXISTS(SELECT 1 FROM anchored a WHERE a.id=h.id AND a.card=h.card);
+ WITH raw AS (
+  SELECT h.id,h.card,h.score,h.evidence FROM hits h WHERE NOT EXISTS(SELECT 1 FROM exact_ids WHERE id=h.id)
+   OR EXISTS(SELECT 1 FROM anchored a WHERE a.id=h.id AND a.card=h.card)
+  UNION ALL SELECT f.id,f.card,f.score,f.evidence FROM form_hits f WHERE NOT EXISTS(SELECT 1 FROM hits h WHERE h.id=f.id AND h.card=f.card)
+   AND NOT EXISTS(SELECT 1 FROM exact_ids WHERE id=f.id))
+ SELECT h.*,row_number() OVER (PARTITION BY h.id ORDER BY h.score,h.card) pos,
+        f.score form_score,CASE WHEN f.card IS NOT NULL THEN row_number() OVER
+         (PARTITION BY h.id ORDER BY f.score IS NULL, f.score, h.card) END form_pos
+ FROM raw h LEFT JOIN form_hits f USING(id,card);
 CREATE UNIQUE INDEX lexical_key ON lexical(id,card);
 CREATE TEMP TABLE vectors AS
  WITH pairs AS (
- SELECT id,card FROM semantic WHERE id IN (SELECT id FROM unique_questions WHERE id=leader)
- UNION SELECT id,card FROM title_hits UNION SELECT id,card FROM context_hits),
+  SELECT id,card FROM semantic WHERE id IN (SELECT id FROM unique_questions WHERE id=leader)
+  UNION SELECT id,card FROM title_hits UNION SELECT id,card FROM context_hits UNION SELECT id,card FROM peer_hits),
  combined AS (
- SELECT p.id,p.card,s.similarity passage,t.similarity heading,d.similarity context,
-        coalesce(s.evidence,d.evidence,t.evidence) evidence,
-        round(max(coalesce(s.similarity,0)*0.92,coalesce(t.similarity,0)*0.88,
-          coalesce(d.similarity,0)+max(coalesce(s.similarity,0)-0.44,0)*0.12+max(coalesce(t.similarity,0)-0.44,0)*0.16),6) relevance
- FROM pairs p LEFT JOIN semantic s USING(id,card) LEFT JOIN title_hits t USING(id,card) LEFT JOIN context_hits d USING(id,card)
- JOIN cards c ON c.rowid=p.card
- WHERE c.name NOT GLOB 'Связи/*' AND c.name NOT GLOB 'Наборы/*' AND c.name NOT GLOB 'Реестр/*'
- AND NOT EXISTS(SELECT 1 FROM exact_ids WHERE id=p.id))
- SELECT *,row_number() OVER (PARTITION BY id ORDER BY relevance DESC,card) pos FROM combined;
+  SELECT p.id,p.card,s.similarity passage,t.similarity heading,d.similarity context,b.similarity peer,
+         coalesce(s.evidence,d.evidence,b.evidence,t.evidence) evidence,
+         max(coalesce(s.similarity,0)*0.92,coalesce(t.similarity,0)*0.88,coalesce(b.similarity,0),coalesce(d.similarity,0)) relevance
+  FROM pairs p LEFT JOIN semantic s USING(id,card) LEFT JOIN title_hits t USING(id,card)
+  LEFT JOIN context_hits d USING(id,card) LEFT JOIN peer_hits b USING(id,card)
+  JOIN cards c ON c.rowid=p.card
+  WHERE c.name NOT GLOB 'Связи/*' AND c.name NOT GLOB 'Наборы/*' AND c.name NOT GLOB 'Реестр/*'
+  AND NOT EXISTS(SELECT 1 FROM exact_ids WHERE id=p.id)),
+ votes AS (
+  SELECT *,
+    CASE WHEN passage IS NOT NULL THEN 0.50/(4+row_number() OVER (PARTITION BY id ORDER BY passage DESC,card)) ELSE 0 END +
+    CASE WHEN heading IS NOT NULL THEN 0.70/(4+row_number() OVER (PARTITION BY id ORDER BY heading DESC,card)) ELSE 0 END +
+    CASE WHEN context IS NOT NULL THEN (CASE WHEN (SELECT minimum FROM limits)>0.50 THEN 1.65 ELSE 1.1 END)/
+     (4+row_number() OVER (PARTITION BY id ORDER BY context DESC,card)) ELSE 0 END +
+    CASE WHEN peer IS NOT NULL THEN 0.9/(4+row_number() OVER (PARTITION BY id ORDER BY peer DESC,card)) ELSE 0 END votes
+  FROM combined)
+ SELECT *,row_number() OVER (PARTITION BY id ORDER BY votes DESC,relevance DESC,card) pos FROM votes;
 CREATE UNIQUE INDEX vector_key ON vectors(id,card);
 -- Одиночные общие слова не подтверждают вопрос о неизвестной теме.
 -- Точные запросы, коды, ссылки, вложения и явно привязанные записи проходят отдельно.
 CREATE TABLE IF NOT EXISTS signals(card INTEGER,kind TEXT,weight REAL);
 CREATE TEMP TABLE incomplete AS
  WITH stems AS (
-   SELECT DISTINCT w.id,substr(w.term,1,5) stem,
-   EXISTS(SELECT 1 FROM terms t WHERE t.term=w.term) OR
-   (length(w.term)>=5 AND EXISTS(SELECT 1 FROM terms t WHERE substr(t.term,1,5)=substr(w.term,1,5))) OR
-   EXISTS(SELECT 1 FROM hints h WHERE w.term GLOB h.root||'*') present
-   FROM wanted w JOIN unique_questions u ON u.id=w.id AND u.id=u.leader
-   WHERE length(w.term)>=3 AND NOT EXISTS(SELECT 1 FROM sqlite_schema WHERE name='direct')
-   AND NOT EXISTS(SELECT 1 FROM exact_ids i WHERE i.id=w.id)),
+   SELECT DISTINCT w.id,w.term stem,coalesce(f.found,
+    EXISTS(SELECT 1 FROM terms t WHERE t.term=w.term) OR
+    (length(w.term)>=6 AND EXISTS(SELECT 1 FROM terms t WHERE substr(t.term,1,5)=substr(w.term,1,5)
+      AND substr(t.term,1,6)=substr(w.term,1,6)))) OR
+    EXISTS(SELECT 1 FROM hints h WHERE w.term GLOB h.root||'*') present
+    FROM wanted w JOIN unique_questions u ON u.id=w.id AND u.id=u.leader
+    LEFT JOIN form_terms f USING(id,term)
+    WHERE length(w.term)>=3 AND NOT EXISTS(SELECT 1 FROM sqlite_schema WHERE name='direct')
+    AND NOT EXISTS(SELECT 1 FROM exact_ids i WHERE i.id=w.id)),
  shares AS (SELECT id,stem,max(present) found FROM stems GROUP BY id,stem)
- SELECT id FROM shares GROUP BY id HAVING count(*)>=3 AND sum(found)*2<count(*);
+ SELECT id FROM shares GROUP BY id HAVING count(*)>=3 AND sum(found)*2<=count(*);
 CREATE UNIQUE INDEX incomplete_ids ON incomplete(id);
+-- Два соседних значимых слова подтверждаем фразой FTS5. Служебный заголовок
+-- раздела не должен заглушать точную формулировку в теле запроса.
+CREATE TEMP TABLE phrases AS
+ WITH spans AS (
+  SELECT doc id,term a,lead(term,1) OVER w b,lead(term,2) OVER w c,lead(term,3) OVER w d
+   FROM tokens WHERE doc IN (SELECT id FROM incomplete) WINDOW w AS (PARTITION BY doc ORDER BY offset)),
+ runs AS (SELECT id,a,b FROM spans UNION ALL SELECT id,a,c FROM spans UNION ALL SELECT id,a,d FROM spans),
+ pairs AS (
+  SELECT DISTINCT r.id, '"'||substr(a,1,6)||'"* + "'||substr(b,1,6)||'"*' expr
+  FROM runs r JOIN wanted x ON x.id=r.id AND x.term=a JOIN wanted y ON y.id=r.id AND y.term=b
+  LEFT JOIN form_terms u ON u.id=r.id AND u.term=a LEFT JOIN form_terms v ON v.id=r.id AND v.term=b
+  WHERE a<>b AND length(a)>=4 AND length(b)>=4 AND coalesce(u.found,1) AND coalesce(v.found,1)),
+ shortlist AS (SELECT *,row_number() OVER (PARTITION BY id ORDER BY expr) ordinal FROM pairs)
+ SELECT id,group_concat(expr,' OR ') phrase FROM shortlist WHERE ordinal<=96 GROUP BY id;
+CREATE TEMP TABLE corroborated AS
+ SELECT f.id,cards.rowid card FROM phrases f CROSS JOIN cards WHERE cards MATCH f.phrase;
+CREATE UNIQUE INDEX corroborated_key ON corroborated(id,card);
 CREATE TEMP TABLE weak AS SELECT l.id,l.card,l.evidence,l.pos
  FROM lexical l JOIN incomplete z USING(id) LEFT JOIN vectors v USING(id,card)
  WHERE l.score>-90 AND coalesce(v.context,0)<(SELECT minimum FROM limits) AND
-   coalesce(v.passage,0)<0.49 AND coalesce(v.heading,0)<0.5
+   coalesce(v.passage,0)<0.50 AND coalesce(v.heading,0)<0.50 AND coalesce(v.peer,0)<0.45
    AND NOT EXISTS (SELECT 1 FROM signals s WHERE s.card=l.card)
+   AND NOT EXISTS (SELECT 1 FROM corroborated m WHERE l.id=m.id AND l.card=m.card)
    AND NOT EXISTS (SELECT 1 FROM model_order m WHERE l.id=m.id AND l.card=m.card);
 CREATE UNIQUE INDEX weak_pair ON weak(id,card);
 CREATE TEMP TABLE candidates AS
  WITH pairs AS (
  SELECT l.id,l.card FROM lexical l WHERE NOT EXISTS (SELECT 1 FROM weak w WHERE l.id=w.id AND l.card=w.card)
  UNION SELECT id,card FROM vectors WHERE pos<=(SELECT depth FROM limits) AND (SELECT admit FROM limits)
- AND (context>=(SELECT minimum FROM limits) OR heading>=0.56 OR passage>=0.60 OR (passage>=0.44 AND heading>=0.46 AND relevance>=0.50)))
+  AND (context>=(SELECT minimum FROM limits) OR peer>=0.45 OR heading>=0.56 OR passage>=0.60 OR
+   (passage>=0.44 AND heading>=0.46 AND relevance>=0.50) OR
+   (id NOT IN (SELECT id FROM incomplete) AND relevance>=0.42 AND
+    ((coalesce(passage,0)>=0.42)+(coalesce(heading,0)>=0.42)+(coalesce(peer,0)>=0.42)+(coalesce(context,0)>=0.42))>=2)))
  SELECT p.id,p.card,coalesce(l.evidence,v.evidence) evidence,l.score bm25,l.pos by_text,v.pos by_meaning,
-        v.passage,v.heading,v.context,max(coalesce(v.passage,0),coalesce(v.heading,0),coalesce(v.context,0)) similarity,
+        v.passage,v.heading,v.context,v.peer,l.form_pos,
+        max(coalesce(v.passage,0),coalesce(v.heading,0),coalesce(v.context,0),coalesce(v.peer,0)) similarity,
         CASE WHEN l.score<=-90 OR p.id IN (SELECT id FROM exact_ids) OR NOT EXISTS(SELECT 1 FROM vectors v1 WHERE v1.id=p.id)
              THEN l.score*(CASE WHEN l.score<=-90 THEN 1 ELSE coalesce(g.weight,1) END) ELSE
          -1.0 * coalesce(g.weight,1) *
-         (coalesce(1.0/(5+l.pos),0)+coalesce((1.08+min(0.33,(v.relevance-0.50)*3.2))/(3+v.pos),0)) END score
+           (coalesce(0.8/(5+l.pos),0)+coalesce(0.35/(5+l.form_pos),0)+coalesce(v.votes,0)
+            + CASE WHEN EXISTS(SELECT 1 FROM corroborated m WHERE m.id=p.id AND m.card=p.card) THEN 0.32 ELSE 0 END) END score
  FROM pairs p LEFT JOIN lexical l USING(id,card) LEFT JOIN vectors v USING(id,card) LEFT JOIN model_order g USING(id,card);
 CREATE TABLE ranked AS
  WITH chosen AS (SELECT *,row_number() OVER (PARTITION BY id ORDER BY score,by_text IS NULL,card) position FROM candidates)
- SELECT u.id,c.card,c.score,c.evidence,nullif(c.similarity,0) similarity,c.position,c.bm25,c.by_text,c.by_meaning,c.passage,c.heading,c.context
+ SELECT u.id,c.card,c.score,c.evidence,nullif(c.similarity,0) similarity,c.position,c.bm25,c.by_text,c.by_meaning,c.passage,c.heading,c.context,c.peer,c.form_pos
  FROM chosen c JOIN unique_questions u ON u.leader=c.id WHERE c.position<=(SELECT depth FROM limits);
 CREATE TABLE nearby AS
  WITH suggestions AS (
-  SELECT v.id,v.card,c.name,max(coalesce(v.passage,0),coalesce(v.heading,0),coalesce(v.context,0)) similarity,v.evidence,
+  SELECT v.id,v.card,c.name,max(coalesce(v.passage,0),coalesce(v.heading,0),coalesce(v.context,0),coalesce(v.peer,0)) similarity,v.evidence,
     'meaning' reason,v.pos ordinal
   FROM vectors v JOIN cards c ON c.rowid=v.card
   WHERE v.relevance>=0.46 AND NOT EXISTS(SELECT 1 FROM lexical h WHERE h.id=v.id AND h.card=v.card)
@@ -104,8 +146,10 @@ SELECT json_object('segments',segments,'matched',matched,'missed',missed,'docume
  'missing_ids',(SELECT count(distinct term) FROM identifiers WHERE NOT present),'mode',(SELECT mode FROM methods),
  'suggested_parts',(SELECT count(distinct id) FROM nearby),'semantic_parts',(SELECT count(distinct id) FROM ranked WHERE similarity IS NOT NULL),
  'distinct_texts',(SELECT count(distinct leader) FROM unique_questions),'depth',(SELECT depth FROM limits),
+ 'requiredCodes',(SELECT count(*) FROM exact_ids JOIN unique_questions USING(id) WHERE id=leader),
  'lexicalCandidates',(SELECT count(distinct card) FROM lexical),'vectorCandidates',(SELECT count(distinct card) FROM vectors),
- 'weakWords',(SELECT count(distinct card) FROM weak),
+ 'weakWords',(SELECT count(distinct card) FROM weak),'wordForms',(SELECT count(distinct id) FROM form_hits),
+ 'peerCandidates',(SELECT count(distinct card) FROM peer_hits),
  'textOnly',(SELECT count(*) FROM attribution WHERE NOT meaning),
  'both',(SELECT count(*) FROM attribution WHERE words AND meaning),
  'semanticOnly',(SELECT count(*) FROM attribution WHERE NOT words)) FROM coverage;
@@ -114,7 +158,7 @@ SELECT json_object('part',s.id,'block',s.part,'lines',json_array(s.start_line,s.
  'missing_ids',json((SELECT json_group_array(term) FROM identifiers i WHERE i.id=s.id AND NOT present)),'terms',e.expr,
  'suggestions',json((SELECT json_group_array(json_object('source',name,'cosine',similarity,'reason',reason) ORDER BY position) FROM nearby n WHERE n.id=s.id)),
  'hits',json(coalesce((SELECT json_group_array(json_object('id',r.card,'source',src.name,'score',round(r.score,7),'cosine',r.similarity,
- 'bm25',r.bm25,'text_rank',r.by_text,'meaning_rank',r.by_meaning,'heading',r.heading,'passage',r.passage,'context',r.context,'fragment',r.evidence) ORDER BY position)
+ 'bm25',r.bm25,'text_rank',r.by_text,'meaning_rank',r.by_meaning,'forms_rank',r.form_pos,'heading',r.heading,'passage',r.passage,'context',r.context,'peer',r.peer,'fragment',r.evidence) ORDER BY position)
  FROM ranked r JOIN sources src ON src.card=r.card WHERE r.id=s.id),'[]'))) FROM questions s LEFT JOIN expressions e ON s.id=e.id ORDER BY s.id;
 .once sources.md
 SELECT '## Что проверено'||char(10)||char(10)||'Способ поиска — '||(SELECT mode FROM methods)||'. Частей запроса — '||segments||'. С совпадениями — '||matched||'. Без совпадений — '||missed||

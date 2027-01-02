@@ -18,12 +18,19 @@ vars:
   READ: '{{.DB}} -readonly "{{.LEDGER}}"'
   MODEL: Qwen3.5-2B-Q5_K_M.gguf
   TICKETS: '"{{.USER}}/.local/bin/uv.exe" --offline --no-config run --no-project --python 3.12 python -I -B -X utf8 "{{.CONFIG}}/tickets.py"'
+  RECOVERY: '"{{.USER}}/.local/bin/uv.exe" --offline --no-config run --no-project --python 3.12 python -I -B -X utf8 "{{.CONFIG}}/recovery.py"'
+  WORKSPACE: '"{{.USER}}/.local/bin/uv.exe" --offline --no-config run --no-project --python 3.12 python -I -B -X utf8 "{{.CONFIG}}/workspace.py"'
+  PARTS: '"{{.USER}}/.local/bin/uv.exe" --offline --no-config run --no-project --python 3.12 python -I -B -X utf8 "{{.CONFIG}}/parts.py"'
   GIT: 'git.exe --git-dir="{{.STORE}}/Снимки/Код.git" -c core.hooksPath=NUL -c core.logAllRefUpdates=true -c gc.auto=0'
 env:
   ATLAS_DESTINATION: '{{.STORE}}'
   ATLAS_RUNTIME: '{{.BASE}}'
   ATLAS_SPOOL: '{{.QUEUE}}'
   ATLAS_WORK: '{{.STATE}}'
+  ATLAS_BACKUP_KEY: '{{.KEY}}'
+  ATLAS_BACKUP_MIRROR: '{{.MIRROR}}'
+  ATLAS_PERSONAL_KEY: '{{.SECRET}}'
+  ATLAS_GROUPS: '{{.LISTS}}'
   PYTHONUTF8: '1'
   PYTHONIOENCODING: utf-8
   NoDefaultCurrentDirectoryInExePath: '1'
@@ -49,6 +56,8 @@ tasks:
     preconditions:
       - sh: >-
           test -s "{{.USER}}/.local/bin/uv.exe" && test -s "{{.CONFIG}}/tickets.py" && test -s "{{.CONFIG}}/tickets.sql" &&
+          test -s "{{.CONFIG}}/recovery.py" && test -s "{{.CONFIG}}/parts.py" && test -s "{{.CONFIG}}/fields.json" &&
+          test -s "{{.CONFIG}}/workspace.py" && test -s "{{.CONFIG}}/snapshot_time.py" &&
           test -d "{{.QUEUE}}" && test -d "{{.STATE}}" && test -d "{{.STORE}}/Библиотека" && test -d "{{.STORE}}/Файлы/Версии"
           && test -s "{{.BIN}}/siegfried/sf.exe" && test -s "{{.USER}}/.local/bin/uvx.exe" && test -s "{{.BIN}}/sqlite3.exe"
     cmds:
@@ -82,7 +91,7 @@ tasks:
     requires:
       vars:
         - name: STEP
-          enum: [prime, organize, register, prepare, complete, receive, retry-ai, corpus, graph, editions, office-proof, versions, publish, snapshots, refresh, health]
+          enum: [prime, guard, organize, register, prepare, complete, receive, branch, retry-ai, corpus, graph, editions, office-proof, versions, publish, snapshots, refresh, health]
     preconditions:
       - sh: 'test "{{.ATLAS_CYCLE | default ""}}" = "1" && test "{{regexMatch "^[0-9]+$" (.N | default "0")}}" = "true"'
     cmds:
@@ -98,6 +107,11 @@ tasks:
         CREATE TEMP TABLE check_root(ok INT NOT NULL CHECK(ok=1));
         INSERT INTO check_root SELECT NOT EXISTS(SELECT 1 FROM options WHERE root<>'{{.STORE | replace "'" "''"}}')
         AND json_valid(CAST(readfile('{{.CONFIG | replace "'" "''"}}/policy.json') AS TEXT));"
+  guard:
+    internal: true
+    dir: '{{.STATE}}'
+    cmds:
+      - '{{.RECOVERY}} guard'
   organize:
     internal: true
     dir: '{{.STATE}}'
@@ -201,9 +215,23 @@ tasks:
         vars: {N: '{{.N}}'}
   change:
     internal: true
-    dir: '{{.STATE}}/work/{{.N}}'
+    dir: '{{.STATE}}'
     cmds:
-      - '{{.DB}} -cmd "CREATE TEMP TABLE job AS SELECT {{.N}} n;" "{{.LEDGER}}" < "{{.CONFIG}}/change.sql"'
+      - '{{.DB}} -cmd "CREATE TEMP TABLE job AS SELECT {{.N}} n,0 grouped;" "{{.LEDGER}}" < "{{.CONFIG}}/change.sql"'
+  branch:
+    internal: true
+    dir: '{{.STATE}}'
+    vars:
+      GROUP_QUERY: >-
+        SELECT r.id n,1 grouped FROM ticket_files f JOIN receipts r ON r.file=f.file
+        WHERE f.request=(SELECT q.request FROM ticket_queue q WHERE q.id={{.N}}) ORDER BY f.seq
+      MEMBERS:
+        sh: '{{.READ}} "SELECT n FROM ({{.GROUP_QUERY}})"'
+    cmds:
+      - for: {var: MEMBERS}
+        task: identify
+        vars: {N: '{{.ITEM}}'}
+      - '{{.DB}} -cmd "CREATE TEMP TABLE job AS {{.GROUP_QUERY}};" "{{.LEDGER}}" < "{{.CONFIG}}/change.sql"'
   parse:
     internal: true
     cmds:
@@ -224,6 +252,7 @@ tasks:
     cmds:
       - task: 'extract-{{.ROUTE}}'
         vars: {N: '{{.N}}', EXT: '{{.EXT}}'}
+      - '{{.PARTS}} {{.N}}'
       - '{{.SQL}} < "{{.CONFIG}}/layers.sql"'
       - >-
         {{.UV}} --from md-chunk-lite==1.2.2 md-chunk-lite article.md
@@ -480,6 +509,8 @@ tasks:
     dir: '{{.WORK}}'
     vars:
       WORK: '{{.STATE}}/work/{{.N}}'
+      SEED:
+        sh: '{{.READ}} "SELECT 41+coalesce((SELECT attempts FROM retried WHERE receipt={{.N}}),0)"'
       PARTS:
         sh: '{{.READ}} "SELECT seq FROM fragments WHERE receipt={{.N}} AND selected ORDER BY seq"'
     cmds:
@@ -487,7 +518,7 @@ tasks:
         cmd: >-
             {{.TICKETS}} model text -m "{{.BASE}}/models/{{.MODEL}}" --offline
             --no-display-prompt --no-escape --no-conversation --no-warmup --no-context-shift
-            -ngl 0 -c 8192 -t 5 -tb 6 --temp 0.1 --seed 41 -n 360
+            -ngl 0 -c 8192 -t 5 -tb 6 --temp 0.1 --seed {{.SEED}} -n 480
             --json-schema-file "{{.CONFIG}}/answer.schema.json" -f "prompt-{{.ITEM}}.txt"
             > "result-{{.ITEM}}.txt" 2> "model-{{.ITEM}}.log"
   corpus:
@@ -631,22 +662,20 @@ tasks:
       - for: {var: ON}
         task: backup
   backup:
-    desc: Сохранить библиотеку и все переданные версии в два локальных репозитория
-    dir: '{{.STORE}}'
-    vars:
-      REPO:
-        sh: 'test ! -f "{{.STORE}}/Снимки/Код.git/HEAD" || echo Снимки/Код.git'
-    preconditions:
-      - sh: >-
-          test -s "{{.KEY}}" && test -f "{{.STORE}}/Снимки/Открытые/config" && test -f "{{.MIRROR}}/config"
-        msg: Для автоматических срезов нужны два заранее подготовленных репозитория restic и файл доступа на узле хранения.
+    desc: Сохранить версии, реестр SQLite и результаты разбора в обеих копиях restic
+    dir: '{{.STATE}}'
     cmds:
-      - >-
-        "{{.BIN}}/restic.exe" --no-cache -r "{{.STORE}}/Снимки/Открытые" --password-file "{{.KEY}}"
-        backup --skip-if-unchanged --tag library Библиотека Файлы {{.REPO}}
-      - >-
-        "{{.BIN}}/restic.exe" --no-cache -r "{{.MIRROR}}" --password-file "{{.KEY}}"
-        backup --skip-if-unchanged --tag library Библиотека Файлы {{.REPO}}
+      - '{{.RECOVERY}} backup'
+  restore-node:
+    desc: Восстановить снимок узла во вновь созданную папку и проверить содержимое
+    dir: '{{.STATE}}'
+    vars:
+      SLOT: '{{.COPY | default "mirror"}}'
+      SID: '{{.SNAPSHOT | default "latest"}}'
+    preconditions:
+      - sh: 'test "{{regexMatch "^(main|mirror)$" .SLOT}}" = "true" && test "{{regexMatch "^(latest|[0-9a-f]{8,64}|[0-9]{4}-[0-9]{2}-[0-9]{2}(T[0-9]{2}:[0-9]{2}:[0-9]{2}([.][0-9]{1,9})?(Z|[+-][0-9]{2}:[0-9]{2}))?)$" .SID}}" = "true"'
+    cmds:
+      - '{{.RECOVERY}} restore "{{.SLOT}}" "{{.SID}}"'
   refresh:
     internal: true
     dir: '{{.STATE}}'
@@ -676,6 +705,7 @@ tasks:
         -- "{{.STORE}}/Файлы/Версии" > inspection.json
       - '{{.READ}} < "{{.CONFIG}}/integrity.sql"'
       - '{{.TICKETS}} verify'
+      - '{{.RECOVERY}} check'
   recover:
     desc: Выгрузить подтверждённый оригинал по TOKEN в новую папку оператора и независимо проверить SHA-256
     dir: '{{.STATE}}'
@@ -734,27 +764,37 @@ tasks:
       - 'echo "{{.DEST}}/{{.NAME}}"'
       - 'cat result.json'
   capture:
-    desc: Сохранить по настроенному списку личный срез проекта или общей коллекции
+    desc: Сделать личный срез проекта или общего набора с картой зависимостей
+    cmds:
+      - task: workspace
+        vars: {ACTION: capture}
+  compare-set:
+    desc: Сопоставить два личных среза и показать цепочки затронутых материалов
+    cmds:
+      - task: workspace
+        vars: {ACTION: compare}
+  restore-set:
+    desc: Восстановить личный срез в отдельную папку и сверить каждый файл
+    cmds:
+      - task: workspace
+        vars: {ACTION: restore}
+  workspace:
+    internal: true
+    dir: '{{.STATE}}'
     requires:
       vars:
         - name: SET
           enum: [project, collection]
+        - name: ACTION
+          enum: [capture, compare, restore]
     vars:
-      KIND: '{{if eq .SET "project"}}project{{else}}collection{{end}}'
-      INPUT: '{{if eq .SET "project"}}Проект.txt{{else}}Общее.txt{{end}}'
-    dir: '{{.LISTS}}'
+      SERIES: '{{.GROUP | default "default"}}'
+      NOW: '{{.SNAPSHOT | default "latest"}}'
+      PREV: '{{.PREVIOUS | default "latest"}}'
     preconditions:
       - sh: >-
-          test -s "{{.SECRET}}" && test -f "{{.STORE}}/Снимки/Личные/config" && test -s "{{.INPUT}}"
-          && {{.DB}} :memory: "CREATE TABLE checks(ok INT NOT NULL CHECK(ok=1));
-          INSERT INTO checks SELECT length(trim(CAST(readfile('{{.INPUT}}') AS TEXT),char(65279)||char(13)||char(10)||char(9)||' '))>0;"
-        msg: Нужны непустой список согласованных путей, подготовленный личный репозиторий restic и файл доступа.
+          test "{{regexMatch "^[а-яА-ЯёЁa-zA-Z0-9_-]{1,48}$" .SERIES}}" = "true" &&
+          test "{{regexMatch "^(latest|[0-9a-f]{8,64}|[0-9]{4}-[0-9]{2}-[0-9]{2}(T[0-9]{2}:[0-9]{2}:[0-9]{2}([.][0-9]{1,9})?(Z|[+-][0-9]{2}:[0-9]{2}))?)$" .NOW}}" = "true" &&
+          test "{{regexMatch "^(latest|[0-9a-f]{8,64}|[0-9]{4}-[0-9]{2}-[0-9]{2}(T[0-9]{2}:[0-9]{2}:[0-9]{2}([.][0-9]{1,9})?(Z|[+-][0-9]{2}:[0-9]{2}))?)$" .PREV}}" = "true"
     cmds:
-      - >-
-        "{{.BIN}}/restic.exe" --no-cache -r "{{.STORE}}/Снимки/Личные" --password-file "{{.SECRET}}"
-        backup --skip-if-unchanged --group-by paths,tags --tag "{{.KIND}}"
-        --iexclude "{{.STORE}}/Снимки" --iexclude "{{.BASE}}/keys" --iexclude "{{.BASE}}/Резерв"
-        --files-from-verbatim "{{.INPUT}}"
-      - >-
-        "{{.BIN}}/restic.exe" --no-cache -r "{{.STORE}}/Снимки/Личные" --password-file "{{.SECRET}}"
-        snapshots --group-by paths,tags --tag "{{.KIND}}" --json > "{{.KIND}}-snapshots.json"
+      - '{{.WORKSPACE}} {{.ACTION}} {{.SET}} "{{.SERIES}}" "{{.NOW}}" "{{.PREV}}"'

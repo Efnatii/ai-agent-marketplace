@@ -10,7 +10,9 @@ const normalDashes=str=>str.normalize('NFC').replace(/[‐‑‒–—−]/g,'-'
 function compoundIds(str){
   const s=normalDashes(str);
   const result=(s.match(/(?<![\p{L}\d-])[\p{L}\d]{1,28}(?:-[\p{L}\d]{1,28}){1,5}(?![\p{L}\d-])/gu)||[])
-    .filter(x=>/\d/u.test(x)&&/\p{L}/u.test(x)&&x.length>=4);
+    .filter(x=>/\d/u.test(x)&&/\p{L}/u.test(x)&&x.length>=4)
+    // «3D-модель» и «2Д-чертёж» не требуют буквального артикула. Явный код имеет приоритет.
+    .filter(x=>!/^[234][dд]-(?:модел\p{L}*|изображени\p{L}*|черт[её]ж\p{L}*|печат\p{L}*|график\p{L}*|анимаци\p{L}*|скан\p{L}*|визуализаци\p{L}*|models?|prints?|drawings?|images?|scans?)$/u.test(x)||/(?:артикул\p{L}*|код[ау]?|sku|арт\.)\s*[:№]?\s*[«"]?[234][dд]-/u.test(s));
   // Числовые коды остаются строками. Дату, стоимость и произвольный номер страницы не превращаем в артикул.
   for(const m of s.matchAll(/(?:(?:артикул(?:а|у|ы)?|код(?:а|у)?|sku|арт\.)\s*[:№]?\s*[«"]?(\d{4,25})|(?<![.\p{L}\d-])(0\d{4,23}))(?![\p{L}\d-])/gu))result.push(m[1]||m[2]);
   return [...new Set(result)];
@@ -223,9 +225,9 @@ async function literalHits(dir,patterns){
   }finally{db.close();}
   await rank(dir);
 }
-async function rank(dir){
+async function rank(dir,job){
   await run(join(A.bin,'sqlite3.exe'),['-batch','-bail','-init','NUL','query.db',
-    '.read "'+join(A.client,'query','rank.sql').split(path.sep).join('/')+'"'],dir,{log:'rank.log'});
+    '.read "'+join(A.client,'query','rank.sql').split(path.sep).join('/')+'"'],dir,{log:'rank.log',handle:job});
 }
 function boost(dir,opts,attachments){
   const prev=opts.parent&&join(A.requests,opts.parent,'result.json');
@@ -374,8 +376,8 @@ function collect(dir,scope,exact){
       const x=loadCard(hit.card,'hit',hit.evidence,hit.similarity,question);
       if(!exact&&!reuse){
         const only=hit.by_text===null;
-        x.retrieval={text:hit.by_text,meaning:hit.by_meaning,passage:hit.passage,heading:hit.heading,context:hit.context,bm25:hit.bm25};
-        if(only)x.via=hit.passage!=null?'по смыслу':hit.context!=null?'по смыслу карточки':'по смыслу заголовка';
+        x.retrieval={text:hit.by_text,meaning:hit.by_meaning,passage:hit.passage,heading:hit.heading,context:hit.context,peer:hit.peer,forms:hit.form_pos,bm25:hit.bm25};
+        if(only)x.via=hit.passage!=null?'по смыслу':hit.context!=null||hit.peer!=null?'по смыслу карточки':'по смыслу заголовка';
       }
       if(!facts.has(hit.id))facts.set(hit.id,[]);
       const matches=matched?matched.all(hit.id,hit.card):[];
@@ -417,6 +419,74 @@ function collect(dir,scope,exact){
         }
       }
     }
+    // Явные адреса раскрываем внутри уже отобранного среза. Косинус и общая метка не устанавливают действие нормы.
+    const context=[],unresolved=[];
+    if(primary.size&&![...positions.values()].some(x=>x.method==='каталог')){
+      const versions=new Map(),names=new Map(),seen=new Set(),pending=[];
+      const normalize=s=>String(s).trim().normalize('NFC').toLowerCase();
+      const key=(family,label)=>normalize(family)+'\0'+normalize(label);
+      const lookup=(family,label)=>names.get(key(family,label))||[];
+      for(const row of all){
+        const token=scope.live.get(row.name)||row.name.match(/(\d{6}-\d{6}-[a-f0-9]{8})(?:-\d+)?\.(?:md|snapshot)$/)?.[1];
+        const entry=scope.byVersion.get(token);
+        if(!entry||!(/^(?:Вложения|Знания|История)\//u.test(row.name))||entry.state==='review')continue;
+        if(versions.has(token))continue;
+        versions.set(token,{...entry,card:row.card});
+        for(const label of new Set([entry.object,entry.object+'.'+entry.ext,entry.scope+'/'+entry.object,entry.scope+'/'+entry.object+'.'+entry.ext])){
+          const k=key(entry.scope,label);
+          if(!names.has(k))names.set(k,[]);
+          names.get(k).push(token);
+        }
+      }
+      for(const card of primary){
+        const source=data.get(card),version=versions.get(source.ref);
+        if(!version||seen.has(version.ref))continue;
+        pending.push({source,version,depth:0});seen.add(version.ref);
+      }
+      const included=new Set();
+      for(let i=0;i<pending.length;i++){
+        const {source,version,depth}=pending[i],end=version.endpoint==='before'?scope.begin:scope.end;
+        const neighbors=new Map(),missing=new Set();
+        for(const addr of version.addresses){
+          if(typeof addr?.target!=='string')continue;
+          const choices=lookup(version.scope,addr.target).map(t=>versions.get(t));
+          const moment=end||(scope.history&&!version.current?version.when:null);
+          const matches=moment?choices.filter(x=>cutTime(x.when)<=cutTime(moment)):choices;
+          const latest=new Map();
+          for(const t of matches){
+            const k=[t.kind,t.ext,t.object].join('\0');
+            if(!latest.has(k)||cutTime(t.when)>cutTime(latest.get(k).when))latest.set(k,t);
+          }
+          if(latest.size!==1){missing.add(addr.target);continue;}
+          const one=[...latest.values()][0];
+          neighbors.set(one.ref,'адрес в исходнике · '+cap(String(addr.at||''),70));
+        }
+        for(const edge of version.edges){
+          if(edge.incoming||!versions.has(edge.token)||!/^ссылка из (?:текущей|прежней) редакции|^переданное вложение|^указано в пометке|^адрес в исходнике/u.test(edge.reason))continue;
+          if(edge.reason.startsWith('адрес в исходнике')&&version.addresses.length)continue;
+          neighbors.set(edge.token,edge.reason);
+        }
+        for(const label of missing)unresolved.push({card:source.card,label:cap(label,160)});
+        for(const [token,reason]of neighbors){
+          if(token===version.ref)continue;
+          const target=versions.get(token),other=loadCard(target.card,'related','',null);
+          link('s'+source.card,'s'+other.card,reason);
+          if(!included.has(token)&&!primary.has(other.card)){
+            included.add(token);other.context=true;
+            if(other.role==='possible'){
+              other.role='related';other.via='адрес в исходнике';
+              nodes.get('s'+other.card).role='related';
+            }
+            context.push({from:source.card,card:other.card,depth:depth+1,reason,kind:target.kind,
+              line:other.line,through:other.through,text:other.excerpt,ref:token});
+          }
+          if(!seen.has(token)){
+            pending.push({source:other,version:target,depth:depth+1});seen.add(token);
+          }
+        }
+      }
+    }
+    summary.linked=context.length;summary.unresolved=unresolved.length;
     const questions=[],missing=new Map();
     for(const rec of db.prepare('SELECT id,term FROM identifiers WHERE NOT present').iterate()){
       if(!missing.has(rec.id))missing.set(rec.id,[]);
@@ -502,6 +572,6 @@ function collect(dir,scope,exact){
         (b.role==='hit')-(a.role==='hit')||(b.endpoint==='after')-(a.endpoint==='after')||
         String(b.when||'').localeCompare(String(a.when||'')));
     }
-    return {summary,graph,questions,previewQuestions,sources,scope:{filters:scope.filters,begin:scope.begin,end:scope.end,diff:scope.diff,history:scope.history,all:scope.all}};
+    return {summary,graph,questions,previewQuestions,sources,context,unresolved,scope:{filters:scope.filters,begin:scope.begin,end:scope.end,diff:scope.diff,history:scope.history,all:scope.all}};
   }finally{db.close();}
 }

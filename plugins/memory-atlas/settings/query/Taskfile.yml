@@ -188,7 +188,7 @@ tasks:
     internal: true
     dir: '{{.BASE}}/client'
     method: checksum
-    sources: ['catalog/**/*.md', 'catalog/Версии.json', 'catalog/Операции.json', 'index/config.json']
+    sources: ['catalog/**/*.md', 'catalog/Версии.json', 'catalog/Операции.json', 'index/config.json', '{{.ROOT_DIR}}/Taskfile.yml']
     generates: ['index/memory.db', 'index-status.json']
     cmds:
       - task: index
@@ -210,19 +210,27 @@ tasks:
       FASTEMBED_CACHE_PATH: '{{.MODEL_ROOT}}'
     cmds:
       - >-
+        {{.DB}} :memory: ".once index-version.part"
+        "SELECT lower(hex(sha3(hex(sha3(readfile('catalog/Версии.json'),256))||hex(sha3(readfile('catalog/Операции.json'),256)),256)));"
+      - >-
         FASTEMBED_CACHE_PATH="{{.MODEL_ROOT}}" BASIC_MEMORY_SEMANTIC_EMBEDDING_CACHE_DIR="{{.MODEL_ROOT}}"
         "{{.USER}}/.local/bin/uvx.exe" --no-config --offline --python 3.12
         --with fastembed==0.10.1 --with sqlite-vec==0.1.9 --with onnxruntime==1.32.0
         --from basic-memory==1.1.0 basic-memory reindex --project memory-atlas > index-refresh.log 2>&1
       - >-
         {{.DB}} -readonly index/memory.db -cmd ".timeout 15000"
-        ".once index-status.json"
-        "SELECT json_object('checked',strftime('%Y-%m-%dT%H:%M:%fZ','now'),'cards',(SELECT count(*) FROM entity),
-        'vectors',count(*),'waiting',count(*) FILTER(WHERE embedding_status IS NOT 'ready')) FROM search_vector_chunks;"
-      - >-
-        {{.DB}} -readonly index/memory.db -cmd ".timeout 15000"
         "CREATE TEMP TABLE quality(ok INT NOT NULL CHECK(ok=1));
-        INSERT INTO quality SELECT NOT EXISTS(SELECT 1 FROM search_vector_chunks WHERE embedding_status IS NOT 'ready');"
+        INSERT INTO quality SELECT NOT EXISTS(SELECT 1 FROM search_vector_chunks WHERE embedding_status IS NOT 'ready');
+        CREATE TEMP TABLE version AS SELECT lower(hex(sha3(hex(sha3(readfile('catalog/Версии.json'),256))||hex(sha3(readfile('catalog/Операции.json'),256)),256))) digest;
+        INSERT INTO quality SELECT digest=trim(CAST(readfile('index-version.part') AS TEXT),char(10)||char(13)) FROM version;"
+        ".once index-status.part"
+        "SELECT json_object('checked',strftime('%Y-%m-%dT%H:%M:%fZ','now'),'cards',(SELECT count(*) FROM entity),
+        'vectors',count(*),'waiting',count(*) FILTER(WHERE embedding_status IS NOT 'ready'),
+        'catalog',(SELECT digest FROM version)) FROM search_vector_chunks;"
+      - >-
+        powershell.exe -NoProfile -NonInteractive -Command
+        '$ErrorActionPreference="Stop"; $src=[IO.Path]::GetFullPath("index-status.part"); $dst=[IO.Path]::GetFullPath("index-status.json");
+        if ([IO.File]::Exists($dst)) {[IO.File]::Replace($src,$dst,[System.Management.Automation.Language.NullString]::Value)} else {[IO.File]::Move($src,$dst)}'
   mirror:
     desc: Прочитать опубликованные карточки в локальную копию без удаления исходников
     dir: '{{.BASE}}/client'

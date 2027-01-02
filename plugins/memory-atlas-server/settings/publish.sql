@@ -16,13 +16,22 @@ CREATE TEMP TABLE objects AS SELECT family,item,object_name,set_name,min(receive
  FROM available GROUP BY family,item,object_name,set_name;
 CREATE UNIQUE INDEX by_key ON objects(family,item);
 -- Совпадения по вектору без подтверждения по содержимому не публикуются.
+-- Редкие термины подтверждают предметную связь. В серии однотипных образцов слова
+-- быстро теряют редкость, поэтому отдельно проверяем сильное сходство обоих текстов.
 CREATE TEMP TABLE anchors AS
- SELECT n.src,n.dst,n.similarity,group_concat(k.term,', ' ORDER BY length(k.term) DESC,k.term) common
- FROM neighbors n JOIN keywords k ON k.receipt=n.src JOIN keywords h ON h.receipt=n.dst AND h.term=k.term
- JOIN statistics s ON s.term=k.term
- WHERE s.doc<=max(CASE WHEN k.term GLOB '*[0-9]*' THEN 12 ELSE 3 END,(SELECT count(*)/12 FROM corpus))
- AND k.term NOT IN ('распознанный','проверки','фильтр','распознавания','2024','2025','2026','2027','2028','2029','2030')
- GROUP BY n.src,n.dst,n.similarity HAVING count(*)>=3 OR sum(k.term GLOB '*[0-9]*')>=1;
+ WITH sizes AS (SELECT receipt,count(*) terms FROM keywords GROUP BY receipt),
+ overlap AS (
+  SELECT n.src,n.dst,n.similarity,k.term,
+   s.doc<=max(CASE WHEN k.term GLOB '*[0-9]*' THEN 12 ELSE 3 END,(SELECT count(*)/12 FROM corpus)) rare
+  FROM neighbors n JOIN keywords k ON k.receipt=n.src JOIN keywords h ON h.receipt=n.dst AND h.term=k.term
+  JOIN statistics s ON s.term=k.term
+  WHERE k.term NOT IN ('распознанный','проверки','фильтр','распознавания','2024','2025','2026','2027','2028','2029','2030'))
+ SELECT x.src,x.dst,x.similarity,group_concat(x.term,', ' ORDER BY rare DESC,length(x.term) DESC,x.term) common
+ FROM overlap x JOIN sizes a ON a.receipt=x.src JOIN sizes b ON b.receipt=x.dst
+ GROUP BY x.src,x.dst,x.similarity
+ HAVING sum(rare)>=3 OR sum(rare AND x.term GLOB '*[0-9]*')>=1
+ OR (x.similarity>=coalesce((SELECT policy->>'$.semantic.templateSimilarity' FROM options),0.88)
+ AND count(*)>=12 AND count(*)>=0.75*max(a.terms,b.terms));
 -- Обратные ссылки пересчитываются и при появлении цели после пометки.
 -- Связь между редакциями хранит оба точных идентификатора.
 -- Общие карточки объекта агрегируют связи, версии получают только свой список.
@@ -56,6 +65,24 @@ CREATE TEMP TABLE arcs AS
  WHERE a.object_name<b.object_name AND a.kind NOT IN ('метка','связь') AND b.kind NOT IN ('метка','связь')
  AND a.status='indexed' AND b.status='indexed' AND a.tag NOT REGEXP '^[0-9a-f]{32}$'
  AND a.tag NOT IN ('общий','без-тега','версия','отметка','сверить','новый','файл');
+-- Адреса из самого материала. Пересчитываются при появлении следующей цели.
+CREATE TEMP TABLE active AS WITH current AS (
+ SELECT *,row_number() OVER(PARTITION BY family,item,kind ORDER BY received DESC,id DESC) pos
+ FROM available WHERE status IN ('indexed','ai-error'))
+ SELECT * FROM current WHERE pos=1 AND (route<>'change' OR id IN (SELECT id FROM branch_heads WHERE op<>'delete'));
+CREATE INDEX active_item ON active(family,item);
+CREATE INDEX active_receipt ON active(id);
+INSERT INTO arcs
+ SELECT DISTINCT a.token,b.token,a.object_name,b.object_name,'адрес в исходнике · '||substr(r.value->>'$.at',1,70)
+ FROM part_maps p JOIN active a ON a.id=p.receipt JOIN json_each(p.detail,'$.refs') r
+ JOIN active b ON a.family=b.family AND a.object_name<>b.object_name
+ WHERE r.value->>'$.target' IN (b.item,b.item||'.'||b.ext,b.family||'/'||b.item,b.family||'/'||b.item||'.'||b.ext)
+ AND (SELECT count(*) FROM active c WHERE c.family=b.family AND c.item=b.item)=1;
+INSERT INTO arcs
+ SELECT a.token,b.token,a.object_name,b.object_name,'совпадающие коды · '||count(DISTINCT h.sku)||' · сверьте поставщика и единицы'
+ FROM table_values h JOIN active a ON a.id=h.receipt JOIN table_values k ON k.sku=h.sku AND k.receipt>h.receipt
+ JOIN active b ON b.id=k.receipt AND a.family=b.family AND a.object_name<>b.object_name
+ WHERE h.ambiguous=0 AND k.ambiguous=0 GROUP BY a.id,b.id;
 CREATE TEMP TABLE edges AS SELECT DISTINCT src,dst,reason FROM arcs;
 CREATE INDEX edge_from ON edges(src);
 CREATE INDEX edge_to ON edges(dst);
@@ -81,7 +108,9 @@ INSERT INTO cards SELECT 'Реестр/Версия '||token||'.md',
  CASE WHEN route='change' THEN '- История/'||token||'.snapshot'||char(10)
  WHEN status IN ('indexed','ai-error') THEN '- [[Вложения/Текст '||token||']]'||char(10) ELSE '- Содержимое не опубликовано. Нужна проверка формата или отдельный разбор.'||char(10) END||
  CASE WHEN length(summary)>0 THEN '- [[Черновики/Разбор '||token||']]'||char(10) ELSE '' END||
- CASE WHEN status IN ('indexed','ai-error') AND (kind IN ('образец','навык') OR route IN ('office','pdf','image') OR ext='svg') THEN '- [[Разметка/Роли '||token||']]'||char(10) ELSE '' END||
+ CASE WHEN status IN ('indexed','ai-error') AND (kind IN ('образец','навык') OR route IN ('office','pdf','image') OR ext='svg'
+ OR EXISTS(SELECT 1 FROM part_maps WHERE receipt=chronology.id)) THEN '- [[Разметка/Роли '||token||']]'||char(10) ELSE '' END||
+ CASE WHEN EXISTS(SELECT 1 FROM table_sequence WHERE id=chronology.id) THEN '- [[Разметка/Строки '||token||']]'||char(10) ELSE '' END||
  '## Observations'||char(10)||char(10)||'- [поступление] '||replace(substr(received,1,19),'T',' ')||' UTC'||' · '||kind||' · '||coalesce(state,'проверить')||char(10)||
  '- UTC '||received||char(10)||
  '- [обработка] '||CASE status WHEN 'indexed' THEN 'в поиске' WHEN 'ai-error' THEN 'текст доступен, разбор неполный' ELSE 'требует проверки' END||' · '||ext||' · разделов '||segments||' · проверено моделью '||reviewed||char(10)||
@@ -132,7 +161,8 @@ INSERT INTO cards SELECT s.current_path,s.body||
  FROM sheets s JOIN branch_heads h ON h.id=s.id JOIN available a ON a.id=s.id;
 -- Каталог квитанций содержит только метаданные. Заявки без решения не считаются выполненными.
 CREATE TEMP TABLE notices AS
- SELECT e.id,c.request,c.decision,c.op,c.base,e.token,e.family,e.item,e.received,c.writable,
+ SELECT e.id,c.request,c.decision,c.op,c.base,e.token,e.family,e.item,e.received,
+ CASE WHEN c.writable=1 OR e.editable=1 THEN 1 ELSE 0 END writable,
  CASE WHEN h.id=e.id THEN 1 ELSE 0 END active,
  CASE WHEN h.id=e.id AND h.op<>'delete' THEN h.title ELSE '' END title,
   CASE WHEN h.id=e.id AND h.op<>'delete' THEN h.current_path END path,
@@ -173,8 +203,35 @@ INSERT INTO cards SELECT 'Версии.json',json_object('v',1,'intake','utc-us'
  'pages',coalesce(a.detected->>'$.pages',0),'images',json(coalesce(a.detected->'$.images','[]')),
  'git',(SELECT oid FROM git_versions g WHERE g.token=a.token),'gitPath',(SELECT location FROM git_versions g WHERE g.token=a.token),
  'original',a.file,'title',(SELECT title FROM changes WHERE receipt=a.id AND decision='accepted'),
+ 'addresses',json(coalesce((SELECT json_group_array(json_object('at',r.value->>'$.at','target',r.value->>'$.target','kind',r.value->>'$.kind'))
+    FROM part_maps p JOIN json_each(p.detail,'$.refs') r WHERE p.receipt=a.id
+    AND r.value->>'$.kind' IN ('ссылка','импорт') AND length(r.value->>'$.target')<=240
+    AND instr(r.value->>'$.target',':')=0 AND instr(r.value->>'$.target','..')=0),'[]')),
  'edges',json(coalesce((SELECT neighbors FROM grouped_neighbors WHERE who=a.token),'[]'))
  ) ORDER BY a.received DESC,a.id DESC)) FROM history_list a;
+-- В Markdown видны различия. В реестре остаются все строки обеих редакций.
+CREATE TEMP TABLE changed_rows AS SELECT *,row_number() OVER(PARTITION BY id ORDER BY sheet,sku,identity) ordering FROM table_changes;
+CREATE INDEX delta_table_id ON changed_rows(id,ordering);
+INSERT INTO cards
+ SELECT 'Разметка/Строки '||a.token||'.md',
+ '---'||char(10)||'permalink: memory-atlas/table-'||a.token||char(10)||'type: guide'||char(10)||'status: extracted'||char(10)||
+ 'scope: "'||a.family||'"'||char(10)||'object_id: "'||a.item||'"'||char(10)||'---'||char(10)||char(10)||
+ '# '||a.topic||' · строки'||char(10)||char(10)||'[[Реестр/Версия '||a.token||']] · [[Разметка/Роли '||a.token||']]'||char(10)||char(10)||
+ 'Прочитано строк с ключом '||(p.detail->>'$.rowCount')||'. Без ключа '||(p.detail->>'$.missingKeys')||
+ '. Строк с повтором ключа '||(p.detail->>'$.duplicates')||'.'||char(10)||char(10)||
+ CASE WHEN b.token IS NULL THEN 'Первая распознанная редакция.'
+ ELSE 'Сравнение с [[Реестр/Версия '||b.token||']]. Пустое значение обозначено null. Повторные ключи обеих редакций исключены.'||
+ char(10)||char(10)||'Изменившихся строк '||(SELECT count(*) FROM changed_rows WHERE id=a.id)||'.'||
+ coalesce((SELECT char(10)||char(10)||group_concat(
+ '    '||replace(replace(replace(replace(z.sheet||' · '||z.sku||' · '||
+ CASE operation WHEN 'added' THEN 'новая строка' WHEN 'removed' THEN 'снятая строка' ELSE 'замена' END||
+ ' · '||coalesce(old_line,'—')||' → '||coalesce(z.line,'—')||' · '||coalesce(z.prior,'—')||' → '||coalesce(z.current,'—'),
+ '[','［'),']','］'),char(10),' '),char(13),' '),char(10) ORDER BY ordering)
+ FROM changed_rows z WHERE z.id=a.id AND z.ordering<=coalesce(p.detail->>'$.visible',300)), '')||
+ CASE WHEN (SELECT count(*) FROM changed_rows WHERE id=a.id)>coalesce(p.detail->>'$.visible',300)
+ THEN char(10)||char(10)||'Показана часть строк. Полная сверка доступна в реестре table_changes.' ELSE '' END END
+ FROM table_sequence v JOIN available a ON a.id=v.id JOIN part_maps p ON p.receipt=a.id
+ LEFT JOIN available b ON b.id=v.previous;
 CREATE TEMP TABLE delta AS SELECT path,body,hex(sha3(body,256)) revision
  FROM cards c WHERE NOT EXISTS (SELECT 1 FROM projections WHERE key=c.path AND revision=hex(sha3(c.body,256)))
  OR (path IN ('Операции.json','Версии.json') AND readfile((SELECT root FROM options)||'/Библиотека/'||path) IS NULL);
@@ -196,9 +253,14 @@ INSERT OR IGNORE INTO web_entries
 INSERT INTO checks SELECT writefile(root||'/Библиотека/Карта.tsv',
  (SELECT group_concat(decision||char(9)||url,char(10) ORDER BY receipt) FROM web_entries))>0
  FROM options WHERE EXISTS(SELECT 1 FROM web_entries) AND (EXISTS(SELECT 1 FROM delta) OR readfile(root||'/Библиотека/Карта.tsv') IS NULL);
+INSERT OR REPLACE INTO projections
+ SELECT 'Карта.tsv',hex(sha3(group_concat(decision||char(9)||url,char(10) ORDER BY receipt),256))
+ FROM web_entries HAVING count(*)>0;
 SELECT 'Updated '||count(*)||' cards' FROM delta;
 .once status.json
 SELECT json_object('utc',strftime('%Y-%m-%dT%H:%M:%fZ','now'),'items',count(*),'indexed',count(*) FILTER(WHERE status='indexed'),
+ 'catalog',lower(hex(sha3(coalesce((SELECT revision FROM projections WHERE key='Версии.json'),'')||
+                       coalesce((SELECT revision FROM projections WHERE key='Операции.json'),''),256))),
  'pending',count(*) FILTER(WHERE status='queued'),'review',count(*) FILTER(WHERE status='review'),'damaged',count(*) FILTER(WHERE status='damaged'),
  'office_pending',count(*) FILTER(WHERE detected->>'$.renderPending'=1),
  'preview_pending',count(*) FILTER(WHERE detected->>'$.editionPending'=1),

@@ -49,6 +49,14 @@ function activities(project){
 }
 // О возможностях очереди узнаём только из локального зеркала публикации.
 const ticketLevels=['background','normal','high','urgent'];
+function localPublicationStatus(signature){
+  if(!/^[a-f0-9]{64}$/.test(signature||''))return null;
+  let report;
+  try{report=read(join(A.client,'index-status.json'));}catch{}
+  const confirmed=report?.catalog===signature&&report.waiting===0&&Number.isFinite(Date.parse(report.checked))&&
+    exists(join(A.client,'index','memory.db'));
+  return {current:confirmed,checked:confirmed?report.checked:null};
+}
 function ticketProfile(withItems=false){
   const file=join(A.catalog,'Тикеты.json');
   if(!exists(file))return {enabled:false,items:[]};
@@ -59,28 +67,38 @@ function ticketProfile(withItems=false){
       const publication=Number.isFinite(Date.parse(stats?.utc))?{utc:new Date(stats.utc).toISOString()}:null;
       if(publication)for(const k of ['items','indexed','pending','review','damaged','ai_error','ai_sections','office_pending','preview_pending','vector_pending','vector_links','objects','edges'])
         if(Number.isSafeInteger(stats[k])&&stats[k]>=0)publication[k]=stats[k];
-      return {enabled:cfg.enabled===true,allowUrgent:cfg.allowUrgent===true,interruptModels:cfg.interruptModels===true,
+      const sync=publication&&localPublicationStatus(stats.catalog);
+      if(sync)publication.search=sync;
+      const items=withItems?cfg.items.map(t=>{
+        if(!sync||!t||t.sealed||!Array.isArray(t.history)||!t.history.some(x=>x?.event==='published'))return t;
+        return {...t,search:sync};
+      }):undefined;
+      return {enabled:cfg.enabled===true,batch:cfg.batch===true,sealed:cfg.sealed===true,allowUrgent:cfg.allowUrgent===true,interruptModels:cfg.interruptModels===true,
         workers:integer(cfg.workers),maxWorkers:integer(cfg.maxWorkers),publication,
         pending:cfg.items.filter(t=>['queued','retry','paused','running','resumed','staging'].includes(t?.stage)).length,
-        maxFiles:cfg.maxFiles,maxBytes:cfg.maxBytes,items:withItems?cfg.items:undefined};
+        maxFiles:cfg.maxFiles,maxBytes:cfg.maxBytes,items,
+        rejected:withItems&&Array.isArray(cfg.rejected)?cfg.rejected:undefined};
     }
   }catch{}
   return {enabled:false,updating:true,items:[]};
 }
 function ticketPlan(p,sealed=false){
-  const priority=p.priority??'normal',cfg=sealed?{enabled:false}:ticketProfile();
+  const priority=p.priority??'normal',cfg=ticketProfile(),useTicket=cfg.enabled&&(!sealed||cfg.sealed);
   expect(ticketLevels.includes(priority),'Неизвестный приоритет заявки.');
   expect(!cfg.updating,'Идёт обновление условий очереди. Повторите отправку через несколько секунд.',503);
-  expect(cfg.enabled||priority==='normal',sealed?'У зашифрованной передачи нет открытой метки приоритета.':'В публикации ещё нет поддержки приоритетов.',409);
+  expect(useTicket||priority==='normal',sealed?'Текущая публикация поддерживает только обычные закрытые пакеты.':'В публикации ещё нет поддержки приоритетов.',409);
   expect(priority!=='urgent'||cfg.allowUrgent,'Оператор отключил срочные задания.',409);
-  return {priority,transport:sealed?'age':cfg.enabled?'ticket':'legacy'};
+  return {priority,transport:useTicket?'ticket':sealed?'age':'legacy'};
 }
 function manifest(){
   const f=join(A.catalog,'Операции.json');
   try{
     const m=exists(f)?read(f):{v:1,events:[]};
     const events=(m.v===1&&Array.isArray(m.events)?m.events:[]).filter(x=>good(x.id)&&validTag(x.scope,24)&&validTag(x.object,36)&&/^\d{6}-\d{6}-[a-f0-9]{8}$/.test(x.token));
-    events.tickets=new Map(ticketProfile(true).items.filter(t=>good(t?.id)).map(t=>[t.id,t]));
+    const profile=ticketProfile(true);
+    events.tickets=new Map(profile.items.filter(t=>good(t?.id)).map(t=>[t.id,t]));
+    events.rejected=profile.rejected||[];
+    events.search=profile.publication?.search;
     return events;
   }catch{fail('Обновляется публикация. Повторите чтение через несколько секунд.',503);}
 }
@@ -210,7 +228,11 @@ async function versionList(p,agent=false){
   return {items,total:target.length,offset:from,next:from+size<target.length?from+size:null};
 }
 function intakeIssue(c,events){
-  if(c.sealed)return {...c,stage:'sealed',done:true,publication:null};
+  if(c.sealed){
+    const ticket=events.tickets?.get(c.id);
+    const stage=c.transport!=='ticket'||ticket?.stage==='done'?'sealed':ticket?.stage==='invalid'?'review':'waiting';
+    return {...c,stage,ticket,done:stage!=='waiting',publication:null};
+  }
   if(!events.intakes){
     const map=events.intakes=new Map();
     for(const v of publicVersions()){
@@ -243,7 +265,7 @@ function issue(id,events){
     });
     publication={...r,edges};
   }
-  const ticket=events.tickets?.get(id);
+  const ticket=events.tickets?.get(c.bundle||id);
   return {...c,stage:r?.decision||(ticket?.stage==='invalid'?'review':'waiting'),done:!!r||ticket?.stage==='invalid',publication,ticket};
 }
 function targets(){
@@ -321,7 +343,22 @@ async function postTicket(id,kind,priority,parts){
   try{
     fs.mkdirSync(dir,{mode:0o700});
     for(const part of parts){
-      const path=part.change?'change.atlas':'file-'+String(entries.length+1).padStart(4,'0')+'.dat';
+      if(kind==='sealed'){
+        expect(cfg.sealed&&parts.length===1,'Обновите сведения об очереди.',409);
+        const path='sealed.age',output=join(dir,path),recipient=join(A.client,'recipient.txt');
+        owned.push(output);
+        // Передаём текст напрямую через stdin. В папке для упаковки лежит только шифротекст.
+        await run(join(A.bin,'age.exe'),['-R',recipient,'-o',output,...(part.file?[part.file]:[])],
+          work,{timeout:180000,...(!part.file?{stdin:part.body}:{})});
+        const bytes=fs.statSync(output).size;
+        expect(bytes<=cfg.maxBytes,'Закрытый пакет превышает лимит заявки.',413);
+        const digest=crypto.createHash('sha256');
+        for await(const chunk of fs.createReadStream(output))digest.update(chunk);
+        entries.push({path,bytes,sha256:digest.digest('hex')});
+        continue;
+      }
+      const index=String(entries.length+1).padStart(4,'0');
+      const path=kind==='batch'?'change-'+index+'.atlas':part.change?'change.atlas':'file-'+index+'.dat';
       const output=join(dir,path),bytes=sizes[entries.length];
       const sha256=part.sha256||crypto.createHash('sha256').update(part.body).digest('hex');
       owned.push(output);
@@ -425,6 +462,67 @@ async function change(p){
     fail('Сбой передачи. В очередь передано вложений — '+sent.length+'. Сверьте историю перед повтором.',409);
   }
   return {...event,stage:'waiting',done:false};
+}
+// Проект указывает полотно, область определяет набор разрешённых голов из публикации.
+async function changeBranch(p){
+  const project=getProject(p.project),scope=p.scope||project.scope;
+  const cfg=ticketProfile(),plan=ticketPlan(p);
+  expect(cfg.enabled&&cfg.batch,'В опубликованной очереди ещё нет пакетных правок.',409);
+  expect(validTag(scope,24)&&!scope.includes('+'),'Укажите область из каталога.');
+  const all=manifest().filter(t=>t.current&&t.scope===scope&&t.op!=='delete');
+  const records=all.filter(t=>t.editable).sort((a,b)=>a.token.localeCompare(b.token));
+  expect(records.length,'В этой области нет записей с разрешением на изменение.',409);
+  expect(records.length<=cfg.maxFiles,'Вся ветка не помещается в одну заявку. Проверьте лимит оператора.',413);
+  const replacements=p.revisions||[],tag=compact(String(p.tag||'')).normalize('NFC');
+  expect(!tag||/^[\p{L}\p{N}][\p{L}\p{N} ._-]{0,47}$/u.test(tag),'Уточните метку. Допустимо до 48 знаков.');
+  expect(Array.isArray(replacements)&&replacements.every(v=>v&&typeof v.base==='string')&&replacements.length<=records.length,'Проверьте список редакций.');
+  const edits=new Map(replacements.map(r=>[r.base,r]));
+  expect(edits.size===replacements.length&&replacements.every(v=>records.some(t=>t.token===v.base)),'Одна из записей уже изменилась или закрыта.',409);
+  const find=String(p.find??''),replace=String(p.replace??'');
+  expect(!find||typeof p.replace==='string','Укажите замену найденной строки.');
+  expect(!find||!edits.size,'Выберите единый текст замены или отдельные редакции.');
+  const known=new Set(publicVersions().map(v=>v.token));
+  const draft=[],previews=[];
+  let changed=0,bytes=0;
+  for(const v of records){
+    const before=branchText({...v,managed:true}),edit=edits.get(v.token);
+    const next=edit?.markdown??(find?before.split(find).join(replace):before);
+    expect(typeof next==='string'&&next.trim()&&!next.includes('\0')&&!parseLink(next).some(t=>t.file),'Включите полный текст каждой редакции без новых вложений.');
+    const links=edit?.links??v.refs??[],prior=v.refs||[];
+    expect(Array.isArray(links)&&links.length<=Math.max(512,prior.length)&&links.every(t=>known.has(t)||prior.includes(t)),'Недоступная ссылка в записи «'+v.title+'».');
+    const tags=[...new Set([...(v.tags||[]),...(tag?[tag]:[])])];
+    expect(tags.length<=32,'Лимит меток для «'+v.title+'» исчерпан.');
+    const item={op:'edit',base:v.token,scope,object:v.object,title:v.title,markdown:next,
+      editable:true,tags,links:[...new Set(links)],assets:v.assets||[]};
+    draft.push(item);
+    bytes+=Buffer.byteLength(JSON.stringify(item))+118;
+    expect(bytes<=cfg.maxBytes,'Изменение превышает ограничение архива.',413);
+    const delta=before!==next||tags.length!==(v.tags||[]).length||JSON.stringify(item.links)!==JSON.stringify(prior);
+    if(delta)changed++;
+    const at=find?Math.max(0,before.indexOf(find)-50):0;
+    previews.push({base:v.token,title:v.title,object:v.object,changed:delta,before:before.slice(at,at+180),after:next.slice(at,at+180),tags,links:item.links});
+  }
+  const origin=branchOrigin(project,p);
+  const revision=crypto.createHash('sha256').update(JSON.stringify([project.id,scope,plan,origin,draft])).digest('hex');
+  const summary={scope,project:project.id,total:draft.length,changed,protected:all.length-draft.length,revision,...plan};
+  if(!p.confirm)return {...summary,preview:true,items:previews};
+  expect(p.confirm===true&&p.revision===revision,'Состав, приоритет или содержимое изменились. Сверьте предварительный результат заново.',409);
+  expect(changed>0,'В этой ветке не будет изменений.');
+  const bundle=uid(),events=[],parts=[],created=now();
+  for(const entry of draft){
+    const id=uid(),{markdown,...fields}=entry;
+    const label='ветка__'+scope+'__'+entry.object+'__'+id+'.atlas';
+    parts.push({label,body:JSON.stringify({v:1,id,batch:bundle,...entry}),change:true});
+    events.push({id,...fields,created,project:project.id,...origin,...plan,bundle,count:draft.length,canCompare:true,url:A.origin+'/#edit-'+id});
+  }
+  await postTicket(bundle,'batch',plan.priority,parts);
+  const ids=events.map(x=>x.id);
+  save(join(A.requests,bundle,'receipt.json'),{id:bundle,received:created,state:'queued',...plan,children:ids});
+  for(const [i,event] of events.entries()){
+    save(join(changesDir,event.id+'.proposal'),draft[i].markdown);
+    save(join(changesDir,event.id+'.json'),event);
+  }
+  return {...summary,id:ids[0],bundle,ids,stage:'waiting',done:false};
 }
 function getBoard(p){
   const project=getProject(p.project);

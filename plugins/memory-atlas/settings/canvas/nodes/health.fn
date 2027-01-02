@@ -119,7 +119,12 @@ async function localHealth(refresh){
   }
   await memo.check;
   const counts=workloadCounts();
-  return {...memo.health,tickets:ticketProfile(),inbox:folder(A.inbox),recipient:regular(join(A.client,'recipient.txt')),
+  const tickets=ticketProfile(),sync=tickets.publication?.search,current={...memo.health};
+  if(sync&&!sync.current){
+    if(current.state==='ready')current.state='partial';
+    current.issues=[...current.issues,'catalogVersion'];
+  }
+  return {...current,tickets,inbox:folder(A.inbox),recipient:regular(join(A.client,'recipient.txt')),
     active:counts.running,waitingJobs:counts.waiting,lanes:A.runner.workload().limits};
 }
 function workloadCounts(){

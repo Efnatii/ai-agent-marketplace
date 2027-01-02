@@ -79,9 +79,10 @@ async function nextAnswer(dir,opts,job,set,state){
           if(exists(join(root,f)))fs.copyFileSync(join(root,f),join(dir,f),fs.constants.COPYFILE_EXCL);
           else save(join(dir,f),'');
         }
-        prepareFacts(dir,packet);
+        prepareFacts(dir,packet,root);
         await localDraft(dir,opts,job,set);
-        ai=checkDraft(modelDraft(dir,packet),packet);
+        const proofSet=verificationEvidence(root,packet);
+        ai=checkDraft(modelDraft(dir,proofSet),proofSet);
         lineage.generated=true;
         if(!ai.valid)notes.push(draftWarning(ai));
       }
@@ -100,7 +101,7 @@ async function nextAnswer(dir,opts,job,set,state){
   const answer=graph.nodes.find(x=>x.role==='answer');
   if(answer){answer.title='Ответ '+opts.pass;answer.excerpt=cap(compact(packet.lead),400);answer.seed=opts.seed;answer.pass=opts.pass;}
   const files=packet.files.filter(k=>!['details','summary'].includes(k));
-  if(exists(join(dir,'Ответ.md')))files.push('summary',...(opts.engine==='chatgpt'?[]:['details']));
+  if(ai?.valid&&exists(join(dir,'Ответ.md')))files.push('summary',...(opts.engine==='chatgpt'?[]:['details']));
   const result={...packet,engine:opts.engine,ai,notes,iteration:lineage,files,graph:graph.nodes.length<=220?graph:null};
   const memo=packet.webOnly?webMemo(packet):utf(join(root,'subAGENTS.md')).replace(/\[Открыть зафиксированный запрос[^\n]*$/mu,()=> '[Открыть этот проход]('+A.origin+'/#'+state.id+')');
   const head=['## Проход '+opts.pass,'','[Исходный запрос]('+A.origin+'/#'+opts.root+') · '+(lineage.generated?opts.engine==='chatgpt'?'ChatGPT':'Seed '+opts.seed:'Проверка без генерации')+'.',

@@ -16,11 +16,6 @@ body{overscroll-behavior:none}
 #atlas .sv .compose>textarea{padding-bottom:0}
 #atlas .sv .surface.blank .compose>textarea{padding-bottom:0}
 #atlas .sv .compose:has(.panel:not([hidden])){z-index:6}
-#atlas .sv .surface .compose .panel{width:min(300px,92cqw);padding:8px;max-height:min(480px,70dvh);overflow-y:auto;scrollbar-width:thin}
-#atlas .sv .surface.blank .panel{bottom:auto;top:50%;transform:translateY(-50%);animation:fadeIn .18s ease-out both}
-#atlas .sv .panel button{height:42px}
-#atlas .sv .panel button:last-child{margin-top:5px;border-top:1px solid var(--faint);border-radius:0 0 10px 10px}
-#atlas .sv .panel button:focus-visible{outline-offset:-1px}
 #atlas .sv .step{position:absolute;top:-35px;width:100%;display:flex;align-items:center;gap:12px;color:var(--muted);font-size:13px;padding:0 9px}
 #atlas .sv .step span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #atlas .sv .step button{color:var(--spot);margin-left:auto}

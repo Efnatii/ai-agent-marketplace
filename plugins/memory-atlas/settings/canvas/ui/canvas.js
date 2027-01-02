@@ -182,7 +182,7 @@ const view=root.querySelector(".sv");let id=0;
  const fmt=n=>new Intl.NumberFormat('ru-RU').format(n);
  const plural=(n,forms)=>forms[n%100>10&&n%100<15?2:n%10===1?0:n%10>1&&n%10<5?1:2];
  const stamp=s=>new Date(s).toLocaleString('ru-RU',{dateStyle:'medium',timeStyle:'short'});
- const escapeLabel=s=>String(s).replace(/[\\\[\]_*]/g,'\\$&');
+ const escapeLabel=s=>String(s).replace(/[\\\[\]_*`~<&>]/g,'\\$&');
  const stored=k=>{try{return localStorage.getItem('atlas-'+k)}catch{return null}};
  const setStore=(k,v)=>{try{localStorage.setItem('atlas-'+k,v)}catch{}};
  const node=(name='',value,cls)=>{const x=document.createElement(name||'div');if(cls)x.className=cls;if(value!=null)x.textContent=value;return x;};
@@ -345,9 +345,9 @@ const view=root.querySelector(".sv");let id=0;
    const from=branchHere(),b=$('[data-add=follow]');
    b.hidden=changing||!from;
    if(from){
-     b.lastChild.textContent=branchAction(from);
+     b.querySelector('strong').textContent=branchAction(from);
+     b.querySelector('small').textContent=from.title;
      b.setAttribute('aria-label',branchAction(from)+' · '+from.title);
-     b.dataset.hint=branchLabel(from);
    }
    thread.hidden=!branch;
    if(branch){
@@ -383,7 +383,7 @@ const view=root.querySelector(".sv");let id=0;
    const top=node('div',null,'packetIntro'),details=node('pre',data.prompt,'packetPreview');
    const img=data.image;
    const desc=img?img.name+' · '+fmt(img.size)+' Б · весь файл':
-     data.count+' '+plural(data.count,['фрагмент','фрагмента','фрагментов'])+(data.omitted?' · не вошло '+data.omitted:'');
+     data.count+' '+plural(data.count,['фрагмент','фрагмента','фрагментов'])+(data.calls>1?' · '+data.calls+' '+plural(data.calls,['запрос','запроса','запросов'])+' к GPT':'')+(data.omitted?' · не вошло '+data.omitted:'');
    const series=data.batchSize>1;
    const step=series?'Проход '+data.batchPosition+' из '+data.batchSize+' · ':'';
    top.append(spanIcon('lock'),node('span',step+(data.purpose||'Сводка')+' · '+desc+' · без веб-поиска'));
@@ -402,7 +402,7 @@ const view=root.querySelector(".sv");let id=0;
      try{await complete(action);}
      finally{ok.disabled=no.disabled=false;}
    };
-   const ok=btn('Отправить в GPT',()=>decide('accept'),'packetGo');
+   const ok=btn(data.calls>1?'Отправить все ('+data.calls+')':'Отправить в GPT',()=>decide('accept'),'packetGo');
    ok.append(spanIcon('forward'));
    const no=btn(series?'До конца серии без GPT':'Оставить на устройстве',()=>decide(series?'declineSeries':'decline'),'packetNo');
    const bar=node('div',null,'packetButtons');bar.append(no,ok);
@@ -539,7 +539,8 @@ const view=root.querySelector(".sv");let id=0;
    if(!s)return;close();closeMenus();
    const [a,b]=range;
    const before=a>0&&!/\s$/.test(text.value.slice(0,a))?' ':'';
-   text.setRangeText(before+s+' ',a,b,'end');
+   const after=b<text.value.length&&/\s/u.test(text.value[b])?'':' ';
+   text.setRangeText(before+s+after,a,b,'end');
    selection=currentRange();updateDraft();text.focus({preventScroll:true});
  }
  function switchMode(next){
@@ -879,7 +880,7 @@ const view=root.querySelector(".sv");let id=0;
    choose(Math.min(state.index||0,r.items.length-1));drift(main);
  }
  function renderLead(prose,fragment,first,active){
-   if(!active&&data?.ai?.valid&&(session?.series?.length>1||session?.engine==='chatgpt')){
+   if(!active&&data?.ai?.valid){
      markedDraft(prose,{...session,result:data},null,view.clientWidth<666?156:235);return;
    }
    if(!active&&data?.leadParts?.length){
@@ -968,7 +969,7 @@ const view=root.querySelector(".sv");let id=0;
    $('.rubric').hidden=!data;
    $('.rubricText').textContent=!active&&data&&!data.gaps&&!data.notes.length?AtlasPrint.cut(project.title,26)+' / '+rubric:rubric;
    if(!active&&session?.series?.length>1)$('.rubricText').textContent=data?.ai?.valid?'Черновик модели':data?.ai?'Сверены выдержки':'По источникам';
-   if(!active&&data?.ai?.valid&&session.engine==='chatgpt')$('.rubricText').textContent=controls.modelName(session.gpt?.engine)+' · по выдержкам';
+   if(!active&&data?.ai?.valid)$('.rubricText').textContent=(session.engine==='chatgpt'?controls.modelName(session.gpt?.engine):'Локальная модель')+' · по выдержкам';
    if(!active&&data?.web?.length&&!hits.length)$('.rubricText').textContent=[...new Set(data.web.map(g=>g.choice?controls.modelName(g.choice):providerNames[g.provider]))].join(' · ')+(webCount?' / '+webCount+' '+plural(webCount,['ссылка','ссылки','ссылок']):'');
    if(!active&&status.stage==='consent'){
      $('.rubric').hidden=false;
@@ -1153,7 +1154,7 @@ const view=root.querySelector(".sv");let id=0;
      for(let j=i+1;n.type==='link_open'&&j<t.children.length&&t.children[j].type!=='link_close';j++)label+=t.children[j].content;
      const key=href.slice(4)==='selection'?info.defaultProvider:href.slice(4);
      const id=key==='strict'?'brave':key,route=info.search?.book?.[id];
-     links.push({provider:providerNames[id]||'Поисковик',label,tab:!!route?.tab,gpt:id==='chatgpt',service:route?.service});
+     links.push({id,strict:route?.kind==='strict',provider:providerNames[id]||'Поисковик',label,tab:!!route?.tab,gpt:id==='chatgpt',service:route?.service});
    }
    return links;
  }
@@ -1171,10 +1172,13 @@ const view=root.querySelector(".sv");let id=0;
    if(urls.length&&!external){
      const sourceProject=project.id;
      const model=urls.some(x=>x.gpt)?await controls.ensureGPT('webRoute',settings.gpt?.webRoute):null;
+     for(const item of urls)if(item.strict){
+       item.filter=await api('websetup',{action:'filter',provider:item.id,text:item.label.trim()});
+     }
      if(markdown!==text.value.trim()||sourceProject!==project?.id||changing)return;
      return controls.consent(urls,confirmed=>{
        if(markdown!==text.value.trim()||sourceProject!==project?.id||changing)return notice('Запрос изменился. Ещё раз проверьте текст.');
-       return search({model:confirmed,browserTab:urls.some(x=>x.tab)});
+       return search({model:confirmed,browserTab:urls.some(x=>x.tab),exclusions:urls.filter(x=>x.filter).map(x=>x.filter.digest)});
      },model);
    }
    if(action('search').disabled)return;
@@ -1182,6 +1186,7 @@ const view=root.querySelector(".sv");let id=0;
    const ownerKey=owner+'-search',preferences={...settings},viewTicket=sequence;
    const params={markdown,external:!!external,project:owner,...preferences};
    if(external?.browserTab)params.browserTab=true;
+   if(external?.exclusions?.length)params.exclusions=external.exclusions;
    if(external?.model)params.gpt={...preferences.gpt,webRoute:external.model};
    const direct=!activity.busy&&!graphView&&(!session||session.done);
    if(branch){params.parent=branch.id;params.parentKind=branch.kind;}
@@ -2046,7 +2051,8 @@ const view=root.querySelector(".sv");let id=0;
    }
    for(const g of data.web){
      const title=node('h3',(g.choice?controls.modelLine(g.choice):providerNames[g.provider])+' · '+g.query);title.className='webHeading';body.append(title);
-     help('Показано '+g.rows.length+' · исключено '+g.excluded+(g.strict?' · строгие исключения':' · список проверен на клиенте'));
+     help('Показано '+g.rows.length+' · исключено на устройстве '+g.excluded);
+     if(g.filter?.remote)help(g.filter.type+' · передано исключений '+g.filter.count+' · повторов от провайдера '+g.filter.conflicts);
      if(g.error)paragraph(g.error);
      if(g.summary)paragraph(g.summary);
      if(g.warning)help(g.warning);
@@ -2054,6 +2060,7 @@ const view=root.querySelector(".sv");let id=0;
      for(const result of g.rows){
        const a=node('a',result.title||result.url);
        a.href=result.url;a.target='_blank';a.rel='noopener noreferrer';body.append(a);
+       if(typeof result.opened==='boolean')help(result.opened?'Открыто во время поиска':'Открытие не подтверждено');
        if(result.snippet)paragraph(result.snippet);
      }
    }
@@ -2494,7 +2501,7 @@ const view=root.querySelector(".sv");let id=0;
        }
        if(proof.childElementCount)ins.insertBefore(proof,footer);
      }
-     if(isAnswer&&(x.passCount>1||r.engine==='chatgpt')&&r.result?.ai?.valid){
+     if(isAnswer&&r.result?.ai?.valid){
        title.textContent=AtlasPrint.title(r.title);title.classList.add('briefHeading');
        desc.textContent=short(displayText(draftLines(r.result.ai.text).replace(/\[\d+\]/g,'')),290);label.textContent+=' · Черновик';
      }
@@ -2542,7 +2549,7 @@ const view=root.querySelector(".sv");let id=0;
      const c=r.publication;
      label.textContent=(ticketCaption(r)||statuses[r.stage]||r.stage)+(r.transport==='ticket'?' · '+priorityTitles[r.priority]:'')+' · '+stamp(x.created);
      ins.dataset.stage=r.stage;
-     const state=r.ticket?.stage==='invalid'?'Архив отклонён. Подробности в квитанции.':r.op==='submit'?(r.sealed?'Закрытый пакет передан в очередь.':c?c.detail||'Копия получена.':'Копия передана в очередь. Обработка выполняется отдельно.'):
+     const state=r.ticket?.stage==='invalid'?'Архив отклонён. Подробности в квитанции.':r.op==='submit'?(r.sealed?r.ticket?.stage==='done'?'Хранилище приняло зашифрованную копию.':'Закрытый пакет передан в очередь.':c?c.detail||'Копия получена.':'Копия передана в очередь. Обработка выполняется отдельно.'):
        r.stage==='protected'?'У этой ветки нет разрешения на изменение. Действующая версия сохранена.':
        r.stage==='conflict'?'Базовая версия уже изменилась. Выберите актуальную запись для новой заявки.':
        !r.done?'Отправлено в очередь. Связи появятся после публикации.':
@@ -2667,6 +2674,7 @@ const view=root.querySelector(".sv");let id=0;
  const priorityTitles={background:'Фоновый',normal:'Обычный',high:'Высокий',urgent:'Срочный'};
  const ticketStages={prepared:'Файл разобран',verified:'Архив проверен',queued:'В очереди',staging:'Подготовка',running:'Обработка',
    paused:'Уступил срочной заявке',resumed:'Обработка продолжена',retry:'Ожидает повтора',review:'Нужна проверка',
+    published:'Обновлён каталог хранилища',
    done:'Обработка завершена',invalid:'Архив отклонён',duplicate:'Повтор без изменений',collision:'Повтор с другим содержимым отклонён'};
  function ticketCaption(r){
    const step=r.ticket?.stage;
@@ -2710,22 +2718,33 @@ const view=root.querySelector(".sv");let id=0;
    const trail=node('details',null,'ticketTrail'),heading=node('summary');
    heading.append(spanIcon('tray'),node('strong',priorityTitles[r.priority]+' · .ticket'),spanIcon('chevron'));
    trail.append(heading);
-   function event(at,value){
+   const timeline=[[r.received||r.created,'Передано']];
+   for(const x of r.ticket?.history||[])timeline.push([x.at,ticketStages[x.event]||'Обновлено']);
+   if(r.publication)timeline.push([r.publication.processed||r.publication.received,statuses[r.stage]||r.stage]);
+   if(r.stage==='accepted'&&r.ticket?.search?.current)timeline.push([r.ticket.search.checked,'Сверен текущий индекс']);
+   for(const [at,value]of timeline.sort((a,b)=>Date.parse(a[0])-Date.parse(b[0]))){
+     if(!Number.isFinite(Date.parse(at)))continue;
      const t=new Date(at),row=node('div'),time=node('time',t.toLocaleTimeString('ru-RU'));
-     time.title=stamp(at);row.append(time,node('span',value));trail.append(row);
+     time.dateTime=t.toISOString();time.title=stamp(at);row.append(time,node('span',value));trail.append(row);
    }
-   event(r.received||r.created,'Передано');
-   for(const x of r.ticket?.history||[])event(x.at,ticketStages[x.event]||'Обновлено');
    if(r.ticket?.stage==='invalid'){
      trail.open=true;
      trail.append(node('p',({digest:'Контрольная сумма не совпала',size:'Превышен размер архива',count:'Проверьте число вложений',
        'urgent-disabled':'Срочный приоритет отключён',collision:'Идентификатор уже занят'})[r.ticket.reason]||'Служба отложила архив для проверки'));
    }
-   if(r.publication)event(r.publication.processed||r.publication.received,statuses[r.stage]||r.stage);
+    if(r.stage==='accepted'&&r.ticket?.search){
+      const {current,checked}=r.ticket.search;
+      const status=node('div',null,'receiptSearch');
+      status.dataset.index=current?'ready':'partial';
+      status.append(node('i',null,'indexLight'),node('span',current?'Поисковый индекс обновлён':'Обновляется поисковый индекс'));
+      if(current&&checked)status.title='Сверено с опубликованным каталогом · '+stamp(checked);
+      side.append(status);
+      if(r.publication?.state==='ai-error')side.append(node('small','Текст извлечён. Модель не завершила разбор.','ticketIssue'));
+    }
    side.append(trail);
  }
  function watchReceipt(r,view){
-   if(r.done)return;
+    if(r.done&&!(r.stage==='accepted'&&r.ticket?.search?.current===false))return;
    const {ticket,side}=view;
    let warnings=0;
    const later=()=>setTimeout(poll,document.hidden?5000:Date.now()-Date.parse(r.received||r.created)<30000?(r.priority==='urgent'?900:1650):3900);
@@ -2736,7 +2755,9 @@ const view=root.querySelector(".sv");let id=0;
        const next=await api('receipt',{id:r.id});
        if(ticket!==pane)return;
        warnings=0;
-       if(next.done||next.stage!==r.stage||next.ticket?.updated!==r.ticket?.updated||next.ticket?.history?.length!==r.ticket?.history?.length){
+        if(next.done!==r.done||next.stage!==r.stage||next.ticket?.updated!==r.ticket?.updated||
+           next.ticket?.history?.length!==r.ticket?.history?.length||next.ticket?.search?.current!==r.ticket?.search?.current||
+           next.publication?.state!==r.publication?.state){
          const old=side.querySelector('.ticketTrail'),expanded=old?.open;
          const focused=side.contains(document.activeElement),label=document.activeElement?.getAttribute('aria-label');
          const scroll=body.scrollTop,at=side.scrollTop;
@@ -2822,6 +2843,54 @@ const view=root.querySelector(".sv");let id=0;
    }
    syncMode();text.focus();
  }
+ function describeTools(){
+   const label=changing?'Дополнить правку':'Дополнить запрос';
+   add.setAttribute('aria-label',label);menu.setAttribute('aria-label',label);
+   $('#toolsContext').textContent=changing?'К записи':'К вопросу';
+   $('#toolsAction').textContent=changing?'Что изменить':'Как искать';
+   const describe=(key,title,note)=>{
+     const b=$('[data-add='+key+']');
+     b.querySelector('strong').textContent=title;
+     b.querySelector('small').textContent=note;
+   };
+   describe('file','Файл или фото',changing?'Приложить копию к правке':'Использовать как источник');
+   describe('url','Ссылка',changing?'Сохранить адрес в тексте':'Найти упоминания адреса');
+   describe('target',editTarget?'Выбрана запись':'Выбрать запись',editTarget?.title||'Указать, что именно изменится');
+   describe('tags','Метки',changeTags===null?'Помочь найти запись позже':changeTags.join(' · ')||'Все метки сняты');
+   describe('link','Связать записи',links.length?'Выбрано записей · '+links.length:'Выбрать соседей на графе');
+   describe('access','Дальнейшие правки',writeAllowed?'Разрешены с сохранением версий':'Только чтение');
+   describe('queue','В очередь хранилища','Разобрать и сохранить файлы или заметку');
+ }
+ function fitTools(){
+   if(!menu.hidden)compose.style.setProperty('--menuHeight',menu.offsetHeight+'px');
+ }
+ new ResizeObserver(fitTools).observe(menu);
+ menu.addEventListener('keydown',e=>{
+   if(e.altKey||e.ctrlKey||e.metaKey||e.isComposing)return;
+   const items=all('.panel button:not([hidden])'),i=items.indexOf(e.target.closest('button'));
+   if(i<0)return;
+   let next=i;
+   if(e.key==='Home')next=0;
+   else if(e.key==='End')next=items.length-1;
+   else if(e.key==='Tab'||e.key==='ArrowUp'||e.key==='ArrowDown'){
+     next=i+((e.key==='Tab'?e.shiftKey:e.key==='ArrowUp')?-1:1);
+     if(e.key==='Tab'&&!items[next]){
+       e.preventDefault();closeMenus();(e.shiftKey?add:action('editor')).focus({preventScroll:true});return;
+     }
+     next=(next+items.length)%items.length;
+   }else if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+     const sign=e.key==='ArrowLeft'?-1:1,here=items[i];
+     const options=items.filter(b=>(b.offsetLeft-here.offsetLeft)*sign>15);
+     if(options.length){
+       options.sort((a,b)=>Math.abs(a.offsetTop-here.offsetTop)-Math.abs(b.offsetTop-here.offsetTop));next=items.indexOf(options[0]);
+     }else next=(i+sign+items.length)%items.length;
+   }else return;
+   e.preventDefault();items[next].focus({preventScroll:true});
+   items[next].scrollIntoView({block:'nearest',inline:'nearest'});
+ });
+ menu.addEventListener('focusout',e=>{
+   if(!menu.hidden&&e.relatedTarget&&e.relatedTarget!==add&&!menu.contains(e.relatedTarget))closeMenus();
+ });
  function syncMode(){
    surface.classList.toggle('changing',changing);
    const shift=action('shift');
@@ -2833,15 +2902,14 @@ const view=root.querySelector(".sv");let id=0;
    action('search').setAttribute('aria-label',sendLabel);action('search').dataset.hint=sendLabel+' · Ctrl + Enter';
    for(const b of all('[data-add]')){
      const k=b.dataset.add;
-     b.hidden=changing?!['file','url','link','queue','target','tags','access'].includes(k)||k==='access'&&!!editTarget:['target','link','tags','access'].includes(k)||(k==='follow'&&!session&&!boardFocus);
-     if(k==='tags')b.setAttribute('aria-pressed',String(!!changeTags?.length));
-     if(k==='access')b.setAttribute('aria-pressed',String(!writeAllowed));
+     b.hidden=changing?!['file','url','link','queue','target','tags','access','batch'].includes(k)||k==='access'&&!!editTarget||k==='batch'&&!info.tickets?.batch:['target','link','tags','access','batch'].includes(k);
+     b.classList.toggle('chosen',Boolean(k==='tags'&&changeTags!==null||k==='link'&&links.length||k==='target'&&editTarget||k==='access'&&!writeAllowed));
    }
    const target=action('binding');
    const label=changing?(editTarget?.title||(links.length?'Связей · '+links.length:'')):null;
    target.hidden=!label;
    if(label){navIcon(target,changing?editTarget?'pencil':'link':'branch',label+(changing&&!editTarget?'':' · отвязать'));}
-   bindSource();
+   describeTools();bindSource();
    const uses=changing?settings.edits==='chatgpt':['engine','retrieval','vision','webRoute'].some(k=>settings[k]==='chatgpt');
    const route=action('settings');
    route.classList.toggle('usesGPT',uses);
@@ -3240,7 +3308,7 @@ const view=root.querySelector(".sv");let id=0;
    const route=(title,field)=>make('mmLine mmRoute',word(title,'mmHelp'),field);
    extra.append(head,route('Тип',kind),route('Раздел',scope),route('Объект',object));
    const control=chips(initial.tags,[project.scope,date,...(changeTags||[])],()=>{},true);
-   const privateInfo=make('mmWords',word('Закрытая передача'),word('Шифрование age до помещения в очередь. Без открытых меток и общедоступного текста.','mmHelp'));
+   const privateInfo=make('mmWords',word('Закрытая передача'),word('age шифрует содержимое до передачи. Имя и метки не публикуются. Номер, время, размер и приоритет видны службе.','mmHelp'));
    const privacy=toggle('Зашифровать',info.canSeal?'Для получателя хранилища':'Получатель не настроен',sealed,v=>{sealed=v;privacyView();},!info.canSeal);
    const privacyView=()=>{privateInfo.hidden=!sealed;extra.hidden=control.box.hidden=sealed;box.dataset.private=String(sealed);};
    box.append(picker,choose,fileList,eligible,make('mmExactShare',mark('pencil'),note),extra,control.box,privateInfo,privacy);
@@ -3287,11 +3355,11 @@ const view=root.querySelector(".sv");let id=0;
      const line=node('div',null,'mmFile');line.append(spanIcon(a.note?'pencil':'document'),meta,spanIcon('clock'));files.append(line);
    }
    side.append(eyebrow('Очередь'),storyTitle(state.sealed?'Закрытый пакет':'Разбор материалов'),
-     node('p',state.sealed?'Содержимое не попадёт в открытый поиск. Для подтверждения получения доступна локальная квитанция.':
+     node('p',state.sealed?'В очереди будет зашифрованная копия без имени файла и текста. Время, размер, номер и приоритет остаются видимыми.':
        'Служба разбирает каждое поступление отдельно. Статус можно проверить в истории проекта.','bookQuote'));
    const status=node('small',items.length+' '+plural(items.length,['материал','материала','материалов'])+' · '+fmt(items.reduce((s,t)=>s+t.size,0))+' байт');side.append(status);
    const selectedProject=project.id,parent=branch?.id,parentKind=branch?.kind;
-   const priority=state.sealed?()=>undefined:priorityPicker(side);
+   const priority=state.sealed&&!info.tickets?.sealed?()=>undefined:priorityPicker(side);
    const send=btn('В очередь',async()=>{
      if(send.disabled||ticket!==pane||project.id!==selectedProject)return;
      send.disabled=true;
@@ -3320,29 +3388,129 @@ const view=root.querySelector(".sv");let id=0;
  }
  function intakeReceipt(r,{main,side}){
    const closed=r.sealed,hit=r.publication,review=r.stage==='review';
-   sealView(main,closed?'lock':review?'alert':hit?'check':'tray',review?'warn':hit?'ok':'pending');
-   const message=closed?'Зашифровано и передано':review?'Нужна проверка':hit?'В хранилище':ticketCaption(r)||'В очереди';
+   const confirmed=closed&&r.ticket?.stage==='done';
+   sealView(main,closed?'lock':review?'alert':hit?'check':'tray',review?'warn':hit||confirmed?'ok':'pending');
+   const message=review?'Нужна проверка':closed?(confirmed?'Хранилище приняло пакет':'Зашифровано и передано'):hit?'В хранилище':ticketCaption(r)||'В очереди';
+   const where=hit?[hit.scope,hit.object].filter(Boolean).join(' / '):'';
+   const kind=({метка:'Пометка',связь:'Связь',образец:'Образец',навык:'Навык',правило:'Правило',набор:'Набор',
+     проект:'Проект',источник:'Источник',ветка:'Ветка'})[hit?.kind]||'Материал';
    side.append(eyebrow('Передача / '+project.title),storyTitle(message),node('p',r.title,'changeName'),
-     node('p',closed?'Закрытая копия отправлена. Публичного подтверждения расшифровки нет.':
-       r.ticket?.stage==='invalid'?'Материал не попал в библиотеку.':hit?hit.detail||'Содержимое проверено службой.':'Обработка выполняется отдельно. Зафиксирована отправка копии.','bookQuote'));
+     node('p',closed?(review?'Архив отклонён. Проверьте квитанцию.':confirmed?'Проверена целостность зашифрованной копии. Содержимое доступно получателю с ключом.':
+       'Сохранена местная квитанция. Подтверждения от хранилища пока нет.'):
+       r.ticket?.stage==='invalid'?'Материал не попал в библиотеку.':hit?(review?'Оригинал сохранён. Нужна проверка формата.':kind+' · '+where):
+       'Обработка выполняется отдельно. Зафиксирована отправка копии.','bookQuote'));
    ticketTrail(side,r);
    const tools=row(act('network','На полотне',()=>showInBoard(r.id),'primary'),
      act('copy','Копировать квитанцию',()=>copy(JSON.stringify(r,null,2))),act('tray','Все передачи',()=>showHistory({filter:'intake'})));
    if(hit)tools.prepend(act('history','История версий',()=>versionsView({token:hit.token},()=>receiptView(r))));
+   if(hit)tools.prepend(act('document','Открыть принятую редакцию',async()=>{
+     const owner=pane,entries=await catalogue({token:hit.token},owner);
+     if(owner!==pane)return;
+     const item=entries?.find(x=>x.token===hit.token),back=()=>receiptView(r);
+     if(!item?.keys?.length)return versionsView({token:hit.token},back);
+     return editionBody(item,item.keys.includes('text')?'text':item.keys[0],back);
+   }));
    side.append(node('small',stamp(hit?.received||r.created)),tools);
+ }
+ async function reviewBranch(){
+   const active=project.id,{main,side,ticket}=spread('Вся ветка','branchBook');
+   const targets=(await api('targets')).items;
+   if(ticket!==pane||active!==project.id)return;
+   const editable=targets.filter(t=>t.managed&&t.editable);
+   const scopes=[...new Set(editable.map(t=>t.scope))].sort((a,b)=>a.localeCompare(b,'ru'));
+   main.append(eyebrow(project.title),storyTitle('Вся ветка'));
+   if(!scopes.length){
+     main.append(node('p','Пока нет записей с разрешением на правку.','bookQuote'));
+     side.append(node('p','В новой записи откройте доступ для дальнейших правок. Она появится здесь после публикации.','bookQuote'),
+       row(act('pencil','К полю изменения',()=>{close();changeText.focus();},'primary')));
+     return;
+   }
+   const start=editable.find(t=>t.token===editTarget?.token)?.scope||(scopes.includes(project.scope)?project.scope:scopes[0]);
+   const scope=input('Область',start,'text',Object.fromEntries(scopes.map(s=>[s,s.replaceAll('-',' ')])));
+   const tag=input('Общая метка'),find=input('Точная строка'),replacement=input('Замена');
+   const fields=node('div',null,'branchFields');
+   tag.maxLength=48;tag.placeholder='Связать записи одной меткой';find.placeholder='Что заменить';replacement.placeholder='Новый фрагмент';
+   for(const f of [scope,tag,find,replacement])fields.append(f.parentElement);
+   const status=node('p',null,'bookQuote');status.setAttribute('aria-live','polite');
+   const priority=priorityPicker(main);
+   main.insertBefore(fields,main.querySelector('.ticketPicker'));
+   const preview=act('eye','Сверить изменения',async()=>{
+     const data=request(),revision=++generation;
+     preview.disabled=true;
+     try{
+       const approved=await api('branch',data);
+       if(ticket!==pane||revision!==generation)return;
+       ready=approved.changed?{...data,revision:approved.revision,confirm:true}:null;
+       view(approved.items);
+       status.textContent=approved.changed?'Изменится '+approved.changed+' из '+approved.total+'. Все отмеченные записи получат версию в одном пакете.':'Совпадений для изменения нет.';
+       submit.hidden=!ready;
+       if(ready)submit.focus({preventScroll:true});
+     }finally{if(revision===generation)preview.disabled=false;}
+   });
+   const submit=act('send','Передать ветку в очередь',async()=>{
+     if(!ready||active!==project.id||submit.disabled)return;
+     submit.disabled=true;
+     try{
+       const job=await api('branch',ready);
+       ready=null;
+       if(active!==project.id||ticket!==pane)return;
+       close();clearTimeout(poll);
+       history.pushState(null,'',location.pathname+'#edit-'+job.id);
+       await showGraph(job.id);
+     }finally{submit.disabled=false;}
+   },'primary');
+   const heading=eyebrow(''),list=node('div',null,'branchList');
+   side.append(heading,list);
+   main.append(row(preview,submit,status));
+   let ready=null,generation=0;
+   function request(){
+     return {project:active,scope:scope.value,tag:tag.value.trim(),find:find.value,replace:replacement.value,priority:priority()};
+   }
+   function view(records){
+     const total=targets.filter(t=>t.managed&&t.scope===scope.value).length;
+     heading.textContent=records.length+' '+plural(records.length,['запись','записи','записей'])+' · только чтение '+(total-records.length);
+     list.replaceChildren();
+     for(const [i,r] of records.entries()){
+       const entry=node('section',null,'branchLeaf'),line=node('div');
+       line.append(spanIcon(r.changed?'check':'document'),node('strong',r.title));
+       entry.dataset.changed=String(!!r.changed);entry.append(line);
+       if(r.before!=null&&r.before!==r.after){
+         const delta=changeRange(r.before,r.after),line=node('p',null,'branchDifference');
+         line.append(delta.before);
+         if(delta.old)line.append(node('del',delta.old));
+         if(delta.now)line.append(node('ins',delta.now));
+         line.append(delta.after);entry.append(line);
+       }
+       if(r.tags?.length)entry.append(node('small',r.tags.join(' · ')));
+       list.append(entry);
+       if(!reduce.matches&&i<11)entry.animate([{opacity:0,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:250,delay:i*24,fill:'backwards'});
+     }
+   }
+   function invalidate(){
+     ready=null;generation++;submit.hidden=true;
+     status.textContent='Задайте метку или замену. Сначала проверьте результат.';
+     replacement.disabled=!find.value;preview.disabled=!find.value&&!tag.value.trim();
+     view(editable.filter(t=>t.scope===scope.value));
+   }
+   fields.addEventListener('input',invalidate);
+   main.querySelector('.ticketPicker')?.addEventListener('click',invalidate);
+   main.querySelector('.ticketPicker')?.addEventListener('keydown',event=>{if(event.key.startsWith('Arrow'))invalidate();});
+   invalidate();
  }
  async function option(key){
    const value=selectedText().trim();closeMenus();
+   if(menu.contains(document.activeElement))add.focus({preventScroll:true});
    if(key==='follow'){
      const b=branchHere();if(b)return follow(b);
      notice('Выберите вопрос, ответ или правку на полотне.');return;
    }
+   if(key==='batch')return reviewBranch();
    if(key==='link'||key==='target')return pickTarget(key);
    if(key==='file'||key==='query')return writing.picker(key,s=>insert(s));
    if(key==='url')return controls.link(value,changing);
    if(key==='queue')return queue();
    if(key==='scope')return controls.area(value);
-   if(key==='exact')return controls.exact(value);
+   if(key==='exact')return controls.exact(selectedText());
    if(key==='date')return controls.dates();
    if(key==='web'){
      const all=!value&&text.value.trim().length<=1800&&!/(?:atlas|web|rx|exact):/i.test(text.value);
@@ -3408,7 +3576,9 @@ const view=root.querySelector(".sv");let id=0;
        const on=menu.hidden;
        syncMode();
        selection=currentRange();closeMenus();menu.hidden=!on;add.setAttribute('aria-expanded',String(on));
-       if(on)menu.querySelector('button').focus({preventScroll:true});break;
+       if(on){menu.scrollTop=0;fitTools();menu.querySelector('button:not([hidden])')?.focus({preventScroll:true});}
+       else text.focus({preventScroll:true});
+       break;
      }
      case 'editor':selection=currentRange();return showEditor();
      case 'memory':{
@@ -3468,6 +3638,7 @@ const view=root.querySelector(".sv");let id=0;
    if(journalScreen&&e.key==='Escape'&&journalScreen.back()){e.preventDefault();return;}
    if(e.altKey&&!preparing&&layer.hidden&&['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();shiftField(e.key==='ArrowRight');return;}
    if(e.key==='Escape'){
+     if(!menu.hidden){closeMenus();text.focus({preventScroll:true});return;}
      if(activity.open){activity.hide();return;}
      if(!layer.hidden&&paper.classList.contains('folioFull')){paper.querySelector('.folioTray [aria-label="Вернуть разворот"]')?.click();return;}
      if(!layer.hidden){if(trail.length)safe(trail.pop());else close();}
@@ -3499,7 +3670,7 @@ const view=root.querySelector(".sv");let id=0;
    info=await api('info');
    for(const [k,r] of Object.entries(info.search?.book||{})){
      if(k==='chatgpt'||k==='brave')continue;
-     const method=r.tab?'с вкладкой':r.label||({browser:'браузер',direct:'напрямую',api:'API',feed:'лента'})[r.kind];
+     const method=r.tab?'с вкладкой':r.label||({browser:'браузер',direct:'напрямую',api:'API',feed:'лента',strict:'исключения'})[r.kind];
      providerNames[k]=r.name+(r.ai&&!r.mode&&!r.name.includes('ИИ')?' с ИИ':'')+(method?' · '+method:'');
    }
    registry=info.projects;

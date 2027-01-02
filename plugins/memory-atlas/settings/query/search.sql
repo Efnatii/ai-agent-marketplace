@@ -53,6 +53,7 @@ CREATE TABLE wanted AS
    'было','найди','проверь','какой','почему','чтобы','how','can','what','who','are','where','into',
    'does','have','which','you','your','has','this','our','not','that','кто','если','нет',
    'надо','хотел','только','уже','там','эти','когда','этого','такой','такое','такая','также','этот',
+   'каком','какого','какому','какими','каким','каких','какой','который','которые','которой','котором',
    'вот','сколько','своей','потом','любой','какую','мне','могу','была','будет','нас','мои','мой',
    'моя','могут','чего','чей','вам','свои','подскажи','расскажи','том','theirs','any','when','why',
    'would','will','was','could','tell','more','please','find','some','should','there','about')
@@ -66,6 +67,7 @@ CREATE TABLE identifiers AS SELECT DISTINCT w.id,w.term,t.doc IS NOT NULL presen
        EXISTS(SELECT 1 FROM wanted z WHERE z.id=w.id AND (z.term GLOB 'артикул*' OR z.term IN ('код','sku','арт'))) OR
        NOT EXISTS(SELECT 1 FROM wanted z WHERE z.id=w.id AND z.term!=w.term));
 CREATE INDEX identifiers_lookup ON identifiers(id);
+CREATE UNIQUE INDEX wanted_term ON wanted(id,term);
 CREATE VIRTUAL TABLE positions USING fts5vocab(cards,instance);
 CREATE TABLE anchored AS SELECT DISTINCT i.id,p.doc card
  FROM identifiers i JOIN positions p ON p.term=i.term;
@@ -86,13 +88,23 @@ CREATE TABLE unique_questions AS
  SELECT id,min(id) OVER (PARTITION BY subject,body) leader FROM questions;
 CREATE UNIQUE INDEX by_question ON unique_questions(id);
 CREATE INDEX by_leader ON unique_questions(leader);
+-- FTS5 вычисляет каждое выражение один раз. Вопросы, их строки и порядок сохраняются отдельно.
+CREATE UNIQUE INDEX by_expression_id ON expressions(id);
+CREATE TEMP TABLE requests AS SELECT e.id,e.expr,min(e.id) OVER (PARTITION BY e.expr) lookup
+ FROM expressions e JOIN unique_questions u USING(id) WHERE u.id=u.leader;
+CREATE INDEX by_lookup ON requests(lookup);
 CREATE TEMP TABLE first_hits AS
- SELECT e.id,cards.rowid card,round(bm25(cards,4.0,1.0),7) score,snippet(cards,1,'‹','›',' … ',64) evidence
- FROM expressions e CROSS JOIN cards WHERE cards MATCH e.expr AND e.id IN (SELECT id FROM unique_questions WHERE id=leader);
--- Одинаковые части используют одни основания. Разворачиваем только выбранные результаты.
-CREATE TABLE hits AS SELECT id,card,score,evidence FROM first_hits;
+ SELECT r.id,cards.rowid card,round(bm25(cards,4.0,1.0),7) score,snippet(cards,1,'‹','›',' … ',64) evidence
+ FROM requests r CROSS JOIN cards WHERE cards MATCH r.expr AND r.id=r.lookup;
+CREATE INDEX first_lookup ON first_hits(id,card);
+CREATE TABLE hits AS SELECT r.id,h.card,h.score,h.evidence FROM requests r JOIN first_hits h ON r.lookup=h.id
+ WHERE NOT EXISTS(SELECT 1 FROM identifiers i WHERE i.id=r.id)
+ OR EXISTS(SELECT 1 FROM anchored a WHERE a.id=r.id AND a.card=h.card);
 CREATE INDEX candidates_for_part ON hits(id,card);
 CREATE TABLE semantic(id INTEGER,card INTEGER,similarity REAL,evidence TEXT,PRIMARY KEY(id,card));
 CREATE TABLE title_hits(id INTEGER,card INTEGER,similarity REAL,evidence TEXT,PRIMARY KEY(id,card));
+CREATE TABLE peer_hits(id INTEGER,card INTEGER,similarity REAL,evidence TEXT,PRIMARY KEY(id,card));
+CREATE TABLE form_hits(id INTEGER,card INTEGER,score REAL,evidence TEXT,PRIMARY KEY(id,card));
+CREATE TABLE form_terms(id INTEGER,term TEXT,found INTEGER,PRIMARY KEY(id,term));
 CREATE TABLE methods(mode TEXT NOT NULL);
 INSERT INTO methods VALUES('по тексту');

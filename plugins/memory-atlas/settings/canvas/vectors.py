@@ -100,7 +100,10 @@ def card_index(key, src, deep):
         AND name NOT GLOB 'Структуры/*'"""
     size = src.execute("SELECT count(*) FROM (" + query + ")").fetchone()[0]
     if size > 512:
-        query += """ AND rowid IN (SELECT card FROM hits GROUP BY card ORDER BY min(score),card LIMIT 160)"""
+        query += """ AND rowid IN (
+            WITH per_part AS (
+             SELECT card,id,row_number() OVER(PARTITION BY id ORDER BY score,card) pos FROM hits)
+            SELECT card FROM per_part WHERE pos<=32 GROUP BY card ORDER BY min(pos),card LIMIT 1536)"""
     for card, path, source in src.execute(query + ' ORDER BY rowid'):
         body = re.sub(r"\A---\r?\n[\s\S]*?\r?\n---\r?\n", '', source).strip()
         if not body:
@@ -119,7 +122,8 @@ def card_index(key, src, deep):
     heads = cached_embeddings(key, model, name, 384, titles, stats)
     contexts = cached_embeddings(key, deep_model if deep else model, deep_name if deep else name,
                                  768 if deep else 384, texts, stats)
-    return rows, heads, contexts, stats
+    peers = cached_embeddings(key, model, name, 384, texts, stats) if deep else None
+    return rows, heads, contexts, peers, stats
 
 
 def nearest(dst, n, rows, table, matches, field):
@@ -130,6 +134,66 @@ def nearest(dst, n, rows, table, matches, field):
     keep = close[np.argsort(-matches[close], kind="stable")[:32]]
     dst.executemany(f"INSERT INTO {table} VALUES(?,?,?,?)",
                     ((n, rows[i][0], round(float(matches[i]), 5), rows[i][field]) for i in keep))
+
+
+def word_forms(src, dst, stats):
+    """Раскрываем словоформы только из текущего среза. Ранжирование остаётся за FTS5."""
+    try:
+        from py_rust_stemmers import SnowballStemmer
+    except ImportError:
+        stats["forms"] = "unavailable"
+        return
+    from collections import defaultdict
+    stemmer = SnowballStemmer('russian')
+    def stem(words):
+        return stemmer.stem_words([s.replace('ё', 'е') for s in words])
+    parts = defaultdict(list)
+    for idx, term in src.execute("""SELECT w.id,w.term FROM wanted w JOIN unique_questions u ON u.id=w.id
+               WHERE u.leader=u.id AND length(term)>=4 AND NOT EXISTS (
+               SELECT 1 FROM identifiers i WHERE i.id=w.id) ORDER BY w.id,w.weight DESC,term"""):
+        if re.fullmatch('[а-яё]+', term):
+            parts[idx].append(term)
+    words = sorted({word for row in parts.values() for word in row})
+    if not words:
+        stats["forms"] = 0
+        return
+    roots = dict(zip(words, stem(words), strict=True))
+    variants = {s: [] for s in roots.values() if len(s) >= 3}
+    # По одному диапазону B-tree на префикс. Варианты берём только из разрешённых документов.
+    prefixes = {s[:3] for s in variants}
+    for start in sorted(prefixes):
+        terms = src.execute("SELECT term,doc FROM terms WHERE term>=? AND term<? AND length(term)<=100",
+                            (start, start[:-1]+chr(ord(start[-1])+1))).fetchall()
+        for root, (form, count) in zip(stem([w for w,_ in terms]), terms, strict=True):
+            if root in variants and re.fullmatch('[а-яё]+', form):
+                variants[root].append((count, form))
+    total = 0
+    for idx, terms in parts.items():
+        found = [(w, variants[roots[w]]) for w in terms if roots[w] in variants]
+        dst.executemany("INSERT INTO form_terms VALUES(?,?,?)", ((idx,w,int(bool(v))) for w,v in found))
+        tokens = sorted({(count, form) for _, v in found for count, form in v})
+        if not tokens:
+            continue
+        expr = ' OR '.join('"' + form + '"' for _, form in tokens[:96])
+        rows = src.execute("""SELECT rowid,round(bm25(cards,4.0,1.0),7),snippet(cards,1,'‹','›',' … ',64)
+                              FROM cards WHERE cards MATCH ? ORDER BY 2,rowid LIMIT 48""", (expr,))
+        dst.executemany("INSERT INTO form_hits VALUES(?,?,?,?)", ((idx,*row) for row in rows))
+        total += 1
+    stats["forms"] = total
+
+
+def bounded_slices(text):
+    """Не отдаём хвосты длинных строк на неявное усечение токенизатором."""
+    if len(text) < 384 or max(encoder.token_count([text]) for encoder in (model, deep_model)
+                              if encoder is not None) < 480:
+        yield text
+        return
+    middle = len(text) // 2
+    sep = max(text.rfind(ch, middle - 65, middle + 65) for ch in ('\n', ' ', '.', ';'))
+    cut = sep + 1 if sep > 0 else middle
+    yield from bounded_slices(text[:cut + 36])
+    yield from bounded_slices(text[cut - 36:])
+
 
 
 def embed(key):
@@ -177,17 +241,22 @@ def embed(key):
             CREATE TABLE search_vector_embeddings(embedding BLOB NOT NULL);
             CREATE TABLE title_hits(id INTEGER,card INTEGER,similarity REAL,evidence TEXT, PRIMARY KEY(id,card));
             CREATE TABLE context_hits(id INTEGER,card INTEGER,similarity REAL,evidence TEXT, PRIMARY KEY(id,card));
+            CREATE TABLE peer_hits(id INTEGER,card INTEGER,similarity REAL,evidence TEXT, PRIMARY KEY(id,card));
+            CREATE TABLE form_hits(id INTEGER,card INTEGER,score REAL,evidence TEXT, PRIMARY KEY(id,card));
+            CREATE TABLE form_terms(id INTEGER,term TEXT,found INTEGER, PRIMARY KEY(id,term));
         """)
         query = """SELECT q.id, coalesce(q.subject,''), replace(replace(q.body,'[[','［［'),']]','］］')
                    FROM questions q JOIN unique_questions u ON q.id=u.id AND u.leader=q.id
                    ORDER BY q.id"""
         total = src.execute("SELECT count(*) FROM unique_questions WHERE id=leader").fetchone()[0]
-        rows, titles, contexts, stats = card_index(key, src, deep)
+        rows, titles, contexts, peers, stats = card_index(key, src, deep)
+        if rows:
+            word_forms(src, dst, stats)
         report(key, phase="encoding")
         for n, subject, body in src.execute(query):
             # Служебный номер и путь запроса искажают представление коротких вопросов.
             question = (subject.strip() + "\n\n" + body.strip()).strip() if subject.strip() != body.strip() else body.strip()
-            texts = split_text_into_chunks(question) or [question]
+            texts = [s for part in split_text_into_chunks(question) or [question] for s in bounded_slices(part)]
             dst.execute("INSERT INTO entity VALUES (?,?)", (n, f"{n}.md"))
             ids = [hashlib.sha256(s.encode()).digest() for s in texts]
             batch = {k: s for k, s in zip(ids, texts) if k not in vectors}
@@ -198,7 +267,7 @@ def embed(key):
                     if len(raw) != 384 * 4:
                         raise ValueError("dimension")
                     vectors[k] = raw
-            best = context = None
+            best = context = peer = None
             extra = {}
             if deep and rows:
                 missing = {k: txt for k, txt in zip(ids, texts) if (deep_name, k) not in vectors}
@@ -216,9 +285,13 @@ def embed(key):
                     best = score if best is None else np.maximum(best, score)
                     relevance = contexts @ (extra[k] if deep else vector)
                     context = relevance if context is None else np.maximum(context, relevance)
+                    if peers is not None:
+                        near = peers @ vector
+                        peer = near if peer is None else np.maximum(peer, near)
                 vectors.move_to_end(k)
             nearest(dst, n, rows, 'title_hits', best, 1)
             nearest(dst, n, rows, 'context_hits', context, 2)
+            nearest(dst, n, rows, 'peer_hits', peer, 2)
             while len(vectors) > 768:
                 vectors.popitem(last=False)
             count += 1

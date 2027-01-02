@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Атлас · локальные проекты и запросы",
-    "version": "0.6.10"
+    "version": "0.7.0"
   },
   "paths": {
     "/api/info": {
@@ -803,10 +803,10 @@
                     "type": "string",
                     "description": "Текст пометки вместо file."
                   },
-                  "priority": {"type":"string","enum":["background","normal","high","urgent"],"description":"Приоритет открытой заявки .ticket. По умолчанию normal. urgent только при явной просьбе прервать текущую работу. Для sealed оставьте normal."},
+                  "priority": {"type":"string","enum":["background","normal","high","urgent"],"description":"По умолчанию normal. Для urgent нужна явная просьба прервать работу. Закрытая заявка поддерживает приоритет при tickets.sealed=true."},
                   "sealed": {
                     "type": "boolean",
-                    "description": "Зашифровать для получателя до передачи."
+                    "description": "Зашифровать получателю до передачи. Содержимое и исходное имя не публикуются. Приоритет, время, размер и случайный номер видны службе."
                   }
                 },
                 "required": [
@@ -892,6 +892,7 @@
         }
       }
     },
+    "/api/branch":{"post":{"operationId":"atlas_branch","summary":"Сверить или передать пакет правок всей разрешённой ветки.","description":"Сначала получите preview без confirm. Для одной области можно добавить общую метку, заменить строку или указать редакции по base. Только по поручению повторите с revision и confirm=true. Публикация всех отмеченных карточек выполняется одной транзакцией. Проверьте каждую квитанцию из ids через atlas_receipt.","requestBody":{"required":true,"content":{"application/json":{"schema":{"type":"object","properties":{"project":{"type":"string"},"scope":{"type":"string","description":"Область из atlas_targets. По умолчанию область проекта."},"priority":{"type":"string","enum":["normal","background","high","urgent"]},"find":{"type":"string","description":"Точная строка для замены во всей отмеченной ветке."},"replace":{"type":"string"},"tag":{"type":"string","description":"Общая метка для автоматического связывания."},"revisions":{"type":"array","items":{"type":"object","required":["base"],"properties":{"base":{"type":"string"},"markdown":{"type":"string"},"links":{"type":"array","items":{"type":"string"}}},"additionalProperties":false}},"confirm":{"type":"boolean"},"revision":{"type":"string"}},"additionalProperties":false}}}},"responses":{"200":{"description":"Локальный результат","content":{"application/json":{"schema":{"type":"object","additionalProperties":true}}}},"202":{"description":"Принято в обработку","content":{"application/json":{"schema":{"type":"object","additionalProperties":true}}}}}}},
     "/api/change": {
       "post": {
         "operationId": "atlas_change",
